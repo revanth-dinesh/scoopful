@@ -3,7 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scoopful — Pure Magic in Every Scoop</title>
+<title>Scoopful — Premium Handcrafted Ice Cream in Bengaluru | Pure Magic in Every Scoop</title>
+<meta name="description" content="Small-batch, handcrafted ice cream from Bengaluru. 25+ flavours, 4.8★ on Google (200+ reviews). Order on WhatsApp, Swiggy or Zomato — or partner with us as a café, distributor, or franchise.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.scoopful.in/">
+
+<!-- Open Graph / social preview -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scoopful — Pure Magic in Every Scoop">
+<meta property="og:description" content="Small-batch, handcrafted ice cream from Bengaluru. 25+ flavours, 4.8★ on Google. Order on WhatsApp, Swiggy or Zomato.">
+<meta property="og:url" content="https://www.scoopful.in/">
+<meta property="og:image" content="https://www.scoopful.in/assets/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scoopful — Pure Magic in Every Scoop">
+<meta name="twitter:description" content="Small-batch, handcrafted ice cream from Bengaluru. 25+ flavours, 4.8★ on Google.">
+<meta name="twitter:image" content="https://www.scoopful.in/assets/social-preview.png">
+
+<!-- Favicon (inline SVG — no external file needed; PNG fallback in /assets once deployed) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23241209'/%3E%3Ccircle cx='32' cy='27' r='15' fill='%23ff6b35'/%3E%3Cpath d='M32 42 L23 58 L41 58 Z' fill='%234a2c1d'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#241209">
+
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,10 +39,10 @@
     --cream:#fff4e9;
     --paper:#ffffff;
     --mango:#ff6b35;
-    --mango-deep:#e2531f;
+    --mango-deep:#b23611;
     --pistachio:#7a9b57;
-    --pistachio-deep:#5f7d3f;
-    --rose:#d6456f;
+    --pistachio-deep:#3f5620;
+    --rose:#b12e4f;
     --line:#ead9c8;
     --maxw:1180px;
   }
@@ -151,8 +176,8 @@
   .founder-card h3{color:var(--cream);font-size:26px;margin-bottom:12px;}
   .founder-card p{color:#d8c9bc;font-size:15px;margin:0;}
   .founder-ctas{display:flex;gap:12px;flex-wrap:wrap;}
-  .founder-ctas .btn-solid{background:var(--mango);}
-  .founder-ctas .btn-solid:hover{background:var(--mango-deep);}
+  .founder-ctas .btn-solid{background:var(--mango);color:var(--ink);}
+  .founder-ctas .btn-solid:hover{background:var(--mango-deep);color:var(--cream);}
   .founder-ctas .btn-outline{border-color:var(--cream);color:var(--cream);}
   .founder-ctas .btn-outline:hover{background:var(--cream);color:var(--ink);}
 
@@ -189,7 +214,7 @@
     padding:22px;display:flex;align-items:center;gap:16px;
   }
   .mini-dot{width:44px;height:44px;border-radius:50%;flex:none;}
-  .mini-card h4{font-size:16px;margin-bottom:2px;}
+  .mini-card h3{font-family:'Work Sans',sans-serif;font-size:16px;font-weight:600;margin-bottom:2px;}
   .mini-card p{font-size:13px;color:var(--ink-soft);margin:0;}
 
   /* ---------- Cares ---------- */
@@ -203,7 +228,7 @@
   @media (max-width:520px){.cares-grid{grid-template-columns:1fr;}}
   .cares-item{border:1px solid rgba(255,255,255,0.35);border-radius:16px;padding:24px;}
   .cares-item .ic{font-size:26px;margin-bottom:14px;}
-  .cares-item h4{font-size:16px;margin-bottom:6px;}
+  .cares-item h3{font-family:'Work Sans',sans-serif;font-size:16px;font-weight:600;margin-bottom:6px;}
   .cares-item p{font-size:13px;color:#ffe4ec;margin:0;}
 
   /* ---------- Cafe programme ---------- */
@@ -213,9 +238,9 @@
   .step{display:flex;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);}
   .step:last-child{border-bottom:none;}
   .step-n{
-    font-family:'Fraunces',serif;font-size:28px;color:var(--mango);flex:none;width:40px;
+    font-family:'Fraunces',serif;font-size:28px;color:var(--mango-deep);flex:none;width:40px;
   }
-  .step h4{font-size:17px;margin-bottom:4px;}
+  .step h3{font-family:'Work Sans',sans-serif;font-size:17px;font-weight:600;margin-bottom:4px;}
   .step p{font-size:14px;color:var(--ink-soft);margin:0;}
   .cafe-highlights{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:32px;}
   .cafe-highlights h3{font-size:20px;margin-bottom:18px;}
@@ -262,11 +287,11 @@
   @media (max-width:860px){.loc-reviews-grid{grid-template-columns:1fr;}}
   .loc-col h3{font-size:19px;margin-bottom:16px;padding-bottom:10px;border-bottom:1.5px solid var(--ink);}
   .rev-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;}
-  .rev-stars{color:var(--mango);font-size:14px;margin-bottom:10px;}
+  .rev-stars{color:var(--mango-deep);font-size:14px;margin-bottom:10px;}
   .rev-card p{font-size:14.5px;margin:0 0 10px;color:var(--ink);}
   .rev-card span{font-size:13px;color:var(--ink-soft);font-weight:600;}
   .reviews-band{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:32px;}
-  .stars{font-size:22px;color:var(--mango);}
+  .stars{font-size:22px;color:var(--mango-deep);}
   .rev-links{display:flex;gap:14px;flex-wrap:wrap;}
   .rev-links a{border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600;}
 
@@ -283,6 +308,40 @@
     background:#e3ecd6;padding:4px 10px;border-radius:999px;
   }
 
+  /* ---------- Cookie consent ---------- */
+  .cookie-banner{
+    position:fixed;left:16px;right:16px;bottom:16px;z-index:100;
+    max-width:560px;margin:0 auto;background:var(--ink);color:var(--cream);
+    border-radius:16px;padding:20px 24px;box-shadow:0 12px 32px rgba(0,0,0,0.25);
+    display:none;gap:16px;align-items:center;flex-wrap:wrap;
+  }
+  .cookie-banner.show{display:flex;}
+  .cookie-banner p{font-size:13.5px;color:#d8c9bc;margin:0;flex:1;min-width:220px;}
+  .cookie-actions{display:flex;gap:10px;}
+  .cookie-actions button{
+    border-radius:999px;padding:9px 18px;font-size:13px;font-weight:600;border:none;
+  }
+  .cookie-accept{background:var(--mango);color:var(--ink);}
+  .cookie-decline{background:transparent;color:var(--cream);border:1px solid rgba(255,255,255,0.35) !important;}
+
+  /* ---------- Contact form ---------- */
+  .contact-form{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:36px;max-width:560px;}
+  .form-row{margin-bottom:18px;}
+  .form-row label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;}
+  .form-row input,.form-row select,.form-row textarea{
+    width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);
+    font-family:inherit;font-size:14.5px;background:var(--cream);color:var(--ink);
+  }
+  .form-row input:focus,.form-row select:focus,.form-row textarea:focus{outline:2px solid var(--mango-deep);outline-offset:1px;}
+  .form-error{color:var(--rose);font-size:12.5px;margin-top:5px;display:none;}
+  .form-row.invalid input,.form-row.invalid textarea{border-color:var(--rose);}
+  .form-row.invalid .form-error{display:block;}
+  .form-status{font-size:14px;margin-top:14px;display:none;}
+  .form-status.success{color:var(--pistachio-deep);display:block;}
+  .form-status.error{color:var(--rose);display:block;}
+  /* honeypot — hidden from real users, bots tend to fill every field */
+  .hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+
   /* ---------- Final CTA ---------- */
   .final{background:var(--ink);color:var(--cream);text-align:left;}
   .final h2{font-size:clamp(32px,5vw,54px);color:var(--cream);max-width:620px;}
@@ -290,14 +349,14 @@
   .final .hero-ctas{margin-top:32px;}
   .final .btn-outline{border-color:var(--cream);color:var(--cream);}
   .final .btn-outline:hover{background:var(--cream);color:var(--ink);}
-  .final .btn-solid{background:var(--mango);}
-  .final .btn-solid:hover{background:var(--mango-deep);}
+  .final .btn-solid{background:var(--mango);color:var(--ink);}
+  .final .btn-solid:hover{background:var(--mango-deep);color:var(--cream);}
 
   /* ---------- Footer ---------- */
   footer{background:var(--paper);padding:64px 0 32px;font-size:14px;border-top:1px solid var(--line);}
   .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;}
   @media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr;}}
-  .foot-grid h5{font-size:13px;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);margin-bottom:16px;font-weight:600;}
+  .foot-grid h3{font-family:'Work Sans',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);margin-bottom:16px;font-weight:600;}
   .foot-grid li{padding:6px 0;}
   .foot-grid li a:hover{color:var(--mango-deep);}
   .foot-brand p{color:var(--ink-soft);max-width:280px;margin:14px 0 20px;}
@@ -358,14 +417,16 @@
   </div>
 </header>
 
+<main>
+
 <section id="story" class="story">
   <div class="wrap">
     <div class="story-grid">
       <div>
         <div class="kicker">The Scoopful belief</div>
-        <p class="quote">"We didn't start Scoopful to sell ice cream. We started it to give people a reason to smile — one scoop at a time."
+        <h2 class="quote">"We didn't start Scoopful to sell ice cream. We started it to give people a reason to smile — one scoop at a time."
           <cite>— Revanth Dinesh, Founder</cite>
-        </p>
+        </h2>
       </div>
       <div class="timeline">
         <div class="tl-item" data-n="1">
@@ -413,7 +474,7 @@
     </div>
     <div class="flavour-grid">
       <div class="flavour-card">
-        <div class="blob bg-choco">
+        <div class="blob bg-choco" aria-hidden="true">
           <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#4a2c1d"/></svg>
         </div>
         <div class="fc-body">
@@ -423,7 +484,7 @@
         <a class="fc-order" href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+like+to+order+Belgian+Chocolate.">Order this ↗</a>
       </div>
       <div class="flavour-card">
-        <div class="blob bg-mango">
+        <div class="blob bg-mango" aria-hidden="true">
           <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#ff6b35"/></svg>
         </div>
         <div class="fc-body">
@@ -433,7 +494,7 @@
         <a class="fc-order" href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+like+to+order+Mango+Alphonso.">Order this ↗</a>
       </div>
       <div class="flavour-card">
-        <div class="blob bg-pistachio">
+        <div class="blob bg-pistachio" aria-hidden="true">
           <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#7a9b57"/></svg>
         </div>
         <div class="fc-body">
@@ -454,9 +515,9 @@
       <h2 style="font-size:28px;">Your favourite flavour, in a jar.</h2>
     </div>
     <div class="mini-grid">
-      <div class="mini-card"><div class="mini-dot" style="background:#e9dccf;"></div><div><h4>Cookies N Cream</h4><p>Individual jar · Oreo cookie crumble</p></div></div>
-      <div class="mini-card"><div class="mini-dot" style="background:#ffe3d4;"></div><div><h4>Mango Alphonso</h4><p>Individual jar · Fresh Alphonso mangoes</p></div></div>
-      <div class="mini-card"><div class="mini-dot" style="background:#e3ecd6;"></div><div><h4>Choco Roasted Almond</h4><p>Individual jar · Rich cocoa + almonds</p></div></div>
+      <div class="mini-card"><div class="mini-dot" aria-hidden="true" style="background:#e9dccf;"></div><div><h3>Cookies N Cream</h3><p>Individual jar · Oreo cookie crumble</p></div></div>
+      <div class="mini-card"><div class="mini-dot" aria-hidden="true" style="background:#ffe3d4;"></div><div><h3>Mango Alphonso</h3><p>Individual jar · Fresh Alphonso mangoes</p></div></div>
+      <div class="mini-card"><div class="mini-dot" aria-hidden="true" style="background:#e3ecd6;"></div><div><h3>Choco Roasted Almond</h3><p>Individual jar · Rich cocoa + almonds</p></div></div>
     </div>
   </div>
 </section>
@@ -471,10 +532,10 @@
       <div class="cares-num">10,000+<span>Free scoops served</span></div>
     </div>
     <div class="cares-grid">
-      <div class="cares-item"><div class="ic">🏫</div><h4>Schools & orphanages</h4><p>Premium joy for children who deserve to celebrate every day.</p></div>
-      <div class="cares-item"><div class="ic">🏥</div><h4>Hospital communities</h4><p>A scoop of comfort on the hardest days.</p></div>
-      <div class="cares-item"><div class="ic">🌆</div><h4>Underserved communities</h4><p>Taking Scoopful where premium is rare.</p></div>
-      <div class="cares-item"><div class="ic">🎊</div><h4>Community events</h4><p>Wherever people gather, we bring the smiles.</p></div>
+      <div class="cares-item"><div class="ic">🏫</div><h3>Schools & orphanages</h3><p>Premium joy for children who deserve to celebrate every day.</p></div>
+      <div class="cares-item"><div class="ic">🏥</div><h3>Hospital communities</h3><p>A scoop of comfort on the hardest days.</p></div>
+      <div class="cares-item"><div class="ic">🌆</div><h3>Underserved communities</h3><p>Taking Scoopful where premium is rare.</p></div>
+      <div class="cares-item"><div class="ic">🎊</div><h3>Community events</h3><p>Wherever people gather, we bring the smiles.</p></div>
     </div>
   </div>
 </section>
@@ -488,9 +549,9 @@
     </div>
     <div class="cafe-grid">
       <div class="steps">
-        <div class="step"><div class="step-n">1</div><div><h4>We install a branded freezer</h4><p>Procured, delivered, and installed by Scoopful. Fully stocked. You plug it in.</p></div></div>
-        <div class="step"><div class="step-n">2</div><div><h4>Your customers buy. Your POS bills.</h4><p>No new systems, no extra staff. Listed on Swiggy & Zomato under your restaurant page.</p></div></div>
-        <div class="step"><div class="step-n">3</div><div><h4>We get paid every week</h4><p>7-day NEFT settlement with a full SKU-wise report. Tiered for high performers.</p></div></div>
+        <div class="step"><div class="step-n">1</div><div><h3>We install a branded freezer</h3><p>Procured, delivered, and installed by Scoopful. Fully stocked. You plug it in.</p></div></div>
+        <div class="step"><div class="step-n">2</div><div><h3>Your customers buy. Your POS bills.</h3><p>No new systems, no extra staff. Listed on Swiggy & Zomato under your restaurant page.</p></div></div>
+        <div class="step"><div class="step-n">3</div><div><h3>We get paid every week</h3><p>7-day NEFT settlement with a full SKU-wise report. Tiered for high performers.</p></div></div>
       </div>
       <div class="cafe-highlights">
         <h3>Zero investment. New revenue.</h3>
@@ -748,6 +809,53 @@
   </div>
 </section>
 
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Prefer not to WhatsApp?</div>
+      <h2>Send us a message directly.</h2>
+      <p style="color:var(--ink-soft);margin-top:14px;">For partnership enquiries, bulk orders, or anything that needs more than a chat.</p>
+    </div>
+    <form class="contact-form" id="contactForm" novalidate>
+      <div class="form-row">
+        <label for="cf-name">Name *</label>
+        <input type="text" id="cf-name" name="name" required minlength="2">
+        <div class="form-error">Please enter your name.</div>
+      </div>
+      <div class="form-row">
+        <label for="cf-contact">Email or phone *</label>
+        <input type="text" id="cf-contact" name="contact" required>
+        <div class="form-error">Please enter a valid email or 10-digit phone number.</div>
+      </div>
+      <div class="form-row">
+        <label for="cf-reason">What's this about? *</label>
+        <select id="cf-reason" name="reason" required>
+          <option value="">Select one</option>
+          <option>Café Programme</option>
+          <option>Distributor / Franchise</option>
+          <option>HORECA / B2B</option>
+          <option>White Label</option>
+          <option>Consulting (Revanth)</option>
+          <option>Something else</option>
+        </select>
+        <div class="form-error">Please select an option.</div>
+      </div>
+      <div class="form-row">
+        <label for="cf-message">Message *</label>
+        <textarea id="cf-message" name="message" rows="4" required minlength="10"></textarea>
+        <div class="form-error">Tell us a little more (10+ characters).</div>
+      </div>
+      <!-- Honeypot: real visitors never see or fill this; bots usually do -->
+      <div class="form-row hp-field" aria-hidden="true">
+        <label for="cf-company">Company</label>
+        <input type="text" id="cf-company" name="company" tabindex="-1" autocomplete="off">
+      </div>
+      <button type="submit" class="btn btn-solid" style="width:100%;justify-content:center;">Send message</button>
+      <div class="form-status" id="formStatus"></div>
+    </form>
+  </div>
+</section>
+
 <section class="final">
   <div class="wrap">
     <h2>Ready to taste the magic?</h2>
@@ -759,6 +867,8 @@
     </div>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap">
@@ -776,15 +886,15 @@
         <p style="font-size:13px;">📞 +91 90194 14130 · Revanth Dinesh<br>✉️ scoopsnswirlsicecream@gmail.com<br>📍 Rajajinagar, Bengaluru, Karnataka</p>
       </div>
       <div>
-        <h5>Products</h5>
+        <h3>Products</h3>
         <ul><li><a href="#flavours">Flavours</a></li><li><a href="#jars">Jar SKUs</a></li></ul>
       </div>
       <div>
-        <h5>Partners</h5>
+        <h3>Partners</h3>
         <ul><li><a href="#cafes">For Cafés</a></li><li><a href="#partners">Distributors (30%)</a></li><li><a href="#partners">Superstockers (50%)</a></li><li><a href="#partners">White Label</a></li></ul>
       </div>
       <div>
-        <h5>Company</h5>
+        <h3>Company</h3>
         <ul>
           <li><a href="#story">Our Story</a></li>
           <li><a href="#cares">ScoopfulCares</a></li>
@@ -795,10 +905,19 @@
     </div>
     <div class="foot-bottom">
       <span>© 2026 Scoops N Swirls Ice Cream LLP · Bengaluru</span>
+      <span><a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a></span>
       <span>Made with 💛</span>
     </div>
   </div>
 </footer>
+
+<div class="cookie-banner" id="cookieBanner">
+  <p>We use cookies for basic analytics — nothing sold to third parties. See our <a href="privacy-policy.html" style="text-decoration:underline;">Privacy Policy</a>.</p>
+  <div class="cookie-actions">
+    <button class="cookie-decline" id="cookieDecline">Decline</button>
+    <button class="cookie-accept" id="cookieAccept">Accept</button>
+  </div>
+</div>
 
 <script>
   const navToggle = document.getElementById('navToggle');
@@ -811,6 +930,113 @@
     mobileMenu.classList.remove('open');
     navToggle.textContent='☰';
   }));
+
+  // ---------- Cookie consent ----------
+  const COOKIE_KEY = 'scoopful_cookie_consent';
+  const cookieBanner = document.getElementById('cookieBanner');
+  const savedConsent = localStorage.getItem(COOKIE_KEY);
+  if(!savedConsent){
+    cookieBanner.classList.add('show');
+  } else if(savedConsent === 'accepted'){
+    loadAnalytics();
+  }
+  document.getElementById('cookieAccept').addEventListener('click', ()=>{
+    localStorage.setItem(COOKIE_KEY, 'accepted');
+    cookieBanner.classList.remove('show');
+    loadAnalytics();
+  });
+  document.getElementById('cookieDecline').addEventListener('click', ()=>{
+    localStorage.setItem(COOKIE_KEY, 'declined');
+    cookieBanner.classList.remove('show');
+  });
+  function loadAnalytics(){
+    // Replace G-XXXXXXXXXX with your real GA4 Measurement ID before deploying.
+    // Only fires after the visitor accepts cookies above.
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  }
+
+  // ---------- Contact form: validation + honeypot spam check ----------
+  const form = document.getElementById('contactForm');
+  const statusBox = document.getElementById('formStatus');
+  function showFieldError(input, isValid){
+    const row = input.closest('.form-row');
+    row.classList.toggle('invalid', !isValid);
+  }
+  form.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    statusBox.className = 'form-status';
+    statusBox.textContent = '';
+
+    // Honeypot check — if this hidden field has a value, silently drop it
+    const honeypot = form.company.value.trim();
+    if(honeypot){
+      statusBox.textContent = "Thanks! We'll be in touch.";
+      statusBox.className = 'form-status success';
+      form.reset();
+      return;
+    }
+
+    let valid = true;
+    const name = form.name;
+    const contact = form.contact;
+    const reason = form.reason;
+    const message = form.message;
+
+    const nameOk = name.value.trim().length >= 2;
+    showFieldError(name, nameOk); valid = valid && nameOk;
+
+    const contactVal = contact.value.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phonePattern = /^[+]?[\d\s-]{10,}$/;
+    const contactOk = emailPattern.test(contactVal) || phonePattern.test(contactVal);
+    showFieldError(contact, contactOk); valid = valid && contactOk;
+
+    const reasonOk = reason.value !== '';
+    showFieldError(reason, reasonOk); valid = valid && reasonOk;
+
+    const messageOk = message.value.trim().length >= 10;
+    showFieldError(message, messageOk); valid = valid && messageOk;
+
+    if(!valid){
+      statusBox.textContent = 'Please fix the highlighted fields.';
+      statusBox.className = 'form-status error';
+      return;
+    }
+
+    // Submission endpoint placeholder — this static form has no backend of its own.
+    // Get a free access key from https://web3forms.com (2-minute signup, no server needed)
+    // and replace YOUR_ACCESS_KEY_HERE below.
+    try{
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+          access_key: 'YOUR_ACCESS_KEY_HERE',
+          name: name.value.trim(),
+          contact: contactVal,
+          reason: reason.value,
+          message: message.value.trim(),
+        })
+      });
+      if(res.ok){
+        statusBox.textContent = "Thanks — we'll get back to you shortly.";
+        statusBox.className = 'form-status success';
+        form.reset();
+      } else {
+        throw new Error('submit failed');
+      }
+    } catch(err){
+      statusBox.textContent = 'Something went wrong — please WhatsApp us instead.';
+      statusBox.className = 'form-status error';
+    }
+  });
 
   document.querySelectorAll('.tab-btn').forEach(btn=>{
     btn.addEventListener('click',()=>{
