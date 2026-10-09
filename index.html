@@ -93,12 +93,15 @@ section{padding:88px 0}
 @media (max-width:860px){.flav-grid{grid-template-columns:1fr}.flav{min-height:0}}
 .rail-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:64px}
 .rail-head h3{font-size:26px}
-.marquee{overflow:hidden;padding:24px 0 16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.marquee-track{display:flex;gap:14px;width:max-content;margin:0;padding:0;list-style:none;animation:scroll-left 70s linear infinite}
+.marquee{position:relative;overflow:hidden;padding:24px 0 16px}
+.marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:6%;z-index:2;pointer-events:none}
+.marquee::before{left:0;background:linear-gradient(90deg,var(--paper),rgba(255,255,255,0))}
+.marquee::after{right:0;background:linear-gradient(270deg,var(--paper),rgba(255,255,255,0))}
+.marquee-track{display:flex;gap:14px;width:max-content;margin:0;padding:0;list-style:none;animation:scroll-left 70s linear infinite;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
 .marquee-track li{flex:0 0 clamp(200px,22vw,260px)}
 .marquee-track img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:18px;background:var(--lilac)}
-@keyframes scroll-left{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 7px))}}
+@keyframes scroll-left{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-50% - 7px),0,0)}}
 @media (max-width:600px){.marquee-track li{flex-basis:58vw}.marquee-track{animation-duration:55s}}
 @media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.marquee-track{animation:none!important}}
 .more{margin-top:22px;color:var(--soft);font-size:16px}
@@ -120,7 +123,7 @@ section{padding:88px 0}
 .timeline h3{font-size:20px;margin:2px 0 6px}
 .timeline p{font-size:15px;color:var(--soft);margin:0}
 .made{background:var(--paper);border-radius:24px;overflow:hidden;border:1px solid var(--line)}
-.made img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 60%}
+.made img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 60%}
 .made .body{padding:26px}
 .made ul{list-style:none;margin:12px 0 0;padding:0;font-size:15px}
 .made li{padding:10px 0;border-top:1px solid var(--line)}
@@ -183,7 +186,7 @@ section{padding:88px 0}
 .franchise{background:var(--cream)}
 .fr-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
 .fr-img figure{margin:0}
-.fr-img img{border-radius:24px;width:100%;aspect-ratio:4/5;object-fit:cover}
+.fr-img img{border-radius:24px;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .fr-img figcaption{font-size:13px;color:var(--soft);margin-top:10px}
 .models{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0}
 .model{background:#fff;border-radius:18px;padding:20px;border:1px solid var(--line)}
@@ -324,30 +327,30 @@ html,body{overflow-x:hidden}
   </div>
   <div class="marquee" aria-label="Photos of Scoopful ice cream and sundaes">
     <ul class="marquee-track">
-      <li><img src="img/menu/menu-25.jpg" alt="A Scoopful sundae" width="660" height="880" loading="eager" decoding="async"></li>
-      <li><img src="img/menu/menu-20.jpg" alt="A Scoopful sundae" width="660" height="880" loading="eager" decoding="async"></li>
-      <li><img src="img/menu/menu-01.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager" decoding="async"></li>
-      <li><img src="img/menu/menu-11.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager" decoding="async"></li>
-      <li><img src="img/menu/menu-23.jpg" alt="A Scoopful sundae" width="660" height="880" loading="eager" decoding="async"></li>
-      <li><img src="img/menu/menu-22.jpg" alt="A Scoopful sundae" width="660" height="880" loading="eager" decoding="async"></li>
-      <li><img src="img/menu/menu-03.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager" decoding="async"></li>
-      <li><img src="img/menu/menu-24.jpg" alt="A Scoopful sundae" width="660" height="880" loading="eager" decoding="async"></li>
-      <li><img src="img/menu/menu-05.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager" decoding="async"></li>
-      <li><img src="img/menu/menu-21.jpg" alt="A Scoopful sundae" width="660" height="880" loading="eager" decoding="async"></li>
-      <li><img src="img/menu/menu-13.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager" decoding="async"></li>
-      <li><img src="img/menu/menu-06.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager" decoding="async"></li>
-      <li aria-hidden="true"><img src="img/menu/menu-25.jpg" alt="" width="660" height="880" loading="eager" decoding="async"></li>
-      <li aria-hidden="true"><img src="img/menu/menu-20.jpg" alt="" width="660" height="880" loading="eager" decoding="async"></li>
-      <li aria-hidden="true"><img src="img/menu/menu-01.jpg" alt="" width="660" height="880" loading="eager" decoding="async"></li>
-      <li aria-hidden="true"><img src="img/menu/menu-11.jpg" alt="" width="660" height="880" loading="eager" decoding="async"></li>
-      <li aria-hidden="true"><img src="img/menu/menu-23.jpg" alt="" width="660" height="880" loading="eager" decoding="async"></li>
-      <li aria-hidden="true"><img src="img/menu/menu-22.jpg" alt="" width="660" height="880" loading="eager" decoding="async"></li>
-      <li aria-hidden="true"><img src="img/menu/menu-03.jpg" alt="" width="660" height="880" loading="eager" decoding="async"></li>
-      <li aria-hidden="true"><img src="img/menu/menu-24.jpg" alt="" width="660" height="880" loading="eager" decoding="async"></li>
-      <li aria-hidden="true"><img src="img/menu/menu-05.jpg" alt="" width="660" height="880" loading="eager" decoding="async"></li>
-      <li aria-hidden="true"><img src="img/menu/menu-21.jpg" alt="" width="660" height="880" loading="eager" decoding="async"></li>
-      <li aria-hidden="true"><img src="img/menu/menu-13.jpg" alt="" width="660" height="880" loading="eager" decoding="async"></li>
-      <li aria-hidden="true"><img src="img/menu/menu-06.jpg" alt="" width="660" height="880" loading="eager" decoding="async"></li>
+      <li><img src="img/menu/menu-25.jpg" alt="A Scoopful sundae" width="660" height="880" loading="eager"></li>
+      <li><img src="img/menu/menu-20.jpg" alt="A Scoopful sundae" width="660" height="880" loading="eager"></li>
+      <li><img src="img/menu/menu-01.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager"></li>
+      <li><img src="img/menu/menu-11.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager"></li>
+      <li><img src="img/menu/menu-23.jpg" alt="A Scoopful sundae" width="660" height="880" loading="eager"></li>
+      <li><img src="img/menu/menu-22.jpg" alt="A Scoopful sundae" width="660" height="880" loading="eager"></li>
+      <li><img src="img/menu/menu-03.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager"></li>
+      <li><img src="img/menu/menu-24.jpg" alt="A Scoopful sundae" width="660" height="880" loading="eager"></li>
+      <li><img src="img/menu/menu-05.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager"></li>
+      <li><img src="img/menu/menu-21.jpg" alt="A Scoopful sundae" width="660" height="880" loading="eager"></li>
+      <li><img src="img/menu/menu-13.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager"></li>
+      <li><img src="img/menu/menu-06.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-25.jpg" alt="" width="660" height="880" loading="eager"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-20.jpg" alt="" width="660" height="880" loading="eager"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-01.jpg" alt="" width="660" height="880" loading="eager"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-11.jpg" alt="" width="660" height="880" loading="eager"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-23.jpg" alt="" width="660" height="880" loading="eager"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-22.jpg" alt="" width="660" height="880" loading="eager"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-03.jpg" alt="" width="660" height="880" loading="eager"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-24.jpg" alt="" width="660" height="880" loading="eager"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-05.jpg" alt="" width="660" height="880" loading="eager"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-21.jpg" alt="" width="660" height="880" loading="eager"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-13.jpg" alt="" width="660" height="880" loading="eager"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-06.jpg" alt="" width="660" height="880" loading="eager"></li>
     </ul>
   </div>
   <div class="wrap">
