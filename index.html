@@ -93,14 +93,14 @@ section{padding:88px 0}
 @media (max-width:860px){.flav-grid{grid-template-columns:1fr}.flav{min-height:0}}
 .rail-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:64px}
 .rail-head h3{font-size:26px}
-.rail-nav{display:flex;gap:10px}
-.rail-nav button{width:46px;height:46px;border-radius:50%;border:2px solid var(--plum);background:transparent;color:var(--plum);font-size:19px;cursor:pointer}
-.rail-nav button:hover{background:var(--plum);color:#fff}
-.rail-nav button:disabled{opacity:.3;cursor:default;background:transparent;color:var(--plum)}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(200px,22vw,260px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:max(24px,calc((100vw - var(--maxw))/2 + 24px));padding:24px max(24px,calc((100vw - var(--maxw))/2 + 24px)) 16px;margin:0;scrollbar-width:thin;scrollbar-color:var(--lavender) transparent;overscroll-behavior-x:contain}
-.rail li{list-style:none;scroll-snap-align:start}
-.rail img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:18px;background:var(--lilac)}
-@media (max-width:600px){.rail{grid-auto-columns:62vw}.rail-nav{display:none}}
+.marquee{overflow:hidden;padding:24px 0 16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee-track{display:flex;gap:14px;width:max-content;margin:0;padding:0;list-style:none;animation:scroll-left 70s linear infinite}
+.marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
+.marquee-track li{flex:0 0 clamp(200px,22vw,260px)}
+.marquee-track img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:18px;background:var(--lilac)}
+@keyframes scroll-left{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 7px))}}
+@media (max-width:600px){.marquee-track li{flex-basis:58vw}.marquee-track{animation-duration:55s}}
+@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.marquee-track{animation:none!important}}
 .more{margin-top:22px;color:var(--soft);font-size:16px}
 .jars{display:grid;grid-template-columns:1fr 2fr;gap:36px;align-items:center;margin-top:64px;padding:32px;border-radius:24px;background:var(--lilac)}
 .jars h3{font-size:26px;margin-bottom:6px}
@@ -318,25 +318,35 @@ footer a:hover{color:var(--gold)}
   </div>
   <div class="wrap rail-head">
     <h3>Fresh from our kitchen</h3>
-    <div class="rail-nav">
-      <button type="button" id="railPrev" aria-label="Previous photos">&#8592;</button>
-      <button type="button" id="railNext" aria-label="Next photos">&#8594;</button>
-    </div>
   </div>
-  <ul class="rail" id="menuRail" tabindex="0" aria-label="Photos of Scoopful ice cream and sundaes, scroll sideways">
-      <li><img src="img/menu/menu-25.jpg" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
-      <li><img src="img/menu/menu-20.jpg" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
-      <li><img src="img/menu/menu-01.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
-      <li><img src="img/menu/menu-11.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
-      <li><img src="img/menu/menu-23.jpg" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
-      <li><img src="img/menu/menu-22.jpg" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
-      <li><img src="img/menu/menu-03.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
-      <li><img src="img/menu/menu-24.jpg" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
-      <li><img src="img/menu/menu-05.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
-      <li><img src="img/menu/menu-21.jpg" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
-      <li><img src="img/menu/menu-13.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
-      <li><img src="img/menu/menu-06.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
-  </ul>
+  <div class="marquee" aria-label="Photos of Scoopful ice cream and sundaes">
+    <ul class="marquee-track">
+      <li><img src="img/menu/menu-25.jpg" alt="A Scoopful sundae" width="660" height="880" loading="eager" decoding="async"></li>
+      <li><img src="img/menu/menu-20.jpg" alt="A Scoopful sundae" width="660" height="880" loading="eager" decoding="async"></li>
+      <li><img src="img/menu/menu-01.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager" decoding="async"></li>
+      <li><img src="img/menu/menu-11.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager" decoding="async"></li>
+      <li><img src="img/menu/menu-23.jpg" alt="A Scoopful sundae" width="660" height="880" loading="eager" decoding="async"></li>
+      <li><img src="img/menu/menu-22.jpg" alt="A Scoopful sundae" width="660" height="880" loading="eager" decoding="async"></li>
+      <li><img src="img/menu/menu-03.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager" decoding="async"></li>
+      <li><img src="img/menu/menu-24.jpg" alt="A Scoopful sundae" width="660" height="880" loading="eager" decoding="async"></li>
+      <li><img src="img/menu/menu-05.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager" decoding="async"></li>
+      <li><img src="img/menu/menu-21.jpg" alt="A Scoopful sundae" width="660" height="880" loading="eager" decoding="async"></li>
+      <li><img src="img/menu/menu-13.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager" decoding="async"></li>
+      <li><img src="img/menu/menu-06.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager" decoding="async"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-25.jpg" alt="" width="660" height="880" loading="eager" decoding="async"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-20.jpg" alt="" width="660" height="880" loading="eager" decoding="async"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-01.jpg" alt="" width="660" height="880" loading="eager" decoding="async"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-11.jpg" alt="" width="660" height="880" loading="eager" decoding="async"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-23.jpg" alt="" width="660" height="880" loading="eager" decoding="async"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-22.jpg" alt="" width="660" height="880" loading="eager" decoding="async"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-03.jpg" alt="" width="660" height="880" loading="eager" decoding="async"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-24.jpg" alt="" width="660" height="880" loading="eager" decoding="async"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-05.jpg" alt="" width="660" height="880" loading="eager" decoding="async"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-21.jpg" alt="" width="660" height="880" loading="eager" decoding="async"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-13.jpg" alt="" width="660" height="880" loading="eager" decoding="async"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-06.jpg" alt="" width="660" height="880" loading="eager" decoding="async"></li>
+    </ul>
+  </div>
   <div class="wrap">
     <p class="more">Plus Cookies N Cream, Choco Roasted Almond, Sitaphal, Rasmalai, Kundha, a full sugar-free range and more. <a class="textlink" href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+like+to+know+more+about+your+flavours+and+pricing.">Ask us on WhatsApp</a></p>
     <div class="jars" id="jars">
@@ -811,17 +821,6 @@ footer a:hover{color:var(--gold)}
       document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
     });
   });
-</script>
-<script>
-(function(){
-  var r=document.getElementById('menuRail'),p=document.getElementById('railPrev'),n=document.getElementById('railNext');
-  if(!r||!p||!n)return;
-  function step(){var li=r.querySelector('li');return li?(li.getBoundingClientRect().width+14)*2:400}
-  function upd(){p.disabled=r.scrollLeft<4;n.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-4}
-  p.addEventListener('click',function(){r.scrollBy({left:-step(),behavior:'smooth'})});
-  n.addEventListener('click',function(){r.scrollBy({left:step(),behavior:'smooth'})});
-  r.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
-})();
 </script>
 </body>
 </html>
