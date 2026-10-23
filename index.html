@@ -262,10 +262,27 @@ html,body{overflow-x:hidden}
 .cookie-decline{background:transparent;color:var(--plum)}
 .cookie-accept{background:var(--plum);color:#fff}
 @media (max-width:520px){.cookie-banner{flex-direction:column;align-items:flex-start}}
+
+/* announcement bar */
+.announce{background:var(--plum);color:#fff;font-size:14px;text-align:center;padding:9px 16px;line-height:1.4}
+.announce b{color:var(--gold);font-weight:600}
+.announce a{color:#fff;font-weight:600;white-space:nowrap}
+/* visit */
+.visit{background:var(--vanilla)}
+.loc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.loc{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:4px}
+.loc.new{border:2px solid var(--gold);box-shadow:0 8px 24px rgba(255,184,0,.18)}
+.loc .tag{align-self:flex-start;background:var(--gold);color:var(--plum);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-bottom:6px}
+.loc h3{font-size:24px}
+.loc .where{color:var(--soft);font-size:15px;margin:0}
+.loc .hours{font-size:15px;margin:6px 0 0;color:var(--cocoa)}
+.loc a{margin-top:auto;padding-top:14px;font-weight:600;color:var(--mauve);font-size:15px}
+@media (max-width:860px){.loc-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
+<div class="announce" role="note"><b>Now open in Basavanagudi.</b> Inside 1966 The Mumbai Cafe, 9 am to 11 pm every day. <a href="#visit">Find us →</a></div>
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Scoopful home"><img src="img/scoopful-logo.png" alt="Scoopful" width="110" height="40"></a>
@@ -273,6 +290,7 @@ html,body{overflow-x:hidden}
       <li><a href="#flavours">Flavours</a></li>
       <li><a href="#story">Our story</a></li>
       <li><a href="#cares">Cares</a></li>
+      <li><a href="#visit">Visit</a></li>
       <li><a href="#cafes">For cafés</a></li>
       <li><a href="#partners">Partners</a></li>
       <li><a href="#franchise">Franchise</a></li>
@@ -284,6 +302,7 @@ html,body{overflow-x:hidden}
     <a href="#flavours">Flavours</a>
     <a href="#story">Our story</a>
     <a href="#cares">Cares</a>
+    <a href="#visit">Visit</a>
     <a href="#cafes">For cafés</a>
     <a href="#partners">Partners</a>
     <a href="#franchise">Franchise</a>
@@ -567,11 +586,25 @@ html,body{overflow-x:hidden}
   </div>
 </section>
 
+<section class="visit" id="visit" aria-labelledby="visit-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="visit-title">Where to find us.</h2>
+      <p class="lede">Scoopful counters inside 1966 The Mumbai Cafe, across Bengaluru.</p>
+    </div>
+    <div class="loc-grid">
+      <article class="loc new"><span class="tag">Now open</span><h3>Basavanagudi</h3><p class="where">Inside 1966 The Mumbai Cafe</p><p class="hours">9 am to 11 pm, every day</p><a href="https://www.google.com/maps/search/?api=1&query=1966+The+Mumbai+Cafe+Basavanagudi+Bengaluru" target="_blank" rel="noopener">Get directions →</a></article>
+      <article class="loc"><h3>Sahakarnagar</h3><p class="where">Inside 1966 The Mumbai Cafe</p><a href="https://www.google.com/maps/search/?api=1&query=1966+The+Mumbai+Cafe+Sahakar+Nagar+Bengaluru" target="_blank" rel="noopener">Get directions →</a></article>
+      <article class="loc"><h3>Sarjapur</h3><p class="where">Inside 1966 The Mumbai Cafe</p><a href="https://www.google.com/maps/search/?api=1&query=1966+The+Mumbai+Cafe+Sarjapur+Road+Bengaluru" target="_blank" rel="noopener">Get directions →</a></article>
+    </div>
+  </div>
+</section>
+
 <section class="reviews" id="reviews" aria-labelledby="rev-title">
   <div class="wrap">
     <div class="sec-head"><h2 id="rev-title">Loved across every location.</h2></div>
     <div class="rev-grid">
-      <div class="rev-col"><h3>Rajajinagar</h3>
+      <div class="rev-col"><h3>Rajajinagar <span style="font-family:'Work Sans',sans-serif;font-size:14px;color:var(--soft);font-weight:500">(our first shop)</span></h3>
         <blockquote class="rev"><p>“Absolutely loved the ice cream here, Scoopful is truly a paradise for ice cream lovers.”</p><cite>Chandrashekar Rao</cite></blockquote>
         <blockquote class="rev"><p>“Tasted the ice cream after 3 months and the taste has increased so much, loved it.”</p><cite>Kuldeep Sharma</cite></blockquote>
         <blockquote class="rev"><p>“Sugar-free ice creams with no preservatives or chemicals.”</p><cite>Sathyavathi Magaji, Local Guide</cite></blockquote>
@@ -604,7 +637,7 @@ html,body{overflow-x:hidden}
       <h2 id="exp-title">Coming to a lot more of Bengaluru.</h2>
       <p class="lede">No dates to promise yet, just the neighbourhoods we're headed to next.</p>
     </div>
-    <ul class="areas"><li>Indiranagar</li><li>Koramangala</li><li>Brookfield</li><li>Munnekollal</li><li>JP Nagar</li><li>BTM Layout</li><li>HSR Layout</li><li>Basavanagudi</li><li>Jayanagar</li><li>Vasanth Nagar</li><li>Chandra Layout</li><li>Kammanahalli</li></ul>
+    <ul class="areas"><li>Indiranagar</li><li>Koramangala</li><li>Brookfield</li><li>Munnekollal</li><li>JP Nagar</li><li>BTM Layout</li><li>HSR Layout</li><li>Jayanagar</li><li>Vasanth Nagar</li><li>Chandra Layout</li><li>Kammanahalli</li></ul>
     <p class="more">Want us in your neighbourhood sooner? <a class="textlink" href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+love+to+see+a+Scoopful+outlet+in+my+area.">Tell us on WhatsApp</a>, or <a class="textlink" href="franchise.html">open one yourself</a>.</p>
   </div>
 </section>
@@ -617,7 +650,7 @@ html,body{overflow-x:hidden}
       <ul class="contact-direct">
         <li><b>Phone and WhatsApp</b><a href="tel:+919019414130">+91 90194 14130</a> · Revanth Dinesh</li>
         <li><b>Email</b><a href="mailto:scoopsnswirlsicecream@gmail.com">scoopsnswirlsicecream@gmail.com</a></li>
-        <li><b>Visit</b><a href="https://share.google/SEZgqIIKLXwIXUWTM" target="_blank" rel="noopener">Rajajinagar, Bengaluru</a></li>
+        <li><b>Visit</b><a href="#visit">Basavanagudi, Sahakarnagar and Sarjapur</a></li>
       </ul>
     </div>
     <form class="contact-form" id="contactForm" novalidate>
@@ -663,7 +696,7 @@ html,body{overflow-x:hidden}
 <section class="final" aria-labelledby="final-title">
   <div class="wrap">
     <h2 id="final-title">Ready to taste the magic?</h2>
-    <p>Order on WhatsApp, Swiggy or Zomato, or visit us in Bengaluru.</p>
+    <p>Order on WhatsApp, Swiggy or Zomato, or <a href="#visit" style="color:var(--plum);font-weight:600">visit us in Bengaluru</a>.</p>
     <div class="cta-row">
       <a class="btn btn-plum" href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+like+to+know+more+about+your+flavours+and+pricing.">Order on WhatsApp</a>
       <a class="btn btn-line" href="https://www.swiggy.com/menu/1052063?source=sharing" target="_blank" rel="noopener">Swiggy</a>
@@ -679,11 +712,11 @@ html,body{overflow-x:hidden}
       <div>
         <span class="foot-logo"><img src="img/scoopful-logo.png" alt="Scoopful" width="110" height="40" loading="lazy"></span>
         <p>Pure magic in every scoop. Small-batch ice cream from Bengaluru.</p>
-        <p style="font-size:14px">+91 90194 14130 · Revanth Dinesh<br>scoopsnswirlsicecream@gmail.com<br>Rajajinagar, Bengaluru, Karnataka</p>
+        <p style="font-size:14px">+91 90194 14130 · Revanth Dinesh<br>scoopsnswirlsicecream@gmail.com<br>Bengaluru, Karnataka</p>
       </div>
       <div><h3>Products</h3><ul><li><a href="#flavours">Flavours</a></li><li><a href="#jars">Jars</a></li><li><a href="https://www.instagram.com/scoopfulicecream/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
       <div><h3>Partners</h3><ul><li><a href="#cafes">For cafés</a></li><li><a href="franchise.html">Franchise</a></li><li><a href="#partners">Distributors (30%)</a></li><li><a href="#partners">Superstockers (50%)</a></li><li><a href="#partners">White label</a></li></ul></div>
-      <div><h3>Company</h3><ul><li><a href="#story">Our story</a></li><li><a href="#cares">ScoopfulCares</a></li><li><a href="#reviews">Reviews</a></li><li><a href="https://revanthdinesh.info" target="_blank" rel="noopener">Work with Revanth</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="#story">Our story</a></li><li><a href="#cares">ScoopfulCares</a></li><li><a href="#visit">Visit us</a></li><li><a href="#reviews">Reviews</a></li><li><a href="https://revanthdinesh.info" target="_blank" rel="noopener">Work with Revanth</a></li></ul></div>
     </div>
     <div class="foot-bottom">
       <span>© 2026 Scoops N Swirls Ice Cream LLP, Bengaluru</span>

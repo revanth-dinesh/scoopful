@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scoopful — Premium Handcrafted Ice Cream in Bengaluru | Pure Magic in Every Scoop</title>
+<meta name="description" content="Small-batch, handcrafted ice cream from Bengaluru. 25+ flavours, 4.8★ on Google (200+ reviews). Order on WhatsApp, Swiggy or Zomato — or partner with us as a café, distributor, or franchise.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.scoopful.in/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scoopful — Pure Magic in Every Scoop">
+<meta property="og:description" content="Small-batch, handcrafted ice cream from Bengaluru. 25+ flavours, 4.8★ on Google. Order on WhatsApp, Swiggy or Zomato.">
+<meta property="og:url" content="https://www.scoopful.in/">
+<meta property="og:image" content="https://www.scoopful.in/assets/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scoopful — Pure Magic in Every Scoop">
+<meta name="twitter:description" content="Small-batch, handcrafted ice cream from Bengaluru. 25+ flavours, 4.8★ on Google.">
+<meta name="twitter:image" content="https://www.scoopful.in/assets/social-preview.png">
+<link rel="icon" type="image/png" href="img/scoopful-logo.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#3E2350">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vanilla:#FFFBF3; --paper:#FFFFFF; --plum:#3E2350; --mauve:#7A4E8C; --lavender:#C9A0DC; --lilac:#F2EAF7;
+  --gold:#FFB800; --gold-ink:#7A5600; --cocoa:#3B2418; --soft:#6E5C66; --line:#E6DAEE; --cream:#FFF4D6; --maxw:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--vanilla);color:var(--cocoa);font-family:'Work Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.12;margin:0;color:var(--plum);letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
+h3{font-size:22px}
+h4{font-size:18px}
+p{margin:0 0 14px}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+.lede{font-size:19px;color:var(--soft);max-width:640px}
+.sec-head{max-width:720px;margin-bottom:36px}
+:focus-visible{outline:3px solid var(--mauve);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit}
+.btn-gold{background:var(--gold);color:var(--plum)}
+.btn-gold:hover{background:#ffc93a}
+.btn-line{border-color:var(--plum);color:var(--plum);background:transparent}
+.btn-line:hover{background:var(--plum);color:#fff}
+.btn-plum{background:var(--plum);color:#fff}
+.btn-plum:hover{background:var(--mauve)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.textlink{color:var(--mauve);font-weight:600}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:rgba(255,251,243,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+.nav .logo img{height:40px;width:auto}
+.nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500}
+.nav ul a{text-decoration:none;color:var(--soft)}
+.nav ul a:hover{color:var(--plum)}
+.nav-toggle{display:none;border:0;background:transparent;font-size:24px;color:var(--plum);cursor:pointer;padding:6px 10px}
+.mobile-menu{display:none;flex-direction:column;padding:8px 24px 20px;border-top:1px solid var(--line);background:var(--vanilla)}
+.mobile-menu a{padding:12px 0;text-decoration:none;color:var(--plum);font-weight:500;border-bottom:1px solid var(--line)}
+.mobile-menu.open{display:flex}
+@media (max-width:980px){.nav ul{display:none}.nav-toggle{display:block}.nav .btn{display:none}}
+
+/* hero */
+.hero{padding:0;display:grid;grid-template-columns:1.05fr 1fr;min-height:calc(100vh - 70px);max-height:860px}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:64px clamp(24px,6vw,88px)}
+.hero h1{font-size:clamp(42px,5.6vw,74px);margin-bottom:22px}
+.hero .lede{margin-bottom:30px}
+.hero-img{position:relative;overflow:hidden;background:#8a5a33}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.facts b{display:block;font-family:'Fraunces',serif;font-size:26px;color:var(--plum);font-weight:600}
+@media (max-width:900px){.hero{grid-template-columns:1fr;max-height:none;min-height:0}.hero-img{order:-1;height:92vw;max-height:560px}.hero-img img{object-position:center 62%}.hero-copy{padding:36px 20px 44px}.facts{gap:20px 28px;margin-top:32px}}
+
+/* flavours */
+.flavours{background:var(--paper)}
+.flav-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.flav{border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:6px;min-height:210px}
+.flav h3{font-size:26px}
+.flav p{color:var(--soft);font-size:15px;flex:1}
+.flav a{font-weight:600;font-size:15px;color:var(--plum)}
+.flav.choco{background:#F3E6DD} .flav.mango{background:#FFF0CC} .flav.pista{background:#EAF0DC}
+@media (max-width:860px){.flav-grid{grid-template-columns:1fr}.flav{min-height:0}}
+.rail-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:64px}
+.rail-head h3{font-size:26px}
+.marquee{position:relative;overflow:hidden;padding:24px 0 16px}
+.marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:6%;z-index:2;pointer-events:none}
+.marquee::before{left:0;background:linear-gradient(90deg,var(--paper),rgba(255,255,255,0))}
+.marquee::after{right:0;background:linear-gradient(270deg,var(--paper),rgba(255,255,255,0))}
+.marquee-track{display:flex;gap:14px;width:max-content;margin:0;padding:0;list-style:none;animation:scroll-left 70s linear infinite;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
+.marquee-track li{flex:0 0 clamp(200px,22vw,260px)}
+.marquee-track img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:18px;background:var(--lilac)}
+@keyframes scroll-left{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-50% - 7px),0,0)}}
+@media (max-width:600px){.marquee-track li{flex-basis:58vw}.marquee-track{animation-duration:55s}}
+@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.marquee-track{animation:none!important}}
+.more{margin-top:22px;color:var(--soft);font-size:16px}
+.jars{display:grid;grid-template-columns:1fr 2fr;gap:36px;align-items:center;margin-top:64px;padding:32px;border-radius:24px;background:var(--lilac)}
+.jars h3{font-size:26px;margin-bottom:6px}
+.jar-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;margin:0;padding:0}
+.jar-list li{background:#fff;border-radius:16px;padding:18px;font-size:14px;color:var(--soft)}
+.jar-list b{display:block;color:var(--plum);font-size:16px;margin-bottom:2px}
+@media (max-width:860px){.jars{grid-template-columns:1fr}.jar-list{grid-template-columns:1fr}}
+
+/* story */
+.quote{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:clamp(26px,3.4vw,40px);line-height:1.25;color:var(--plum);max-width:900px;margin:0 0 12px}
+.quote-by{color:var(--soft);font-size:16px}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:56px;align-items:start}
+.timeline{list-style:none;margin:0;padding:0;border-left:3px solid var(--gold)}
+.timeline li{padding:0 0 26px 24px;position:relative}
+.timeline li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--vanilla);border:3px solid var(--mauve)}
+.timeline .when{font-size:14px;font-weight:600;color:var(--mauve)}
+.timeline h3{font-size:20px;margin:2px 0 6px}
+.timeline p{font-size:15px;color:var(--soft);margin:0}
+.made{background:var(--paper);border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.made img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 60%}
+.made .body{padding:26px}
+.made ul{list-style:none;margin:12px 0 0;padding:0;font-size:15px}
+.made li{padding:10px 0;border-top:1px solid var(--line)}
+.made li b{color:var(--plum)}
+.founder{margin-top:56px;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;padding:30px;border-radius:22px;background:var(--cream)}
+.founder p{margin:6px 0 0;color:var(--soft);max-width:620px;font-size:16px}
+@media (max-width:900px){.story-grid{grid-template-columns:1fr}}
+
+/* cares */
+.cares{background:var(--plum);color:#EADCF2}
+.cares h2{color:#fff}
+.cares-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.cares-num{font-family:'Fraunces',serif;font-size:clamp(48px,7vw,84px);color:var(--gold);font-weight:600;line-height:1}
+.cares-num span{display:block;font-family:'Work Sans',sans-serif;font-size:15px;color:#D9C8E3;font-weight:500;margin-top:8px}
+.cares-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.cares-grid div{border-top:2px solid rgba(255,184,0,.6);padding-top:16px}
+.cares-grid h3{color:#fff;font-size:19px;margin-bottom:6px}
+.cares-grid p{font-size:15px;color:#D9C8E3;margin:0}
+@media (max-width:900px){.cares-grid{grid-template-columns:1fr 1fr}}
+
+/* cafes */
+.cafes{background:var(--paper)}
+.cafe-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--plum);font-weight:700}
+.steps h3{font-size:19px;margin-bottom:4px}
+.steps p{margin:0;font-size:15px;color:var(--soft)}
+.side{background:var(--lilac);border-radius:22px;padding:28px}
+.side h3{margin-bottom:12px}
+.ticks{list-style:none;margin:0 0 22px;padding:0;font-size:15px}
+.ticks li{padding:9px 0 9px 26px;border-top:1px solid var(--line);position:relative}
+.ticks li::before{content:"✓";position:absolute;left:0;color:var(--mauve);font-weight:700}
+@media (max-width:900px){.cafe-grid{grid-template-columns:1fr}}
+
+/* partners */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;background:var(--lilac);border-radius:999px;padding:5px;width:max-content;max-width:100%;margin-bottom:32px}
+.tab-btn{border:0;background:transparent;padding:11px 20px;border-radius:999px;font:600 15px 'Work Sans',sans-serif;color:var(--mauve);cursor:pointer}
+.tab-btn.active{background:var(--plum);color:#fff}
+@media (max-width:700px){.tabs{border-radius:18px;width:100%}.tab-btn{flex:1 1 40%}}
+.tab-panel{display:none;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
+.tab-panel.active{display:grid}
+.tab-panel .lede{font-size:17px}
+.feat{padding:14px 0;border-top:1px solid var(--line)}
+.feat h4{font-family:'Work Sans',sans-serif;font-size:16px;margin-bottom:2px}
+.feat p{margin:0;font-size:15px;color:var(--soft)}
+@media (max-width:900px){.tab-panel{grid-template-columns:1fr}}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.tier{border:1px solid var(--line);border-radius:22px;padding:26px;background:var(--paper)}
+.tier.hi{background:var(--plum);color:#EADCF2;border-color:var(--plum)}
+.tier.hi h3,.tier.hi .pct{color:#fff}
+.tier .pct{font-family:'Fraunces',serif;font-size:46px;font-weight:600;color:var(--plum);line-height:1}
+.tier h3{font-size:20px;margin:8px 0 2px}
+.tier .min{font-size:14px;color:var(--soft)}
+.tier.hi .min{color:#D9C8E3}
+.tier ul{margin:14px 0 0;padding-left:18px;font-size:15px}
+@media (max-width:860px){.tiers{grid-template-columns:1fr}}
+
+/* franchise */
+.franchise{background:var(--cream)}
+.fr-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.fr-img figure{margin:0}
+.fr-img img{border-radius:24px;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.fr-img figcaption{font-size:13px;color:var(--soft);margin-top:10px}
+.models{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0}
+.model{background:#fff;border-radius:18px;padding:20px;border:1px solid var(--line)}
+.model h3{font-size:20px;margin-bottom:6px}
+.model p{font-size:15px;color:var(--soft);margin:0}
+.founding-strip{display:flex;gap:16px;align-items:center;background:var(--plum);color:#EADCF2;border-radius:18px;padding:18px 22px;margin-bottom:26px;font-size:15px}
+.founding-strip b{color:var(--gold);font-family:'Fraunces',serif;font-size:22px;white-space:nowrap}
+@media (max-width:900px){.fr-grid{grid-template-columns:1fr}.fr-img img{aspect-ratio:4/3}.models{grid-template-columns:1fr}.founding-strip{flex-direction:column;align-items:flex-start}}
+
+/* reviews */
+.reviews{background:var(--paper)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.rev-col h3{font-size:21px;padding-bottom:10px;border-bottom:3px solid var(--gold);margin-bottom:6px}
+.rev{margin:0;padding:16px 0;border-bottom:1px solid var(--line)}
+.rev p{margin:0 0 6px;font-size:16px}
+.rev cite{font-style:normal;font-size:14px;color:var(--soft)}
+.rev-band{margin-top:44px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--lilac);border-radius:22px;padding:24px 28px}
+.rev-band .score{font-family:'Fraunces',serif;font-size:30px;color:var(--plum);font-weight:600}
+.rev-band .score span{display:block;font-family:'Work Sans',sans-serif;font-size:14px;color:var(--soft);font-weight:500}
+@media (max-width:900px){.rev-grid{grid-template-columns:1fr}}
+
+/* expansion */
+.areas{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.areas li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:15px;color:var(--plum);font-weight:500}
+
+/* contact */
+.contact{background:var(--paper)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
+.contact-form{background:var(--vanilla);padding:28px;border-radius:22px;border:1px solid var(--line);display:grid;gap:14px}
+.form-row{display:grid;gap:6px}
+.form-row label{font-size:14px;font-weight:600;color:var(--plum)}
+.form-row input,.form-row select,.form-row textarea{font:400 16px 'Work Sans',sans-serif;padding:12px 14px;border:1px solid #D5C6DF;border-radius:12px;background:#fff;color:var(--cocoa)}
+.form-error{display:none;color:#A3224A;font-size:13px}
+.form-row.invalid .form-error{display:block}
+.form-row.invalid input,.form-row.invalid select,.form-row.invalid textarea{border-color:#A3224A}
+.hp-field{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-status{font-size:15px;min-height:22px}
+.form-status.success{color:#2F6B3A}
+.form-status.error{color:#A3224A}
+.contact-direct{list-style:none;padding:0;margin:20px 0 0;font-size:16px}
+.contact-direct li{padding:12px 0;border-top:1px solid var(--line)}
+.contact-direct b{display:block;font-size:13px;color:var(--soft);font-weight:500}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
+
+/* final */
+.final{background:var(--gold);text-align:center}
+.final h2{font-size:clamp(34px,5vw,56px)}
+.final p{color:var(--plum);font-size:18px}
+.final .cta-row{justify-content:center;margin-top:20px}
+
+/* footer */
+footer{background:var(--plum);color:#D9C8E3;padding:56px 0 28px;font-size:15px}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
+footer h3{color:#fff;font-family:'Work Sans',sans-serif;font-size:15px;margin-bottom:12px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{padding:4px 0}
+footer a{text-decoration:none}
+footer a:hover{color:var(--gold)}
+.foot-logo{background:#fff;border-radius:14px;padding:8px 12px;display:inline-block;margin-bottom:14px}
+.foot-logo img{height:40px;width:auto}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);font-size:13px}
+@media (max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}.foot-grid>div:first-child{grid-column:1/-1}}
+footer p,.contact-direct a{overflow-wrap:anywhere}
+html,body{overflow-x:hidden}
+@media (max-width:600px){section{padding:60px 0}.sec-head{margin-bottom:26px}.wrap{padding:0 20px}.rail-head{margin-top:44px}.jars{padding:22px;margin-top:44px}.founder{padding:22px}.side{padding:22px}.contact-form{padding:20px}.cta-row .btn{justify-content:center}.hero .cta-row .btn,.fr-grid .cta-row .btn{flex:1 1 100%}}
+
+/* cookie */
+.cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 10px 30px rgba(62,35,80,.18);display:none;gap:16px;align-items:center;z-index:50;font-size:14px}
+.cookie-banner.show{display:flex}
+.cookie-banner p{margin:0}
+.cookie-actions{display:flex;gap:8px;flex-shrink:0}
+.cookie-actions button{border-radius:999px;padding:9px 16px;font:600 14px 'Work Sans',sans-serif;cursor:pointer;border:2px solid var(--plum)}
+.cookie-decline{background:transparent;color:var(--plum)}
+.cookie-accept{background:var(--plum);color:#fff}
+@media (max-width:520px){.cookie-banner{flex-direction:column;align-items:flex-start}}
+
+/* announcement bar */
+.announce{background:var(--plum);color:#fff;font-size:14px;text-align:center;padding:9px 16px;line-height:1.4}
+.announce b{color:var(--gold);font-weight:600}
+.announce a{color:#fff;font-weight:600;white-space:nowrap}
+/* visit */
+.visit{background:var(--vanilla)}
+.loc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.loc{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:4px}
+.loc.new{border:2px solid var(--gold);box-shadow:0 8px 24px rgba(255,184,0,.18)}
+.loc .tag{align-self:flex-start;background:var(--gold);color:var(--plum);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-bottom:6px}
+.loc h3{font-size:24px}
+.loc .where{color:var(--soft);font-size:15px;margin:0}
+.loc .hours{font-size:15px;margin:6px 0 0;color:var(--cocoa)}
+.loc a{margin-top:auto;padding-top:14px;font-weight:600;color:var(--mauve);font-size:15px}
+@media (max-width:860px){.loc-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="announce" role="note"><b>Now open in Basavanagudi.</b> Inside 1966 The Mumbai Cafe, 9 am to 11 pm every day. <a href="#visit">Find us →</a></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Scoopful home"><img src="img/scoopful-logo.png" alt="Scoopful" width="110" height="40"></a>
+    <ul>
+      <li><a href="#flavours">Flavours</a></li>
+      <li><a href="#story">Our story</a></li>
+      <li><a href="#cares">Cares</a></li>
+      <li><a href="#visit">Visit</a></li>
+      <li><a href="#cafes">For cafés</a></li>
+      <li><a href="#partners">Partners</a></li>
+      <li><a href="#franchise">Franchise</a></li>
+    </ul>
+    <a class="btn btn-gold" href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+like+to+know+more+about+your+flavours+and+pricing.">Order on WhatsApp</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="#flavours">Flavours</a>
+    <a href="#story">Our story</a>
+    <a href="#cares">Cares</a>
+    <a href="#visit">Visit</a>
+    <a href="#cafes">For cafés</a>
+    <a href="#partners">Partners</a>
+    <a href="#franchise">Franchise</a>
+    <a href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+like+to+know+more+about+your+flavours+and+pricing." style="color:var(--mauve);font-weight:600">Order on WhatsApp</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 id="hero-title">Pure magic, one honest scoop at a time.</h1>
+    <p class="lede">Handcrafted in small batches in Bengaluru, with real Alphonso mango, Van Houten cocoa and real pistachios. No flavour shortcuts, and every scoop is weighed.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+like+to+know+more+about+your+flavours+and+pricing.">Order on WhatsApp</a>
+      <a class="btn btn-line" href="#flavours">Explore flavours</a>
+    </div>
+    <div class="facts">
+      <div><b>4.8★</b>Google, 200+ reviews</div>
+      <div><b>10K+</b>free scoops given</div>
+      <div><b>25+</b>flavours and formats</div>
+      <div><b>Mar 2025</b>est. Bengaluru</div>
+    </div>
+  </div>
+  <div class="hero-img"><img src="img/hero-honey-sundae.jpg" alt="Honey being poured over three scoops of Scoopful ice cream topped with pistachios and dry fruit, in a wooden bowl" width="1200" height="1440" fetchpriority="high"></div>
+</section>
+
+<section class="flavours" id="flavours" aria-labelledby="flav-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="flav-title">Crafted with obsession.</h2>
+      <p class="lede">Every flavour is made to our own recipe, in small batches, with a Scoopful person present at every production run.</p>
+    </div>
+    <div class="flav-grid">
+      <article class="flav choco"><h3>Belgian Chocolate</h3><p>Van Houten cocoa, rich and dark. Our bestseller.</p><a href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+like+to+order+Belgian+Chocolate.">Order this on WhatsApp</a></article>
+      <article class="flav mango"><h3>Mango Alphonso</h3><p>Real Alphonso mangoes. Summer in every scoop.</p><a href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+like+to+order+Mango+Alphonso.">Order this on WhatsApp</a></article>
+      <article class="flav pista"><h3>Pistachio</h3><p>Real pistachios, no artificial flavours or colours.</p><a href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+like+to+order+Pistachio.">Order this on WhatsApp</a></article>
+    </div>
+  </div>
+  <div class="wrap rail-head">
+    <h3>Fresh from our kitchen</h3>
+  </div>
+  <div class="marquee" aria-label="Photos of Scoopful ice cream and sundaes">
+    <ul class="marquee-track">
+      <li><img src="img/menu/menu-25.jpg" alt="A Scoopful sundae" width="660" height="880" loading="eager"></li>
+      <li><img src="img/menu/menu-20.jpg" alt="A Scoopful sundae" width="660" height="880" loading="eager"></li>
+      <li><img src="img/menu/menu-01.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager"></li>
+      <li><img src="img/menu/menu-11.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager"></li>
+      <li><img src="img/menu/menu-23.jpg" alt="A Scoopful sundae" width="660" height="880" loading="eager"></li>
+      <li><img src="img/menu/menu-22.jpg" alt="A Scoopful sundae" width="660" height="880" loading="eager"></li>
+      <li><img src="img/menu/menu-03.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager"></li>
+      <li><img src="img/menu/menu-24.jpg" alt="A Scoopful sundae" width="660" height="880" loading="eager"></li>
+      <li><img src="img/menu/menu-05.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager"></li>
+      <li><img src="img/menu/menu-21.jpg" alt="A Scoopful sundae" width="660" height="880" loading="eager"></li>
+      <li><img src="img/menu/menu-13.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager"></li>
+      <li><img src="img/menu/menu-06.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-25.jpg" alt="" width="660" height="880" loading="eager"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-20.jpg" alt="" width="660" height="880" loading="eager"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-01.jpg" alt="" width="660" height="880" loading="eager"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-11.jpg" alt="" width="660" height="880" loading="eager"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-23.jpg" alt="" width="660" height="880" loading="eager"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-22.jpg" alt="" width="660" height="880" loading="eager"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-03.jpg" alt="" width="660" height="880" loading="eager"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-24.jpg" alt="" width="660" height="880" loading="eager"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-05.jpg" alt="" width="660" height="880" loading="eager"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-21.jpg" alt="" width="660" height="880" loading="eager"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-13.jpg" alt="" width="660" height="880" loading="eager"></li>
+      <li aria-hidden="true"><img src="img/menu/menu-06.jpg" alt="" width="660" height="880" loading="eager"></li>
+    </ul>
+  </div>
+  <div class="wrap">
+    <p class="more">Plus Cookies N Cream, Choco Roasted Almond, Sitaphal, Rasmalai, Kundha, a full sugar-free range and more. <a class="textlink" href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+like+to+know+more+about+your+flavours+and+pricing.">Ask us on WhatsApp</a></p>
+    <div class="jars" id="jars">
+      <div><h3>Take it home, in a jar.</h3><p style="color:var(--soft);margin:0">Your favourite flavour, in an individual jar.</p></div>
+      <ul class="jar-list">
+        <li><b>Cookies N Cream</b>Oreo cookie crumble</li>
+        <li><b>Mango Alphonso</b>Real Alphonso mangoes</li>
+        <li><b>Choco Roasted Almond</b>Rich cocoa and almonds</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story" aria-labelledby="story-title">
+  <div class="wrap">
+    <h2 id="story-title" class="quote">“We didn't start Scoopful to sell ice cream. We started it to give people a reason to smile, one scoop at a time.”</h2>
+    <p class="quote-by">Revanth Dinesh, Founder</p>
+    <div class="story-grid">
+      <ol class="timeline">
+        <li><span class="when">The beginning</span><h3>A bold idea takes root</h3><p>Revanth bootstrapped Scoopful from personal savings, with one vision: a premium ice cream brand people genuinely remember. Months went into recipes and systems before a single cup was sold.</p></li>
+        <li><span class="when">2 March 2025</span><h3>Official launch</h3><p>Scoopful opened and sold out in the first week. Demand exceeded supply from day one.</p></li>
+        <li><span class="when">After launch</span><h3>Built to survive</h3><p>Cold storage challenges and marketplace growing pains. Scoopful faced them and rebuilt stronger.</p></li>
+        <li><span class="when">Today</span><h3>4.8 stars and growing</h3><p>200+ Google reviews, and now opening to franchise partners. The next chapter is scale.</p></li>
+      </ol>
+      <div class="made">
+        <img src="img/pistachio-scoop.jpg" alt="A scoop of pistachio ice cream topped with crushed pistachios, in a wooden bowl" width="900" height="1100" loading="lazy">
+        <div class="body">
+          <h3>How it's made</h3>
+          <ul>
+            <li><b>Real ingredients.</b> Alphonso mango, Van Houten cocoa and fruit purées instead of flavour shortcuts.</li>
+            <li><b>Small batches.</b> Made to our own recipes, with a Scoopful person at every production run.</li>
+            <li><b>Weighed, not guessed.</b> 80 g a scoop, so it's the same every time you come back.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="founder">
+      <div>
+        <h3>Beyond the scoop</h3>
+        <p>Revanth also consults on operations, growth and brand-building for early-stage founders: the same playbook that took Scoopful from a kitchen counter to 10,000+ orders and 25+ SKUs in its first year.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-plum" href="https://revanthdinesh.info" target="_blank" rel="noopener">View portfolio</a>
+        <a class="btn btn-line" href="https://wa.me/919019414130?text=Hi+Revanth%2C+I%27d+like+to+discuss+a+consultation.">Discuss on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cares" id="cares" aria-labelledby="cares-title">
+  <div class="wrap">
+    <div class="cares-top">
+      <div><h2 id="cares-title">ScoopfulCares: joy that gives back.</h2><p class="lede" style="color:#D9C8E3">With the Robin Hood Army, around Children's Day and our anniversary.</p></div>
+      <div class="cares-num">10,000+<span>free scoops served</span></div>
+    </div>
+    <div class="cares-grid">
+      <div><h3>Schools and orphanages</h3><p>Premium joy for children who deserve to celebrate every day.</p></div>
+      <div><h3>Hospital communities</h3><p>A scoop of comfort on the hardest days.</p></div>
+      <div><h3>Underserved communities</h3><p>Taking Scoopful where premium is rare.</p></div>
+      <div><h3>Community events</h3><p>Wherever people gather, we bring the smiles.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cafes" id="cafes" aria-labelledby="cafes-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="cafes-title">Your café earns from ice cream. Without the risk.</h2>
+      <p class="lede">Scoopful places our ice cream in your café on a revenue share. We own the inventory. You serve it. Both of us earn.</p>
+    </div>
+    <div class="cafe-grid">
+      <ol class="steps">
+        <li><div><h3>We install a branded freezer</h3><p>Procured, delivered and installed by Scoopful, fully stocked. You plug it in.</p></div></li>
+        <li><div><h3>Your customers buy, your POS bills</h3><p>No new systems, no extra staff. Listed on Swiggy and Zomato under your restaurant page.</p></div></li>
+        <li><div><h3>We settle every week</h3><p>7-day NEFT settlement with a full SKU-wise report. Tiered for high performers.</p></div></li>
+      </ol>
+      <div class="side">
+        <h3>Zero investment. New revenue.</h3>
+        <ul class="ticks">
+          <li>Branded freezer installed and maintained by us</li>
+          <li>All inventory, consumables and packaging supplied</li>
+          <li>Listed on Swiggy and Zomato under your page</li>
+          <li>Weekly NEFT settlement and a full SKU report</li>
+          <li>Exclusive flavours created only for your outlet</li>
+          <li>30-day exit clause, no lock-in</li>
+        </ul>
+        <a class="btn btn-plum" href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27m+interested+in+the+Cafe+Programme.">Partner your café</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="partners" id="partners" aria-labelledby="partners-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="partners-title">Built for every kind of partner.</h2>
+      <p class="lede">Distributors, franchisees, HORECA, corporate or white label: a programme for your scale.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="distributor" role="tab">Distributor</button>
+      <button class="tab-btn" data-tab="franchise" role="tab">Franchise</button>
+      <button class="tab-btn" data-tab="horeca" role="tab">HORECA</button>
+      <button class="tab-btn" data-tab="b2b" role="tab">B2B</button>
+      <button class="tab-btn" data-tab="whitelabel" role="tab">White label</button>
+    </div>
+
+    <div class="tab-panel active" id="panel-distributor" role="tabpanel">
+      <div>
+        <h3>Become a distributor</h3>
+        <p class="lede">Own exclusive territory rights and bring a story-led brand to your market before anyone else.</p>
+        <div class="feat"><h4>Exclusive territory rights</h4><p>Formal agreement. No competing distributors in your zone.</p></div>
+        <div class="feat"><h4>Up to 50% margins</h4><p>30% from ₹50K. Superstockers unlock 50% at ₹2L+ a month.</p></div>
+        <div class="feat"><h4>Full marketing support</h4><p>Co-branded assets, digital templates, regional campaigns.</p></div>
+        <div class="feat"><h4>Dedicated account manager</h4><p>One contact who knows your territory.</p></div>
+      </div>
+      <div class="side">
+        <h3>Distributor highlights</h3>
+        <ul class="ticks"><li>Exclusive territory from ₹50K</li><li>Up to 50% margins (Superstocker)</li><li>Cold chain SOPs and training</li><li>Priority access to new launches</li><li>Co-marketing and brand support</li></ul>
+        <a class="btn btn-plum" href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27m+interested+in+becoming+a+Distributor.">Apply as distributor</a>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-franchise" role="tabpanel">
+      <div>
+        <h3>Open a Scoopful parlour</h3>
+        <p class="lede">Two ways to own one: invest and let us run it (FOCO), or run it yourself with our system (FOFO).</p>
+        <div class="feat"><h4>Founding Partner Programme</h4><p>12 founding outlets, all-in under ₹10 lakh, terms locked for five years.</p></div>
+        <div class="feat"><h4>Full parlours</h4><p>Compact (500–999 sq ft) and Signature (1,000+ sq ft) formats.</p></div>
+        <div class="feat"><h4>The whole system</h4><p>Supply, 10-day training, audits, pricing, POS and Swiggy/Zomato listings.</p></div>
+      </div>
+      <div class="side">
+        <h3>See the numbers</h3>
+        <ul class="ticks"><li>Fees, setup cost and payback in plain numbers</li><li>Four public guides to download</li><li>South India, Pune and Mumbai</li></ul>
+        <a class="btn btn-plum" href="franchise.html">See franchise options</a>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-horeca" role="tabpanel">
+      <div>
+        <h3>HORECA supply</h3>
+        <p class="lede">Hotels, restaurants and cafés: 4L bulk formats, a sugar-free range and scheduled restocking.</p>
+        <div class="feat"><h4>4L bulk formats</h4><p>6 regular and 5 sugar-free flavours in kitchen-ready containers.</p></div>
+        <div class="feat"><h4>White label available</h4><p>Your brand on our ice cream for established accounts.</p></div>
+        <div class="feat"><h4>Scheduled restocking</h4><p>Regular delivery cycles, so you don't run out during service.</p></div>
+      </div>
+      <div class="side">
+        <h3>HORECA highlights</h3>
+        <ul class="ticks"><li>Volume pricing and discounts</li><li>White-label options</li><li>No lock-in for first orders</li></ul>
+        <a class="btn btn-plum" href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+like+to+know+more+about+your+flavours+and+pricing.">Enquire for HORECA</a>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-b2b" role="tabpanel">
+      <div>
+        <h3>B2B and corporate</h3>
+        <p class="lede">Office parties, corporate gifting and event catering, with custom packaging and live scoop stations.</p>
+        <div class="feat"><h4>Corporate gifting</h4><p>Premium hampers with custom branding.</p></div>
+        <div class="feat"><h4>Event catering</h4><p>Office parties and launches, including live scoop stations.</p></div>
+        <div class="feat"><h4>Direct to the founder</h4><p>WhatsApp Revanth at +91 90194 14130.</p></div>
+      </div>
+      <div class="side">
+        <h3>B2B highlights</h3>
+        <ul class="ticks"><li>Minimum order ₹5,000</li><li>Custom branded packaging</li><li>GST invoicing</li></ul>
+        <a class="btn btn-plum" href="https://wa.me/919019414130?text=Hi+Scoopful!+%F0%9F%8D%A6+I%27d+like+to+know+more+about+your+flavours+and+pricing.">Place an enquiry</a>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-whitelabel" role="tabpanel">
+      <div>
+        <h3>White label and custom flavours</h3>
+        <p class="lede">Your brand on our ice cream: custom flavour development, exclusive products, OEM manufacturing.</p>
+        <div class="feat"><h4>White-label manufacturing</h4><p>Your logo on every cup, tub and stick. From 50L MOQ.</p></div>
+        <div class="feat"><h4>Custom flavour development</h4><p>Concept to sample in 2–4 weeks. NDA available.</p></div>
+        <div class="feat"><h4>Dietary variants</h4><p>Sugar-free, vegan, low-cal and high-protein formulations.</p></div>
+      </div>
+      <div class="side">
+        <h3>White label highlights</h3>
+        <ul class="ticks"><li>Your logo on every product</li><li>Flavours exclusive to you</li><li>NDA for IP protection</li><li>Sample before you commit</li></ul>
+        <a class="btn btn-plum" href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27m+interested+in+White+Label.">Discuss white label</a>
+      </div>
+    </div>
+
+    <div class="tiers">
+      <div class="tier"><div class="pct">20%</div><h3>Retail partner</h3><div class="min">Minimum purchase ₹20,000</div><ul><li>All Scoopful products</li><li>Co-branded POS materials</li><li>Ideal for shops and kiosks</li></ul></div>
+      <div class="tier hi"><div class="pct">30%</div><h3>Distributor</h3><div class="min">Minimum purchase ₹50,000</div><ul><li>Exclusive territory rights</li><li>Dedicated account manager</li><li>Cold chain and SOP support</li><li>First access to new launches</li></ul></div>
+      <div class="tier"><div class="pct">50%</div><h3>Superstocker</h3><div class="min">Minimum purchase ₹2,00,000</div><ul><li>Highest margin in the programme</li><li>Strategic territory exclusivity</li><li>White-label product access</li><li>Board-level partnership</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="franchise" id="franchise" aria-labelledby="fr-title">
+  <div class="wrap fr-grid">
+    <div class="fr-img">
+      <figure>
+        <img src="img/cover_dusk.jpg" alt="Concept render of a Scoopful franchise parlour on a street corner at dusk" width="896" height="1026" loading="lazy">
+        <figcaption>Concept render of the Scoopful franchise parlour design.</figcaption>
+      </figure>
+    </div>
+    <div>
+      <h2 id="fr-title">Own a Scoopful parlour.</h2>
+      <p class="lede">Run it yourself, or let us run it for you. Same product, same standards, the full system behind it. Open to partners across South India, Pune and Mumbai.</p>
+      <div class="models">
+        <div class="model"><h3>FOCO</h3><p>You invest, Scoopful runs the parlour and carries the running costs. You earn a share of every month's sales.</p></div>
+        <div class="model"><h3>FOFO</h3><p>You own and run it, with our product, training, audits, pricing and delivery listings behind you.</p></div>
+      </div>
+      <div class="founding-strip"><b>Under ₹10 lakh</b><span>Founding Partner Programme: 12 outlets on special terms, a food court counter or QSR scoop bar, locked for five years.</span></div>
+      <div class="cta-row">
+        <a class="btn btn-plum" href="franchise.html">See franchise options</a>
+        <a class="btn btn-line" href="downloads/scoopful-franchise-partner-guide-2026.pdf">Download the Partner Guide (PDF)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit" aria-labelledby="visit-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="visit-title">Where to find us.</h2>
+      <p class="lede">Scoopful counters inside 1966 The Mumbai Cafe, across Bengaluru.</p>
+    </div>
+    <div class="loc-grid">
+      <article class="loc new"><span class="tag">Now open</span><h3>Basavanagudi</h3><p class="where">Inside 1966 The Mumbai Cafe</p><p class="hours">9 am to 11 pm, every day</p><a href="https://www.google.com/maps/search/?api=1&query=1966+The+Mumbai+Cafe+Basavanagudi+Bengaluru" target="_blank" rel="noopener">Get directions →</a></article>
+      <article class="loc"><h3>Sahakarnagar</h3><p class="where">Inside 1966 The Mumbai Cafe</p><a href="https://www.google.com/maps/search/?api=1&query=1966+The+Mumbai+Cafe+Sahakar+Nagar+Bengaluru" target="_blank" rel="noopener">Get directions →</a></article>
+      <article class="loc"><h3>Sarjapur</h3><p class="where">Inside 1966 The Mumbai Cafe</p><a href="https://www.google.com/maps/search/?api=1&query=1966+The+Mumbai+Cafe+Sarjapur+Road+Bengaluru" target="_blank" rel="noopener">Get directions →</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews" aria-labelledby="rev-title">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="rev-title">Loved across every location.</h2></div>
+    <div class="rev-grid">
+      <div class="rev-col"><h3>Rajajinagar <span style="font-family:'Work Sans',sans-serif;font-size:14px;color:var(--soft);font-weight:500">(our first shop)</span></h3>
+        <blockquote class="rev"><p>“Absolutely loved the ice cream here, Scoopful is truly a paradise for ice cream lovers.”</p><cite>Chandrashekar Rao</cite></blockquote>
+        <blockquote class="rev"><p>“Tasted the ice cream after 3 months and the taste has increased so much, loved it.”</p><cite>Kuldeep Sharma</cite></blockquote>
+        <blockquote class="rev"><p>“Sugar-free ice creams with no preservatives or chemicals.”</p><cite>Sathyavathi Magaji, Local Guide</cite></blockquote>
+      </div>
+      <div class="rev-col"><h3>Sahakarnagar</h3>
+        <blockquote class="rev"><p>“The sundae was amazing! Smooth and creamy, looked great and tasted even better. I'd definitely order it again!”</p><cite>Bhumi Thanki, Local Guide</cite></blockquote>
+        <blockquote class="rev"><p>“The sitaphal has such a subtle taste but at the same time it is beautiful tasting. Worth the price.”</p><cite>Richelle Rodrigues, Local Guide</cite></blockquote>
+        <blockquote class="rev"><p>“Very good experience. I have visited many times and have always been satisfied with the ice cream.”</p><cite>Sahana</cite></blockquote>
+      </div>
+      <div class="rev-col"><h3>Sarjapur</h3>
+        <blockquote class="rev"><p>“The kundha ice cream flavour beats it all... it's the best I've ever had.”</p><cite>Naveen Crush</cite></blockquote>
+        <blockquote class="rev"><p>“Offering tempting sundaes at a great price — good taste, good ice cream.”</p><cite>Madhavi Joshi, Local Guide</cite></blockquote>
+        <blockquote class="rev"><p>“Good quality ice cream for a good price. Overall good.”</p><cite>Sahana</cite></blockquote>
+      </div>
+    </div>
+    <div class="rev-band">
+      <div class="score">4.8★ <span>200+ reviews on Google</span></div>
+      <div class="cta-row">
+        <a class="btn btn-line" href="https://share.google/SEZgqIIKLXwIXUWTM" target="_blank" rel="noopener">Google</a>
+        <a class="btn btn-line" href="https://www.zomato.com/bangalore/scoopful-1-rajajinagar-bangalore" target="_blank" rel="noopener">Zomato</a>
+        <a class="btn btn-line" href="https://www.swiggy.com/menu/1052063?source=sharing" target="_blank" rel="noopener">Swiggy</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="expansion" id="expansion" aria-labelledby="exp-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="exp-title">Coming to a lot more of Bengaluru.</h2>
+      <p class="lede">No dates to promise yet, just the neighbourhoods we're headed to next.</p>
+    </div>
+    <ul class="areas"><li>Indiranagar</li><li>Koramangala</li><li>Brookfield</li><li>Munnekollal</li><li>JP Nagar</li><li>BTM Layout</li><li>HSR Layout</li><li>Jayanagar</li><li>Vasanth Nagar</li><li>Chandra Layout</li><li>Kammanahalli</li></ul>
+    <p class="more">Want us in your neighbourhood sooner? <a class="textlink" href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+love+to+see+a+Scoopful+outlet+in+my+area.">Tell us on WhatsApp</a>, or <a class="textlink" href="franchise.html">open one yourself</a>.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 id="contact-title">Prefer not to WhatsApp? Send us a message.</h2>
+      <p class="lede">For partnership enquiries, bulk orders, or anything that needs more than a chat.</p>
+      <ul class="contact-direct">
+        <li><b>Phone and WhatsApp</b><a href="tel:+919019414130">+91 90194 14130</a> · Revanth Dinesh</li>
+        <li><b>Email</b><a href="mailto:scoopsnswirlsicecream@gmail.com">scoopsnswirlsicecream@gmail.com</a></li>
+        <li><b>Visit</b><a href="#visit">Basavanagudi, Sahakarnagar and Sarjapur</a></li>
+      </ul>
+    </div>
+    <form class="contact-form" id="contactForm" novalidate>
+      <div class="form-row">
+        <label for="cf-name">Name *</label>
+        <input type="text" id="cf-name" name="name" required minlength="2" autocomplete="name">
+        <div class="form-error">Please enter your name.</div>
+      </div>
+      <div class="form-row">
+        <label for="cf-contact">Email or phone *</label>
+        <input type="text" id="cf-contact" name="contact" required>
+        <div class="form-error">Please enter a valid email or 10-digit phone number.</div>
+      </div>
+      <div class="form-row">
+        <label for="cf-reason">What's this about? *</label>
+        <select id="cf-reason" name="reason" required>
+          <option value="">Select one</option>
+          <option>Café Programme</option>
+          <option>Franchise</option>
+          <option>Distributor</option>
+          <option>HORECA / B2B</option>
+          <option>White Label</option>
+          <option>Consulting (Revanth)</option>
+          <option>Something else</option>
+        </select>
+        <div class="form-error">Please select an option.</div>
+      </div>
+      <div class="form-row">
+        <label for="cf-message">Message *</label>
+        <textarea id="cf-message" name="message" rows="4" required minlength="10"></textarea>
+        <div class="form-error">Tell us a little more (10+ characters).</div>
+      </div>
+      <div class="form-row hp-field" aria-hidden="true">
+        <label for="cf-company">Company</label>
+        <input type="text" id="cf-company" name="company" tabindex="-1" autocomplete="off">
+      </div>
+      <button type="submit" class="btn btn-plum" style="justify-content:center">Send message</button>
+      <div class="form-status" id="formStatus" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="final-title">
+  <div class="wrap">
+    <h2 id="final-title">Ready to taste the magic?</h2>
+    <p>Order on WhatsApp, Swiggy or Zomato, or <a href="#visit" style="color:var(--plum);font-weight:600">visit us in Bengaluru</a>.</p>
+    <div class="cta-row">
+      <a class="btn btn-plum" href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+like+to+know+more+about+your+flavours+and+pricing.">Order on WhatsApp</a>
+      <a class="btn btn-line" href="https://www.swiggy.com/menu/1052063?source=sharing" target="_blank" rel="noopener">Swiggy</a>
+      <a class="btn btn-line" href="https://www.zomato.com/bangalore/scoopful-1-rajajinagar-bangalore" target="_blank" rel="noopener">Zomato</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="foot-logo"><img src="img/scoopful-logo.png" alt="Scoopful" width="110" height="40" loading="lazy"></span>
+        <p>Pure magic in every scoop. Small-batch ice cream from Bengaluru.</p>
+        <p style="font-size:14px">+91 90194 14130 · Revanth Dinesh<br>scoopsnswirlsicecream@gmail.com<br>Bengaluru, Karnataka</p>
+      </div>
+      <div><h3>Products</h3><ul><li><a href="#flavours">Flavours</a></li><li><a href="#jars">Jars</a></li><li><a href="https://www.instagram.com/scoopfulicecream/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+      <div><h3>Partners</h3><ul><li><a href="#cafes">For cafés</a></li><li><a href="franchise.html">Franchise</a></li><li><a href="#partners">Distributors (30%)</a></li><li><a href="#partners">Superstockers (50%)</a></li><li><a href="#partners">White label</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="#story">Our story</a></li><li><a href="#cares">ScoopfulCares</a></li><li><a href="#visit">Visit us</a></li><li><a href="#reviews">Reviews</a></li><li><a href="https://revanthdinesh.info" target="_blank" rel="noopener">Work with Revanth</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Scoops N Swirls Ice Cream LLP, Bengaluru</span>
+      <span><a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent">
+  <p>We use cookies for basic analytics, nothing sold to third parties. See our <a href="privacy-policy.html" style="text-decoration:underline">Privacy Policy</a>.</p>
+  <div class="cookie-actions">
+    <button class="cookie-decline" id="cookieDecline">Decline</button>
+    <button class="cookie-accept" id="cookieAccept">Accept</button>
+  </div>
+</div>
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  navToggle.addEventListener('click',()=>{
+    const open = mobileMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    mobileMenu.classList.remove('open');
+    navToggle.textContent='☰';
+  }));
+
+  // ---------- Cookie consent ----------
+  const COOKIE_KEY = 'scoopful_cookie_consent';
+  const cookieBanner = document.getElementById('cookieBanner');
+  const savedConsent = localStorage.getItem(COOKIE_KEY);
+  if(!savedConsent){
+    cookieBanner.classList.add('show');
+  } else if(savedConsent === 'accepted'){
+    loadAnalytics();
+  }
+  document.getElementById('cookieAccept').addEventListener('click', ()=>{
+    localStorage.setItem(COOKIE_KEY, 'accepted');
+    cookieBanner.classList.remove('show');
+    loadAnalytics();
+  });
+  document.getElementById('cookieDecline').addEventListener('click', ()=>{
+    localStorage.setItem(COOKIE_KEY, 'declined');
+    cookieBanner.classList.remove('show');
+  });
+  function loadAnalytics(){
+    // Replace G-XXXXXXXXXX with your real GA4 Measurement ID before deploying.
+    // Only fires after the visitor accepts cookies above.
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  }
+
+  // ---------- Contact form: validation + honeypot spam check ----------
+  const form = document.getElementById('contactForm');
+  const statusBox = document.getElementById('formStatus');
+  function showFieldError(input, isValid){
+    const row = input.closest('.form-row');
+    row.classList.toggle('invalid', !isValid);
+  }
+  form.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    statusBox.className = 'form-status';
+    statusBox.textContent = '';
+
+    // Honeypot check — if this hidden field has a value, silently drop it
+    const honeypot = form.company.value.trim();
+    if(honeypot){
+      statusBox.textContent = "Thanks! We'll be in touch.";
+      statusBox.className = 'form-status success';
+      form.reset();
+      return;
+    }
+
+    let valid = true;
+    const name = form.name;
+    const contact = form.contact;
+    const reason = form.reason;
+    const message = form.message;
+
+    const nameOk = name.value.trim().length >= 2;
+    showFieldError(name, nameOk); valid = valid && nameOk;
+
+    const contactVal = contact.value.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phonePattern = /^[+]?[\d\s-]{10,}$/;
+    const contactOk = emailPattern.test(contactVal) || phonePattern.test(contactVal);
+    showFieldError(contact, contactOk); valid = valid && contactOk;
+
+    const reasonOk = reason.value !== '';
+    showFieldError(reason, reasonOk); valid = valid && reasonOk;
+
+    const messageOk = message.value.trim().length >= 10;
+    showFieldError(message, messageOk); valid = valid && messageOk;
+
+    if(!valid){
+      statusBox.textContent = 'Please fix the highlighted fields.';
+      statusBox.className = 'form-status error';
+      return;
+    }
+
+    // Submission endpoint placeholder — this static form has no backend of its own.
+    // Get a free access key from https://web3forms.com (2-minute signup, no server needed)
+    // and replace YOUR_ACCESS_KEY_HERE below.
+    try{
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+          access_key: 'YOUR_ACCESS_KEY_HERE',
+          name: name.value.trim(),
+          contact: contactVal,
+          reason: reason.value,
+          message: message.value.trim(),
+        })
+      });
+      if(res.ok){
+        statusBox.textContent = "Thanks — we'll get back to you shortly.";
+        statusBox.className = 'form-status success';
+        form.reset();
+      } else {
+        throw new Error('submit failed');
+      }
+    } catch(err){
+      statusBox.textContent = 'Something went wrong — please WhatsApp us instead.';
+      statusBox.className = 'form-status error';
+    }
+  });
+
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
