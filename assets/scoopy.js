@@ -164,6 +164,22 @@
     addBubble('bot', msg);
   }
 
+  // Owner-facing hints in the browser console (F12). Customers never see these.
+  function diagnose(err) {
+    var code = err && err.code;
+    var status = err && err.status;
+    var hint;
+    var originHint = 'This page\u2019s origin (' + location.origin + ') is not in the Worker\u2019s allowed list. Allowed by default: https://www.scoopful.in. For testing, add this origin to the EXTRA_ORIGINS variable.';
+    if (code === 'forbidden') hint = originHint;
+    else if (code === 'not_configured') hint = 'The Worker has no ANTHROPIC_API_KEY secret. Run: wrangler secret put ANTHROPIC_API_KEY';
+    else if (code === 'upstream_error' || code === 'upstream_unreachable' || code === 'empty_reply') hint = 'The Worker reached its server but got no usable reply from the Claude API. Check the API key, billing/credits and the model name.';
+    else if (code === 'bad_request') hint = 'The Worker rejected the request format.';
+    else if (err && err.name === 'AbortError') hint = 'The request timed out after 25 seconds.';
+    else if (!status) hint = 'The request never got a readable answer. Usually this is the wrong Worker URL, or a blocked origin. ' + originHint;
+    else hint = 'Unexpected response.';
+    console.warn('[Scoopy] Could not get a reply (' + ((err && err.message) || err) + '). ' + hint);
+  }
+
   function send(text) {
     text = (text || '').trim();
     if (!text || state.busy) return;
@@ -189,7 +205,11 @@
       save();
     }
 
-    if (!CONFIGURED) { setTimeout(function () { fail('down'); }, 600); return; }
+    if (!CONFIGURED) {
+      console.warn('[Scoopy] No backend URL is set, so Scoopy can only point people to WhatsApp. Set DEFAULT_ENDPOINT near the top of assets/scoopy.js to your deployed Worker URL.');
+      setTimeout(function () { fail('down'); }, 600);
+      return;
+    }
 
     var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 25000);
@@ -201,7 +221,13 @@
     })
       .then(function (r) {
         if (r.status === 429) { var e = new Error('rate'); e.kind = 'rate'; throw e; }
-        if (!r.ok) throw new Error('http ' + r.status);
+        if (!r.ok) {
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            var e2 = new Error('HTTP ' + r.status + (j && j.error ? ' ' + j.error : ''));
+            e2.status = r.status; e2.code = j && j.error;
+            throw e2;
+          });
+        }
         return r.json();
       })
       .then(function (j) {
@@ -213,7 +239,11 @@
         setBusy(false);
         save();
       })
-      .catch(function (err) { clearTimeout(timer); fail(err && err.kind === 'rate' ? 'rate' : 'down'); });
+      .catch(function (err) {
+        clearTimeout(timer);
+        if (!(err && err.kind === 'rate')) diagnose(err);
+        fail(err && err.kind === 'rate' ? 'rate' : 'down');
+      });
   }
 
   function openPanel() {
