@@ -2,13 +2,12 @@
  * Scoopful — cookie consent banner + consent-gated analytics.
  * Loaded on every page so one choice applies site-wide.
  *
- * Before deploying: replace GA_ID below with your real GA4 Measurement ID.
- * Until you do, no analytics script loads (nothing breaks).
+ * The GA4 Measurement ID is set in assets/config.js. Until it is, no analytics script loads (nothing breaks).
  */
 (function () {
   'use strict';
   var KEY = 'scoopful_cookie_consent';
-  var GA_ID = 'G-XXXXXXXXXX';
+  var GA_ID = (window.SCOOPFUL_CONFIG && window.SCOOPFUL_CONFIG.GA_ID) || 'G-XXXXXXXXXX';
 
   function loadAnalytics() {
     if (!GA_ID || /X{6,}/.test(GA_ID) || window.__gaLoaded) return;
@@ -19,8 +18,45 @@
     document.head.appendChild(s);
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
+    window.gtag = gtag;
     gtag('js', new Date());
     gtag('config', GA_ID);
+    installTracking();
+  }
+
+  // Lead tracking. Runs only after the visitor accepted cookies and a GA4 ID is set.
+  // Sends GA4 'whatsapp_click' for every WhatsApp link, and GA4's recommended 'generate_lead'
+  // for partnership enquiries (franchise, distributor, white label, cafe programme, B2B, consulting).
+  var LEAD_TYPES = [
+    ['franchise', /franchise/i], ['distributor', /distributor/i], ['white_label', /white\s*label/i],
+    ['cafe_programme', /cafe\s*programme|cafe\s*program/i], ['horeca', /horeca/i], ['b2b', /b2b|corporate|party|bulk|event|gifting/i], ['consulting', /consultation|revanth/i]
+  ];
+  function leadTypeFrom(text) {
+    for (var i = 0; i < LEAD_TYPES.length; i++) if (LEAD_TYPES[i][1].test(text)) return LEAD_TYPES[i][0];
+    return /order/i.test(text) ? 'order' : 'general';
+  }
+  function installTracking() {
+    if (window.__scoopfulTracking) return;
+    window.__scoopfulTracking = true;
+    window.scoopfulTrack = function (name, params) {
+      if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+    };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      var place = a.closest('.scoopy-root') ? 'scoopy' : a.closest('nav') ? 'nav' : a.closest('footer') ? 'footer' : (a.closest('section[id]') ? a.closest('section[id]').id : 'page');
+      var base = { link_text: (a.textContent || '').trim().slice(0, 60), placement: place, page_path: location.pathname };
+      if (/^https:\/\/wa\.me\//.test(href)) {
+        var text = '';
+        try { text = decodeURIComponent((href.split('text=')[1] || '').replace(/\+/g, ' ')); } catch (err) {}
+        var type = leadTypeFrom(text);
+        base.lead_type = type;
+        window.scoopfulTrack('whatsapp_click', base);
+        if (type !== 'order' && type !== 'general') window.scoopfulTrack('generate_lead', { lead_type: type, method: 'whatsapp', placement: place, page_path: location.pathname });
+      } else if (/^tel:/.test(href)) window.scoopfulTrack('phone_click', base);
+      else if (/^mailto:/.test(href)) window.scoopfulTrack('email_click', base);
+    }, true);
   }
 
   var saved = null;

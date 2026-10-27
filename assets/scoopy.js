@@ -17,7 +17,7 @@
   window.__scoopyLoaded = true;
 
   var WA = 'https://wa.me/919019414130';
-  var SITE = /^https?:$/.test(location.protocol) ? location.origin : 'https://www.scoopful.in';
+  var SITE = /^https?:$/.test(location.protocol) ? location.origin : 'https://scoopful.in';
   var STORE_KEY = 'scoopy_chat_v2';
   var LINK_HOSTS = ['wa.me', 'maps.app.goo.gl', 'www.scoopful.in', 'scoopful.in', 'revanthdinesh.info', 'www.revanthdinesh.info', 'share.google'];
   var GREETING = "Hi, I'm Scoopy, Scoopful's assistant. Tap a topic or type a question. For orders, WhatsApp is the surest route.";
@@ -75,7 +75,7 @@
     },
 
     menu: {
-      t: 'Our menu has three parts:\n- Scoops, ₹100 to ₹120\n- Sundaes, Mini from ₹150 and Regular from ₹180\n- Six Wonders, ₹699 (six flavours in one 700 ml cup)\nEverything is served in cups, not cones. Tap one for details, or type a flavour name to get its price.',
+      t: 'Our menu has three parts:\n- Scoops, ₹100 to ₹120\n- Sundaes, Mini from ₹150 and Regular from ₹180\n- Six Wonders, ₹699 (six flavours in one 700 ml cup)\nEverything is served in cups, not cones. Tap one for details, or type a flavour name to get its price.\n[See the full menu with photos]({site}/#flavours)',
       c: ['Scoops', 'Sundaes', 'Six Wonders', 'New flavours', 'Sugar-free & jars', 'Main menu']
     },
     scoops: {
@@ -123,7 +123,7 @@
     },
 
     outlets: {
-      t: "We're live at three outlets, all inside 1966 - The Mumbai Cafe:\n- Sahakarnagar\n- Sarjapur (Sarjapur Road)\n- Basavanagudi (newest)\nAll three are open daily, 9am to 11pm. More are planned across Bengaluru, with no dates yet. Which outlet would you like?",
+      t: "We're live at three outlets, all inside 1966 - The Mumbai Cafe:\n- Sahakarnagar\n- Sarjapur (Sarjapur Road)\n- Basavanagudi (newest)\nAll three are open daily, 9am to 11pm. More are planned across Bengaluru, with no dates yet. Which outlet would you like?\n[See all outlets]({site}/#locations)",
       c: ['Sahakarnagar', 'Sarjapur', 'Basavanagudi', 'Opening hours', 'Coming soon', 'Main menu']
     },
     sahakarnagar: {
@@ -152,27 +152,27 @@
     },
 
     partner: {
-      t: 'We work with cafés, distributors, retailers, franchisees, hotels and restaurants, and white-label clients. Which one are you interested in?',
+      t: 'We work with cafés, distributors, retailers, franchisees, hotels and restaurants, and white-label clients. Which one are you interested in?\n[See all partner programmes]({site}/#partners)',
       c: ['Café programme', 'Distributor & retail', 'Franchise', 'HORECA & B2B', 'White label', 'Main menu']
     },
     cafe: {
-      t: 'Café programme: Scoopful places its ice cream in your café under a revenue-share model. We install and stock a branded freezer, your POS bills the customer, and we settle weekly with a SKU-wise report. You invest nothing, and there is a 30-day exit clause. A wholesale option also exists. Full terms are shared on WhatsApp.\n' + waAbout('Enquire on WhatsApp', 'the Cafe Programme'),
+      t: 'Café programme: Scoopful places its ice cream in your café under a revenue-share model. We install and stock a branded freezer, your POS bills the customer, and we settle weekly with a SKU-wise report. You invest nothing, and there is a 30-day exit clause. A wholesale option also exists. Full terms are shared on WhatsApp.\n[Café partnership page]({site}/cafe-partnership.html)\n' + waAbout('Enquire on WhatsApp', 'the Cafe Programme'),
       c: ['Partner with us', 'Contact details', 'Main menu']
     },
     distributor: {
-      t: 'Partner tiers:\n- Retail Partner: 20% margin, minimum purchase ₹20,000\n- Distributor: 30% margin, minimum ₹50,000, exclusive territory\n- Superstocker: 50% margin, minimum ₹2,00,000\n' + waAbout('Apply on WhatsApp', 'becoming a distributor'),
+      t: 'Partner tiers:\n- Retail Partner: 20% margin, minimum purchase ₹20,000\n- Distributor: 30% margin, minimum ₹50,000, exclusive territory\n- Superstocker: 50% margin, minimum ₹2,00,000\n[Distribution page]({site}/distributor.html)\n' + waAbout('Apply on WhatsApp', 'becoming a distributor'),
       c: ['Partner with us', 'Contact details', 'Main menu']
     },
     franchise: {
-      t: "Franchise options are available, with a franchise kit (brand guidelines, SOPs, equipment list and menu), training and platform onboarding. Details go to serious prospects directly, so please message Revanth on WhatsApp and say you're enquiring about a franchise.\n" + waAbout('Enquire about a franchise', 'a Franchise'),
+      t: "Franchise options are available, with a franchise kit (brand guidelines, SOPs, equipment list and menu), training and platform onboarding. Details go to serious prospects directly, so please message Revanth on WhatsApp and say you're enquiring about a franchise.\n[Franchise page]({site}/franchise.html)\n" + waAbout('Enquire about a franchise', 'a Franchise'),
       c: ['Partner with us', 'Contact details', 'Main menu']
     },
     horeca: {
-      t: 'HORECA and B2B: bulk 4 litre tubs in regular and sugar-free ranges, minimum order ₹5,000. Quotes are ex-GST (5%), payment upfront, with quantity-based price slabs and transport on the buyer. Event catering, live scoop stations and corporate gifting are available too. Ask for the price list on WhatsApp.\n' + waLink('Ask for the B2B price list', "Hi Scoopful! I'd like the B2B price list."),
+      t: 'HORECA and B2B: kitchen-ready 4 litre bulk packs in six regular flavours (Vanilla, Belgian Chocolate, Cookies N Cream, Mango Alphonso, Chocolate Roasted Almond, Pistachio) plus a sugar-free range, with a minimum order of ₹5,000. Bulk supply is delivered in Bengaluru, Mumbai, Pune, Chennai and Hyderabad, with transport charged extra. Event catering, live scoop stations and corporate gifting are available too. Ask for the price list on WhatsApp.\n[HORECA page]({site}/horeca.html) | [Corporate & events page]({site}/b2b.html)\n' + waLink('Ask for the B2B price list', "Hi Scoopful! I'd like the B2B price list."),
       c: ['Partner with us', 'Contact details', 'Main menu']
     },
     whitelabel: {
-      t: 'White label: we manufacture under your brand, with custom branding, from a 50 L minimum. Custom flavour development takes 2 to 4 weeks from concept to sample, and an NDA is available. Details are on WhatsApp.\n' + waAbout('Discuss white label', 'White Label'),
+      t: 'White label: we manufacture under your brand, with custom branding, from a 50 L minimum. Custom flavour development takes 2 to 4 weeks from concept to sample, and an NDA is available. Details are on WhatsApp.\n[White label page]({site}/white-label.html)\n' + waAbout('Discuss white label', 'White Label'),
       c: ['Partner with us', 'Contact details', 'Main menu']
     },
     branding: {
@@ -181,7 +181,7 @@
     },
 
     cares: {
-      t: 'ScoopfulCares gives free scoops to schools, children\'s homes, hospital communities and underserved communities, mostly through Robin Hood Army events. 10,000+ scoops so far. Want to be part of an event? ' + waLink('Message us on WhatsApp', "Hi Scoopful! I'd like to know about ScoopfulCares."),
+      t: 'ScoopfulCares gives free scoops to schools, children\'s homes, hospital communities and underserved communities, mostly through Robin Hood Army events. 10,000+ scoops so far. [Read more]({site}/#cares) Want to be part of an event? ' + waLink('Message us on WhatsApp', "Hi Scoopful! I'd like to know about ScoopfulCares."),
       c: ['Contact details', 'About Scoopful', 'Main menu']
     },
     contact: {
@@ -232,7 +232,7 @@
     ['franchise', [['franchise', 4], ['franchisee', 4], ['open an outlet', 4], ['start an outlet', 4], ['open my own', 3], ['own outlet', 3], ['fofo', 3], ['foco', 3]]],
     ['distributor', [['distributor', 4], ['distribution', 3], ['dealer', 3], ['retail partner', 4], ['superstocker', 4], ['superstockist', 4], ['margin', 3], ['territory', 3], ['reseller', 3], ['retailer', 3]]],
     ['cafe', [['cafe programme', 6], ['cafe program', 6], ['my cafe', 4], ['our cafe', 4], ['own a cafe', 4], ['cafe owner', 4], ['freezer', 3], ['revenue share', 4], ['wholesale', 3], ['stock your', 3], ['sell your', 3], ['cafe', 1]]],
-    ['horeca', [['horeca', 5], ['b2b', 5], ['bulk', 3], ['tubs', 3], ['4l', 3], ['4 litre', 3], ['catering', 3], ['event', 3], ['party', 3], ['corporate', 3], ['office', 2], ['gifting', 3], ['hotel', 2], ['restaurant', 2], ['live scoop', 4], ['minimum order', 3]]],
+    ['horeca', [['horeca', 5], ['b2b', 5], ['bulk', 7], ['tubs', 3], ['4l', 3], ['4 litre', 3], ['catering', 3], ['event', 3], ['party', 3], ['corporate', 3], ['office', 2], ['gifting', 3], ['hotel', 2], ['restaurant', 2], ['live scoop', 4], ['minimum order', 3]]],
     ['partner', [['partner', 3], ['partnership', 3], ['tie up', 3], ['collaborate', 3], ['collaboration', 3], ['business with you', 3]]],
     ['allergy', [['allergy', 5], ['allergic', 5], ['allergen', 5], ['nuts', 3], ['peanut', 3], ['gluten', 4], ['egg', 3], ['eggless', 4], ['vegan', 4], ['vegetarian', 3], ['veg', 2], ['non veg', 3], ['dairy', 3], ['lactose', 4], ['ingredients', 3], ['halal', 3], ['jain', 3], ['preservatives', 3]]],
     ['sugarfree', [['sugar free', 5], ['sugarfree', 5], ['sugarless', 5], ['no sugar', 4], ['diabetic', 3], ['diabetes', 3], ['jar', 3], ['jars', 3], ['popsicle', 4], ['take home', 3]]],
