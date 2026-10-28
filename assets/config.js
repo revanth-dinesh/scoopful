@@ -8,6 +8,6 @@
  *                so no lead is lost either way.
  */
 window.SCOOPFUL_CONFIG = {
-  GA_ID: 'G-XXXXXXXXXX',
-  WEB3FORMS_KEY: 'YOUR_ACCESS_KEY_HERE'
+  GA_ID: 'G-VGVQ34E9XZ',
+  WEB3FORMS_KEY: '0b1e84d1-c219-4f2d-b65c-b9db6eea4465'
 };

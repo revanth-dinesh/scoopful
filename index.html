@@ -87,6 +87,19 @@
   .nav-links{display:flex;gap:32px;font-size:15px;font-weight:500;}
   .nav-links a{opacity:0.8;}
   .nav-links a:hover{opacity:1;}
+  .nav-dd{position:relative;}
+  .nav-dd::after{content:'';position:absolute;left:0;right:0;top:100%;height:14px;}
+  .nav-dd-btn{background:none;border:0;padding:0;font:inherit;color:inherit;opacity:0.8;cursor:pointer;display:flex;align-items:center;gap:5px;}
+  .nav-dd-btn:hover,.nav-dd.open .nav-dd-btn{opacity:1;}
+  .nav-dd-btn span{font-size:11px;transition:transform .15s;}
+  .nav-dd.open .nav-dd-btn span{transform:rotate(180deg);}
+  .dd-menu{display:none;position:absolute;top:calc(100% + 10px);left:-18px;min-width:260px;margin:0;padding:8px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 36px rgba(36,18,9,.14);z-index:60;}
+  .nav-dd.open .dd-menu{display:block;}
+  .dd-menu a{display:block;padding:10px 14px;border-radius:10px;opacity:1;font-size:14.5px;white-space:nowrap;}
+  .dd-menu a:hover,.dd-menu a:focus-visible{background:var(--cream);}
+  .dd-sep{margin-top:6px;padding-top:6px;border-top:1px solid var(--line);}
+  .dd-sep a{color:var(--mango-deep);font-weight:600;}
+  .nav-dd-btn:focus-visible{outline:3px solid var(--mango);outline-offset:4px;border-radius:4px;}
   .nav-cta{
     background:var(--ink);color:var(--cream);
     padding:11px 22px;border-radius:999px;font-size:14px;font-weight:600;
@@ -96,11 +109,13 @@
   .mobile-menu{display:none;flex-direction:column;padding:8px 28px 20px;border-top:1px solid var(--line);}
   .mobile-menu a{padding:12px 0;font-size:15px;font-weight:500;border-bottom:1px solid var(--line);}
   .mobile-menu a:last-child{border-bottom:none;}
+  .mm-label{padding:14px 0 6px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mango-deep);border-bottom:1px solid var(--line);}
+  .mobile-menu a.mm-sub{padding-left:14px;font-size:15px;}
   @media (max-width:860px){
     .nav-links{display:none;}
     .nav-toggle{display:block;}
     .nav-cta{display:none;}
-    .mobile-menu.open{display:flex;}
+    .mobile-menu.open{display:flex;max-height:calc(100vh - 76px);overflow-y:auto;}
   }
 
   /* ---------- Hero ---------- */
@@ -263,6 +278,16 @@
   .cafe-highlights .btn{margin-top:22px;width:100%;justify-content:center;}
 
   /* ---------- Partners tabs ---------- */
+  .prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px;}
+  @media (max-width:900px){.prog-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.prog-grid{grid-template-columns:1fr;}}
+  .prog-card{display:flex;flex-direction:column;gap:6px;background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:24px;transition:border-color .15s,transform .15s;}
+  .prog-card:hover{border-color:var(--ink);transform:translateY(-2px);}
+  .prog-ic{font-size:26px;line-height:1;}
+  .prog-card strong{font-family:'Fraunces',serif;font-size:21px;font-weight:600;}
+  .prog-card span.prog-d{font-size:14.5px;color:var(--ink-soft);}
+  .prog-card em{font-style:normal;font-size:14px;font-weight:600;color:var(--mango-deep);margin-top:4px;}
+  .prog-sub{color:var(--ink-soft);font-size:15px;margin:0 0 18px;}
   .partners{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
   .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:44px;}
   .tab-btn{
@@ -365,7 +390,7 @@
   /* ---------- Footer ---------- */
   footer{background:var(--paper);padding:64px 0 32px;font-size:14px;border-top:1px solid var(--line);}
   .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:32px;}
-  @media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:760px){.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;}.foot-brand{grid-column:1/-1;}.foot-grid li a{overflow-wrap:anywhere;}}
   .foot-grid h3{font-family:'Work Sans',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);margin-bottom:16px;font-weight:600;}
   .foot-grid li{padding:6px 0;}
   .foot-grid li a:hover{color:var(--mango-deep);}
@@ -430,7 +455,7 @@
    "telephone": "+919019414130",
    "priceRange": "₹100-₹699",
    "servesCuisine": "Ice cream",
-   "hasMenu": "https://scoopful.in/#flavours",
+   "hasMenu": "https://scoopful.in/menu.html",
    "address": {
     "@type": "PostalAddress",
     "addressLocality": "Bengaluru",
@@ -481,7 +506,7 @@
    "telephone": "+919019414130",
    "priceRange": "₹100-₹699",
    "servesCuisine": "Ice cream",
-   "hasMenu": "https://scoopful.in/#flavours",
+   "hasMenu": "https://scoopful.in/menu.html",
    "address": {
     "@type": "PostalAddress",
     "addressLocality": "Bengaluru",
@@ -532,7 +557,7 @@
    "telephone": "+919019414130",
    "priceRange": "₹100-₹699",
    "servesCuisine": "Ice cream",
-   "hasMenu": "https://scoopful.in/#flavours",
+   "hasMenu": "https://scoopful.in/menu.html",
    "address": {
     "@type": "PostalAddress",
     "addressLocality": "Bengaluru",
@@ -580,24 +605,62 @@
   <div class="wrap">
     <a href="#top" class="brand">Scoopful</a>
     <div class="nav-links">
-      <a href="#flavours">Flavours</a>
+      <div class="nav-dd">
+        <button type="button" class="nav-dd-btn" aria-expanded="false" aria-haspopup="true" aria-controls="dd-menu">Menu <span aria-hidden="true">▾</span></button>
+        <ul class="dd-menu" id="dd-menu">
+          <li><a href="menu.html">Full menu (flip-through)</a></li>
+          <li><a href="#flavours">Flavours &amp; prices</a></li>
+          <li class="dd-sep"><a href="assets/Scoopful-Menu.pdf" download>Download the menu (PDF)</a></li>
+        </ul>
+      </div>
       <a href="#story">Our Story</a>
-      <a href="#locations">Locations</a>
+      <div class="nav-dd">
+        <button type="button" class="nav-dd-btn" aria-expanded="false" aria-haspopup="true" aria-controls="dd-locations">Locations <span aria-hidden="true">▾</span></button>
+        <ul class="dd-menu" id="dd-locations">
+          <li><a href="sahakarnagar.html">Sahakarnagar</a></li>
+          <li><a href="sarjapur.html">Sarjapur</a></li>
+          <li><a href="basavanagudi.html">Basavanagudi</a></li>
+          <li class="dd-sep"><a href="#locations">All locations</a></li>
+        </ul>
+      </div>
       <a href="#cares">Cares</a>
-      <a href="#cafes">For Cafés</a>
-      <a href="#partners">Partners</a>
+      <div class="nav-dd">
+        <button type="button" class="nav-dd-btn" aria-expanded="false" aria-haspopup="true" aria-controls="dd-partners">Partner with us <span aria-hidden="true">▾</span></button>
+        <ul class="dd-menu" id="dd-partners">
+          <li><a href="cafe-partnership.html">Café partnership</a></li>
+          <li><a href="distributor.html">Distribution</a></li>
+          <li><a href="franchise.html">Franchise</a></li>
+          <li><a href="horeca.html">HORECA</a></li>
+          <li><a href="b2b.html">Corporate &amp; events</a></li>
+          <li><a href="white-label.html">White label</a></li>
+          <li class="dd-sep"><a href="#partners">Compare all programmes</a></li>
+        </ul>
+      </div>
     </div>
     <a class="nav-cta" href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+like+to+know+more+about+your+flavours+and+pricing.">Order on WhatsApp</a>
     <button class="nav-toggle" id="navToggle" aria-label="Open menu">☰</button>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#flavours">Flavours</a>
-    <a href="#story">Our Story</a>
-    <a href="#locations">Locations</a>
-    <a href="#cares">Cares</a>
-    <a href="#cafes">For Cafés</a>
-    <a href="#partners">Partners</a>
     <a href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+like+to+know+more+about+your+flavours+and+pricing." style="color:var(--mango-deep);font-weight:700;">Order on WhatsApp ↗</a>
+    <div class="mm-label">Menu</div>
+    <a class="mm-sub" href="menu.html">Full menu (flip-through)</a>
+    <a class="mm-sub" href="#flavours">Flavours &amp; prices</a>
+    <a class="mm-sub" href="assets/Scoopful-Menu.pdf" download>Download the menu (PDF)</a>
+    <a href="#story">Our Story</a>
+    <a href="#cares">Cares</a>
+    <div class="mm-label">Locations</div>
+    <a class="mm-sub" href="sahakarnagar.html">Sahakarnagar</a>
+    <a class="mm-sub" href="sarjapur.html">Sarjapur</a>
+    <a class="mm-sub" href="basavanagudi.html">Basavanagudi</a>
+    <a class="mm-sub" href="#locations">All locations</a>
+    <div class="mm-label">Partner with us</div>
+    <a class="mm-sub" href="cafe-partnership.html">Café partnership</a>
+    <a class="mm-sub" href="distributor.html">Distribution</a>
+    <a class="mm-sub" href="franchise.html">Franchise</a>
+    <a class="mm-sub" href="horeca.html">HORECA</a>
+    <a class="mm-sub" href="b2b.html">Corporate &amp; events</a>
+    <a class="mm-sub" href="white-label.html">White label</a>
+    <a class="mm-sub" href="#partners">Compare all programmes</a>
   </div>
 </nav>
 
@@ -685,6 +748,7 @@
       <div class="kicker">The menu</div>
       <h2>Crafted with obsession.</h2>
       <p style="color:var(--ink-soft);margin-top:14px;">Every flavour is a deliberate creation. Real ingredients, small batches, no shortcuts.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;"><a class="btn btn-solid" href="menu.html">Open the full menu</a><a class="btn btn-outline" href="assets/Scoopful-Menu.pdf" download>Download the PDF</a></div>
     </div>
 
     <div class="feature-menu">
@@ -985,6 +1049,16 @@
       <p style="color:var(--ink-soft);margin-top:14px;">Distributors, franchisees, HORECA, corporate, or white-label — a programme built for your scale.</p>
     </div>
 
+    <div class="prog-grid">
+      <a class="prog-card" href="cafe-partnership.html"><span class="prog-ic" aria-hidden="true">☕</span><strong>Café partnership</strong><span class="prog-d">Zero-investment revenue share. Freezer, stock and packaging supplied.</span><em>View programme →</em></a>
+      <a class="prog-card" href="distributor.html"><span class="prog-ic" aria-hidden="true">🚚</span><strong>Distribution</strong><span class="prog-d">Margins from 20% to 50% with exclusive territory rights.</span><em>View programme →</em></a>
+      <a class="prog-card" href="franchise.html"><span class="prog-ic" aria-hidden="true">🏪</span><strong>Franchise</strong><span class="prog-d">Franchise kit, training and platform onboarding.</span><em>View programme →</em></a>
+      <a class="prog-card" href="horeca.html"><span class="prog-ic" aria-hidden="true">🍽️</span><strong>HORECA</strong><span class="prog-d">4 L tubs for hotels and restaurants: 12 flavours, delivered cold across Bengaluru.</span><em>View programme →</em></a>
+      <a class="prog-card" href="b2b.html"><span class="prog-ic" aria-hidden="true">💼</span><strong>Corporate &amp; events</strong><span class="prog-d">Gifting, office parties and live scoop stations.</span><em>View programme →</em></a>
+      <a class="prog-card" href="white-label.html"><span class="prog-ic" aria-hidden="true">🏷️</span><strong>White label</strong><span class="prog-d">Your brand on our ice cream, from a 500 L base-mix minimum.</span><em>View programme →</em></a>
+    </div>
+    <p class="prog-sub">Or compare the programmes at a glance:</p>
+
     <div class="tabs">
       <button class="tab-btn active" data-tab="distributor">🚚 Distributor</button>
       <button class="tab-btn" data-tab="franchise">🏪 Franchise</button>
@@ -1039,15 +1113,15 @@
     <div class="tab-panel" id="panel-horeca">
       <div>
         <h3>HORECA supply</h3>
-        <p class="lede">Hotels, restaurants, cafés — premium 4L bulk formats, sugar-free range, scheduled restocking.</p>
-        <div class="feature-row"><div class="ic">📦</div><div><h4>4L bulk formats</h4><p>6 regular + 5 sugar-free flavours in kitchen-ready containers.</p></div></div>
+        <p class="lede">Hotels, restaurants, cafés: handcrafted ice cream in 4L tubs, 12 flavours, delivered cold across Bengaluru.</p>
+        <div class="feature-row"><div class="ic">📦</div><div><h4>4L tubs, 12 flavours</h4><p>Mix any flavours in one order, in kitchen-ready tubs.</p></div></div>
         <div class="feature-row"><div class="ic">🏷️</div><div><h4>White-label available</h4><p>Your brand on our ice cream for established accounts.</p></div></div>
-        <div class="feature-row"><div class="ic">📅</div><div><h4>Scheduled restocking</h4><p>Regular delivery cycles. Never out of stock during service.</p></div></div>
+        <div class="feature-row"><div class="ic">🚚</div><div><h4>Cold-chain delivery</h4><p>Refrigerated delivery anywhere in Bengaluru.</p></div></div>
       </div>
       <div class="side-card">
         <h4>HORECA highlights</h4>
         <ul class="check-list">
-          <li>Volume pricing & discounts</li>
+          <li>Volume pricing from 3 tubs</li>
           <li>White-label options</li>
           <li>No lock-in for first orders</li>
         </ul>
@@ -1067,8 +1141,8 @@
       <div class="side-card">
         <h4>B2B highlights</h4>
         <ul class="check-list">
-          <li>Min. order ₹5,000</li>
-          <li>Bulk 4L tubs, regular and sugar-free</li>
+          <li>Bulk tubs from 3 tubs</li>
+          <li>12 flavours in 4L tubs</li>
           <li>GST invoicing</li>
         </ul>
         <a class="btn btn-solid" style="margin-top:20px;width:100%;justify-content:center;" href="https://wa.me/919019414130?text=Hi+Scoopful!+%F0%9F%8D%A6+I%27d+like+to+know+more+about+your+flavours+and+pricing.">Place enquiry</a>
@@ -1080,8 +1154,8 @@
       <div>
         <h3>White label & custom flavours</h3>
         <p class="lede">Your brand on our premium ice cream. Custom flavour development, exclusive products, OEM manufacturing.</p>
-        <div class="feature-row"><div class="ic">🏷️</div><div><h4>White label manufacturing</h4><p>Your logo on every cup, tub, and stick. From 50L MOQ.</p></div></div>
-        <div class="feature-row"><div class="ic">🧪</div><div><h4>Custom flavour development</h4><p>Concept to sample in 2–4 weeks. NDA available.</p></div></div>
+        <div class="feature-row"><div class="ic">🏷️</div><div><h4>White label manufacturing</h4><p>Your logo on every cup, tub, and stick. From a 500 L base-mix minimum.</p></div></div>
+        <div class="feature-row"><div class="ic">🧪</div><div><h4>Custom flavour development</h4><p>Flavours made to your brief. NDA available.</p></div></div>
         <div class="feature-row"><div class="ic">🌿</div><div><h4>Dietary variants</h4><p>Sugar-free, vegan, low-cal, high-protein formulations.</p></div></div>
       </div>
       <div class="side-card">
@@ -1090,7 +1164,7 @@
           <li>Your logo on every product</li>
           <li>Exclusive-to-you flavours</li>
           <li>NDA for IP protection</li>
-          <li>Sample before you commit</li>
+          <li>Taste our products first</li>
         </ul>
         <a class="btn btn-solid" style="margin-top:20px;width:100%;justify-content:center;" href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27m+interested+in+White+Label.">Discuss white label</a>
         <a href="white-label.html" style="display:block;text-align:center;margin-top:14px;font-weight:600;color:var(--mango-deep);text-decoration:underline;">Read the full white-label details →</a>
@@ -1338,7 +1412,7 @@
       </div>
       <div>
         <h3>Products</h3>
-        <ul><li><a href="#flavours">Flavours</a></li><li><a href="#jars">Jar SKUs</a></li></ul>
+        <ul><li><a href="menu.html">Full menu</a></li><li><a href="assets/Scoopful-Menu.pdf" download>Menu (PDF)</a></li><li><a href="#flavours">Flavours</a></li><li><a href="#jars">Jar SKUs</a></li></ul>
       </div>
       <div>
         <h3>Partners</h3>
@@ -1368,6 +1442,27 @@
 </footer>
 
 <script>
+  // Header dropdowns (Locations, Partner with us): click or keyboard to open; hover also opens on mouse devices
+  (function(){
+    const dds=[...document.querySelectorAll('.nav-dd')];
+    const canHover=window.matchMedia('(hover:hover)');
+    const openDd=dd=>{dd.classList.add('open');dd.querySelector('.nav-dd-btn').setAttribute('aria-expanded','true');};
+    const close=(dd,focusBtn)=>{dd.classList.remove('open');delete dd.dataset.hover;const b=dd.querySelector('.nav-dd-btn');b.setAttribute('aria-expanded','false');if(focusBtn)b.focus();};
+    dds.forEach(dd=>{
+      const btn=dd.querySelector('.nav-dd-btn');
+      btn.addEventListener('click',e=>{
+        e.stopPropagation();
+        if(dd.dataset.hover==='1'){delete dd.dataset.hover;return;}   // opened by hover: a click keeps it open
+        const was=dd.classList.contains('open');dds.forEach(d=>close(d));if(!was)openDd(dd);
+      });
+      dd.addEventListener('mouseenter',()=>{if(!canHover.matches)return;dds.forEach(d=>{if(d!==dd)close(d);});if(!dd.classList.contains('open')){dd.dataset.hover='1';openDd(dd);}});
+      dd.addEventListener('mouseleave',()=>{if(dd.dataset.hover==='1'&&!dd.contains(document.activeElement))close(dd);});
+      dd.addEventListener('focusout',e=>{if(!dd.contains(e.relatedTarget))close(dd);});
+    });
+    document.addEventListener('click',e=>{dds.forEach(dd=>{if(!dd.contains(e.target))close(dd);});});
+    document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;dds.forEach(dd=>{if(dd.classList.contains('open'))close(dd,dd.contains(document.activeElement));});});
+  })();
+
   const navToggle = document.getElementById('navToggle');
   const mobileMenu = document.getElementById('mobileMenu');
   navToggle.addEventListener('click',()=>{

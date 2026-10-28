@@ -75,7 +75,7 @@
     },
 
     menu: {
-      t: 'Our menu has three parts:\n- Scoops, ₹100 to ₹120\n- Sundaes, Mini from ₹150 and Regular from ₹180\n- Six Wonders, ₹699 (six flavours in one 700 ml cup)\nEverything is served in cups, not cones. Tap one for details, or type a flavour name to get its price.\n[See the full menu with photos]({site}/#flavours)',
+      t: 'Our menu has three parts:\n- Scoops, ₹100 to ₹120\n- Sundaes, Mini from ₹150 and Regular from ₹180\n- Six Wonders, ₹699 (six flavours in one 700 ml cup)\nEverything is served in cups, not cones. Tap one for details, or type a flavour name to get its price.\n[Open the full menu with photos and allergens]({site}/menu.html) | [Download the menu (PDF)]({site}/assets/Scoopful-Menu.pdf)',
       c: ['Scoops', 'Sundaes', 'Six Wonders', 'New flavours', 'Sugar-free & jars', 'Main menu']
     },
     scoops: {
@@ -156,11 +156,11 @@
       c: ['Café programme', 'Distributor & retail', 'Franchise', 'HORECA & B2B', 'White label', 'Main menu']
     },
     cafe: {
-      t: 'Café programme: Scoopful places its ice cream in your café under a revenue-share model. We install and stock a branded freezer, your POS bills the customer, and we settle weekly with a SKU-wise report. You invest nothing, and there is a 30-day exit clause. A wholesale option also exists. Full terms are shared on WhatsApp.\n[Café partnership page]({site}/cafe-partnership.html)\n' + waAbout('Enquire on WhatsApp', 'the Cafe Programme'),
+      t: 'Café programme: Scoopful places its ice cream in your café under a revenue-share model. We install and stock a branded freezer, your POS bills the customer, and we settle weekly with a SKU-wise report. You invest nothing, and there is a 30-day exit clause. A wholesale option also exists. Full terms are shared on WhatsApp.\n[Café partnership page]({site}/cafe-partnership.html) | [Café brochure (PDF)]({site}/assets/Scoopful-Cafe-Partnership-Brochure.pdf)\n' + waAbout('Enquire on WhatsApp', 'the Cafe Programme'),
       c: ['Partner with us', 'Contact details', 'Main menu']
     },
     distributor: {
-      t: 'Partner tiers:\n- Retail Partner: 20% margin, minimum purchase ₹20,000\n- Distributor: 30% margin, minimum ₹50,000, exclusive territory\n- Superstocker: 50% margin, minimum ₹2,00,000\n[Distribution page]({site}/distributor.html)\n' + waAbout('Apply on WhatsApp', 'becoming a distributor'),
+      t: 'Partner tiers:\n- Retail Partner: 20% margin, minimum purchase ₹20,000\n- Distributor: 30% margin, minimum ₹50,000, exclusive territory\n- Superstocker: 50% margin, minimum ₹2,00,000\n[Distribution page]({site}/distributor.html) | [Distributor brochure (PDF)]({site}/assets/Scoopful-Distributor-Brochure.pdf)\n' + waAbout('Apply on WhatsApp', 'becoming a distributor'),
       c: ['Partner with us', 'Contact details', 'Main menu']
     },
     franchise: {
@@ -168,11 +168,11 @@
       c: ['Partner with us', 'Contact details', 'Main menu']
     },
     horeca: {
-      t: 'HORECA and B2B: kitchen-ready 4 litre bulk packs in six regular flavours (Vanilla, Belgian Chocolate, Cookies N Cream, Mango Alphonso, Chocolate Roasted Almond, Pistachio) plus a sugar-free range, with a minimum order of ₹5,000. Bulk supply is delivered in Bengaluru, Mumbai, Pune, Chennai and Hyderabad, with transport charged extra. Event catering, live scoop stations and corporate gifting are available too. Ask for the price list on WhatsApp.\n[HORECA page]({site}/horeca.html) | [Corporate & events page]({site}/b2b.html)\n' + waLink('Ask for the B2B price list', "Hi Scoopful! I'd like the B2B price list."),
+      t: 'HORECA and B2B: handcrafted ice cream in 4 litre tubs, 12 flavours across Classic, Premium and Signature tiers (mix any flavours). The minimum order is 3 tubs, and the price per tub falls as the order grows (3–5, 6–15 and 16+ tubs). Prices exclude GST, which is added on the invoice. Tubs are delivered in a refrigerated vehicle anywhere in Bengaluru, with delivery charges confirmed per order. You can pay on delivery, and regular accounts can be billed monthly. Event catering, live scoop stations and corporate gifting are available too. Ask for the price list on WhatsApp.\n[HORECA page]({site}/horeca.html) | [HORECA brochure (PDF)]({site}/assets/Scoopful-HORECA-Brochure.pdf) | [Corporate & events page]({site}/b2b.html)\n' + waLink('Ask for the B2B price list', "Hi Scoopful! I'd like the B2B price list."),
       c: ['Partner with us', 'Contact details', 'Main menu']
     },
     whitelabel: {
-      t: 'White label: we manufacture under your brand, with custom branding, from a 50 L minimum. Custom flavour development takes 2 to 4 weeks from concept to sample, and an NDA is available. Details are on WhatsApp.\n[White label page]({site}/white-label.html)\n' + waAbout('Discuss white label', 'White Label'),
+      t: 'White label: we manufacture under your brand, with custom branding, from a minimum of 500 L of base mix, split across flavours as you choose. We can give you Scoopful\'s existing products to taste, but we do not make custom samples. An NDA is available. Details are on WhatsApp.\n[White label page]({site}/white-label.html) | [White label brochure (PDF)]({site}/assets/Scoopful-White-Label-Brochure.pdf)\n' + waAbout('Discuss white label', 'White Label'),
       c: ['Partner with us', 'Contact details', 'Main menu']
     },
     branding: {
