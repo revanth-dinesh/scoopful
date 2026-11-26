@@ -416,15 +416,15 @@ var FALLBACK_ITEMS = [
  ["Rasmalai","Grams","Ice cream"],["Butterscotch","Grams","Ice cream"],["Red Velvet Cake","Grams","Ice cream"],["Kundha","Grams","Ice cream"],
  ["Serving Cups — Small","Pcs","Consumable"],["Serving Cups — Medium/Large","Pcs","Consumable"],["Serving Cups Big","Pcs","Consumable"],["Spoons","Pcs","Consumable"],
  ["Lid Small","Pcs","Consumable"],["Lid Medium/Large","Pcs","Consumable"],["Waffle Roll","Pcs","Consumable"],
- ["Pista Pest","Grams","Topping/Sauce"],["Caramel Syrup","Grams","Topping/Sauce"],["Chocolate Sauce","Grams","Topping/Sauce"],["Raspberry Sauce","Grams","Topping/Sauce"],
- ["Mango Pulp","Grams","Topping/Sauce"],["Chopped Almond","Grams","Topping/Sauce"],["Chopped Pista","Grams","Topping/Sauce"],["Chopped Cashew","Grams","Topping/Sauce"],
- ["Oreo Crumbs","Grams","Topping/Sauce"],["Rainbow Sprinkles","Grams","Topping/Sauce"]
+ ["Pistachio Paste","Grams","Topping/Sauce"],["Caramel Sauce","Grams","Topping/Sauce"],["Chocolate Sauce","Grams","Topping/Sauce"],["Raspberry Sauce","Grams","Topping/Sauce"],
+ ["Mango Pulp","Grams","Topping/Sauce"],["Almonds","Grams","Topping/Sauce"],["Pistachio Nuts","Grams","Topping/Sauce"],["Cashew","Grams","Topping/Sauce"],
+ ["Oreo","Grams","Topping/Sauce"],["Rainbow Sprinkles","Grams","Topping/Sauce"]
 ].map(function(r){return {name:r[0],unit:r[1],category:r[2]};});
 
 /* ---------------- Recipe 1966: what one POS item uses ---------------- */
 var V="Vanilla",CNC="Cookies N Cream",JF="Jackfruit",BC="Belgian Chocolate",MA="Mango Alphonso",CRA="Chocolate Roasted Almond",PI="Pistachio",RM="Rasmalai",
-    CS="Chocolate Sauce",CA="Caramel Syrup",RS="Raspberry Sauce",MP="Mango Pulp",PP="Pista Pest",AL="Chopped Almond",PC="Chopped Pista",CW="Chopped Cashew",
-    OR="Oreo Crumbs",SPR="Rainbow Sprinkles",WR="Waffle Roll",CUPS="Serving Cups — Small",CUPM="Serving Cups — Medium/Large",CUPB="Serving Cups Big",SPN="Spoons";
+    CS="Chocolate Sauce",CA="Caramel Sauce",RS="Raspberry Sauce",MP="Mango Pulp",PP="Pistachio Paste",AL="Almonds",PC="Pistachio Nuts",CW="Cashew",
+    OR="Oreo",SPR="Rainbow Sprinkles",WR="Waffle Roll",CUPS="Serving Cups — Small",CUPM="Serving Cups — Medium/Large",CUPB="Serving Cups Big",SPN="Spoons";
 function sp(n){return n*SPOON_G;}
 function U(o,cup){o[cup]=1;o[SPN]=1;return o;}
 function mk(pairs){var o={};for(var i=0;i<pairs.length;i+=2)o[pairs[i]]=(o[pairs[i]]||0)+pairs[i+1];return o;}
@@ -1008,7 +1008,8 @@ function submit(){
     var m=String(err.message);
     $("finishErr").textContent = m==="WRONG_PIN" ? "Wrong PIN. Close the page and open it again." :
       m==="FORM_FULL" ? "The Audit Form tab is full. Tell Revanth." :
-      "Not sent. Check the internet and tap Send again. Your answers are kept on this phone.";
+      (/fetch|network|load|timed out|JSON/i.test(m) ? "Not sent. Check the internet and tap Send again. Your answers are kept on this phone."
+        : "Not sent. The sheet gave an error: "+m+". Do NOT tap Send again. Send a screenshot of this to Revanth. Your answers are kept on this phone.");
   }).then(function(){ btn.disabled=false; btn.textContent="Send audit"; });
 }
 function post(payload){

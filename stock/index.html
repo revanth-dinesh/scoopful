@@ -114,8 +114,8 @@ function save(){ if(S) SF.store("scoopful_count_draft",S); }
 function paintPhoto(n,data){ var img=$("thumb"+n), btn=document.querySelector('[data-photo="'+n+'"]'); if(img&&btn) SF.photoField(btn,img,data); }
 /* ---------------- Recipe 1966: what one POS item uses ---------------- */
 var V="Vanilla",CNC="Cookies N Cream",JF="Jackfruit",BC="Belgian Chocolate",MA="Mango Alphonso",CRA="Chocolate Roasted Almond",PI="Pistachio",RM="Rasmalai",
-    CS="Chocolate Sauce",CA="Caramel Syrup",RS="Raspberry Sauce",MP="Mango Pulp",PP="Pista Pest",AL="Chopped Almond",PC="Chopped Pista",CW="Chopped Cashew",
-    OR="Oreo Crumbs",SPR="Rainbow Sprinkles",WR="Waffle Roll",CUPS="Serving Cups — Small",CUPM="Serving Cups — Medium/Large",CUPB="Serving Cups Big",SPN="Spoons";
+    CS="Chocolate Sauce",CA="Caramel Sauce",RS="Raspberry Sauce",MP="Mango Pulp",PP="Pistachio Paste",AL="Almonds",PC="Pistachio Nuts",CW="Cashew",
+    OR="Oreo",SPR="Rainbow Sprinkles",WR="Waffle Roll",CUPS="Serving Cups — Small",CUPM="Serving Cups — Medium/Large",CUPB="Serving Cups Big",SPN="Spoons";
 function sp(n){return n*SPOON_G;}
 function U(o,cup){o[cup]=1;o[SPN]=1;return o;}
 function mk(pairs){var o={};for(var i=0;i<pairs.length;i+=2)o[pairs[i]]=(o[pairs[i]]||0)+pairs[i+1];return o;}

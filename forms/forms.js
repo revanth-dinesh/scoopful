@@ -8,9 +8,9 @@ var SF = (function () {
     ["Rasmalai","Grams","Ice cream"],["Butterscotch","Grams","Ice cream"],["Red Velvet Cake","Grams","Ice cream"],["Kundha","Grams","Ice cream"],
     ["Serving Cups — Small","Pcs","Consumable"],["Serving Cups — Medium/Large","Pcs","Consumable"],["Serving Cups Big","Pcs","Consumable"],["Spoons","Pcs","Consumable"],
     ["Lid Small","Pcs","Consumable"],["Lid Medium/Large","Pcs","Consumable"],["Waffle Roll","Pcs","Consumable"],
-    ["Pista Pest","Grams","Topping/Sauce"],["Caramel Syrup","Grams","Topping/Sauce"],["Chocolate Sauce","Grams","Topping/Sauce"],["Raspberry Sauce","Grams","Topping/Sauce"],
-    ["Mango Pulp","Grams","Topping/Sauce"],["Chopped Almond","Grams","Topping/Sauce"],["Chopped Pista","Grams","Topping/Sauce"],["Chopped Cashew","Grams","Topping/Sauce"],
-    ["Oreo Crumbs","Grams","Topping/Sauce"],["Rainbow Sprinkles","Grams","Topping/Sauce"]
+    ["Pistachio Paste","Grams","Topping/Sauce"],["Caramel Sauce","Grams","Topping/Sauce"],["Chocolate Sauce","Grams","Topping/Sauce"],["Raspberry Sauce","Grams","Topping/Sauce"],
+    ["Mango Pulp","Grams","Topping/Sauce"],["Almonds","Grams","Topping/Sauce"],["Pistachio Nuts","Grams","Topping/Sauce"],["Cashew","Grams","Topping/Sauce"],
+    ["Oreo","Grams","Topping/Sauce"],["Rainbow Sprinkles","Grams","Topping/Sauce"]
   ].map(function (r) { return { name: r[0], unit: r[1], category: r[2] }; });
   var FALLBACK = { outlets: ["Sahakarnagar", "Sarjapur", "Basavanagudi"], staff: [], auditors: ["Naveen"], items: FALLBACK_ITEMS, passMark: 0.8, role: "admin" };
   var S = { pin: "", lists: FALLBACK, role: "" };
@@ -83,7 +83,8 @@ var SF = (function () {
   function errText(err) {
     var m = String(err && err.message);
     if (m === "WRONG_PIN") return "Wrong PIN. Close the page and open it again.";
-    return "Not saved. Check the internet and tap again. What you typed is still here.";
+    if (/fetch|network|load|timed out|JSON/i.test(m)) return "Not saved. Check the internet and tap again. What you typed is still here.";
+    return "Not saved. The sheet gave an error: " + m + ". Do NOT tap again. Send a screenshot of this to Revanth.";
   }
 
   /* PIN screen. needRole: 'admin' or 'any'. Remembers the PIN on this phone. */
