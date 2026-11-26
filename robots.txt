@@ -1,5 +1,10 @@
 User-agent: *
 Allow: /
 Disallow: /audit/
+Disallow: /daily/
+Disallow: /stock/
+Disallow: /training/
+Disallow: /tasks/
+Disallow: /forms/
 
 Sitemap: https://scoopful.in/sitemap.xml

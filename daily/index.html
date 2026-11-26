@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#4C2A72">
+<title>Scoopful Daily Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/forms/forms.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <div class="brand">Scoop<span>ful</span> Daily</div>
+    <div class="step-label" id="stepLabel"></div>
+  </div>
+</header>
+<main>
+  <section class="screen on" id="s-pin">
+    <div class="hero"><h1>Daily freezer check</h1><p>Opening, every check time and closing. Takes 1 minute.</p></div>
+    <div class="pin-wrap">
+      <div class="field"><label for="pin">Type your PIN</label><input type="password" id="pin" inputmode="numeric" autocomplete="off" maxlength="8"></div>
+      <button class="btn main big" id="pinBtn">Open</button>
+      <div class="err" id="pinErr"></div>
+    </div>
+  </section>
+  <section class="screen" id="s-form">
+    <div class="sec-head"><div class="sec-letter">❄</div><div><h2>Freezer check</h2><small id="todayLbl"></small></div></div>
+    <div class="field"><label>Outlet</label><div class="chips" id="outlets"></div></div>
+    <div class="field"><label for="staff">Your name</label><select id="staff"></select>
+      <input type="text" id="staffOther" placeholder="Type your name" style="margin-top:8px;display:none"></div>
+    <div class="field"><label>Which check is this?</label>
+      <div class="toggle" id="checks"></div>
+      <div class="hint" style="margin-top:6px">Opening = when you open. Day check = 12, 3, 6 and 9 o'clock. Closing = when you close.</div></div>
+
+    <div class="card">
+      <label style="font-weight:800;color:var(--purple);display:block;margin-bottom:6px">Freezer temperature now (°C)</label>
+      <div class="hint">Put the probe in the ice cream. Wait till the number stops moving.</div>
+      <div style="display:grid;grid-template-columns:70px 1fr;gap:8px">
+        <button class="btn back" id="sign" type="button" style="font-size:28px;min-width:0">−</button>
+        <input type="text" inputmode="decimal" id="temp" class="big-temp" placeholder="20">
+      </div>
+      <div id="zone" style="margin-top:10px"></div>
+      <label style="font-weight:800;color:var(--purple);display:block;margin:12px 0 6px">Photo of the thermometer in the freezer</label>
+      <button class="photo-btn" id="pt-btn" type="button">📷 Take photo</button><img class="thumb" id="pt-img" alt="">
+    </div>
+
+    <div id="closingBox" style="display:none">
+      <div class="card">
+        <label style="font-weight:800;color:var(--purple);display:block;margin-bottom:6px">Photo of the inside of the freezer (lids on)</label>
+        <button class="photo-btn" id="pf-btn" type="button">📷 Take photo</button><img class="thumb" id="pf-img" alt="">
+      </div>
+      <div class="field"><label for="orders">How many order photos did you send to the WhatsApp group today?</label>
+        <input type="number" inputmode="numeric" min="0" id="orders" placeholder="0"></div>
+      <div class="field"><label>Did you deep clean the freezer today?</label><div class="chips" id="deep"></div>
+        <div id="deepPhoto" style="display:none;margin-top:10px"><button class="photo-btn" id="pd-btn" type="button">📷 Photo of the clean freezer</button><img class="thumb" id="pd-img" alt=""></div></div>
+    </div>
+
+    <div class="field"><label for="notes">Anything wrong? (optional)</label><textarea id="notes" placeholder="Example: power cut from 2 to 3 pm"></textarea></div>
+    <div class="err" id="err"></div>
+    <button class="btn main big" id="send">Send</button>
+  </section>
+
+  <section class="screen" id="s-done">
+    <div id="doneBox"></div>
+    <button class="btn main big" id="again">Done</button>
+  </section>
+</main>
+<script src="/forms/forms.js"></script>
+<script>
+(function(){
+"use strict";
+var $=SF.$, F={}, saved=SF.store("scoopful_daily_me")||{};
+function zoneOf(t){ return t===null?"":(t>-12?"RED":(t>-18?"AMBER":"OK")); }
+function tempVal(){ var x=SF.num($("temp").value); if(x===null) return null; return F.neg? -Math.abs(x) : Math.abs(x); }
+function paintZone(){
+  var t=tempVal(), z=zoneOf(t), h="";
+  if(z==="OK") h='<div class="note green">'+t+' °C is OK.</div>';
+  if(z==="AMBER") h='<div class="note">'+t+' °C is too warm. Keep the lid closed. Check again in 15 minutes. If it is still warm, call Naveen 7899971724.</div>';
+  if(z==="RED") h='<div class="note red">'+t+' °C is DANGER. STOP serving now. Keep the freezer closed. Call Naveen 7899971724 now.</div>';
+  $("zone").innerHTML=h;
+}
+function fill(){
+  var L=SF.S.lists;
+  $("todayLbl").textContent=SF.prettyDate(SF.today())+" · "+SF.nowHM();
+  SF.chips($("outlets"),L.outlets,F.outlet,function(o){F.outlet=o;F.staff="";fill();});
+  var names=(L.staff||[]).filter(function(p){return p.outlet===F.outlet;}).map(function(p){return p.name;});
+  SF.options($("staff"),names.concat(["Other"]),F.staff,"Pick your name");
+  $("staffOther").style.display=F.staff==="Other"?"block":"none";
+  SF.chips($("checks"),["Opening","Day check","Closing"],F.check,function(c){F.check=c;fill();});
+  $("closingBox").style.display=F.check==="Closing"?"block":"none";
+  SF.chips($("deep"),["Yes","No"],F.deep,function(v){F.deep=v;fill();});
+  $("deepPhoto").style.display=F.deep==="Yes"?"block":"none";
+  $("sign").textContent=F.neg?"−":"+";
+  SF.photoField($("pt-btn"),$("pt-img"),F.pt); SF.photoField($("pf-btn"),$("pf-img"),F.pf); SF.photoField($("pd-btn"),$("pd-img"),F.pd);
+  paintZone();
+}
+function start(){
+  var h=new Date().getHours();
+  F={outlet:saved.outlet||"",staff:saved.staff||"",check:h<12?"Opening":(h>=21?"Closing":"Day check"),neg:true,deep:""};
+  if(SF.S.lists.outlets.length===1) F.outlet=SF.S.lists.outlets[0];
+  $("temp").value=""; $("orders").value=""; $("notes").value=""; $("staffOther").value=saved.other||""; $("err").textContent="";
+  fill(); SF.show("s-form"); $("stepLabel").textContent="Daily check";
+}
+$("staff").onchange=function(){F.staff=this.value;fill();};
+$("sign").onclick=function(){F.neg=!F.neg;fill();};
+$("temp").oninput=paintZone;
+$("pt-btn").onclick=function(){SF.photo(function(d){F.pt=d;fill();});};
+$("pf-btn").onclick=function(){SF.photo(function(d){F.pf=d;fill();});};
+$("pd-btn").onclick=function(){SF.photo(function(d){F.pd=d;fill();});};
+$("send").onclick=function(){
+  var name=F.staff==="Other"?$("staffOther").value.trim():F.staff, t=tempVal(), miss=[];
+  if(!F.outlet) miss.push("outlet"); if(!name) miss.push("your name"); if(!F.check) miss.push("which check");
+  if(t===null) miss.push("temperature"); if(!F.pt) miss.push("thermometer photo");
+  if(F.check==="Closing"){ if(!F.pf) miss.push("freezer photo"); if($("orders").value==="") miss.push("order photos"); if(!F.deep) miss.push("deep clean Yes or No"); if(F.deep==="Yes"&&!F.pd) miss.push("deep clean photo"); }
+  if(miss.length){ $("err").textContent="Please fill: "+miss.join(", ")+"."; return; }
+  if(t>0 && !confirm("The temperature is "+t+" °C (above zero). Is that right?")) return;
+  var btn=this; SF.busy(btn,"Sending");
+  var photos={pt:F.pt}; if(F.check==="Closing"){ photos.pf=F.pf; if(F.deep==="Yes") photos.pd=F.pd; }
+  SF.post({kind:"daily",date:SF.today(),time:SF.nowHM(),outlet:F.outlet,staff:name,check:F.check,temp:t,
+           orderPhotos:F.check==="Closing"?Number($("orders").value):"",deepClean:F.check==="Closing"&&F.deep==="Yes",notes:$("notes").value.trim(),photos:photos})
+  .then(function(j){
+    saved={outlet:F.outlet,staff:F.staff,other:$("staffOther").value.trim()}; SF.store("scoopful_daily_me",saved);
+    var z=j.zone||zoneOf(t);
+    $("doneBox").innerHTML='<div class="result '+(z==="OK"?"pass":"fail")+'"><div class="big">'+t+' °C</div><div class="sub">'+SF.esc(F.check)+' check saved · '+SF.esc(F.outlet)+'</div></div>'+
+      (z==="OK"?'<div class="note green">Thank you. Next check: '+(F.check==="Closing"?"tomorrow at opening":"at the next check time")+'.</div>':
+       z==="AMBER"?'<div class="note">Too warm. Keep the lid closed and check again in 15 minutes.</div>':
+       '<div class="note red">DANGER. Stop serving. Call Naveen 7899971724 now.</div>');
+    SF.show("s-done");
+  }).catch(function(e){ $("err").textContent=SF.errText(e); }).then(function(){ SF.idle(btn); });
+};
+$("again").onclick=start;
+SF.login("any",function(){ start(); });
+})();
+</script>
+</body>
+</html>

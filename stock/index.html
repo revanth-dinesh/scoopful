@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#4C2A72">
+<title>Scoopful Stock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/forms/forms.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <div class="brand">Scoop<span>ful</span> Stock</div>
+    <div class="step-label" id="stepLabel"></div>
+  </div>
+</header>
+<main>
+  <section class="screen on" id="s-pin">
+    <div class="hero"><h1>Stock</h1><p>Weekly count, request stock, log a delivery.</p></div>
+    <div class="pin-wrap">
+      <div class="field"><label for="pin">Type your PIN</label><input type="password" id="pin" inputmode="numeric" autocomplete="off" maxlength="8"></div>
+      <button class="btn main big" id="pinBtn">Open</button>
+      <div class="err" id="pinErr"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-home">
+    <div class="hero"><h1>What are you doing?</h1></div>
+    <button class="home-btn" id="goCount"><b>Weekly stock count</b><span>Every Monday at closing. Weigh every tub, count everything, check against POS.</span></button>
+    <button class="home-btn" id="goReq"><b>Request stock</b><span>When something is running low at an outlet</span></button>
+    <button class="home-btn" id="goDeliv"><b>Log a stock delivery</b><span>Every time stock reaches an outlet</span></button>
+  </section>
+
+  <section class="screen" id="s-details">
+    <div class="sec-head"><div class="sec-letter">✓</div><div><h2>Weekly stock count</h2><small>Fill these first</small></div></div>
+    <div class="field"><label for="date">Date</label><input type="date" id="date"></div>
+    <div class="field"><label>Outlet</label><div class="chips" id="outletChips"></div></div>
+    <div class="field"><label for="by">Counted by</label><select id="by"></select></div>
+    <div class="err" id="detailsErr"></div>
+  </section>
+  <section class="screen" id="s-ice">
+    <div class="sec-head"><div class="sec-letter">1</div><div><h2>Ice cream</h2><small>Weigh every tub</small></div></div>
+    <div class="note purple">Put each tub on the scale <b>with the tub</b> and type the grams. Weigh sealed tubs too. The form takes off 60 g for each empty tub. If a flavour has no tub, tap "None in freezer".</div>
+    <div id="baseNote"></div><div id="iceList"></div>
+  </section>
+  <section class="screen" id="s-other">
+    <div class="sec-head"><div class="sec-letter">2</div><div><h2>Sauces, toppings, packets</h2><small>Type 0 if there is none</small></div></div>
+    <div id="otherList"></div>
+  </section>
+  <section class="screen" id="s-pos">
+    <div class="sec-head"><div class="sec-letter">3</div><div><h2>POS sales since last count</h2><small>From Petpooja</small></div></div>
+    <div class="note purple" id="posNote"></div><div id="posList"></div>
+  </section>
+  <section class="screen" id="s-waste">
+    <div class="sec-head"><div class="sec-letter">4</div><div><h2>Wastage and tasting</h2><small>Since last count</small></div></div>
+    <div class="note purple" id="wasteNote"></div>
+    <div class="chips" id="wasteChips" style="margin-bottom:12px">
+      <button class="chip" data-v="none">No wastage<small>Nothing melted, thrown or tasted</small></button>
+      <button class="chip" data-v="some">Yes, there was wastage<small>Add each item below</small></button>
+    </div>
+    <div id="wasteBox"></div>
+  </section>
+  <section class="screen" id="s-result">
+    <div class="sec-head"><div class="sec-letter">✓</div><div><h2>Stock check result</h2><small>Check it, then save</small></div></div>
+    <div id="stockResult"></div>
+    <div class="err" id="saveErr"></div>
+  </section>
+
+  <section class="screen" id="s-req">
+    <div class="sec-head"><div class="sec-letter">📦</div><div><h2>Request stock</h2><small>Goes to the Replenishment tab</small></div></div>
+    <div class="field"><label>Outlet</label><div class="chips" id="rOutlets"></div></div>
+    <div class="field"><label for="rBy">Requested by</label><select id="rBy"></select></div>
+    <div class="field"><label for="rNeed">Needed by</label><input type="date" id="rNeed"></div>
+    <div class="grp-title">Ice cream (tubs)</div><div id="rIce"></div>
+    <div class="grp-title">Other items</div><div class="hint">Leave empty if not needed.</div><div id="rOther"></div>
+    <div class="field" style="margin-top:12px"><label for="rNotes">Notes (optional)</label><textarea id="rNotes"></textarea></div>
+    <div class="err" id="rErr"></div>
+    <button class="btn main big" id="rSend">Send request</button><button class="btn back big" id="rCancel">Cancel</button>
+  </section>
+
+  <section class="screen" id="s-deliv">
+    <div class="sec-head"><div class="sec-letter">🚚</div><div><h2>Log a stock delivery</h2><small>Fill this when the stock reaches the outlet</small></div></div>
+    <div class="field"><label for="dDate">Date</label><input type="date" id="dDate"></div>
+    <div class="field"><label for="dTime">Time</label><input type="time" id="dTime"></div>
+    <div class="field"><label>Outlet</label><div class="chips" id="dOutlets"></div></div>
+    <div class="field"><label for="dBy">Logged by</label><select id="dBy"></select></div>
+    <div class="grp-title">Ice cream (sealed tubs)</div><div class="hint">1 sealed tub = 2,300 g of ice cream.</div><div id="dIce"></div>
+    <div class="grp-title">Other items</div><div class="hint">Leave empty if not delivered.</div><div id="dOther"></div>
+    <div class="field" style="margin-top:14px"><label>Photo of the gate pass or delivery slip</label><button class="photo-btn" id="pg-btn" type="button">📷 Take photo</button><img class="thumb" id="pg-img" alt=""></div>
+    <div class="field"><label for="dNotes">Notes (optional)</label><textarea id="dNotes"></textarea></div>
+    <div class="err" id="dErr"></div>
+    <button class="btn main big" id="dSend">Save delivery</button><button class="btn back big" id="dCancel">Cancel</button>
+  </section>
+
+  <section class="screen" id="s-done"><div id="doneBox"></div><button class="btn main big" id="backHome">Back to start</button></section>
+</main>
+<nav class="navbar" id="navbar" hidden><div class="in"><button class="btn back" id="backBtn">Back</button><button class="btn main" id="nextBtn">Next</button></div></nav>
+<script src="/forms/forms.js"></script>
+<script>
+(function(){
+"use strict";
+var $=SF.$, pad=SF.pad, nowHM=SF.nowHM, today=SF.today, esc=SF.esc, fmt=SF.fmt, num=SF.num, prettyDate=SF.prettyDate, jump=SF.jump;
+var TUB_TARE_G=60, SEALED_TUB_G=2300, SPOON_G=10, GAP_LIMIT=0.05, TEST=false, SCRIPT_URL="", PIN="";
+var lists=SF.S.lists, S=null, cur="", POS=[];
+function items(){return lists.items&&lists.items.length?lists.items:SF.FALLBACK_ITEMS;}
+function iceItems(){return items().filter(function(i){return /ice/i.test(i.category);});}
+function otherItems(){return items().filter(function(i){return !/ice/i.test(i.category);});}
+function unitOf(name){var it=items().filter(function(i){return i.name===name;})[0];return it?(/pc/i.test(it.unit)?"pcs":"g"):"g";}
+function save(){ if(S) SF.store("scoopful_count_draft",S); }
+function paintPhoto(n,data){ var img=$("thumb"+n), btn=document.querySelector('[data-photo="'+n+'"]'); if(img&&btn) SF.photoField(btn,img,data); }
+/* ---------------- Recipe 1966: what one POS item uses ---------------- */
+var V="Vanilla",CNC="Cookies N Cream",JF="Jackfruit",BC="Belgian Chocolate",MA="Mango Alphonso",CRA="Chocolate Roasted Almond",PI="Pistachio",RM="Rasmalai",
+    CS="Chocolate Sauce",CA="Caramel Syrup",RS="Raspberry Sauce",MP="Mango Pulp",PP="Pista Pest",AL="Chopped Almond",PC="Chopped Pista",CW="Chopped Cashew",
+    OR="Oreo Crumbs",SPR="Rainbow Sprinkles",WR="Waffle Roll",CUPS="Serving Cups — Small",CUPM="Serving Cups — Medium/Large",CUPB="Serving Cups Big",SPN="Spoons";
+function sp(n){return n*SPOON_G;}
+function U(o,cup){o[cup]=1;o[SPN]=1;return o;}
+function mk(pairs){var o={};for(var i=0;i<pairs.length;i+=2)o[pairs[i]]=(o[pairs[i]]||0)+pairs[i+1];return o;}
+var SUNDAES=[
+ ["Classic Vanilla Bean", mk([V,120,CS,15,SPR,sp(1),WR,1]), mk([V,180,CS,25,SPR,sp(2),WR,2])],
+ ["Cookie Crumble",       mk([CNC,120,CS,15,OR,sp(1),WR,1]), mk([CNC,180,CS,25,OR,sp(2),WR,2])],
+ ["Jackfruit Delight",    mk([JF,120,CA,15,AL,sp(.5),CW,sp(.5),PC,sp(.5)]), mk([JF,180,CA,25,AL,sp(1),CW,sp(1),PC,sp(1)])],
+ ["Royal Dry Fruit",      mk([V,120,CA,15,AL,sp(.5),CW,sp(.5),PC,sp(.5)]), mk([V,180,CA,25,AL,sp(1),CW,sp(1),PC,sp(1)])],
+ ["Oreo KitKat",          mk([V,60,CNC,60,CS,15,OR,sp(1)]), mk([V,60,CNC,120,CS,25,OR,sp(2)])],
+ ["Mango Raspberry",      mk([MA,120,MP,20,RS,10]), mk([MA,180,MP,30,RS,15])],
+ ["Classic Duo",          mk([V,60,BC,60,CS,10,CA,10,WR,1]), mk([V,120,BC,60,CS,15,CA,15,WR,2])],
+ ["Oreo Choco Storm",     mk([BC,60,CNC,60,CS,15,OR,sp(1),WR,1]), mk([BC,120,CNC,60,CS,25,OR,sp(2),WR,2])],
+ ["Pistachio Royale",     mk([PI,120,PP,15,PC,sp(1)]), mk([PI,180,PP,25,PC,sp(2)])],
+ ["Almond Fudge Crunch",  mk([CRA,120,CA,15,AL,sp(1)]), mk([CRA,180,CA,25,AL,sp(2)])],
+ ["Cookie Almond Delight",mk([CNC,60,CRA,60,CA,15,OR,sp(1),AL,sp(1)]), mk([CNC,120,CRA,60,CA,25,OR,sp(2),AL,sp(2)])]
+];
+var SIX = U(mk([V,80,BC,80,PI,80,MA,80,RM,80,CRA,80,AL,sp(2),CW,sp(2),PC,sp(2),CA,15,CS,15]),CUPB);
+
+
+function buildPOS(){
+  POS=[];
+  iceItems().forEach(function(f){var o={};o[f.name]=80;POS.push({key:"Scoop: "+f.name,group:"scoop",label:f.name,use:U(o,CUPS)});});
+  SUNDAES.forEach(function(s){
+    POS.push({key:s[0]+" (Mini)",group:"sundae",label:s[0],size:"m",use:U(JSON.parse(JSON.stringify(s[1])),CUPM)});
+    POS.push({key:s[0]+" (Regular)",group:"sundae",label:s[0],size:"r",use:U(JSON.parse(JSON.stringify(s[2])),CUPM)});
+  });
+  POS.push({key:"Six Wonders",group:"six",label:"Six Wonders",use:SIX});
+}
+
+
+/* ================= STOCK ================= */
+function loadBaseline(force){
+  if(!S.outlet) return Promise.resolve();
+  if(S.baseline && !force) return Promise.resolve();
+  if(TEST){
+    var c={}, d={};
+    items().forEach(function(i){ c[i.name]=/ice/i.test(i.category)?9000:(/pc/i.test(i.unit)?300:1500); });
+    d[V]=2*SEALED_TUB_G; d[BC]=SEALED_TUB_G;
+    S.baseline={found:true,label:"12-Nov-2026 15:00",counts:c,delivered:d,deliveries:1,test:true};
+    save(); return Promise.resolve();
+  }
+  return fetch(SCRIPT_URL+"?action=baseline&pin="+encodeURIComponent(PIN)+"&outlet="+encodeURIComponent(S.outlet),{redirect:"follow"})
+    .then(function(r){return r.json();})
+    .then(function(j){ if(j.ok){ S.baseline=j; save(); } })
+    .catch(function(){});
+}
+function tubNet(list){ return (list||[]).reduce(function(t,w){var x=num(w);return t+(x?Math.max(0,x-TUB_TARE_G):0);},0); }
+function countNow(name){
+  if(/ice/i.test((items().filter(function(i){return i.name===name;})[0]||{}).category||"")) return S.none[name]?0:tubNet(S.tubs[name]);
+  return num(S.qty[name])||0;
+}
+
+function renderIce(){
+  var b=S.baseline, bn="";
+  if(b && b.found) bn='<div class="note">Last stock count at '+esc(S.outlet)+': <b>'+esc(b.label)+'</b>. Deliveries logged since then: <b>'+(b.deliveries||0)+'</b>.</div>';
+  else if(b) bn='<div class="note">This is the <b>first stock count</b> at '+esc(S.outlet)+'. Today becomes the starting point. The POS check starts from the next audit.</div>';
+  else bn='<div class="note red">Could not load the last count (no internet?). Carry on. It will try again.</div>';
+  $("baseNote").innerHTML=bn;
+  var h="";
+  iceItems().forEach(function(f,idx){
+    var nm=f.name, list=S.tubs[nm]||[], none=!!S.none[nm];
+    h+='<div class="item-card'+(none?' none':'')+'" id="ic'+idx+'"><div class="item-name">'+esc(nm)+'<small>'+(none?'None':list.length+' tub'+(list.length===1?'':'s'))+'</small></div>';
+    if(!none){
+      list.forEach(function(w,ti){
+        h+='<div class="tub-row"><span>Tub '+(ti+1)+'</span><input type="number" inputmode="numeric" placeholder="grams with tub" value="'+esc(w)+'" data-tub="'+idx+'" data-ti="'+ti+'"><button data-deltub="'+idx+'" data-ti="'+ti+'" aria-label="Remove tub">×</button></div>';
+      });
+      if(list.length) h+='<div class="net" id="net'+idx+'">Ice cream: '+fmt(tubNet(list))+' g (after taking off '+TUB_TARE_G+' g per tub)</div>';
+    }
+    h+='<div class="row-btns"><button data-addtub="'+idx+'">+ Add a tub</button><button data-none="'+idx+'" class="'+(none?'sel':'')+'">'+(none?'✓ None in freezer':'None in freezer')+'</button></div></div>';
+  });
+  $("iceList").innerHTML=h;
+}
+function checkIce(){
+  var first=null;
+  iceItems().forEach(function(f,idx){
+    var list=S.tubs[f.name]||[], ok=!!S.none[f.name] || (list.length>0 && list.every(function(w){var x=num(w);return x!==null && x>TUB_TARE_G && x<8000;}));
+    $("ic"+idx).classList.toggle("missing",!ok); if(!ok&&!first) first=$("ic"+idx);
+  });
+  if(first) alert("Weigh every tub. Each tub must be between "+(TUB_TARE_G+1)+" g and 8,000 g. If a flavour has no tub, tap None in freezer.");
+  return jump(first);
+}
+
+function renderOther(){
+  var groups={}, h="";
+  otherItems().forEach(function(i,idx){ i._idx=idx; (groups[i.category]=groups[i.category]||[]).push(i); });
+  Object.keys(groups).forEach(function(g){
+    var pcs=/consum/i.test(g);
+    h+='<div class="grp-title">'+(pcs?"Cups, lids, spoons and waffle rolls":"Sauces, nuts and toppings")+'</div>';
+    h+='<div class="hint">'+(pcs?"Count the pieces. Open packets too.":"Weigh each bottle or pack as it is, in grams. Add up if there is more than one.")+'</div>';
+    groups[g].forEach(function(i){
+      var v=S.qty[i.name]; v=(v===undefined||v===null)?"":v;
+      h+='<div class="qrow" id="oc'+i._idx+'"><div class="lbl">'+esc(i.name)+'<small>'+(pcs?"pieces":"grams")+'</small></div><input type="number" inputmode="numeric" min="0" value="'+esc(v)+'" data-qty="'+esc(i.name)+'"></div>';
+    });
+  });
+  $("otherList").innerHTML=h;
+}
+function checkOther(){
+  var first=null;
+  otherItems().forEach(function(i,idx){
+    var v=S.qty[i.name], ok=v!==undefined && v!=="" && num(v)!==null && num(v)>=0;
+    $("oc"+idx).classList.toggle("missing",!ok); if(!ok&&!first) first=$("oc"+idx);
+  });
+  if(first) alert("Fill every item. Type 0 if there is none.");
+  return jump(first);
+}
+
+function renderPOS(){
+  var b=S.baseline, from=b&&b.found?b.label:"the last stock count", to=prettyDate(S.date)+" "+(S.countTime||nowHM());
+  $("posNote").innerHTML='Open <b>Petpooja → Reports → Item wise sales</b> for '+esc(S.outlet)+'.<br>From: <b>'+esc(from)+'</b><br>To: <b>'+esc(to)+'</b> (when you counted)<br>Type how many of each item were sold. Type 0 if none.';
+  var h='<div class="grp-title">Single scoops</div>';
+  POS.filter(function(p){return p.group==="scoop";}).forEach(function(p,i){ h+=posRow(p.key,p.label,"pos-s"+i); });
+  h+='<div class="grp-title">Sundaes</div><div class="qhead"><span>Sundae</span><span>Mini</span><span>Regular</span></div>';
+  SUNDAES.forEach(function(s,i){
+    var km=s[0]+" (Mini)", kr=s[0]+" (Regular)";
+    h+='<div class="qrow qrow3" id="pos-u'+i+'"><div class="lbl">'+esc(s[0])+'</div>'+posInput(km)+posInput(kr)+'</div>';
+  });
+  h+='<div class="grp-title">Six Wonders</div>'+posRow("Six Wonders","Six Wonders","pos-six");
+  $("posList").innerHTML=h;
+}
+function posInput(k){var v=S.pos[k];v=(v===undefined||v===null)?"":v;return '<input type="number" inputmode="numeric" min="0" value="'+esc(v)+'" data-pos="'+esc(k)+'">';}
+function posRow(k,l,id){return '<div class="qrow" id="'+id+'"><div class="lbl">'+esc(l)+'</div>'+posInput(k)+'</div>';}
+function checkPOS(){
+  var first=null;
+  document.querySelectorAll("#posList .qrow").forEach(function(row){
+    var ok=Array.prototype.every.call(row.querySelectorAll("input"),function(inp){var v=S.pos[inp.dataset.pos];return v!==undefined&&v!==""&&num(v)!==null&&num(v)>=0;});
+    row.classList.toggle("missing",!ok); if(!ok&&!first) first=row;
+  });
+  if(first) alert("Fill every item from Petpooja. Type 0 if none were sold.");
+  return jump(first);
+}
+
+var REASONS=["Melted / soft","Dropped / spilled","Expired","Tasting sample","Other"];
+function renderWaste(){
+  var b=S.baseline;
+  $("wasteNote").innerHTML='Open the outlet WhatsApp group. Look at everything since <b>'+esc(b&&b.found?b.label:"the last stock count")+'</b>: melted ice cream, dropped scoops, expired packs, tasting samples.';
+  Array.prototype.forEach.call($("wasteChips").children,function(c){
+    c.classList.toggle("sel",S.wasteMode===c.dataset.v);
+    c.onclick=function(){ S.wasteMode=c.dataset.v; if(S.wasteMode==="some"&&!S.waste.length) S.waste.push({item:"",qty:"",reason:""}); save(); renderWaste(); };
+  });
+  if(S.wasteMode!=="some"){ $("wasteBox").innerHTML=""; return; }
+  var opts=items().map(function(i){return i.name;});
+  var h="";
+  S.waste.forEach(function(w,i){
+    h+='<div class="waste-row" id="wr'+i+'"><select data-w="'+i+'" data-f="item"><option value="">Pick the item</option>'+
+      opts.map(function(o){return '<option'+(w.item===o?' selected':'')+'>'+esc(o)+'</option>';}).join("")+'</select>'+
+      '<div class="waste-grid"><input type="number" inputmode="numeric" min="0" placeholder="'+(w.item?(unitOf(w.item)==="pcs"?"pieces":"grams"):"grams / pieces")+'" value="'+esc(w.qty)+'" data-w="'+i+'" data-f="qty">'+
+      '<select data-w="'+i+'" data-f="reason"><option value="">Reason</option>'+REASONS.map(function(r){return '<option'+(w.reason===r?' selected':'')+'>'+r+'</option>';}).join("")+'</select></div>'+
+      '<button class="link-btn" data-delw="'+i+'">Remove</button></div>';
+  });
+  h+='<button class="btn ghost big" id="addWaste">+ Add another item</button>';
+  h+='<div class="field" style="margin-top:14px"><label>Photo of the WhatsApp message (proof)</label><button class="photo-btn" data-photo="pw">📷 Take photo</button><img class="thumb" id="thumbpw" alt=""></div>';
+  $("wasteBox").innerHTML=h;
+  paintPhoto("pw",S.photos.pw);
+  $("addWaste").onclick=function(){S.waste.push({item:"",qty:"",reason:""});save();renderWaste();};
+}
+function checkWaste(){
+  if(!S.wasteMode){ alert("Pick: No wastage, or Yes, there was wastage."); return false; }
+  if(S.wasteMode==="none") return true;
+  var first=null;
+  S.waste.forEach(function(w,i){ var ok=w.item&&num(w.qty)>0&&w.reason; $("wr"+i).classList.toggle("missing",!ok); if(!ok&&!first) first=$("wr"+i); });
+  if(first){ alert("Fill the item, amount and reason for each line."); return jump(first); }
+  if(!S.photos.pw){ alert("Take a photo of the WhatsApp message as proof."); return false; }
+  return true;
+}
+
+/* ---------- The stock check maths ---------- */
+function stockCalc(){
+  var b=S.baseline, rows=[], used={};
+  var posUse={};
+  POS.forEach(function(p){ var q=num(S.pos[p.key])||0; if(!q) return; Object.keys(p.use).forEach(function(it){ posUse[it]=(posUse[it]||0)+p.use[it]*q; }); });
+  POS.forEach(function(p){ Object.keys(p.use).forEach(function(it){ used[it]=1; }); });
+  var wasted={}; if(S.wasteMode==="some") S.waste.forEach(function(w){ if(w.item) wasted[w.item]=(wasted[w.item]||0)+(num(w.qty)||0); });
+  var tot={last:0,deliv:0,waste:0,now:0,used:0,pos:0};
+  items().forEach(function(i){
+    var ice=/ice/i.test(i.category), now=countNow(i.name);
+    var r={item:i.name,unit:/pc/i.test(i.unit)?"pcs":"g",ice:ice,now:now,last:null,deliv:null,waste:null,used:null,pos:null,gap:null,pct:null,status:""};
+    if(!b||!b.found){ r.status=b?"First count":"Not checked"; rows.push(r); return; }
+    r.last=(b.counts&&b.counts[i.name])||0; r.deliv=(b.delivered&&b.delivered[i.name])||0; r.waste=wasted[i.name]||0;
+    r.used=r.last+r.deliv-r.waste-now; r.pos=posUse[i.name]||0; r.gap=r.used-r.pos;
+    if(!used[i.name]) r.status="Count only";
+    else if(r.pos>0){ r.pct=r.gap/r.pos; r.status=Math.abs(r.pct)<=GAP_LIMIT?"OK":(r.gap>0?"Missing":"Extra"); }
+    else r.status=Math.abs(r.gap)<1?"OK":"No POS sales";
+    if(ice){ tot.last+=r.last; tot.deliv+=r.deliv; tot.waste+=r.waste; tot.now+=now; tot.used+=r.used; tot.pos+=r.pos; }
+    rows.push(r);
+  });
+  var res={rows:rows,tot:tot,answer:"NA",pct:null,reason:""};
+  if(!b){ res.reason="Last count could not be loaded."; }
+  else if(!b.found){ res.reason="First stock count at this outlet. Starting point saved."; }
+  else if(tot.pos<=0){ res.reason="No ice cream sales typed from POS."; }
+  else { res.pct=(tot.used-tot.pos)/tot.pos; res.answer=Math.abs(res.pct)<=GAP_LIMIT?"Yes":"No"; }
+  tot.gap=tot.used-tot.pos;
+  return res;
+}
+function pctS(p){ return p===null||p===undefined?"–":(p>0?"+":"")+(Math.round(p*1000)/10)+"%"; }
+function renderResult(){
+  var r=stockCalc(), h="";
+  S.answer=r.answer; save();
+  if(!S.baseline){
+    h+='<div class="note red">Could not load the last stock count. Check the internet and tap Try again.</div><button class="btn main big" id="retryBase">Try again</button>'+
+       '<button class="btn back big" id="skipBase">No internet: save the count without the POS check</button>';
+    $("stockResult").innerHTML=h;
+    $("retryBase").onclick=function(){ this.innerHTML='<span class="spinner"></span>Loading'; loadBaseline(true).then(function(){ renderResult(); }); };
+    $("skipBase").onclick=function(){ S.baseline={found:false,skipped:true,counts:{},delivered:{}}; save(); renderResult(); };
+    return;
+  }
+  var cls=r.answer==="Yes"?"pass":r.answer==="No"?"fail":"na";
+  h+='<div class="result '+cls+'"><div class="big">'+(r.answer==="NA"?"NA":pctS(r.pct))+'</div><div class="sub">'+
+     (r.answer==="Yes"?"Stock matches POS · gap within 5%":r.answer==="No"?"Stock does NOT match POS · gap more than 5%":"No POS check today")+'</div>'+
+     (r.answer==="NA"?'<div style="margin-top:6px;font-weight:700">'+esc(r.reason)+'</div>':'')+'</div>';
+  if(S.baseline.test) h+='<div class="note">Test mode: last count and deliveries are sample numbers.</div>';
+  if(r.answer==="No"){
+    h+='<div class="note red">'+(r.pct>0?"More ice cream is gone than POS shows. Possible over-scooping, unbilled sales, unlogged wastage or theft.":"Less ice cream is gone than POS shows. Possible under-scooping, a delivery that was not logged, or a counting mistake.")+' Tell Revanth today. Write what you found in the notes below.</div>';
+  }
+  if(S.baseline.found){
+    h+='<div class="hint">+ gap = missing (used more than POS). − gap = extra.</div>';
+    h+=table("Ice cream (grams)",r.rows.filter(function(x){return x.ice;}),r.tot);
+    h+=table("Sauces and toppings (grams)",r.rows.filter(function(x){return !x.ice&&x.unit==="g";}),null);
+    h+=table("Cups, lids, spoons, waffle rolls (pieces)",r.rows.filter(function(x){return !x.ice&&x.unit==="pcs";}),null);
+    h+='<div class="note purple">Only ice cream decides check 62. Sauces, toppings and packets are shown so you can spot problems (toppings use '+SPOON_G+' g per spoon).</div>';
+  } else {
+    h+=table("Ice cream counted today (grams)",r.rows.filter(function(x){return x.ice;}),null,true);
+  }
+  $("stockResult").innerHTML=h;
+}
+function table(title,rows,tot,simple){
+  var h='<div class="grp-title">'+esc(title)+'</div><table class="stbl"><thead><tr><th>Item</th>';
+  if(simple){ h+='<th>Now</th></tr></thead><tbody>'; rows.forEach(function(r){h+='<tr><td>'+esc(r.item)+'</td><td>'+fmt(r.now)+'</td></tr>';}); return h+'</tbody></table>'; }
+  h+='<th>Used (stock)</th><th>POS</th><th>Gap</th></tr></thead><tbody>';
+  rows.forEach(function(r){
+    var bad=r.status==="Missing"||r.status==="Extra"||r.status==="No POS sales";
+    h+='<tr><td>'+esc(r.item)+'<small>Last '+fmt(r.last)+(r.deliv?' + in '+fmt(r.deliv):'')+(r.waste?' − waste '+fmt(r.waste):'')+' − now '+fmt(r.now)+'</small></td>'+
+       '<td>'+fmt(r.used)+'</td><td>'+(r.status==="Count only"?'<span class="muted">–</span>':fmt(r.pos))+'</td>'+
+       '<td class="'+(bad?'bad':r.status==="OK"?'good':'muted')+'">'+(r.status==="Count only"?'count only':fmt(r.gap)+'<small>'+(r.pct!==null?pctS(r.pct):esc(r.status))+'</small>')+'</td></tr>';
+  });
+  if(tot) h+='<tr class="tot"><td>Total ice cream</td><td>'+fmt(tot.used)+'</td><td>'+fmt(tot.pos)+'</td><td>'+fmt(tot.gap)+'<small>'+(tot.pos?pctS(tot.gap/tot.pos):"–")+'</small></td></tr>';
+  return h+'</tbody></table>';
+}
+
+
+function loadBaseline(force){
+  if(!S.outlet) return Promise.resolve();
+  if(S.baseline && !force) return Promise.resolve();
+  return SF.get("baseline",{outlet:S.outlet}).then(function(j){ S.baseline=j; save(); }).catch(function(){});
+}
+
+/* ---------- weekly count flow ---------- */
+function order(){ var o=["details","ice","other"]; if(!S.baseline||S.baseline.found) o.push("pos","waste"); o.push("result"); return o; }
+var LABELS={details:"Details",ice:"1 of 4: ice cream",other:"2 of 4: other items",pos:"3 of 4: POS",waste:"4 of 4: wastage",result:"Result"};
+function go(name){
+  cur=name; SF.show("s-"+name); $("navbar").hidden=false; $("stepLabel").textContent=LABELS[name];
+  var o=order(); $("backBtn").style.visibility="visible"; $("nextBtn").textContent=name==="result"?"Save count":"Next";
+  if(name==="details"){ $("date").value=S.date; SF.chips($("outletChips"),lists.outlets,S.outlet,function(o){ if(S.outlet!==o){S.outlet=o;S.baseline=null;} go("details"); save(); }); SF.options($("by"),lists.auditors,S.by,"Pick"); }
+  if(name==="ice") renderIce(); if(name==="other") renderOther(); if(name==="pos") renderPOS(); if(name==="waste") renderWaste(); if(name==="result") renderResult();
+  S.screen=name; save();
+}
+$("date").oninput=function(){S.date=this.value;save();}; $("by").onchange=function(){S.by=this.value;save();};
+$("nextBtn").onclick=function(){
+  if(cur==="details"){ var m=[]; if(!S.date) m.push("date"); if(!S.outlet) m.push("outlet"); if(!S.by) m.push("counted by"); $("detailsErr").textContent=m.length?"Please fill: "+m.join(", ")+".":""; if(m.length) return; loadBaseline(); }
+  else if(cur==="ice"){ if(!checkIce()) return; if(!S.countTime) S.countTime=nowHM(); if(!S.baseline) loadBaseline(); }
+  else if(cur==="other"){ if(!checkOther()) return; }
+  else if(cur==="pos"){ if(!checkPOS()) return; }
+  else if(cur==="waste"){ if(!checkWaste()) return; }
+  else if(cur==="result"){ if(!S.baseline){ alert("Load the last count first, or tap the button to save without the POS check."); return; } return submitCount(this); }
+  var o=order(); go(o[o.indexOf(cur)+1]);
+};
+$("backBtn").onclick=function(){ var o=order(), i=o.indexOf(cur); if(i>0) go(o[i-1]); else { $("navbar").hidden=true; SF.show("s-home"); } };
+function submitCount(btn){
+  var sc=stockCalc(), b=S.baseline||{};
+  var stock={
+    items:items().map(function(i){ var ice=/ice/i.test(i.category); return {item:i.name,category:i.category,unit:i.unit,qty:Math.round(countNow(i.name)),tubs:ice&&!S.none[i.name]?(S.tubs[i.name]||[]).map(Number):[]}; }),
+    pos: b.found ? S.pos : null,
+    waste: S.wasteMode==="some" ? S.waste.map(function(w){return {item:w.item,unit:unitOf(w.item),qty:num(w.qty),reason:w.reason};}) : [],
+    check: b.found ? sc.rows.map(function(x){return {item:x.item,unit:x.unit,last:x.last,deliv:x.deliv,waste:x.waste,now:Math.round(x.now),used:Math.round(x.used),pos:Math.round(x.pos),gap:Math.round(x.gap),pct:x.pct===null?null:Math.round(x.pct*1000)/1000,status:x.status};})
+      .concat([{item:"TOTAL ICE CREAM",unit:"g",last:sc.tot.last,deliv:sc.tot.deliv,waste:sc.tot.waste,now:Math.round(sc.tot.now),used:Math.round(sc.tot.used),pos:Math.round(sc.tot.pos),gap:Math.round(sc.tot.gap),pct:sc.pct===null?null:Math.round(sc.pct*1000)/1000,status:"Weekly check = "+sc.answer}]) : [],
+    from: b.found ? b.label : "", to: prettyDate(S.date)+" "+(S.countTime||nowHM())
+  };
+  SF.busy(btn,"Saving");
+  SF.post({kind:"stockcount",id:S.id,date:S.date,outlet:S.outlet,by:S.by,countTime:S.countTime||nowHM(),photos:S.photos,stock:stock}).then(function(){
+    SF.store("scoopful_count_draft",null);
+    $("doneBox").innerHTML='<div class="result '+(sc.answer==="No"?"fail":"pass")+'"><div class="big">Saved</div><div class="sub">'+esc(S.outlet)+' · '+(sc.answer==="NA"?"first count / no POS check":"gap "+pctS(sc.pct))+'</div></div>'+
+      '<div class="note green">Saved in Inventory Counts, Stock Count and Stock Check. Stock Status is updated.</div>'+(sc.answer==="No"?'<div class="note red">Gap is more than 5%. Tell Revanth today.</div>':'');
+    $("navbar").hidden=true; SF.show("s-done");
+  }).catch(function(e){ $("saveErr").textContent=SF.errText(e); }).then(function(){ SF.idle(btn); });
+}
+
+/* ---------- events for the count pages ---------- */
+document.addEventListener("click",function(e){
+  var t=e.target;
+  var p=t.closest("[data-photo]"); if(p&&p.dataset.photo==="pw"){ SF.photo(function(d){ S.photos.pw=d; save(); paintPhoto("pw",d); }); return; }
+  var a=t.closest("[data-addtub]"); if(a){ var nm=iceItems()[+a.dataset.addtub].name; S.none[nm]=false; (S.tubs[nm]=S.tubs[nm]||[]).push(""); save(); renderIce(); var ins=$("ic"+a.dataset.addtub).querySelectorAll("input"); if(ins.length) ins[ins.length-1].focus(); return; }
+  var dt=t.closest("[data-deltub]"); if(dt){ var nm2=iceItems()[+dt.dataset.deltub].name; S.tubs[nm2].splice(+dt.dataset.ti,1); save(); renderIce(); return; }
+  var no=t.closest("[data-none]"); if(no){ var nm3=iceItems()[+no.dataset.none].name; S.none[nm3]=!S.none[nm3]; if(S.none[nm3]) S.tubs[nm3]=[]; save(); renderIce(); return; }
+  var dw=t.closest("[data-delw]"); if(dw){ S.waste.splice(+dw.dataset.delw,1); if(!S.waste.length) S.wasteMode=""; save(); renderWaste(); return; }
+  var st=t.closest("[data-step]"); if(st){ var box=st.parentNode.querySelector("input"); box.value=Math.max(0,(+box.value||0)+(+st.dataset.step)); return; }
+});
+document.addEventListener("input",function(e){
+  var el=e.target; if(!S) return;
+  if(el.dataset.tub!==undefined){ var idx=+el.dataset.tub, nm=iceItems()[idx].name; S.tubs[nm][+el.dataset.ti]=el.value; var net=$("net"+idx); if(net) net.textContent="Ice cream: "+fmt(tubNet(S.tubs[nm]))+" g (after taking off "+TUB_TARE_G+" g per tub)"; save(); return; }
+  if(el.dataset.qty!==undefined){ S.qty[el.dataset.qty]=el.value; save(); return; }
+  if(el.dataset.pos!==undefined){ S.pos[el.dataset.pos]=el.value; save(); return; }
+  if(el.dataset.w!==undefined){ S.waste[+el.dataset.w][el.dataset.f]=el.value; save(); if(el.dataset.f==="item") renderWaste(); return; }
+});
+
+function startCount(){
+  var d=SF.store("scoopful_count_draft");
+  if(d && d.outlet && confirm("Continue the unfinished count at "+d.outlet+"?")){ S=d; }
+  else S={id:"w"+Date.now(),date:today(),outlet:"",by:lists.auditors.length===1?lists.auditors[0]:"",tubs:{},none:{},qty:{},pos:{},waste:[],wasteMode:"",countTime:"",baseline:null,photos:{},answers:{}};
+  go(S.screen&&order().indexOf(S.screen)>=0?S.screen:"details");
+}
+
+/* ---------- request + delivery ---------- */
+function qtyRows(box,list,prefix){
+  box.innerHTML=list.map(function(i){ var ice=/ice/i.test(i.category);
+    return '<div class="qrow"><div class="lbl">'+esc(i.name)+'<small>'+(ice?"tubs":(/pc/i.test(i.unit)?"pieces":"grams"))+'</small></div>'+
+      (ice?'<div class="stepper"><button type="button" data-step="-1">−</button><input type="number" inputmode="numeric" min="0" placeholder="0" data-'+prefix+'="'+esc(i.name)+'"><button type="button" data-step="1">+</button></div>'
+          :'<input type="number" inputmode="numeric" min="0" placeholder="0" data-'+prefix+'="'+esc(i.name)+'">')+'</div>'; }).join("");
+}
+function readQty(prefix){ var out=[]; document.querySelectorAll("[data-"+prefix+"]").forEach(function(inp){ var q=num(inp.value)||0; if(q>0){ var it=items().filter(function(i){return i.name===inp.dataset[prefix];})[0]; out.push({item:it.name,unit:it.unit,ice:/ice/i.test(it.category),q:q}); } }); return out; }
+var R={}, D={};
+function startReq(){
+  R={outlet:"",by:lists.auditors[0]};
+  var paint=function(){ SF.chips($("rOutlets"),lists.outlets,R.outlet,function(o){R.outlet=o;paint();}); }; paint();
+  SF.options($("rBy"),lists.auditors,R.by,"Pick"); $("rBy").onchange=function(){R.by=this.value;};
+  var n=new Date(Date.now()+2*86400000); $("rNeed").value=n.getFullYear()+"-"+pad(n.getMonth()+1)+"-"+pad(n.getDate());
+  qtyRows($("rIce"),iceItems(),"rq"); qtyRows($("rOther"),otherItems(),"rq"); $("rNotes").value=""; $("rErr").textContent="";
+  $("stepLabel").textContent="Request"; SF.show("s-req");
+}
+$("rSend").onclick=function(){
+  var lines=readQty("rq"), m=[]; if(!R.outlet) m.push("outlet"); if(!R.by) m.push("requested by"); if(!lines.length) m.push("at least one item");
+  if(m.length){ $("rErr").textContent="Please fill: "+m.join(", ")+"."; return; }
+  var btn=this; SF.busy(btn,"Sending");
+  SF.post({kind:"request",date:today(),outlet:R.outlet,by:R.by,needBy:$("rNeed").value,notes:$("rNotes").value.trim(),items:lines.map(function(l){return {item:l.item,unit:l.ice?"Tubs":l.unit,qty:l.q};})})
+   .then(function(){ $("doneBox").innerHTML='<div class="result pass"><div class="big">Sent</div><div class="sub">'+esc(R.outlet)+' · '+lines.length+' items</div></div><div class="note green">Added to the Replenishment tab as Requested. When it arrives, log the delivery and it will be marked Delivered.</div>'; SF.show("s-done"); })
+   .catch(function(e){ $("rErr").textContent=SF.errText(e); }).then(function(){ SF.idle(btn); });
+};
+function startDeliv(){
+  D={outlet:"",by:lists.auditors[0],photo:""}; $("dDate").value=today(); $("dTime").value=nowHM(); $("dNotes").value=""; $("dErr").textContent="";
+  var paint=function(){ SF.chips($("dOutlets"),lists.outlets,D.outlet,function(o){D.outlet=o;paint();}); }; paint();
+  SF.options($("dBy"),lists.auditors,D.by,"Pick"); $("dBy").onchange=function(){D.by=this.value;};
+  qtyRows($("dIce"),iceItems(),"dq"); qtyRows($("dOther"),otherItems(),"dq"); SF.photoField($("pg-btn"),$("pg-img"),"");
+  $("stepLabel").textContent="Delivery"; SF.show("s-deliv");
+}
+$("pg-btn").onclick=function(){ SF.photo(function(d){ D.photo=d; SF.photoField($("pg-btn"),$("pg-img"),d); }); };
+$("dSend").onclick=function(){
+  var lines=readQty("dq"), m=[]; if(!D.outlet) m.push("outlet"); if(!D.by) m.push("logged by"); if(!lines.length) m.push("at least one item"); if(!D.photo) m.push("gate pass photo");
+  if(m.length){ $("dErr").textContent="Please fill: "+m.join(", ")+"."; return; }
+  var btn=this; SF.busy(btn);
+  SF.post({kind:"delivery",date:$("dDate").value,time:$("dTime").value,outlet:D.outlet,by:D.by,notes:$("dNotes").value.trim(),photos:{pg:D.photo},
+           items:lines.map(function(l){return l.ice?{item:l.item,unit:l.unit,tubs:l.q,qty:l.q*SEALED_TUB_G}:{item:l.item,unit:l.unit,tubs:"",qty:l.q};})})
+   .then(function(){ $("doneBox").innerHTML='<div class="result pass"><div class="big">Saved</div><div class="sub">'+esc(D.outlet)+' · '+lines.length+' items</div></div><div class="note green">Saved in the Deliveries tab. Matching requests are marked Delivered.</div>'; SF.show("s-done"); })
+   .catch(function(e){ $("dErr").textContent=SF.errText(e); }).then(function(){ SF.idle(btn); });
+};
+$("rCancel").onclick=$("dCancel").onclick=$("backHome").onclick=function(){ $("navbar").hidden=true; $("stepLabel").textContent="Stock"; SF.show("s-home"); };
+$("goCount").onclick=startCount; $("goReq").onclick=startReq; $("goDeliv").onclick=startDeliv;
+SF.login("admin",function(l){ lists=l; buildPOS(); $("stepLabel").textContent="Stock"; SF.show("s-home"); });
+})();
+</script>
+</body>
+</html>
