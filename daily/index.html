@@ -53,8 +53,13 @@
         <label style="font-weight:800;color:var(--purple);display:block;margin-bottom:6px">Photo of the inside of the freezer (lids on)</label>
         <button class="photo-btn" id="pf-btn" type="button">📷 Take photo</button><img class="thumb" id="pf-img" alt="">
       </div>
+      <div class="field"><label for="done">How many orders did you complete today?</label>
+        <div class="hint">Count every Scoopful order from the billing machine.</div>
+        <input type="number" inputmode="numeric" min="0" id="done" placeholder="0"></div>
       <div class="field"><label for="orders">How many order photos did you send to the WhatsApp group today?</label>
+        <div class="hint">One photo for every order.</div>
         <input type="number" inputmode="numeric" min="0" id="orders" placeholder="0"></div>
+
       <div class="field"><label>Did you deep clean the freezer today?</label><div class="chips" id="deep"></div>
         <div id="deepPhoto" style="display:none;margin-top:10px"><button class="photo-btn" id="pd-btn" type="button">📷 Photo of the clean freezer</button><img class="thumb" id="pd-img" alt=""></div></div>
     </div>
@@ -102,12 +107,19 @@ function start(){
   var h=new Date().getHours();
   F={outlet:saved.outlet||"",staff:saved.staff||"",check:h<12?"Opening":(h>=21?"Closing":"Day check"),neg:true,deep:""};
   if(SF.S.lists.outlets.length===1) F.outlet=SF.S.lists.outlets[0];
-  $("temp").value=""; $("orders").value=""; $("notes").value=""; $("staffOther").value=saved.other||""; $("err").textContent="";
+  $("temp").value=""; $("orders").value=""; $("done").value=""; $("notes").value=""; $("staffOther").value=saved.other||""; $("err").textContent="";
   fill(); SF.show("s-form"); $("stepLabel").textContent="Daily check";
 }
 $("staff").onchange=function(){F.staff=this.value;fill();};
 $("sign").onclick=function(){F.neg=!F.neg;fill();};
 $("temp").oninput=paintZone;
+function photoWarn(o,ph){
+  if(o===null||ph===null||o===""||ph==="") return "";
+  if(ph<o) return '<div class="note red">'+(o-ph)+' order photo'+(o-ph===1?' was':'s were')+' not sent today. This is saved in the sheet. Revanth or Naveen will ask you about it.</div>';
+  if(ph>o) return '<div class="note">You sent more photos than orders. This is saved in the sheet to check.</div>';
+  return '<div class="note green">Every order had a photo. Good work.</div>';
+}
+
 $("pt-btn").onclick=function(){SF.photo(function(d){F.pt=d;fill();});};
 $("pf-btn").onclick=function(){SF.photo(function(d){F.pf=d;fill();});};
 $("pd-btn").onclick=function(){SF.photo(function(d){F.pd=d;fill();});};
@@ -115,20 +127,21 @@ $("send").onclick=function(){
   var name=F.staff==="Other"?$("staffOther").value.trim():F.staff, t=tempVal(), miss=[];
   if(!F.outlet) miss.push("outlet"); if(!name) miss.push("your name"); if(!F.check) miss.push("which check");
   if(t===null) miss.push("temperature"); if(!F.pt) miss.push("thermometer photo");
-  if(F.check==="Closing"){ if(!F.pf) miss.push("freezer photo"); if($("orders").value==="") miss.push("order photos"); if(!F.deep) miss.push("deep clean Yes or No"); if(F.deep==="Yes"&&!F.pd) miss.push("deep clean photo"); }
+  if(F.check==="Closing"){ if(!F.pf) miss.push("freezer photo"); if($("done").value==="") miss.push("orders completed"); if($("orders").value==="") miss.push("order photos"); if(!F.deep) miss.push("deep clean Yes or No"); if(F.deep==="Yes"&&!F.pd) miss.push("deep clean photo"); }
   if(miss.length){ $("err").textContent="Please fill: "+miss.join(", ")+"."; return; }
   if(t>0 && !confirm("The temperature is "+t+" °C (above zero). Is that right?")) return;
   var btn=this; SF.busy(btn,"Sending");
   var photos={pt:F.pt}; if(F.check==="Closing"){ photos.pf=F.pf; if(F.deep==="Yes") photos.pd=F.pd; }
   SF.post({kind:"daily",date:SF.today(),time:SF.nowHM(),outlet:F.outlet,staff:name,check:F.check,temp:t,
-           orderPhotos:F.check==="Closing"?Number($("orders").value):"",deepClean:F.check==="Closing"&&F.deep==="Yes",notes:$("notes").value.trim(),photos:photos})
+           orderPhotos:F.check==="Closing"?Number($("orders").value):"",orders:F.check==="Closing"?Number($("done").value):"",deepClean:F.check==="Closing"&&F.deep==="Yes",notes:$("notes").value.trim(),photos:photos})
   .then(function(j){
     saved={outlet:F.outlet,staff:F.staff,other:$("staffOther").value.trim()}; SF.store("scoopful_daily_me",saved);
     var z=j.zone||zoneOf(t);
     $("doneBox").innerHTML='<div class="result '+(z==="OK"?"pass":"fail")+'"><div class="big">'+t+' °C</div><div class="sub">'+SF.esc(F.check)+' check saved · '+SF.esc(F.outlet)+'</div></div>'+
       (z==="OK"?'<div class="note green">Thank you. Next check: '+(F.check==="Closing"?"tomorrow at opening":"at the next check time")+'.</div>':
        z==="AMBER"?'<div class="note">Too warm. Keep the lid closed and check again in 15 minutes.</div>':
-       '<div class="note red">DANGER. Stop serving. Call Naveen 7899971724 now.</div>');
+       '<div class="note red">DANGER. Stop serving. Call Naveen 7899971724 now.</div>')+
+      (F.check==="Closing"?photoWarn(Number($("done").value),Number($("orders").value)):"");
     SF.show("s-done");
   }).catch(function(e){ $("err").textContent=SF.errText(e); }).then(function(){ SF.idle(btn); });
 };
