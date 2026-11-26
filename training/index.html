@@ -108,7 +108,7 @@ function trainees(){ return SF.uniq(PEOPLE.map(function(p){return p.name;}).conc
 function person(n){ return PEOPLE.filter(function(p){return p.name===n;})[0]; }
 function outletOf(n){ var p=person(n); if(p&&p.outlet) return p.outlet; var s=(L.staff||[]).filter(function(x){return x.name===n;})[0]; return s?s.outlet:""; }
 function loadPeople(){
-  return SF.get("training").then(function(j){ PEOPLE=j.trainees;
+  return SF.get("training").then(function(j){ PEOPLE=j.trainees.filter(function(p){return p.name&&p.outlet&&p.name.length<60;});
     $("people").innerHTML=PEOPLE.length?PEOPLE.map(function(p){ var pills=""; for(var d=1;d<=7;d++){ var x=p.days[String(d)]; pills+='<span class="daypill '+(x?(x.check==="OK"?"OK":"bad"):"")+'" title="'+esc(x?x.check:"not done")+'">D'+d+'</span>'; }
       return '<div class="list-row" style="display:block"><b>'+esc(p.name)+'</b> <small>'+esc(p.outlet)+' · '+esc(p.status||"")+'</small><div style="margin-top:6px">'+pills+'</div></div>'; }).join("")+'<div class="hint">Green = OK. Red = steps left or no proof. Grey = not done.</div>'
       :'<div class="hint">No trainees yet.</div>';

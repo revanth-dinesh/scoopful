@@ -95,8 +95,8 @@ var SF = (function () {
       get("lists").then(function (l) {
         if (!l.role) throw new Error("OLD_SCRIPT");
         if (needRole === "admin" && l.role !== "admin") throw new Error("WRONG_PIN");
-        l.auditors = uniq(l.auditors || []); if (!l.auditors.length) l.auditors = ["Naveen"];
-        if (!l.items || !l.items.length) l.items = FALLBACK_ITEMS;
+        l.staff = (l.staff || []).filter(function (p) { return p.name && p.name !== "Sample Staff"; }); l.auditors = uniq(l.auditors || []); if (!l.auditors.length) l.auditors = ["Naveen"];
+        l.items = (l.items || []).filter(function (i) { return i.name && i.unit && i.category && i.name.length < 60; }); if (!l.items.length) l.items = FALLBACK_ITEMS;
         S.lists = l; S.role = l.role; store("scoopful_pin_" + needRole, pin); store("scoopful_lists", l);
         onReady(l);
       }).catch(function (err) {

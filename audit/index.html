@@ -949,7 +949,9 @@ $("pinBtn").onclick=function(){
     lists=l; if(!lists.outlets.length) lists.outlets=FALLBACK.outlets;
     lists.auditors=lists.auditors.filter(function(a,i,arr){return arr.indexOf(a)===i;});
     if(!lists.auditors.length) lists.auditors=FALLBACK.auditors;
-    if(!lists.items||!lists.items.length) lists.items=FALLBACK_ITEMS;
+    lists.items=(lists.items||[]).filter(function(i){return i.name&&i.unit&&i.category&&i.name.length<60;});
+    lists.staff=(lists.staff||[]).filter(function(p){return p.name&&p.name!=="Sample Staff";});
+    if(!lists.items.length) lists.items=FALLBACK_ITEMS;
     try{localStorage.setItem("scoopful_lists",JSON.stringify(l));}catch(e){}
     PIN=pin; buildPOS(); show("home");
   }).catch(function(err){
