@@ -48,6 +48,14 @@
       <button class="photo-btn" id="pt-btn" type="button">📷 Take photo</button><img class="thumb" id="pt-img" alt="">
     </div>
 
+    <div id="openingBox" style="display:none">
+      <div class="card">
+        <label style="font-weight:800;color:var(--purple);display:block;margin-bottom:6px">Photo of the scoops in clean water</label>
+        <div class="hint">Wash the scoops. Fill the rinse box with fresh clean water. Put the scoops in. Take the photo.</div>
+        <button class="photo-btn" id="ps-btn" type="button">📷 Take photo</button><img class="thumb" id="ps-img" alt="">
+      </div>
+    </div>
+
     <div id="closingBox" style="display:none">
       <div class="card">
         <label style="font-weight:800;color:var(--purple);display:block;margin-bottom:6px">Photo of the inside of the freezer (lids on)</label>
@@ -60,6 +68,16 @@
         <div class="hint">One photo for every order.</div>
         <input type="number" inputmode="numeric" min="0" id="orders" placeholder="0"></div>
 
+      <div class="field"><label>What is running low?</label>
+        <div class="hint">Tap everything that may run out in the next 2 days. Tap "Nothing is low" if all is fine.</div>
+        <div class="chips" id="low"></div></div>
+      <div class="field"><label>Did any customer complain today?</label><div class="chips" id="cmp"></div>
+        <div id="cmpBox" style="display:none;margin-top:10px">
+          <label for="cmpWhat" style="font-weight:800;color:var(--purple);display:block;margin-bottom:6px">What was the complaint?</label>
+          <textarea id="cmpWhat" placeholder="Example: sundae was melted, customer said scoop was small"></textarea>
+          <label for="cmpDid" style="font-weight:800;color:var(--purple);display:block;margin:10px 0 6px">What did you do?</label>
+          <textarea id="cmpDid" placeholder="Example: made a new one, told Naveen"></textarea>
+        </div></div>
       <div class="field"><label>Did you deep clean the freezer today?</label><div class="chips" id="deep"></div>
         <div id="deepPhoto" style="display:none;margin-top:10px"><button class="photo-btn" id="pd-btn" type="button">📷 Photo of the clean freezer</button><img class="thumb" id="pd-img" alt=""></div></div>
     </div>
@@ -97,17 +115,26 @@ function fill(){
   $("staffOther").style.display=F.staff==="Other"?"block":"none";
   SF.chips($("checks"),["Opening","Day check","Closing"],F.check,function(c){F.check=c;fill();});
   $("closingBox").style.display=F.check==="Closing"?"block":"none";
+  $("openingBox").style.display=F.check==="Opening"?"block":"none";
+  var items=(L.items||[]).map(function(i){return i.name;});
+  SF.chips($("low"),["Nothing is low"].concat(items),null,function(v){
+    if(v==="Nothing is low") F.low=F.low&&F.low.none?{}:{none:true};
+    else { delete F.low.none; F.low[v]=!F.low[v]; }
+    fill(); });
+  Array.prototype.forEach.call($("low").children,function(b){ var v=b.textContent; b.classList.toggle("sel", v==="Nothing is low"?!!F.low.none:!!F.low[v]); });
+  SF.chips($("cmp"),["Yes","No"],F.cmp,function(v){F.cmp=v;fill();});
+  $("cmpBox").style.display=F.cmp==="Yes"?"block":"none";
   SF.chips($("deep"),["Yes","No"],F.deep,function(v){F.deep=v;fill();});
   $("deepPhoto").style.display=F.deep==="Yes"?"block":"none";
   $("sign").textContent=F.neg?"−":"+";
-  SF.photoField($("pt-btn"),$("pt-img"),F.pt); SF.photoField($("pf-btn"),$("pf-img"),F.pf); SF.photoField($("pd-btn"),$("pd-img"),F.pd);
+  SF.photoField($("ps-btn"),$("ps-img"),F.ps); SF.photoField($("pt-btn"),$("pt-img"),F.pt); SF.photoField($("pf-btn"),$("pf-img"),F.pf); SF.photoField($("pd-btn"),$("pd-img"),F.pd);
   paintZone();
 }
 function start(){
   var h=new Date().getHours();
-  F={outlet:saved.outlet||"",staff:saved.staff||"",check:h<12?"Opening":(h>=21?"Closing":"Day check"),neg:true,deep:""};
+  F={outlet:saved.outlet||"",staff:saved.staff||"",check:h<12?"Opening":(h>=21?"Closing":"Day check"),neg:true,deep:"",low:{},cmp:""};
   if(SF.S.lists.outlets.length===1) F.outlet=SF.S.lists.outlets[0];
-  $("temp").value=""; $("orders").value=""; $("done").value=""; $("notes").value=""; $("staffOther").value=saved.other||""; $("err").textContent="";
+  $("temp").value=""; $("orders").value=""; $("done").value=""; $("cmpWhat").value=""; $("cmpDid").value=""; $("notes").value=""; $("staffOther").value=saved.other||""; $("err").textContent="";
   fill(); SF.show("s-form"); $("stepLabel").textContent="Daily check";
 }
 $("staff").onchange=function(){F.staff=this.value;fill();};
@@ -122,18 +149,26 @@ function photoWarn(o,ph){
 
 $("pt-btn").onclick=function(){SF.photo(function(d){F.pt=d;fill();});};
 $("pf-btn").onclick=function(){SF.photo(function(d){F.pf=d;fill();});};
+$("ps-btn").onclick=function(){SF.photo(function(d){F.ps=d;fill();});};
 $("pd-btn").onclick=function(){SF.photo(function(d){F.pd=d;fill();});};
 $("send").onclick=function(){
   var name=F.staff==="Other"?$("staffOther").value.trim():F.staff, t=tempVal(), miss=[];
   if(!F.outlet) miss.push("outlet"); if(!name) miss.push("your name"); if(!F.check) miss.push("which check");
   if(t===null) miss.push("temperature"); if(!F.pt) miss.push("thermometer photo");
+  var lowList=Object.keys(F.low).filter(function(k){return k!=="none"&&F.low[k];});
+  if(F.check==="Opening"&&!F.ps) miss.push("scoop and water photo");
+  if(F.check==="Closing"){ if(!F.low.none&&!lowList.length) miss.push("what is running low"); if(!F.cmp) miss.push("complaint Yes or No");
+    if(F.cmp==="Yes"&&(!$("cmpWhat").value.trim()||!$("cmpDid").value.trim())) miss.push("what the complaint was and what you did"); }
   if(F.check==="Closing"){ if(!F.pf) miss.push("freezer photo"); if($("done").value==="") miss.push("orders completed"); if($("orders").value==="") miss.push("order photos"); if(!F.deep) miss.push("deep clean Yes or No"); if(F.deep==="Yes"&&!F.pd) miss.push("deep clean photo"); }
   if(miss.length){ $("err").textContent="Please fill: "+miss.join(", ")+"."; return; }
   if(t>0 && !confirm("The temperature is "+t+" °C (above zero). Is that right?")) return;
+  $("err").textContent="";
   var btn=this; SF.busy(btn,"Sending");
-  var photos={pt:F.pt}; if(F.check==="Closing"){ photos.pf=F.pf; if(F.deep==="Yes") photos.pd=F.pd; }
+  var photos={pt:F.pt}; if(F.check==="Opening") photos.ps=F.ps; if(F.check==="Closing"){ photos.pf=F.pf; if(F.deep==="Yes") photos.pd=F.pd; }
   SF.post({kind:"daily",date:SF.today(),time:SF.nowHM(),outlet:F.outlet,staff:name,check:F.check,temp:t,
-           orderPhotos:F.check==="Closing"?Number($("orders").value):"",orders:F.check==="Closing"?Number($("done").value):"",deepClean:F.check==="Closing"&&F.deep==="Yes",notes:$("notes").value.trim(),photos:photos})
+           orderPhotos:F.check==="Closing"?Number($("orders").value):"",orders:F.check==="Closing"?Number($("done").value):"",deepClean:F.check==="Closing"&&F.deep==="Yes",
+           low:F.check==="Closing"?(lowList.length?lowList.join(", "):"Nothing low"):"",
+           complaint:F.check==="Closing"?(F.cmp==="Yes"?$("cmpWhat").value.trim():"No"):"", action:F.check==="Closing"&&F.cmp==="Yes"?$("cmpDid").value.trim():"",notes:$("notes").value.trim(),photos:photos})
   .then(function(j){
     saved={outlet:F.outlet,staff:F.staff,other:$("staffOther").value.trim()}; SF.store("scoopful_daily_me",saved);
     var z=j.zone||zoneOf(t);
