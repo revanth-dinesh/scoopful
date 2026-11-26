@@ -1,1 +1,1080 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#4C2A72">
+<title>Scoopful Outlet Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>
+  /* ===== ONLY CHANGE THIS: paste your Apps Script Web App URL between the quotes ===== */
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzu17YoCUnYGgXjFDQ_nN9-Oakc24vh8jt4zvhg5Bc7jAJd9bS2Jg2U1eNWw2phAPBpeA/exec';
 
+  /* Stock rules (change only if Revanth says so) */
+  var TUB_TARE_G   = 60;    // empty tub weight taken off every tub
+  var SEALED_TUB_G = 2300;  // ice cream in one sealed 4 L tub (for deliveries)
+  var SPOON_G      = 10;    // 1 Scoopful spoon of nuts / toppings in grams
+  var GAP_LIMIT    = 0.05;  // ice cream gap more than 5% = check 62 fails
+</script>
+<style>
+:root{
+  --purple:#4C2A72; --purple2:#7B4BA8; --lilac:#F1EAF9; --lilac2:#E2D4F3;
+  --mango:#F7A531; --mango-soft:#FFF3DE; --pista:#7BB661; --pista-soft:#EAF5E3;
+  --cocoa:#5A3A29; --red:#D64545; --red-soft:#FDE8E8;
+  --ink:#2A1F33; --muted:#6E6278; --line:#E5DCEF; --card:#FFFFFF; --bg:#FAF7FD;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:17px;line-height:1.45}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.15;margin:0}
+.top{position:sticky;top:0;z-index:20;background:var(--purple);color:#fff;padding:12px 16px 10px;box-shadow:0 2px 10px rgba(76,42,114,.25)}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:760px;margin:0 auto}
+.brand{font-family:"Baloo 2";font-weight:800;font-size:22px;letter-spacing:.3px}
+.brand span{color:var(--mango)}
+.step-label{font-size:14px;opacity:.9;font-weight:700;text-align:right}
+.bar{max-width:760px;margin:8px auto 0;height:8px;background:rgba(255,255,255,.2);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--mango);border-radius:8px;transition:width .3s}
+main{max-width:760px;margin:0 auto;padding:18px 16px 120px}
+.screen{display:none}
+.screen.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;border-radius:20px;padding:22px 20px;margin-bottom:16px}
+.hero h1{font-size:28px}
+.hero p{margin:6px 0 0;opacity:.92}
+.sec-head{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+.sec-letter{flex:0 0 48px;height:48px;border-radius:14px;background:var(--purple);color:#fff;font-family:"Baloo 2";font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center}
+.sec-head h2{font-size:24px;color:var(--purple)}
+.sec-head small{display:block;color:var(--muted);font-weight:700;font-size:14px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.card.must{border-color:var(--mango);box-shadow:inset 4px 0 0 var(--mango)}
+.card.missing{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+.q-top{display:flex;gap:10px;align-items:flex-start}
+.q-no{flex:0 0 34px;height:34px;border-radius:50%;background:var(--lilac);color:var(--purple);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.q-text{font-weight:800;font-size:18px}
+.badge{display:inline-block;background:var(--mango);color:#3b2300;font-weight:800;font-size:12px;padding:2px 8px;border-radius:20px;margin-left:6px;vertical-align:2px;letter-spacing:.4px}
+.how{margin:10px 0 0 44px;color:var(--muted);font-size:15.5px;background:var(--bg);border-radius:10px;padding:8px 10px}
+.how b{color:var(--cocoa)}
+.ans{display:grid;grid-template-columns:1fr 1fr .8fr;gap:8px;margin:12px 0 0 44px}
+.ans button{font:inherit;font-weight:800;font-size:17px;min-height:52px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.ans button[data-v=Yes].sel{background:var(--pista);border-color:var(--pista);color:#fff}
+.ans button[data-v=No].sel{background:var(--red);border-color:var(--red);color:#fff}
+.ans button[data-v=NA].sel{background:#8A8093;border-color:#8A8093;color:#fff}
+.warn{display:none;margin:10px 0 0 44px;background:var(--red-soft);color:#9b1c1c;font-weight:800;border-radius:10px;padding:8px 10px;font-size:15px}
+.card.fail .warn{display:block}
+.extra{margin:12px 0 0 44px;padding:12px;border:1.5px dashed var(--purple2);border-radius:12px;background:var(--lilac)}
+.extra label{font-weight:800;color:var(--purple);font-size:15px;display:block;margin-bottom:6px}
+.photo-btn{display:flex;align-items:center;gap:10px;font:inherit;font-weight:800;color:var(--purple);background:#fff;border:2px solid var(--purple2);border-radius:12px;padding:12px 14px;width:100%;cursor:pointer;justify-content:center}
+.photo-btn.done{border-color:var(--pista);color:#2f6b1c;background:var(--pista-soft)}
+.thumb{display:none;margin-top:10px;max-width:100%;max-height:200px;border-radius:10px}
+.thumb.on{display:block}
+.field{margin-bottom:14px}
+.field>label{display:block;font-weight:800;margin-bottom:6px;color:var(--purple)}
+.field .hint,.hint{font-size:14px;color:var(--muted);margin:-2px 0 6px}
+input[type=text],input[type=password],input[type=number],input[type=date],input[type=time],select,textarea{
+  width:100%;font:inherit;font-size:18px;padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-height:52px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--purple2);box-shadow:0 0 0 3px var(--lilac2)}
+textarea{min-height:96px;resize:vertical}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{font:inherit;font-weight:800;min-height:52px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;padding:8px;color:var(--ink)}
+.chip.sel{background:var(--purple);border-color:var(--purple);color:#fff}
+.chip small{display:block;font-weight:600;font-size:12.5px;opacity:.85}
+.navbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1.5px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:20}
+.navbar .in{max-width:760px;margin:0 auto;display:flex;gap:10px}
+.btn{font:inherit;font-weight:800;font-size:18px;min-height:54px;border-radius:14px;border:0;cursor:pointer;padding:0 18px}
+.btn.main{flex:1;background:var(--purple);color:#fff}
+.btn.main:disabled{opacity:.55}
+.btn.back{background:var(--lilac);color:var(--purple);min-width:96px}
+.btn.big{width:100%;margin-top:8px}
+.btn.ghost{background:#fff;border:2px solid var(--purple2);color:var(--purple)}
+.count{font-weight:800;color:var(--muted);font-size:14px;margin:-6px 0 12px}
+.pin-wrap{max-width:360px;margin:20px auto 0;text-align:center}
+.pin-wrap input{text-align:center;font-size:30px;letter-spacing:10px;font-weight:800}
+.err{color:var(--red);font-weight:800;min-height:24px;margin-top:8px}
+.result{border-radius:20px;padding:22px;text-align:center;color:#fff;margin-bottom:14px}
+.result.pass{background:linear-gradient(135deg,#5E9B45,var(--pista))}
+.result.fail{background:linear-gradient(135deg,#B23434,var(--red))}
+.result.na{background:linear-gradient(135deg,#6E6278,#8A8093)}
+.result .big{font-family:"Baloo 2";font-size:46px;font-weight:800;line-height:1}
+.result .sub{font-weight:800;font-size:18px;margin-top:4px}
+.scores{display:grid;grid-template-columns:1fr auto;gap:0;background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.scores div{padding:10px 14px;border-bottom:1px solid var(--line)}
+.scores div:nth-last-child(-n+2){border-bottom:0}
+.scores .v{font-weight:800;text-align:right}
+.scores .low{color:var(--red)}
+.note{background:var(--mango-soft);border-radius:12px;padding:10px 12px;font-weight:700;color:#6a4300;margin-bottom:12px;font-size:15.5px}
+.note.red{background:var(--red-soft);color:#9b1c1c}
+.note.green{background:var(--pista-soft);color:#2f6b1c}
+.note.purple{background:var(--lilac);color:var(--purple)}
+.list-fail{margin:0 0 12px;padding-left:20px}
+.list-fail li{margin-bottom:4px}
+.testmode{background:var(--mango);color:#3b2300;text-align:center;font-weight:800;font-size:13px;padding:4px}
+.spinner{display:inline-block;width:20px;height:20px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin 1s linear infinite;vertical-align:-4px;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* stock */
+.item-card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.item-card.missing{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+.item-card.none{opacity:.75;background:#F7F4FA}
+.item-name{font-weight:800;font-size:18px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.item-name small{font-weight:700;color:var(--muted);font-size:14px;white-space:nowrap}
+.tub-row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.tub-row span{flex:0 0 62px;font-weight:800;color:var(--purple);font-size:15px}
+.tub-row input{flex:1}
+.tub-row button{flex:0 0 46px;height:52px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:20px;font-weight:800;color:var(--red);cursor:pointer}
+.row-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.row-btns button{font:inherit;font-weight:800;min-height:46px;border-radius:12px;border:2px solid var(--purple2);background:#fff;color:var(--purple);cursor:pointer;font-size:15.5px}
+.row-btns button.sel{background:#8A8093;border-color:#8A8093;color:#fff}
+.net{margin-top:8px;font-weight:800;color:#2f6b1c;font-size:15px}
+.grp-title{font-family:"Baloo 2";font-size:20px;color:var(--purple);margin:18px 0 8px}
+.qrow{display:grid;grid-template-columns:1fr 120px;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.qrow.missing{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+.qrow .lbl{font-weight:800}
+.qrow .lbl small{display:block;color:var(--muted);font-weight:600;font-size:13px}
+.qrow input{text-align:center;font-weight:800}
+.qrow3{grid-template-columns:1fr 92px 92px}
+.qhead{display:grid;grid-template-columns:1fr 92px 92px;gap:10px;font-weight:800;color:var(--muted);font-size:14px;padding:0 12px 4px;text-align:center}
+.qhead span:first-child{text-align:left}
+.stepper{display:grid;grid-template-columns:46px 1fr 46px;gap:6px}
+.stepper button{height:52px;border-radius:12px;border:2px solid var(--purple2);background:#fff;color:var(--purple);font-size:22px;font-weight:800;cursor:pointer}
+.waste-row{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.waste-row.missing{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+.waste-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.link-btn{background:none;border:0;color:var(--red);font:inherit;font-weight:800;cursor:pointer;padding:6px 0}
+.stbl{width:100%;border-collapse:collapse;background:#fff;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px;font-size:15px}
+.stbl th{background:var(--purple);color:#fff;text-align:right;padding:8px 8px;font-size:13px}
+.stbl th:first-child,.stbl td:first-child{text-align:left}
+.stbl td{padding:8px;border-top:1px solid var(--line);text-align:right;vertical-align:top;font-weight:700}
+.stbl td small{display:block;font-weight:600;color:var(--muted);font-size:12px}
+.stbl tr.tot td{background:var(--lilac);font-weight:800}
+.bad{color:var(--red)} .good{color:#2f6b1c} .muted{color:var(--muted)}
+.home-btn{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px;cursor:pointer;font:inherit}
+.home-btn b{display:block;font-family:"Baloo 2";font-size:22px;color:var(--purple)}
+.home-btn span{color:var(--muted);font-weight:600}
+@media (min-width:700px){
+  .hero h1{font-size:34px}
+  .q-text{font-size:19px}
+  .qrow{grid-template-columns:1fr 160px}
+  .qrow3,.qhead{grid-template-columns:1fr 130px 130px}
+}
+@media (max-width:380px){
+  .how,.ans,.extra,.warn{margin-left:0}
+  .qrow3,.qhead{grid-template-columns:1fr 76px 76px}
+}
+</style>
+</head>
+<body>
+<div class="testmode" id="testmode" hidden>TEST MODE: the web address is not added yet. Nothing is saved. Stock numbers use sample data.</div>
+
+<header class="top">
+  <div class="top-row">
+    <div class="brand">Scoop<span>ful</span> Audit</div>
+    <div class="step-label" id="stepLabel">Start</div>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+</header>
+
+<main id="app">
+
+  <!-- PIN -->
+  <section class="screen on" id="s-pin">
+    <div class="hero">
+      <h1>Outlet Audit</h1>
+      <p>62 checks with a full stock count. Takes 90 to 120 minutes. Do every check yourself.</p>
+    </div>
+    <div class="pin-wrap">
+      <div class="field">
+        <label for="pin">Type your PIN</label>
+        <input type="password" id="pin" inputmode="numeric" autocomplete="off" maxlength="8">
+      </div>
+      <button class="btn main big" id="pinBtn">Open</button>
+      <div class="err" id="pinErr"></div>
+    </div>
+  </section>
+
+  <!-- HOME -->
+  <section class="screen" id="s-home">
+    <div class="hero"><h1>What are you doing today?</h1></div>
+    <button class="home-btn" id="goAudit"><b>Start an audit</b><span>62 checks and a full stock count at one outlet</span></button>
+    <button class="home-btn" id="goDeliv"><b>Log a stock delivery</b><span>Every time stock reaches an outlet. Needed for the stock check.</span></button>
+  </section>
+
+  <!-- RESUME -->
+  <section class="screen" id="s-resume">
+    <div class="hero">
+      <h1>Unfinished audit found</h1>
+      <p id="resumeInfo"></p>
+    </div>
+    <button class="btn main big" id="resumeYes">Continue this audit</button>
+    <button class="btn back big" id="resumeNo">Delete it and start a new audit</button>
+  </section>
+
+  <!-- DETAILS -->
+  <section class="screen" id="s-details">
+    <div class="sec-head"><div class="sec-letter">✓</div><div><h2>Audit details</h2><small>Fill these first</small></div></div>
+    <div class="field"><label for="date">Date of audit</label><input type="date" id="date"></div>
+    <div class="field"><label>Outlet</label><div class="chips" id="outletChips"></div></div>
+    <div class="field">
+      <label>Type of audit</label>
+      <div class="chips" id="typeChips">
+        <button class="chip" data-v="Announced">Announced<small>Outlet knew you were coming</small></button>
+        <button class="chip" data-v="Unannounced">Unannounced<small>Surprise visit</small></button>
+      </div>
+    </div>
+    <div class="field"><label for="auditor">Auditor</label><select id="auditor"></select></div>
+    <div class="field">
+      <label for="staff">Staff on duty</label>
+      <div class="hint">Pick the staff serving today. If the name is not there, pick "Other".</div>
+      <select id="staff"></select>
+      <input type="text" id="staffOther" placeholder="Type the staff name" style="margin-top:8px;display:none">
+    </div>
+    <div class="field">
+      <label for="start">Start time</label>
+      <div class="hint">Filled by itself. Change it only if it is wrong.</div>
+      <input type="time" id="start">
+    </div>
+    <div class="err" id="detailsErr"></div>
+  </section>
+
+  <div id="sections"></div>
+
+  <!-- STOCK 1: ICE CREAM -->
+  <section class="screen" id="s-ice">
+    <div class="sec-head"><div class="sec-letter">S1</div><div><h2>Stock count: ice cream</h2><small>Stock part 1 · weigh every tub</small></div></div>
+    <div class="note purple">Put each tub on the scale <b>with the tub</b> and type the grams. Weigh sealed tubs too. The form takes off <span class="tare"></span> g for each empty tub. If a flavour has no tub, tap "None in freezer".</div>
+    <div id="baseNote"></div>
+    <div id="iceList"></div>
+  </section>
+
+  <!-- STOCK 2: OTHER ITEMS -->
+  <section class="screen" id="s-other">
+    <div class="sec-head"><div class="sec-letter">S2</div><div><h2>Stock count: sauces, toppings, packets</h2><small>Stock part 2 · type 0 if there is none</small></div></div>
+    <div id="otherList"></div>
+  </section>
+
+  <!-- STOCK 3: POS -->
+  <section class="screen" id="s-pos">
+    <div class="sec-head"><div class="sec-letter">S3</div><div><h2>POS sales since last count</h2><small>Stock part 3 · from Petpooja</small></div></div>
+    <div class="note purple" id="posNote"></div>
+    <div id="posList"></div>
+  </section>
+
+  <!-- STOCK 4: WASTAGE -->
+  <section class="screen" id="s-waste">
+    <div class="sec-head"><div class="sec-letter">S4</div><div><h2>Wastage and tasting</h2><small>Stock part 4 · since last count</small></div></div>
+    <div class="note purple" id="wasteNote"></div>
+    <div class="chips" id="wasteChips" style="margin-bottom:12px">
+      <button class="chip" data-v="none">No wastage<small>Nothing melted, thrown or tasted</small></button>
+      <button class="chip" data-v="some">Yes, there was wastage<small>Add each item below</small></button>
+    </div>
+    <div id="wasteBox"></div>
+  </section>
+
+  <!-- STOCK 5: RESULT -->
+  <section class="screen" id="s-result">
+    <div class="sec-head"><div class="sec-letter">62</div><div><h2>Stock check result</h2><small>Check 62 · MUST PASS · fills by itself</small></div></div>
+    <div id="stockResult"></div>
+  </section>
+
+  <!-- FINISH -->
+  <section class="screen" id="s-finish">
+    <div class="sec-head"><div class="sec-letter">★</div><div><h2>Finish and send</h2><small>Check everything before you send</small></div></div>
+    <div id="summary"></div>
+    <div class="field"><label for="problems">Main problems found</label><div class="hint">Write in short. Example: no date labels, scoop was 95 grams.</div><textarea id="problems"></textarea></div>
+    <div class="field"><label for="told">What you told the staff to fix</label><div class="hint">Write in short.</div><textarea id="told"></textarea></div>
+    <div class="field"><label for="end">End time</label><div class="hint">Filled by itself. Change it only if it is wrong.</div><input type="time" id="end"></div>
+    <div id="timeWarn"></div>
+    <div class="err" id="finishErr"></div>
+  </section>
+
+  <!-- DONE -->
+  <section class="screen" id="s-done">
+    <div id="doneBox"></div>
+    <button class="btn main big" id="newAudit">Back to start</button>
+  </section>
+
+  <!-- DELIVERY -->
+  <section class="screen" id="s-deliv">
+    <div class="sec-head"><div class="sec-letter">🚚</div><div><h2>Log a stock delivery</h2><small>Fill this when the stock reaches the outlet</small></div></div>
+    <div class="field"><label for="dDate">Date</label><input type="date" id="dDate"></div>
+    <div class="field"><label for="dTime">Time</label><div class="hint">Filled by itself.</div><input type="time" id="dTime"></div>
+    <div class="field"><label>Outlet</label><div class="chips" id="dOutlets"></div></div>
+    <div class="field"><label for="dBy">Logged by</label><select id="dBy"></select></div>
+    <div class="grp-title">Ice cream (sealed tubs)</div>
+    <div class="hint">Count the sealed tubs. 1 tub = <span class="sealed"></span> g of ice cream.</div>
+    <div id="dIce"></div>
+    <div class="grp-title">Other items</div>
+    <div class="hint">Leave empty if not delivered.</div>
+    <div id="dOther"></div>
+    <div class="field" style="margin-top:14px">
+      <label>Photo of the gate pass or delivery slip</label>
+      <button class="photo-btn" data-photo="pg">📷 Take photo</button>
+      <img class="thumb" id="thumbpg" alt="">
+    </div>
+    <div class="field"><label for="dNotes">Notes (optional)</label><textarea id="dNotes" placeholder="Example: 1 tub was soft, sent back"></textarea></div>
+    <div class="err" id="dErr"></div>
+    <button class="btn main big" id="dSend">Save delivery</button>
+    <button class="btn back big" id="dCancel">Cancel</button>
+  </section>
+
+</main>
+
+<nav class="navbar" id="navbar" hidden>
+  <div class="in">
+    <button class="btn back" id="backBtn">Back</button>
+    <button class="btn main" id="nextBtn">Next</button>
+  </div>
+</nav>
+
+<input type="file" id="fileIn" accept="image/*" capture="environment" hidden>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------------- The checks ---------------- */
+var SECTIONS = [
+ {k:"A", t:"Staff and hygiene", q:[
+  [1,"Gloves are on while serving. Changed when dirty.","Watch 2 serves. Gloves must be changed after touching money, phone, face or the bin.",1],
+  [2,"Cap is on. All hair is inside the cap.","Look at every staff member at the counter."],
+  [3,"Apron or uniform is clean.","No stains. Not torn."],
+  [4,"No ring, watch, bangle or bracelet on the hands.","Look at both hands."],
+  [5,"Hands are washed at the start of the shift and after every break.","Ask: When did you last wash your hands? Check there is soap at the sink."],
+  [6,"Nails are short and clean. Any cut is covered.","Look at the hands."],
+  [7,"Nobody eats, chews or uses a phone at the counter.","Watch for 5 minutes without saying anything."],
+  [8,"The staff serving today has passed Scoopful training.","Check the name in the Training Register. Status must say Certified."]]},
+ {k:"B", t:"Freezer and temperature", q:[
+  [9,"Freezer is at -18 or colder right now.","Put the probe in yourself. Wait till the number stops moving. Type the number and take a photo below.",1],
+  [10,"Today's temperature checks were done on time.","Ask to see today's readings. Checks are at 9, 12, 3, 6, 9 and at closing."],
+  [11,"Opening and closing temperature was sent to the WhatsApp group every day for the last 7 days.","Open the group and count. 7 days = 14 messages."],
+  [12,"Closing freezer photo was sent every day for the last 7 days.","Open the group and count 7 photos."],
+  [13,"Freezer was deep cleaned in the last 15 days.","Find the deep clean photo in the group. Check the date on it."],
+  [14,"Every tub is closed with its own lid.","Open the freezer and look at every tub. Take a photo of the inside of the freezer below."],
+  [15,"Every open tub has a date label. The oldest tub is used first.","Read the labels."],
+  [16,"No ice crystals on the ice cream. No ice cream that melted and froze again.","Look at the top of each open tub."],
+  [17,"Only Scoopful products are inside the freezer. Nothing is kept on top of it.","Look inside and on top."],
+  [18,"The probe thermometer is at the outlet and works.","Switch it on and test it."]]},
+ {k:"C", t:"Scooping and weight", q:[
+  [19,"A single scoop weighs 75 to 85 grams.","Ask the staff to make 3 single scoops. Weigh each one yourself. All 3 must be in range. Take a photo of one scoop on the scale below."],
+  [20,"A sundae scoop weighs 55 to 65 grams.","Ask for 2 sundae scoops. Weigh each one yourself."],
+  [21,"Staff weighs every scoop on the scale.","Watch 2 real orders. No guessing by eye."],
+  [22,"The scale works and is set to zero with the empty cup on it.","Put an empty cup on the scale. It must show 0 before scooping."],
+  [23,"The scoop is rinsed before every new flavour.","Watch an order with 2 flavours."],
+  [24,"Rinse water is clean. Staff changes it without being told.","Look at the water. Cloudy or coloured water = No."],
+  [25,"The right scoop (Size 8) is used. It is clean and not bent.","Look at the scoop."]]},
+ {k:"D", t:"Recipe and sundaes", q:[
+  [26,"Mini sundae has 2 scoops of the right flavours.","Ask for any Mini sundae. Check it against the recipe card."],
+  [27,"Regular sundae has 3 scoops of the right flavours.","Ask for any Regular sundae. Check it against the recipe card."],
+  [28,"Sauce is weighed. 15 grams for Mini. 25 grams for Regular.","Watch the sauce go on the scale. Mango Raspberry and Classic Duo are different. See the recipe card."],
+  [29,"Toppings are measured with the Scoopful spoon.","Watch. No pouring straight from the packet."],
+  [30,"The sundae is made in the same order as the recipe card.","Compare each step with the card."],
+  [31,"The recipe card is at the counter. Staff looks at it when not sure.","Ask for the card. Ask one recipe the staff may not remember."],
+  [32,"Staff can say the Six Wonders recipe.","Correct: 6 flavours, 80 grams each. Almond, cashew and pistachio, 2 spoons each. Caramel 15 grams. Chocolate sauce 15 grams. No wafer. Biggest cup."],
+  [33,"The right cup is used.","250 ml for one scoop. 450 ml for a sundae. 700 ml for Six Wonders."]]},
+ {k:"E", t:"Serving", q:[
+  [34,"Every cup has a sticker. Straight and not torn.","Look at 3 served cups."],
+  [35,"The cup edge is clean. No drips on the outside.","Look at 3 served cups."],
+  [36,"Toppings and sauce look neat.","Compare with the product photo."],
+  [37,"A spoon is given with every serve.","Watch."],
+  [38,"Soft or melted ice cream is never served.","Ask: What do you do if the ice cream is soft? Correct: do not serve it, do not freeze it again, keep it aside, write it down, tell Naveen.",1]]},
+ {k:"F", t:"Customer and allergy", q:[
+  [39,"The allergy card is at the counter and easy to read.","Find the card yourself.",1],
+  [40,"Staff gives the right answer for a nut allergy.","Say: I have a nut allergy. What can I eat? Correct: staff shows the card, names the items with nuts, rinses the scoop, does not guess.",1],
+  [41,"Staff does not say Belgian Chocolate comes from Belgium.","Ask: Is this chocolate from Belgium? Correct answer: No. It is the name of the flavour."],
+  [42,"Staff knows the flavours and the prices.","Ask the price of 3 items. Scoops 100, 110, 120. Sundaes Mini / Regular: 150 / 180, 170 / 200, 190 / 220. Six Wonders 699."],
+  [43,"Staff says 'let me check' when not sure.","Ask one hard question. A made-up answer = No."],
+  [44,"Staff offers a bigger size politely.","Order one scoop. See if the staff offers a sundae. No pushing."],
+  [45,"Staff knows what to do with a complaint.","Ask: A customer says the sundae is bad. What do you do? Correct: do not argue, make a new one, write it down, tell Scoopful."],
+  [46,"Staff greets the customer and is polite.","Watch 2 customers."]]},
+ {k:"G", t:"Stock", q:[
+  [47,"Cups of all 3 sizes are above the minimum.","Count. The minimum numbers are in the Setup tab."],
+  [48,"Spoons and lids are above the minimum.","Count."],
+  [49,"All 12 flavours are available.","If one is missing, it must already be reported in the group. Missing and not reported = No."],
+  [50,"Sauces, nuts and toppings are available, closed and not expired.","Read the expiry date on each pack."],
+  [51,"Stock count was done this week.","Check the Stock Count tab for this outlet."],
+  [52,"Dry stock is off the floor, clean and covered.","Look at where the cups and packets are kept."],
+  [53,"At least 5 spare pairs of gloves.","Count."],
+  [62,"Stock count matches POS sales. Ice cream gap is 5% or less.","Fills by itself from the stock count pages.",1,"auto"]]},
+ {k:"H", t:"Display, billing and cleaning", q:[
+  [54,"The menu board is in place and shows today's prices.","Compare the prices with check 42."],
+  [55,"The Scoopful standee is in place and clean.","Look from the customer side."],
+  [56,"Any offer shown is correct and not out of date.","Read the dates on the offer."],
+  [57,"Naveen and Revanth phone numbers are shown at the counter.","7899971724 and 9019414130."],
+  [58,"Scoopful items are billed under Scoopful in the billing machine.","Open the last 3 Scoopful bills."],
+  [59,"No discount was given without permission.","Look at the same 3 bills."],
+  [60,"Order photos are sent to the WhatsApp group.","Check the group for the last 7 days."],
+  [61,"Counter, sink and the floor near the freezer are clean. The bin has a bag and is not full.","Look."]]}
+];
+var TOTAL_CHECKS = 62;
+var PHOTOS = {9:"Photo of the thermometer in the freezer", 14:"Photo of the inside of the freezer", 19:"Photo of one scoop on the scale"};
+
+/* ---------------- Stock items (same names as the Setup tab) ---------------- */
+var FALLBACK_ITEMS = [
+ ["Vanilla","Grams","Ice cream"],["Cookies N Cream","Grams","Ice cream"],["Jackfruit","Grams","Ice cream"],["Custard Apple (Sitaphal)","Grams","Ice cream"],
+ ["Belgian Chocolate","Grams","Ice cream"],["Mango Alphonso","Grams","Ice cream"],["Chocolate Roasted Almond","Grams","Ice cream"],["Pistachio","Grams","Ice cream"],
+ ["Rasmalai","Grams","Ice cream"],["Butterscotch","Grams","Ice cream"],["Red Velvet Cake","Grams","Ice cream"],["Kundha","Grams","Ice cream"],
+ ["Serving Cups — Small","Pcs","Consumable"],["Serving Cups — Medium/Large","Pcs","Consumable"],["Serving Cups Big","Pcs","Consumable"],["Spoons","Pcs","Consumable"],
+ ["Lid Small","Pcs","Consumable"],["Lid Medium/Large","Pcs","Consumable"],["Waffle Roll","Pcs","Consumable"],
+ ["Pista Pest","Grams","Topping/Sauce"],["Caramel Syrup","Grams","Topping/Sauce"],["Chocolate Sauce","Grams","Topping/Sauce"],["Raspberry Sauce","Grams","Topping/Sauce"],
+ ["Mango Pulp","Grams","Topping/Sauce"],["Chopped Almond","Grams","Topping/Sauce"],["Chopped Pista","Grams","Topping/Sauce"],["Chopped Cashew","Grams","Topping/Sauce"],
+ ["Oreo Crumbs","Grams","Topping/Sauce"],["Rainbow Sprinkles","Grams","Topping/Sauce"]
+].map(function(r){return {name:r[0],unit:r[1],category:r[2]};});
+
+/* ---------------- Recipe 1966: what one POS item uses ---------------- */
+var V="Vanilla",CNC="Cookies N Cream",JF="Jackfruit",BC="Belgian Chocolate",MA="Mango Alphonso",CRA="Chocolate Roasted Almond",PI="Pistachio",RM="Rasmalai",
+    CS="Chocolate Sauce",CA="Caramel Syrup",RS="Raspberry Sauce",MP="Mango Pulp",PP="Pista Pest",AL="Chopped Almond",PC="Chopped Pista",CW="Chopped Cashew",
+    OR="Oreo Crumbs",SPR="Rainbow Sprinkles",WR="Waffle Roll",CUPS="Serving Cups — Small",CUPM="Serving Cups — Medium/Large",CUPB="Serving Cups Big",SPN="Spoons";
+function sp(n){return n*SPOON_G;}
+function U(o,cup){o[cup]=1;o[SPN]=1;return o;}
+function mk(pairs){var o={};for(var i=0;i<pairs.length;i+=2)o[pairs[i]]=(o[pairs[i]]||0)+pairs[i+1];return o;}
+var SUNDAES=[
+ ["Classic Vanilla Bean", mk([V,120,CS,15,SPR,sp(1),WR,1]), mk([V,180,CS,25,SPR,sp(2),WR,2])],
+ ["Cookie Crumble",       mk([CNC,120,CS,15,OR,sp(1),WR,1]), mk([CNC,180,CS,25,OR,sp(2),WR,2])],
+ ["Jackfruit Delight",    mk([JF,120,CA,15,AL,sp(.5),CW,sp(.5),PC,sp(.5)]), mk([JF,180,CA,25,AL,sp(1),CW,sp(1),PC,sp(1)])],
+ ["Royal Dry Fruit",      mk([V,120,CA,15,AL,sp(.5),CW,sp(.5),PC,sp(.5)]), mk([V,180,CA,25,AL,sp(1),CW,sp(1),PC,sp(1)])],
+ ["Oreo KitKat",          mk([V,60,CNC,60,CS,15,OR,sp(1)]), mk([V,60,CNC,120,CS,25,OR,sp(2)])],
+ ["Mango Raspberry",      mk([MA,120,MP,20,RS,10]), mk([MA,180,MP,30,RS,15])],
+ ["Classic Duo",          mk([V,60,BC,60,CS,10,CA,10,WR,1]), mk([V,120,BC,60,CS,15,CA,15,WR,2])],
+ ["Oreo Choco Storm",     mk([BC,60,CNC,60,CS,15,OR,sp(1),WR,1]), mk([BC,120,CNC,60,CS,25,OR,sp(2),WR,2])],
+ ["Pistachio Royale",     mk([PI,120,PP,15,PC,sp(1)]), mk([PI,180,PP,25,PC,sp(2)])],
+ ["Almond Fudge Crunch",  mk([CRA,120,CA,15,AL,sp(1)]), mk([CRA,180,CA,25,AL,sp(2)])],
+ ["Cookie Almond Delight",mk([CNC,60,CRA,60,CA,15,OR,sp(1),AL,sp(1)]), mk([CNC,120,CRA,60,CA,25,OR,sp(2),AL,sp(2)])]
+];
+var SIX = U(mk([V,80,BC,80,PI,80,MA,80,RM,80,CRA,80,AL,sp(2),CW,sp(2),PC,sp(2),CA,15,CS,15]),CUPB);
+
+var FALLBACK = {
+  outlets:["Sahakarnagar","Sarjapur","Basavanagudi"],
+  staff:[{name:"Manju",outlet:"Sahakarnagar"},{name:"Arun",outlet:"Basavanagudi"},{name:"Abbu",outlet:"Basavanagudi"}],
+  auditors:["Naveen"], passMark:0.8, items:FALLBACK_ITEMS
+};
+
+var TEST = !/^https:\/\/script\.google/.test(SCRIPT_URL);
+var DRAFT_KEY = "scoopful_audit_draft_v2";
+var lists = FALLBACK, S = null, D = null, PIN = "", cur = "pin", mode = "audit";
+var POS = [];
+
+function $(id){return document.getElementById(id);}
+function pad(n){return (n<10?"0":"")+n;}
+function nowHM(){var d=new Date();return pad(d.getHours())+":"+pad(d.getMinutes());}
+function today(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function fmt(n){return Math.round(n).toLocaleString("en-IN");}
+function num(v){var x=parseFloat(v);return isNaN(x)?null:x;}
+function prettyDate(ymd){var p=String(ymd).split("-");var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return p.length===3?p[2]+"-"+m[+p[1]-1]+"-"+p[0]:ymd;}
+function items(){return lists.items&&lists.items.length?lists.items:FALLBACK_ITEMS;}
+function iceItems(){return items().filter(function(i){return /ice/i.test(i.category);});}
+function otherItems(){return items().filter(function(i){return !/ice/i.test(i.category);});}
+function unitOf(name){var it=items().filter(function(i){return i.name===name;})[0];return it?(/pc/i.test(it.unit)?"pcs":"g"):"g";}
+
+function buildPOS(){
+  POS=[];
+  iceItems().forEach(function(f){var o={};o[f.name]=80;POS.push({key:"Scoop: "+f.name,group:"scoop",label:f.name,use:U(o,CUPS)});});
+  SUNDAES.forEach(function(s){
+    POS.push({key:s[0]+" (Mini)",group:"sundae",label:s[0],size:"m",use:U(JSON.parse(JSON.stringify(s[1])),CUPM)});
+    POS.push({key:s[0]+" (Regular)",group:"sundae",label:s[0],size:"r",use:U(JSON.parse(JSON.stringify(s[2])),CUPM)});
+  });
+  POS.push({key:"Six Wonders",group:"six",label:"Six Wonders",use:SIX});
+}
+
+function blank(){
+  return {id:"a"+Date.now()+Math.random().toString(36).slice(2,7), date:today(), outlet:"", type:"", auditor:"", staff:"", staffOther:"",
+          start:nowHM(), end:"", answers:{}, temp:"", photos:{}, problems:"", told:"", screen:"details",
+          tubs:{}, none:{}, qty:{}, pos:{}, waste:[], wasteMode:"", countTime:"", baseline:null};
+}
+function save(){ if(!S) return; try{ localStorage.setItem(DRAFT_KEY, JSON.stringify(S)); }catch(e){} }
+function loadDraft(){ try{ var v=localStorage.getItem(DRAFT_KEY); return v?JSON.parse(v):null; }catch(e){ return null; } }
+function clearDraft(){ try{ localStorage.removeItem(DRAFT_KEY); }catch(e){} }
+
+/* ---------------- Screen order ---------------- */
+function order(){
+  var o=["details","A","B","C","D","E","F","G","ice","other"];
+  var b=S&&S.baseline;
+  if(!b || b.found) o.push("pos","waste");
+  o.push("result","H","finish");
+  return o;
+}
+var LABELS={details:"Details",ice:"Stock 1: ice cream",other:"Stock 2: other items",pos:"Stock 3: POS",waste:"Stock 4: wastage",result:"Stock check",finish:"Finish"};
+
+/* ---------------- Build check screens ---------------- */
+function buildSections(){
+  var html="";
+  SECTIONS.forEach(function(sec,si){
+    var shown=sec.q.filter(function(q){return !q[4];});
+    html+='<section class="screen" id="s-'+sec.k+'"><div class="sec-head"><div class="sec-letter">'+sec.k+'</div><div><h2>'+esc(sec.t)+'</h2><small>Part '+(si+1)+' of 8 · '+shown.length+' checks</small></div></div>';
+    html+='<div class="count" id="cnt-'+sec.k+'"></div>';
+    if(sec.k==="G") html+='<div class="note purple">After this page you will count all the stock. Check 62 fills by itself from that count.</div>';
+    shown.forEach(function(q){
+      var n=q[0], must=!!q[3];
+      html+='<div class="card'+(must?' must':'')+'" id="q'+n+'">'+
+        '<div class="q-top"><div class="q-no">'+n+'</div><div class="q-text">'+esc(q[1])+(must?'<span class="badge">MUST PASS</span>':'')+'</div></div>'+
+        '<div class="how"><b>How to check:</b> '+esc(q[2])+'</div>'+
+        '<div class="ans" data-n="'+n+'"><button data-v="Yes">Yes</button><button data-v="No">No</button><button data-v="NA">NA</button></div>'+
+        (must?'<div class="warn">This is a MUST PASS check. No = the whole audit fails.</div>':'');
+      if(n===9) html+='<div class="extra"><label for="temp">Temperature you measured (example: -20)</label><input type="text" inputmode="decimal" id="temp" placeholder="-20"></div>';
+      if(PHOTOS[n]) html+='<div class="extra"><label>'+esc(PHOTOS[n])+'</label><button class="photo-btn" data-photo="'+n+'">📷 Take photo</button><img class="thumb" id="thumb'+n+'" alt=""></div>';
+      html+='</div>';
+    });
+    html+='</section>';
+  });
+  $("sections").innerHTML=html;
+}
+
+/* ---------------- Details ---------------- */
+function fillDetails(){
+  $("date").value=S.date; $("start").value=S.start;
+  chips($("outletChips"),lists.outlets,S.outlet,function(o){ if(S.outlet!==o){S.outlet=o; S.staff=""; S.baseline=null;} fillDetails(); save(); });
+  Array.prototype.forEach.call($("typeChips").children,function(b){
+    b.classList.toggle("sel",S.type===b.dataset.v);
+    b.onclick=function(){S.type=b.dataset.v; fillDetails(); save();};
+  });
+  var a=$("auditor"); a.innerHTML='<option value="">Pick the auditor</option>';
+  lists.auditors.forEach(function(n){a.innerHTML+='<option'+(S.auditor===n?' selected':'')+'>'+esc(n)+'</option>';});
+  if(!S.auditor && lists.auditors.length===1){a.value=lists.auditors[0]; S.auditor=lists.auditors[0];}
+  var st=$("staff"); st.innerHTML='<option value="">Pick the staff</option>';
+  lists.staff.filter(function(p){return !S.outlet||p.outlet===S.outlet;}).forEach(function(p){st.innerHTML+='<option'+(S.staff===p.name?' selected':'')+'>'+esc(p.name)+'</option>';});
+  st.innerHTML+='<option value="__other"'+(S.staff==="__other"?' selected':'')+'>Other (type the name)</option>';
+  $("staffOther").style.display=S.staff==="__other"?"block":"none";
+  $("staffOther").value=S.staffOther||"";
+}
+function chips(box,list,val,onPick){
+  box.innerHTML="";
+  list.forEach(function(o){
+    var b=document.createElement("button"); b.className="chip"+(val===o?" sel":""); b.textContent=o;
+    b.onclick=function(){onPick(o);}; box.appendChild(b);
+  });
+}
+function checkDetails(){
+  var miss=[];
+  if(!S.date) miss.push("date"); if(!S.outlet) miss.push("outlet"); if(!S.type) miss.push("type of audit");
+  if(!S.auditor) miss.push("auditor");
+  if(!S.staff || (S.staff==="__other" && !S.staffOther.trim())) miss.push("staff on duty");
+  if(!S.start) miss.push("start time");
+  $("detailsErr").textContent=miss.length?"Please fill: "+miss.join(", ")+".":"";
+  return !miss.length;
+}
+
+/* ---------------- Answers ---------------- */
+function paintAnswers(){
+  document.querySelectorAll("#sections .ans").forEach(function(box){
+    var n=box.dataset.n, v=S.answers[n];
+    Array.prototype.forEach.call(box.children,function(b){b.classList.toggle("sel",b.dataset.v===v);});
+    $("q"+n).classList.toggle("fail",v==="No");
+  });
+  Object.keys(PHOTOS).forEach(function(n){ paintPhoto(n, S.photos["p"+n]); });
+  if($("temp")) $("temp").value=S.temp||"";
+  SECTIONS.forEach(function(sec){
+    var shown=sec.q.filter(function(q){return !q[4];});
+    var done=shown.filter(function(q){return S.answers[q[0]];}).length;
+    $("cnt-"+sec.k).textContent=done+" of "+shown.length+" answered";
+  });
+}
+function paintPhoto(n,data){
+  var img=$("thumb"+n), btn=document.querySelector('[data-photo="'+n+'"]');
+  if(!img||!btn) return;
+  if(data){img.src=data; img.classList.add("on"); btn.classList.add("done"); btn.textContent="✓ Photo added. Tap to take again";}
+  else{img.removeAttribute("src"); img.classList.remove("on"); btn.classList.remove("done"); btn.textContent="📷 Take photo";}
+}
+function checkSection(k){
+  var sec=SECTIONS.filter(function(s){return s.k===k;})[0], first=null;
+  sec.q.forEach(function(q){
+    if(q[4]) return;
+    var n=q[0], ok=!!S.answers[n];
+    if(ok && PHOTOS[n] && S.answers[n]!=="NA" && !S.photos["p"+n]) ok=false;
+    if(ok && n===9 && S.answers[n]!=="NA" && !String(S.temp).trim()) ok=false;
+    $("q"+n).classList.toggle("missing",!ok);
+    if(!ok && !first) first=$("q"+n);
+  });
+  return jump(first);
+}
+function jump(el){ if(el){ el.scrollIntoView({behavior:"smooth",block:"center"}); return false; } return true; }
+
+/* ---------------- Photos ---------------- */
+var photoFor=null;
+function takePhoto(n){ photoFor=String(n); $("fileIn").value=""; $("fileIn").click(); }
+$("fileIn").addEventListener("change",function(){
+  var f=this.files&&this.files[0]; if(!f||!photoFor) return;
+  var url=URL.createObjectURL(f), img=new Image(), key=photoFor;
+  img.onload=function(){
+    var max=1280, w=img.naturalWidth, h=img.naturalHeight, r=Math.min(1,max/Math.max(w,h));
+    var c=document.createElement("canvas"); c.width=Math.round(w*r); c.height=Math.round(h*r);
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    var data=c.toDataURL("image/jpeg",0.7); URL.revokeObjectURL(url);
+    if(key==="pg"){ D.photo=data; paintPhoto("pg",data); return; }
+    if(key==="pw"){ S.photos.pw=data; save(); paintPhoto("pw",data); return; }
+    S.photos["p"+key]=data; save(); paintPhoto(key,data); var q=$("q"+key); if(q) q.classList.remove("missing");
+  };
+  img.onerror=function(){alert("This photo could not be read. Please try again.");};
+  img.src=url;
+});
+
+/* ================= STOCK ================= */
+function loadBaseline(force){
+  if(!S.outlet) return Promise.resolve();
+  if(S.baseline && !force) return Promise.resolve();
+  if(TEST){
+    var c={}, d={};
+    items().forEach(function(i){ c[i.name]=/ice/i.test(i.category)?9000:(/pc/i.test(i.unit)?300:1500); });
+    d[V]=2*SEALED_TUB_G; d[BC]=SEALED_TUB_G;
+    S.baseline={found:true,label:"12-Nov-2026 15:00",counts:c,delivered:d,deliveries:1,test:true};
+    save(); return Promise.resolve();
+  }
+  return fetch(SCRIPT_URL+"?action=baseline&pin="+encodeURIComponent(PIN)+"&outlet="+encodeURIComponent(S.outlet),{redirect:"follow"})
+    .then(function(r){return r.json();})
+    .then(function(j){ if(j.ok){ S.baseline=j; save(); } })
+    .catch(function(){});
+}
+function tubNet(list){ return (list||[]).reduce(function(t,w){var x=num(w);return t+(x?Math.max(0,x-TUB_TARE_G):0);},0); }
+function countNow(name){
+  if(/ice/i.test((items().filter(function(i){return i.name===name;})[0]||{}).category||"")) return S.none[name]?0:tubNet(S.tubs[name]);
+  return num(S.qty[name])||0;
+}
+
+function renderIce(){
+  var b=S.baseline, bn="";
+  if(b && b.found) bn='<div class="note">Last stock count at '+esc(S.outlet)+': <b>'+esc(b.label)+'</b>. Deliveries logged since then: <b>'+(b.deliveries||0)+'</b>.</div>';
+  else if(b) bn='<div class="note">This is the <b>first stock count</b> at '+esc(S.outlet)+'. Today becomes the starting point. The POS check starts from the next audit.</div>';
+  else bn='<div class="note red">Could not load the last count (no internet?). Carry on. It will try again.</div>';
+  $("baseNote").innerHTML=bn;
+  var h="";
+  iceItems().forEach(function(f,idx){
+    var nm=f.name, list=S.tubs[nm]||[], none=!!S.none[nm];
+    h+='<div class="item-card'+(none?' none':'')+'" id="ic'+idx+'"><div class="item-name">'+esc(nm)+'<small>'+(none?'None':list.length+' tub'+(list.length===1?'':'s'))+'</small></div>';
+    if(!none){
+      list.forEach(function(w,ti){
+        h+='<div class="tub-row"><span>Tub '+(ti+1)+'</span><input type="number" inputmode="numeric" placeholder="grams with tub" value="'+esc(w)+'" data-tub="'+idx+'" data-ti="'+ti+'"><button data-deltub="'+idx+'" data-ti="'+ti+'" aria-label="Remove tub">×</button></div>';
+      });
+      if(list.length) h+='<div class="net" id="net'+idx+'">Ice cream: '+fmt(tubNet(list))+' g (after taking off '+TUB_TARE_G+' g per tub)</div>';
+    }
+    h+='<div class="row-btns"><button data-addtub="'+idx+'">+ Add a tub</button><button data-none="'+idx+'" class="'+(none?'sel':'')+'">'+(none?'✓ None in freezer':'None in freezer')+'</button></div></div>';
+  });
+  $("iceList").innerHTML=h;
+}
+function checkIce(){
+  var first=null;
+  iceItems().forEach(function(f,idx){
+    var list=S.tubs[f.name]||[], ok=!!S.none[f.name] || (list.length>0 && list.every(function(w){var x=num(w);return x!==null && x>TUB_TARE_G && x<8000;}));
+    $("ic"+idx).classList.toggle("missing",!ok); if(!ok&&!first) first=$("ic"+idx);
+  });
+  if(first) alert("Weigh every tub. Each tub must be between "+(TUB_TARE_G+1)+" g and 8,000 g. If a flavour has no tub, tap None in freezer.");
+  return jump(first);
+}
+
+function renderOther(){
+  var groups={}, h="";
+  otherItems().forEach(function(i,idx){ i._idx=idx; (groups[i.category]=groups[i.category]||[]).push(i); });
+  Object.keys(groups).forEach(function(g){
+    var pcs=/consum/i.test(g);
+    h+='<div class="grp-title">'+(pcs?"Cups, lids, spoons and waffle rolls":"Sauces, nuts and toppings")+'</div>';
+    h+='<div class="hint">'+(pcs?"Count the pieces. Open packets too.":"Weigh each bottle or pack as it is, in grams. Add up if there is more than one.")+'</div>';
+    groups[g].forEach(function(i){
+      var v=S.qty[i.name]; v=(v===undefined||v===null)?"":v;
+      h+='<div class="qrow" id="oc'+i._idx+'"><div class="lbl">'+esc(i.name)+'<small>'+(pcs?"pieces":"grams")+'</small></div><input type="number" inputmode="numeric" min="0" value="'+esc(v)+'" data-qty="'+esc(i.name)+'"></div>';
+    });
+  });
+  $("otherList").innerHTML=h;
+}
+function checkOther(){
+  var first=null;
+  otherItems().forEach(function(i,idx){
+    var v=S.qty[i.name], ok=v!==undefined && v!=="" && num(v)!==null && num(v)>=0;
+    $("oc"+idx).classList.toggle("missing",!ok); if(!ok&&!first) first=$("oc"+idx);
+  });
+  if(first) alert("Fill every item. Type 0 if there is none.");
+  return jump(first);
+}
+
+function renderPOS(){
+  var b=S.baseline, from=b&&b.found?b.label:"the last stock count", to=prettyDate(S.date)+" "+(S.countTime||nowHM());
+  $("posNote").innerHTML='Open <b>Petpooja → Reports → Item wise sales</b> for '+esc(S.outlet)+'.<br>From: <b>'+esc(from)+'</b><br>To: <b>'+esc(to)+'</b> (when you counted)<br>Type how many of each item were sold. Type 0 if none.';
+  var h='<div class="grp-title">Single scoops</div>';
+  POS.filter(function(p){return p.group==="scoop";}).forEach(function(p,i){ h+=posRow(p.key,p.label,"pos-s"+i); });
+  h+='<div class="grp-title">Sundaes</div><div class="qhead"><span>Sundae</span><span>Mini</span><span>Regular</span></div>';
+  SUNDAES.forEach(function(s,i){
+    var km=s[0]+" (Mini)", kr=s[0]+" (Regular)";
+    h+='<div class="qrow qrow3" id="pos-u'+i+'"><div class="lbl">'+esc(s[0])+'</div>'+posInput(km)+posInput(kr)+'</div>';
+  });
+  h+='<div class="grp-title">Six Wonders</div>'+posRow("Six Wonders","Six Wonders","pos-six");
+  $("posList").innerHTML=h;
+}
+function posInput(k){var v=S.pos[k];v=(v===undefined||v===null)?"":v;return '<input type="number" inputmode="numeric" min="0" value="'+esc(v)+'" data-pos="'+esc(k)+'">';}
+function posRow(k,l,id){return '<div class="qrow" id="'+id+'"><div class="lbl">'+esc(l)+'</div>'+posInput(k)+'</div>';}
+function checkPOS(){
+  var first=null;
+  document.querySelectorAll("#posList .qrow").forEach(function(row){
+    var ok=Array.prototype.every.call(row.querySelectorAll("input"),function(inp){var v=S.pos[inp.dataset.pos];return v!==undefined&&v!==""&&num(v)!==null&&num(v)>=0;});
+    row.classList.toggle("missing",!ok); if(!ok&&!first) first=row;
+  });
+  if(first) alert("Fill every item from Petpooja. Type 0 if none were sold.");
+  return jump(first);
+}
+
+var REASONS=["Melted / soft","Dropped / spilled","Expired","Tasting sample","Other"];
+function renderWaste(){
+  var b=S.baseline;
+  $("wasteNote").innerHTML='Open the outlet WhatsApp group. Look at everything since <b>'+esc(b&&b.found?b.label:"the last stock count")+'</b>: melted ice cream, dropped scoops, expired packs, tasting samples.';
+  Array.prototype.forEach.call($("wasteChips").children,function(c){
+    c.classList.toggle("sel",S.wasteMode===c.dataset.v);
+    c.onclick=function(){ S.wasteMode=c.dataset.v; if(S.wasteMode==="some"&&!S.waste.length) S.waste.push({item:"",qty:"",reason:""}); save(); renderWaste(); };
+  });
+  if(S.wasteMode!=="some"){ $("wasteBox").innerHTML=""; return; }
+  var opts=items().map(function(i){return i.name;});
+  var h="";
+  S.waste.forEach(function(w,i){
+    h+='<div class="waste-row" id="wr'+i+'"><select data-w="'+i+'" data-f="item"><option value="">Pick the item</option>'+
+      opts.map(function(o){return '<option'+(w.item===o?' selected':'')+'>'+esc(o)+'</option>';}).join("")+'</select>'+
+      '<div class="waste-grid"><input type="number" inputmode="numeric" min="0" placeholder="'+(w.item?(unitOf(w.item)==="pcs"?"pieces":"grams"):"grams / pieces")+'" value="'+esc(w.qty)+'" data-w="'+i+'" data-f="qty">'+
+      '<select data-w="'+i+'" data-f="reason"><option value="">Reason</option>'+REASONS.map(function(r){return '<option'+(w.reason===r?' selected':'')+'>'+r+'</option>';}).join("")+'</select></div>'+
+      '<button class="link-btn" data-delw="'+i+'">Remove</button></div>';
+  });
+  h+='<button class="btn ghost big" id="addWaste">+ Add another item</button>';
+  h+='<div class="field" style="margin-top:14px"><label>Photo of the WhatsApp message (proof)</label><button class="photo-btn" data-photo="pw">📷 Take photo</button><img class="thumb" id="thumbpw" alt=""></div>';
+  $("wasteBox").innerHTML=h;
+  paintPhoto("pw",S.photos.pw);
+  $("addWaste").onclick=function(){S.waste.push({item:"",qty:"",reason:""});save();renderWaste();};
+}
+function checkWaste(){
+  if(!S.wasteMode){ alert("Pick: No wastage, or Yes, there was wastage."); return false; }
+  if(S.wasteMode==="none") return true;
+  var first=null;
+  S.waste.forEach(function(w,i){ var ok=w.item&&num(w.qty)>0&&w.reason; $("wr"+i).classList.toggle("missing",!ok); if(!ok&&!first) first=$("wr"+i); });
+  if(first){ alert("Fill the item, amount and reason for each line."); return jump(first); }
+  if(!S.photos.pw){ alert("Take a photo of the WhatsApp message as proof."); return false; }
+  return true;
+}
+
+/* ---------- The stock check maths ---------- */
+function stockCalc(){
+  var b=S.baseline, rows=[], used={};
+  var posUse={};
+  POS.forEach(function(p){ var q=num(S.pos[p.key])||0; if(!q) return; Object.keys(p.use).forEach(function(it){ posUse[it]=(posUse[it]||0)+p.use[it]*q; }); });
+  POS.forEach(function(p){ Object.keys(p.use).forEach(function(it){ used[it]=1; }); });
+  var wasted={}; if(S.wasteMode==="some") S.waste.forEach(function(w){ if(w.item) wasted[w.item]=(wasted[w.item]||0)+(num(w.qty)||0); });
+  var tot={last:0,deliv:0,waste:0,now:0,used:0,pos:0};
+  items().forEach(function(i){
+    var ice=/ice/i.test(i.category), now=countNow(i.name);
+    var r={item:i.name,unit:/pc/i.test(i.unit)?"pcs":"g",ice:ice,now:now,last:null,deliv:null,waste:null,used:null,pos:null,gap:null,pct:null,status:""};
+    if(!b||!b.found){ r.status=b?"First count":"Not checked"; rows.push(r); return; }
+    r.last=(b.counts&&b.counts[i.name])||0; r.deliv=(b.delivered&&b.delivered[i.name])||0; r.waste=wasted[i.name]||0;
+    r.used=r.last+r.deliv-r.waste-now; r.pos=posUse[i.name]||0; r.gap=r.used-r.pos;
+    if(!used[i.name]) r.status="Count only";
+    else if(r.pos>0){ r.pct=r.gap/r.pos; r.status=Math.abs(r.pct)<=GAP_LIMIT?"OK":(r.gap>0?"Missing":"Extra"); }
+    else r.status=Math.abs(r.gap)<1?"OK":"No POS sales";
+    if(ice){ tot.last+=r.last; tot.deliv+=r.deliv; tot.waste+=r.waste; tot.now+=now; tot.used+=r.used; tot.pos+=r.pos; }
+    rows.push(r);
+  });
+  var res={rows:rows,tot:tot,answer:"NA",pct:null,reason:""};
+  if(!b){ res.reason="Last count could not be loaded."; }
+  else if(!b.found){ res.reason="First stock count at this outlet. Starting point saved."; }
+  else if(tot.pos<=0){ res.reason="No ice cream sales typed from POS."; }
+  else { res.pct=(tot.used-tot.pos)/tot.pos; res.answer=Math.abs(res.pct)<=GAP_LIMIT?"Yes":"No"; }
+  tot.gap=tot.used-tot.pos;
+  return res;
+}
+function pctS(p){ return p===null||p===undefined?"–":(p>0?"+":"")+(Math.round(p*1000)/10)+"%"; }
+function renderResult(){
+  var r=stockCalc(), h="";
+  S.answers["62"]=r.answer; save();
+  if(!S.baseline){
+    h+='<div class="note red">Could not load the last stock count. Check the internet and tap Try again.</div><button class="btn main big" id="retryBase">Try again</button>'+
+       '<button class="btn back big" id="skipBase">No internet: skip the stock check today (check 62 = NA)</button>';
+    $("stockResult").innerHTML=h;
+    $("retryBase").onclick=function(){ this.innerHTML='<span class="spinner"></span>Loading'; loadBaseline(true).then(function(){ renderResult(); }); };
+    $("skipBase").onclick=function(){ S.baseline={found:false,skipped:true,counts:{},delivered:{}}; save(); renderResult(); };
+    return;
+  }
+  var cls=r.answer==="Yes"?"pass":r.answer==="No"?"fail":"na";
+  h+='<div class="result '+cls+'"><div class="big">'+(r.answer==="NA"?"NA":pctS(r.pct))+'</div><div class="sub">'+
+     (r.answer==="Yes"?"Check 62: PASS · gap within 5%":r.answer==="No"?"Check 62: FAIL · gap more than 5%":"Check 62: NA")+'</div>'+
+     (r.answer==="NA"?'<div style="margin-top:6px;font-weight:700">'+esc(r.reason)+'</div>':'')+'</div>';
+  if(S.baseline.test) h+='<div class="note">Test mode: last count and deliveries are sample numbers.</div>';
+  if(r.answer==="No"){
+    h+='<div class="note red">'+(r.pct>0?"More ice cream is gone than POS shows. Possible over-scooping, unbilled sales, unlogged wastage or theft.":"Less ice cream is gone than POS shows. Possible under-scooping, a delivery that was not logged, or a counting mistake.")+' This MUST PASS check fails the audit. Write what you found in Main problems.</div>';
+  }
+  if(S.baseline.found){
+    h+='<div class="hint">+ gap = missing (used more than POS). − gap = extra.</div>';
+    h+=table("Ice cream (grams)",r.rows.filter(function(x){return x.ice;}),r.tot);
+    h+=table("Sauces and toppings (grams)",r.rows.filter(function(x){return !x.ice&&x.unit==="g";}),null);
+    h+=table("Cups, lids, spoons, waffle rolls (pieces)",r.rows.filter(function(x){return !x.ice&&x.unit==="pcs";}),null);
+    h+='<div class="note purple">Only ice cream decides check 62. Sauces, toppings and packets are shown so you can spot problems (toppings use '+SPOON_G+' g per spoon).</div>';
+  } else {
+    h+=table("Ice cream counted today (grams)",r.rows.filter(function(x){return x.ice;}),null,true);
+  }
+  $("stockResult").innerHTML=h;
+}
+function table(title,rows,tot,simple){
+  var h='<div class="grp-title">'+esc(title)+'</div><table class="stbl"><thead><tr><th>Item</th>';
+  if(simple){ h+='<th>Now</th></tr></thead><tbody>'; rows.forEach(function(r){h+='<tr><td>'+esc(r.item)+'</td><td>'+fmt(r.now)+'</td></tr>';}); return h+'</tbody></table>'; }
+  h+='<th>Used (stock)</th><th>POS</th><th>Gap</th></tr></thead><tbody>';
+  rows.forEach(function(r){
+    var bad=r.status==="Missing"||r.status==="Extra"||r.status==="No POS sales";
+    h+='<tr><td>'+esc(r.item)+'<small>Last '+fmt(r.last)+(r.deliv?' + in '+fmt(r.deliv):'')+(r.waste?' − waste '+fmt(r.waste):'')+' − now '+fmt(r.now)+'</small></td>'+
+       '<td>'+fmt(r.used)+'</td><td>'+(r.status==="Count only"?'<span class="muted">–</span>':fmt(r.pos))+'</td>'+
+       '<td class="'+(bad?'bad':r.status==="OK"?'good':'muted')+'">'+(r.status==="Count only"?'count only':fmt(r.gap)+'<small>'+(r.pct!==null?pctS(r.pct):esc(r.status))+'</small>')+'</td></tr>';
+  });
+  if(tot) h+='<tr class="tot"><td>Total ice cream</td><td>'+fmt(tot.used)+'</td><td>'+fmt(tot.pos)+'</td><td>'+fmt(tot.gap)+'<small>'+(tot.pos?pctS(tot.gap/tot.pos):"–")+'</small></td></tr>';
+  return h+'</tbody></table>';
+}
+
+/* ---------------- Score ---------------- */
+function score(){
+  var yes=0,no=0,mustFail=[],per=[];
+  SECTIONS.forEach(function(sec){
+    var y=0,n=0;
+    sec.q.forEach(function(q){
+      var v=S.answers[q[0]];
+      if(v==="Yes"){y++;yes++;} else if(v==="No"){n++;no++; if(q[3]) mustFail.push(q);}
+    });
+    per.push({k:sec.k,t:sec.t,p:(y+n)?y/(y+n):null});
+  });
+  var pct=(yes+no)?yes/(yes+no):0;
+  var weakest=per.filter(function(p){return p.p!==null;}).sort(function(a,b){return a.p-b.p;})[0];
+  return {yes:yes,no:no,pct:pct,mustFail:mustFail,per:per,weakest:weakest,pass:!mustFail.length&&pct>=lists.passMark};
+}
+function minutes(){
+  if(!S.start||!S.end) return null;
+  var a=S.start.split(":"),b=S.end.split(":"), m=(+b[0]*60+ +b[1])-(+a[0]*60+ +a[1]);
+  if(m<0) m+=1440; return m;
+}
+function pctTxt(p){return p===null?"–":Math.round(p*100)+"%";}
+function renderSummary(){
+  var r=score(), h="";
+  h+='<div class="result '+(r.pass?"pass":"fail")+'"><div class="big">'+pctTxt(r.pct)+'</div><div class="sub">'+(r.pass?"PASS":"FAIL")+' · pass mark '+Math.round(lists.passMark*100)+'%</div>'+
+     '<div style="margin-top:6px;font-weight:700">'+r.yes+' Yes · '+r.no+' No · '+(TOTAL_CHECKS-r.yes-r.no)+' NA</div></div>';
+  if(r.mustFail.length){
+    h+='<div class="note red">MUST PASS check failed. The audit fails even if the score is high:</div><ul class="list-fail">';
+    r.mustFail.forEach(function(q){h+='<li><b>'+q[0]+'.</b> '+esc(q[1])+'</li>';});
+    h+='</ul>';
+  }
+  h+='<div class="scores">';
+  r.per.forEach(function(p){ var low=p.p!==null&&p.p<lists.passMark; h+='<div>'+p.k+'. '+esc(p.t)+'</div><div class="v'+(low?" low":"")+'">'+pctTxt(p.p)+'</div>'; });
+  h+='</div>';
+  if(r.weakest) h+='<div class="note">Weakest part: <b>'+r.weakest.k+'. '+esc(r.weakest.t)+'</b>. Fix this first.</div>';
+  if(!r.pass) h+='<div class="note red">Result is FAIL. Do a new audit at this outlet within 7 days.</div>';
+  $("summary").innerHTML=h;
+  paintTimeWarn();
+}
+function paintTimeWarn(){
+  var m=minutes(), w=$("timeWarn");
+  if(m===null){w.innerHTML="";return;}
+  w.innerHTML=m<60?'<div class="note red">Audit took only '+m+' minutes. A full audit with the stock count takes 90 to 120 minutes. Less than 60 means something was skipped.</div>'
+                  :'<div class="note green">Audit took '+m+' minutes.</div>';
+}
+
+/* ---------------- Navigation ---------------- */
+function show(name){
+  cur=name;
+  document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on");});
+  $("s-"+name).classList.add("on");
+  var ord=mode==="audit"?order():[], idx=ord.indexOf(name);
+  $("navbar").hidden=idx<0;
+  if(idx>=0){
+    S.screen=name; save();
+    $("backBtn").style.visibility=idx===0?"hidden":"visible";
+    $("nextBtn").textContent=name==="finish"?"Send audit":(name==="details"?"Start audit":"Next");
+    $("barFill").style.width=Math.round(idx/(ord.length-1)*100)+"%";
+    $("stepLabel").textContent=LABELS[name]||("Part "+name+" of H");
+  } else {
+    $("barFill").style.width=name==="done"?"100%":"0";
+    $("stepLabel").textContent=name==="done"?"Sent":name==="deliv"?"Delivery":"Start";
+  }
+  if(name==="ice") renderIce();
+  if(name==="other") renderOther();
+  if(name==="pos") renderPOS();
+  if(name==="waste") renderWaste();
+  if(name==="result") renderResult();
+  if(name==="finish"){ if(!S.end) S.end=nowHM(); $("end").value=S.end; $("problems").value=S.problems; $("told").value=S.told; renderSummary(); }
+  window.scrollTo(0,0);
+}
+$("nextBtn").onclick=function(){
+  var ord=order(), idx=ord.indexOf(cur);
+  if(cur==="details"){ if(!checkDetails()) return; loadBaseline(); }
+  else if(cur==="finish"){ submit(); return; }
+  else if(cur==="ice"){ if(!checkIce()) return; if(!S.countTime) S.countTime=nowHM(); if(!S.baseline) loadBaseline(); }
+  else if(cur==="other"){ if(!checkOther()) return; }
+  else if(cur==="pos"){ if(!checkPOS()) return; }
+  else if(cur==="waste"){ if(!checkWaste()) return; }
+  else if(cur==="result"){ if(!S.baseline){ alert("Load the last count first, or tap skip."); return; } }
+  else if(!checkSection(cur)) return;
+  ord=order(); show(ord[ord.indexOf(cur)+1]);
+};
+$("backBtn").onclick=function(){ var ord=order(), idx=ord.indexOf(cur); if(idx>0) show(ord[idx-1]); };
+
+/* ---------------- Events ---------------- */
+document.addEventListener("click",function(e){
+  var t=e.target;
+  var b=t.closest("#sections .ans button");
+  if(b){ var n=b.parentNode.dataset.n; S.answers[n]=b.dataset.v; $("q"+n).classList.remove("missing"); save(); paintAnswers(); return; }
+  var p=t.closest("[data-photo]"); if(p){ takePhoto(p.dataset.photo); return; }
+  var a=t.closest("[data-addtub]"); if(a){ var nm=iceItems()[+a.dataset.addtub].name; S.none[nm]=false; (S.tubs[nm]=S.tubs[nm]||[]).push(""); save(); renderIce(); var ins=$("ic"+a.dataset.addtub).querySelectorAll("input"); if(ins.length) ins[ins.length-1].focus(); return; }
+  var dt=t.closest("[data-deltub]"); if(dt){ var nm2=iceItems()[+dt.dataset.deltub].name; S.tubs[nm2].splice(+dt.dataset.ti,1); save(); renderIce(); return; }
+  var no=t.closest("[data-none]"); if(no){ var nm3=iceItems()[+no.dataset.none].name; S.none[nm3]=!S.none[nm3]; if(S.none[nm3]) S.tubs[nm3]=[]; save(); renderIce(); return; }
+  var dw=t.closest("[data-delw]"); if(dw){ S.waste.splice(+dw.dataset.delw,1); if(!S.waste.length) S.wasteMode=""; save(); renderWaste(); return; }
+  var st=t.closest("[data-step]"); if(st){ var k=st.dataset.item, v=(+D.tubs[k]||0)+(+st.dataset.step); D.tubs[k]=Math.max(0,v); $("dt-"+st.dataset.idx).value=D.tubs[k]||""; return; }
+});
+document.addEventListener("input",function(e){
+  var el=e.target, id=el.id;
+  if(el.dataset.tub!==undefined){ var idx=+el.dataset.tub, nm=iceItems()[idx].name; S.tubs[nm][+el.dataset.ti]=el.value; var net=$("net"+idx); if(net) net.textContent="Ice cream: "+fmt(tubNet(S.tubs[nm]))+" g (after taking off "+TUB_TARE_G+" g per tub)"; save(); return; }
+  if(el.dataset.qty!==undefined){ S.qty[el.dataset.qty]=el.value; save(); return; }
+  if(el.dataset.pos!==undefined){ S.pos[el.dataset.pos]=el.value; save(); return; }
+  if(el.dataset.w!==undefined){ S.waste[+el.dataset.w][el.dataset.f]=el.value; save(); if(el.dataset.f==="item") renderWaste(); return; }
+  if(el.dataset.dq!==undefined){ D.qty[el.dataset.dq]=el.value; return; }
+  if(el.dataset.dtub!==undefined){ D.tubs[el.dataset.dtub]=el.value; return; }
+  if(!S) return;
+  if(id==="temp"){S.temp=el.value;}
+  else if(id==="date"){S.date=el.value;}
+  else if(id==="start"){S.start=el.value;}
+  else if(id==="end"){S.end=el.value; paintTimeWarn();}
+  else if(id==="problems"){S.problems=el.value;}
+  else if(id==="told"){S.told=el.value;}
+  else if(id==="staffOther"){S.staffOther=el.value;}
+  else return;
+  save();
+});
+document.addEventListener("change",function(e){ var el=e.target; if(el.tagName==="SELECT"&&el.dataset.w!==undefined){ S.waste[+el.dataset.w][el.dataset.f]=el.value; save(); renderWaste(); } });
+$("auditor").onchange=function(){S.auditor=this.value; save();};
+$("staff").onchange=function(){S.staff=this.value; fillDetails(); save();};
+
+/* ---------------- PIN + lists ---------------- */
+function getLists(pin){
+  if(TEST) return Promise.resolve(FALLBACK);
+  return fetch(SCRIPT_URL+"?action=lists&pin="+encodeURIComponent(pin),{redirect:"follow"})
+    .then(function(r){return r.json();})
+    .then(function(j){ if(!j.ok) throw new Error(j.error||"ERR"); return j; });
+}
+$("pinBtn").onclick=function(){
+  var pin=$("pin").value.trim(); if(!pin){$("pinErr").textContent="Type the PIN.";return;}
+  var btn=this; btn.disabled=true; btn.innerHTML='<span class="spinner"></span>Opening';
+  getLists(pin).then(function(l){
+    lists=l; if(!lists.outlets.length) lists.outlets=FALLBACK.outlets;
+    lists.auditors=lists.auditors.filter(function(a,i,arr){return arr.indexOf(a)===i;});
+    if(!lists.auditors.length) lists.auditors=FALLBACK.auditors;
+    if(!lists.items||!lists.items.length) lists.items=FALLBACK_ITEMS;
+    try{localStorage.setItem("scoopful_lists",JSON.stringify(l));}catch(e){}
+    PIN=pin; buildPOS(); show("home");
+  }).catch(function(err){
+    if(String(err.message)==="WRONG_PIN"){ $("pinErr").textContent="Wrong PIN. Try again."; }
+    else {
+      var cached=null; try{cached=JSON.parse(localStorage.getItem("scoopful_lists"));}catch(e){}
+      if(cached) lists=cached;
+      $("pinErr").textContent="No internet right now. You can still fill the audit. Send it when the internet is back.";
+      PIN=pin; buildPOS(); setTimeout(function(){show("home");},1200);
+    }
+  }).then(function(){btn.disabled=false;btn.textContent="Open";});
+};
+$("pin").addEventListener("keydown",function(e){if(e.key==="Enter")$("pinBtn").click();});
+$("goAudit").onclick=function(){ mode="audit"; startAudit(); };
+$("goDeliv").onclick=function(){ mode="deliv"; startDelivery(); };
+
+function startAudit(){
+  var d=loadDraft();
+  if(d && (Object.keys(d.answers||{}).length || d.outlet)){
+    $("resumeInfo").textContent=(d.outlet||"No outlet yet")+" · "+prettyDate(d.date||"")+" · "+Object.keys(d.answers).length+" of "+TOTAL_CHECKS+" checks done";
+    $("resumeYes").onclick=function(){S=d; fillDetails(); paintAnswers(); var o=order(); show(o.indexOf(S.screen)>=0?S.screen:"details");};
+    $("resumeNo").onclick=function(){ if(confirm("Delete the unfinished audit?")){ clearDraft(); fresh();} };
+    show("resume"); return;
+  }
+  fresh();
+}
+function fresh(){ S=blank(); fillDetails(); paintAnswers(); show("details"); }
+
+/* ---------------- Send audit ---------------- */
+function submit(){
+  if(!S.end){ $("finishErr").textContent="Fill the end time."; return; }
+  if(!S.problems.trim()){ $("finishErr").textContent="Write the main problems. If there were none, write: None."; $("problems").focus(); return; }
+  if(!S.told.trim()){ $("finishErr").textContent="Write what you told the staff. If nothing, write: Nothing."; $("told").focus(); return; }
+  for(var i=0;i<SECTIONS.length;i++){ if(!SECTIONS[i].q.every(function(q){return q[4]||S.answers[q[0]];})){ show(SECTIONS[i].k); checkSection(SECTIONS[i].k); return; } }
+  $("finishErr").textContent="";
+  var r=score(), sc=stockCalc(); S.answers["62"]=sc.answer;
+  var b=S.baseline||{};
+  var stock={
+    items:items().map(function(i){ var ice=/ice/i.test(i.category); return {item:i.name,category:i.category,unit:i.unit,qty:Math.round(countNow(i.name)),tubs:ice&&!S.none[i.name]?(S.tubs[i.name]||[]).map(Number):[]}; }),
+    pos: b.found ? S.pos : null,
+    waste: S.wasteMode==="some" ? S.waste.map(function(w){return {item:w.item,unit:unitOf(w.item),qty:num(w.qty),reason:w.reason};}) : [],
+    check: b.found ? sc.rows.map(function(x){return {item:x.item,unit:x.unit,last:x.last,deliv:x.deliv,waste:x.waste,now:Math.round(x.now),used:Math.round(x.used),pos:Math.round(x.pos),gap:Math.round(x.gap),pct:x.pct===null?null:Math.round(x.pct*1000)/1000,status:x.status};})
+                   .concat([{item:"TOTAL ICE CREAM",unit:"g",last:sc.tot.last,deliv:sc.tot.deliv,waste:sc.tot.waste,now:Math.round(sc.tot.now),used:Math.round(sc.tot.used),pos:Math.round(sc.tot.pos),gap:Math.round(sc.tot.gap),pct:sc.pct===null?null:Math.round(sc.pct*1000)/1000,status:"Check 62 = "+sc.answer}]) : [],
+    from: b.found ? b.label : "", to: prettyDate(S.date)+" "+(S.countTime||S.start)
+  };
+  var payload={kind:"audit",id:S.id,pin:PIN,date:S.date,outlet:S.outlet,type:S.type,auditor:S.auditor,
+    staff:S.staff==="__other"?S.staffOther.trim():S.staff,start:S.start,end:S.end,countTime:S.countTime||S.start,
+    answers:S.answers,temp:S.temp,problems:S.problems.trim(),told:S.told.trim(),photos:S.photos,stock:stock};
+  var btn=$("nextBtn"); btn.disabled=true; btn.innerHTML='<span class="spinner"></span>Sending';
+  post(payload).then(function(j){
+    if(!j.ok) throw new Error(j.error||"ERR");
+    clearDraft(); done(j,r,sc);
+  }).catch(function(err){
+    var m=String(err.message);
+    $("finishErr").textContent = m==="WRONG_PIN" ? "Wrong PIN. Close the page and open it again." :
+      m==="FORM_FULL" ? "The Audit Form tab is full. Tell Revanth." :
+      "Not sent. Check the internet and tap Send again. Your answers are kept on this phone.";
+  }).then(function(){ btn.disabled=false; btn.textContent="Send audit"; });
+}
+function post(payload){
+  if(TEST) return new Promise(function(res){setTimeout(function(){res({ok:true,audit:"Test only",delivery:"Test only",test:true});},800);});
+  return fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(payload),redirect:"follow"}).then(function(x){return x.json();});
+}
+function done(j,r,sc){
+  var pass = j.result ? j.result==="PASS" : r.pass;
+  var h='<div class="result '+(pass?"pass":"fail")+'"><div class="big">'+(pass?"PASS":"FAIL")+'</div>'+
+        '<div class="sub">'+pctTxt(typeof j.score==="number"?j.score:r.pct)+' · '+esc(S.outlet)+'</div></div>';
+  h+= j.test ? '<div class="note">Test mode: this audit was NOT saved. Add the web address to the page first.</div>'
+             : '<div class="note green">Saved to the sheet as '+esc(j.audit)+'. Stock count saved. Photos are in the Drive folder "Scoopful Audit Photos".</div>';
+  if(sc.answer==="No") h+='<div class="note red">Stock gap '+pctS(sc.pct)+'. Tell Revanth today.</div>';
+  if(!pass) h+='<div class="note red">Send the staff for re-training. Do a new audit at '+esc(S.outlet)+' within 7 days.</div>';
+  $("doneBox").innerHTML=h; show("done");
+}
+$("newAudit").onclick=function(){ show("home"); };
+
+/* ================= DELIVERY ================= */
+function startDelivery(){
+  D={id:"d"+Date.now()+Math.random().toString(36).slice(2,7),date:today(),time:nowHM(),outlet:"",by:lists.auditors.length===1?lists.auditors[0]:"",tubs:{},qty:{},photo:"",notes:""};
+  $("dDate").value=D.date; $("dTime").value=D.time; $("dNotes").value="";
+  var paintOutlets=function(){ chips($("dOutlets"),lists.outlets,D.outlet,function(o){D.outlet=o;paintOutlets();}); };
+  paintOutlets();
+  var by=$("dBy"); by.innerHTML='<option value="">Pick</option>'+lists.auditors.map(function(n){return '<option'+(D.by===n?' selected':'')+'>'+esc(n)+'</option>';}).join("");
+  by.onchange=function(){D.by=this.value;};
+  var h="";
+  iceItems().forEach(function(f,i){
+    h+='<div class="qrow"><div class="lbl">'+esc(f.name)+'<small>sealed tubs</small></div><div class="stepper"><button data-step="-1" data-item="'+esc(f.name)+'" data-idx="'+i+'">−</button>'+
+       '<input type="number" inputmode="numeric" min="0" id="dt-'+i+'" data-dtub="'+esc(f.name)+'" placeholder="0"><button data-step="1" data-item="'+esc(f.name)+'" data-idx="'+i+'">+</button></div></div>';
+  });
+  $("dIce").innerHTML=h;
+  $("dOther").innerHTML=otherItems().map(function(i){ return '<div class="qrow"><div class="lbl">'+esc(i.name)+'<small>'+(/pc/i.test(i.unit)?"pieces":"grams")+'</small></div><input type="number" inputmode="numeric" min="0" data-dq="'+esc(i.name)+'" placeholder="0"></div>'; }).join("");
+  paintPhoto("pg","");
+  $("dErr").textContent="";
+  show("deliv");
+}
+$("dDate").oninput=function(){D.date=this.value;};
+$("dTime").oninput=function(){D.time=this.value;};
+$("dNotes").oninput=function(){D.notes=this.value;};
+$("dCancel").onclick=function(){ show("home"); };
+$("dSend").onclick=function(){
+  var lines=[];
+  iceItems().forEach(function(f){ var t=num(D.tubs[f.name])||0; if(t>0) lines.push({item:f.name,unit:f.unit,tubs:t,qty:t*SEALED_TUB_G}); });
+  otherItems().forEach(function(i){ var q=num(D.qty[i.name])||0; if(q>0) lines.push({item:i.name,unit:i.unit,tubs:"",qty:q}); });
+  var miss=[];
+  if(!D.date) miss.push("date"); if(!D.time) miss.push("time"); if(!D.outlet) miss.push("outlet"); if(!D.by) miss.push("logged by");
+  if(!lines.length) miss.push("at least one item"); if(!D.photo) miss.push("gate pass photo");
+  if(miss.length){ $("dErr").textContent="Please fill: "+miss.join(", ")+"."; return; }
+  var btn=this; btn.disabled=true; btn.innerHTML='<span class="spinner"></span>Saving';
+  post({kind:"delivery",id:D.id,pin:PIN,date:D.date,time:D.time,outlet:D.outlet,by:D.by,items:lines,photos:{pg:D.photo},notes:D.notes})
+   .then(function(j){
+     if(!j.ok) throw new Error(j.error||"ERR");
+     var tubs=lines.reduce(function(t,l){return t+(l.tubs||0);},0);
+     $("doneBox").innerHTML='<div class="result pass"><div class="big">Saved</div><div class="sub">'+esc(D.outlet)+' · '+lines.length+' items · '+tubs+' tubs</div></div>'+
+       (j.test?'<div class="note">Test mode: this delivery was NOT saved.</div>':'<div class="note green">Saved in the Deliveries tab. It will be counted in the next stock check.</div>');
+     show("done");
+   }).catch(function(){ $("dErr").textContent="Not saved. Check the internet and tap Save again."; })
+   .then(function(){ btn.disabled=false; btn.textContent="Save delivery"; });
+};
+
+/* ---------------- Start ---------------- */
+if(TEST) $("testmode").hidden=false;
+document.querySelectorAll(".tare").forEach(function(e){e.textContent=TUB_TARE_G;});
+document.querySelectorAll(".sealed").forEach(function(e){e.textContent=fmt(SEALED_TUB_G);});
+buildSections();
+window.addEventListener("beforeunload",save);
+})();
+</script>
+</body>
+</html>
