@@ -93,13 +93,15 @@ var SF = (function () {
       var btn = $("pinBtn"); busy(btn, "Opening");
       S.pin = pin;
       get("lists").then(function (l) {
+        if (!l.role) throw new Error("OLD_SCRIPT");
         if (needRole === "admin" && l.role !== "admin") throw new Error("WRONG_PIN");
         l.auditors = uniq(l.auditors || []); if (!l.auditors.length) l.auditors = ["Naveen"];
         if (!l.items || !l.items.length) l.items = FALLBACK_ITEMS;
         S.lists = l; S.role = l.role; store("scoopful_pin_" + needRole, pin); store("scoopful_lists", l);
         onReady(l);
       }).catch(function (err) {
-        if (String(err.message) === "WRONG_PIN") { store("scoopful_pin_" + needRole, null); $("pinErr").textContent = silent ? "" : "Wrong PIN. Try again."; show("s-pin"); }
+        if (String(err.message) === "OLD_SCRIPT") { $("pinErr").textContent = "PIN is correct. But the Google Sheet script is the old version. Revanth: paste the new Code.gs in Apps Script and deploy a New version."; show("s-pin"); }
+        else if (String(err.message) === "WRONG_PIN") { store("scoopful_pin_" + needRole, null); $("pinErr").textContent = silent ? "" : "Wrong PIN. Try again."; show("s-pin"); }
         else {
           var c = store("scoopful_lists"); if (c) { S.lists = c; S.role = c.role; }
           $("pinErr").textContent = "No internet right now. You can fill the form. Send it when the internet is back.";
