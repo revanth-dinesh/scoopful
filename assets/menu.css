@@ -44,6 +44,7 @@ section.book-section{padding:12px 0 64px;border-top:none;}
 @media (max-width:480px){.item{grid-template-columns:72px 1fr;gap:12px;}.item img{width:72px;height:72px;}.ihead h3{font-size:17px;}}
 .item > div{min-width:0;}
 .ihead h3{overflow-wrap:anywhere;}
+.top-pick{display:inline-block;margin-left:8px;padding:3px 7px;border:1px solid currentColor;border-radius:999px;font:700 10px/1 "Work Sans",system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mango-deep);vertical-align:middle;white-space:nowrap;}
 @media (max-width:400px){.ihead{flex-direction:column;align-items:flex-start;gap:2px;}.price.sp{flex-direction:row;flex-wrap:wrap;gap:0 10px;align-items:baseline;white-space:normal;}}
 
 /* cover */

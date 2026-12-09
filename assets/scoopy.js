@@ -103,7 +103,7 @@
       c: ['Sugar-free & jars', 'Menu & prices', 'Talk to a person', 'Main menu']
     },
     recommend: {
-      t: "I can't rank flavours, but customer reviews on our site often mention the sundaes, Sitaphal and Kundha. Browse the menu, or ask on WhatsApp what's popular right now.",
+      t: "Going by our own outlet sales from August to November 2026, the most ordered scoops are Belgian Chocolate, Cookies N Cream, Sitaphal, Kundha and Chocolate Roasted Almond. The most ordered sundaes are Oreo KitKat, Royal Dry Fruit and Mango Raspberry. Taste is personal, though, so browse the menu or ask on WhatsApp what's good right now.",
       c: ['Scoops', 'Sundaes', 'Six Wonders', 'Main menu']
     },
     notmenu: {
