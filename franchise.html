@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Franchise with Scoopful | FOCO and FOFO ice cream parlours</title>
 <meta name="description" content="Founding outlets under ₹10 lakh, or own a full Scoopful ice cream parlour in South India, Pune or Mumbai. Two models: FOCO (you invest, we run it) and FOFO (you run it with our system). Fees, setup costs, payback and the full franchise guides.">
-<link rel="canonical" href="https://www.scoopful.in/franchise.html">
+<link rel="canonical" href="https://scoopful.in/franchise.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Franchise with Scoopful">
 <meta property="og:description" content="Two ways to own a Scoopful parlour. Fees, setup costs and payback, in plain numbers.">
-<meta property="og:image" content="https://www.scoopful.in/img/og-franchise.jpg">
-<meta property="og:url" content="https://www.scoopful.in/franchise.html">
+<meta property="og:image" content="https://scoopful.in/img/og-franchise.jpg">
+<meta property="og:url" content="https://scoopful.in/franchise.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/scoopful-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,7 +104,7 @@ section{padding:88px 0}
 .format ul{margin:14px 0 0;padding:0;list-style:none;font-size:15px}
 .format li{padding:8px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
 .format li span:first-child{color:var(--soft)}
-@media (max-width:800px){.formats-grid{grid-template-columns:1fr}}
+@media (max-width:800px){.formats-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* numbers */
 .numbers{background:var(--plum);color:#F3EAF7}
@@ -163,7 +163,7 @@ details p{margin:12px 0 0;color:var(--soft);max-width:760px}
 .dl.main h3{color:#fff}
 .dl small{font-size:13px;opacity:.8}
 .dl .get{font-weight:600;font-size:15px}
-@media (max-width:900px){.dl-grid{grid-template-columns:1fr}}
+@media (max-width:900px){.dl-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* enquire */
 .enquire{background:#FFF4D6}
@@ -172,7 +172,9 @@ form{background:var(--paper);padding:28px;border-radius:22px;border:1px solid va
 label{font-size:14px;font-weight:600;color:var(--plum);display:grid;gap:6px}
 input,select,textarea{font:400 16px 'Work Sans',sans-serif;padding:12px 14px;border:1px solid #D5C6DF;border-radius:12px;background:#fff;color:var(--cocoa)}
 .err{color:#A3224A;font-size:14px;min-height:20px;margin:0}
-@media (max-width:900px){.enq-grid{grid-template-columns:1fr}}
+@media (max-width:900px){.enq-grid{grid-template-columns:minmax(0,1fr)}}
+.enq-grid>*{min-width:0}
+input,select,textarea{width:100%;min-width:0;box-sizing:border-box}
 
 footer{padding:40px 0;font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
@@ -220,7 +222,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
       <a class="btn btn-line" href="#enquire">Talk to us</a>
     </div>
     <div class="facts">
-      <div><b>5</b>outlets in Bengaluru</div>
+      <div><b>3</b>outlets in Bengaluru</div>
       <div><b>4.8★</b>Google, 200+ reviews</div>
       <div><b>10,000+</b>free scoops given away</div>
     </div>
@@ -426,16 +428,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
     <div class="dl-grid">
       <a class="dl main" href="downloads/scoopful-franchise-partner-guide-2026.pdf" download>
         <div><h3>Franchise Partner Guide</h3><p>FOCO and FOFO side by side. Start here.</p></div>
-        <div><span class="get">Download PDF</span><br><small>4.0 MB</small></div></a>
+        <div><span class="get">Download PDF</span><br><small>4.3 MB</small></div></a>
       <a class="dl" href="downloads/scoopful-foco-franchise-prospectus-2026.pdf" download>
         <div><h3>FOCO Prospectus</h3><p>You invest, we run it.</p></div>
-        <div><span class="get">Download PDF</span><br><small>3.8 MB</small></div></a>
+        <div><span class="get">Download PDF</span><br><small>4.1 MB</small></div></a>
       <a class="dl" href="downloads/scoopful-fofo-franchise-prospectus-2026.pdf" download>
         <div><h3>FOFO Prospectus</h3><p>You run it with our system.</p></div>
-        <div><span class="get">Download PDF</span><br><small>4.0 MB</small></div></a>
+        <div><span class="get">Download PDF</span><br><small>4.2 MB</small></div></a>
       <a class="dl" href="downloads/scoopful-founding-partner-programme-2026.pdf" download>
         <div><h3>Founding Partner Programme</h3><p>Under ₹10 lakh, 12 slots.</p></div>
-        <div><span class="get">Download PDF</span><br><small>1.8 MB</small></div></a>
+        <div><span class="get">Download PDF</span><br><small>2.0 MB</small></div></a>
     </div>
   </div>
 </section>
@@ -505,5 +507,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
   r.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
 })();
 </script>
+<script src="assets/config.js" defer></script>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>

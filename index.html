@@ -333,14 +333,30 @@
   .location-card .loc-snippet{font-size:14px;color:var(--ink-soft);font-style:italic;margin:0;}
   .location-card .loc-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px;}
 
+
+  /* ---------- Motion clips ---------- */
+  .motion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:760px;}
+  .motion{margin:0;}
+  .motion-frame{position:relative;border-radius:20px;overflow:hidden;background:#e9dccf;aspect-ratio:4/5;}
+  .motion-frame video{width:100%;height:100%;object-fit:cover;display:block;}
+  .motion-btn{position:absolute;right:10px;bottom:10px;border:0;border-radius:999px;background:rgba(36,18,9,.82);color:var(--cream);
+    font:600 13px 'Work Sans',sans-serif;padding:9px 14px;cursor:pointer;}
+  .motion-btn:hover{background:var(--mango-deep);}
+  .motion-btn[hidden]{display:none;}
+  .motion figcaption{font-size:13px;color:var(--ink-soft);margin-top:10px;}
+  @media (max-width:420px){.motion-grid{gap:12px;}.motion-btn{padding:8px 11px;font-size:12px;}}
+
   /* ---------- Reviews (per-location) ---------- */
-  .loc-reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
-  @media (max-width:860px){.loc-reviews-grid{grid-template-columns:1fr;}}
+  .loc-reviews-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;}
+  @media (max-width:1100px){.loc-reviews-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media (max-width:640px){.loc-reviews-grid{grid-template-columns:1fr;}}
   .loc-col h3{font-size:19px;margin-bottom:16px;padding-bottom:10px;border-bottom:1.5px solid var(--ink);}
   .rev-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;}
   .rev-stars{color:var(--mango-deep);font-size:14px;margin-bottom:10px;}
   .rev-card p{font-size:14.5px;margin:0 0 10px;color:var(--ink);}
   .rev-card span{font-size:13px;color:var(--ink-soft);font-weight:600;}
+  .rev-new{border-style:dashed;}
+  .rev-new a{font-size:13px;font-weight:600;color:var(--mango-deep);text-decoration:underline;}
   .reviews-band{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:32px;}
   .stars{font-size:22px;color:var(--mango-deep);}
   .rev-links{display:flex;gap:14px;flex-wrap:wrap;}
@@ -676,8 +692,8 @@
     </div>
     <div class="stat-row">
       <div class="stat"><b>4.8★</b><span>Google · 200+ reviews</span></div>
+      <div class="stat"><b>3</b><span>Outlets · open daily 9am–11pm</span></div>
       <div class="stat"><b>10K+</b><span>Free scoops given</span></div>
-      <div class="stat"><b>25+</b><span>Flavours & formats</span></div>
       <div class="stat"><b>Mar '25</b><span>Est. Bengaluru</span></div>
     </div>
     </div>
@@ -722,9 +738,14 @@
           <p>Cold storage challenges, marketplace growing pains. Scoopful faced them and rebuilt stronger.</p>
         </div>
         <div class="tl-item" data-n="4">
+          <div class="tl-date">Aug – Oct 2026</div>
+          <h3>Inside 1966 — The Mumbai Cafe</h3>
+          <p>Scoopful moved onto café counters: Sahakarnagar opened on 1 August, Sarjapur on 21 August and Basavanagudi on 23 October.</p>
+        </div>
+        <div class="tl-item" data-n="5">
           <div class="tl-date">Today</div>
-          <h3>4.8 stars and growing</h3>
-          <p>200+ Google reviews. The community voted. The next chapter is scale.</p>
+          <h3>Three outlets, 4.8 stars</h3>
+          <p>200+ Google reviews, three outlets open daily and a partner programme for cafés, distributors and franchisees. The next chapter is scale.</p>
         </div>
       </div>
     </div>
@@ -732,7 +753,7 @@
     <div class="founder-card">
       <div>
         <h3>Beyond the scoop</h3>
-        <p>Revanth also consults on operations, growth, and brand-building for early-stage founders — the same playbook that took Scoopful from a kitchen counter to 8,000+ orders and 25+ SKUs in its first year.</p>
+        <p>Revanth also consults on operations, growth, and brand-building for early-stage founders — the same playbook that took Scoopful from a kitchen counter to three outlets and a 4.8★ Google rating.</p>
       </div>
       <div class="founder-ctas">
         <a class="btn btn-solid" href="https://revanthdinesh.info" target="_blank" rel="noopener">View portfolio</a>
@@ -979,6 +1000,38 @@
   </div>
 </section>
 
+<section id="motion" style="padding-top:0;">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:28px;">
+      <div class="kicker">Up close</div>
+      <h2 style="font-size:28px;">Small batch, scoop by scoop.</h2>
+      <p style="color:var(--ink-soft);margin-top:12px;font-size:15px;">Two of our everyday flavours as short animated clips. The animation is AI-generated; the ice cream is made by us.</p>
+    </div>
+    <div class="motion-grid">
+      <figure class="motion">
+        <div class="motion-frame">
+          <video muted playsinline preload="none" width="480" height="600" poster="assets/video/cookies-n-cream-poster.webp" aria-label="Animated clip of a scoop of Cookies N Cream ice cream in a wooden bowl, with cookie crumbs">
+            <source data-src="assets/video/cookies-n-cream.mp4" type="video/mp4">
+            <source data-src="assets/video/cookies-n-cream.webm" type="video/webm">
+          </video>
+          <button class="motion-btn" type="button" hidden>▶ Play</button>
+        </div>
+        <figcaption>Cookies N Cream · AI-generated animation</figcaption>
+      </figure>
+      <figure class="motion">
+        <div class="motion-frame">
+          <video muted playsinline preload="none" width="480" height="600" poster="assets/video/vanilla-poster.webp" aria-label="Animated clip of a scoop of Vanilla ice cream in a wooden bowl, with vanilla pods">
+            <source data-src="assets/video/vanilla.mp4" type="video/mp4">
+            <source data-src="assets/video/vanilla.webm" type="video/webm">
+          </video>
+          <button class="motion-btn" type="button" hidden>▶ Play</button>
+        </div>
+        <figcaption>Vanilla · AI-generated animation</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section id="jars" style="padding-top:0;">
   <div class="wrap">
     <div class="sec-head" style="margin-bottom:32px;">
@@ -1052,7 +1105,7 @@
     <div class="prog-grid">
       <a class="prog-card" href="cafe-partnership.html"><span class="prog-ic" aria-hidden="true">☕</span><strong>Café partnership</strong><span class="prog-d">Zero-investment revenue share. Freezer, stock and packaging supplied.</span><em>View programme →</em></a>
       <a class="prog-card" href="distributor.html"><span class="prog-ic" aria-hidden="true">🚚</span><strong>Distribution</strong><span class="prog-d">Margins from 20% to 50% with exclusive territory rights.</span><em>View programme →</em></a>
-      <a class="prog-card" href="franchise.html"><span class="prog-ic" aria-hidden="true">🏪</span><strong>Franchise</strong><span class="prog-d">Franchise kit, training and platform onboarding.</span><em>View programme →</em></a>
+      <a class="prog-card" href="franchise.html"><span class="prog-ic" aria-hidden="true">🏪</span><strong>Franchise</strong><span class="prog-d">FOCO and FOFO parlours. Founding slots from under ₹10 lakh, all-in.</span><em>View programme →</em></a>
       <a class="prog-card" href="horeca.html"><span class="prog-ic" aria-hidden="true">🍽️</span><strong>HORECA</strong><span class="prog-d">4 L tubs for hotels and restaurants: 12 flavours, delivered cold across Bengaluru.</span><em>View programme →</em></a>
       <a class="prog-card" href="b2b.html"><span class="prog-ic" aria-hidden="true">💼</span><strong>Corporate &amp; events</strong><span class="prog-d">Gifting, office parties and live scoop stations.</span><em>View programme →</em></a>
       <a class="prog-card" href="white-label.html"><span class="prog-ic" aria-hidden="true">🏷️</span><strong>White label</strong><span class="prog-d">Your brand on our ice cream, from a 500 L base-mix minimum.</span><em>View programme →</em></a>
@@ -1092,18 +1145,19 @@
 
     <div class="tab-panel" id="panel-franchise">
       <div>
-        <h3>Open a Scoopful outlet</h3>
-        <p class="lede">Start with a brand that has 4.8 stars. Full kit, training, and support from day one.</p>
-        <div class="feature-row"><div class="ic">📚</div><div><h4>Complete franchise kit</h4><p>Brand guidelines, SOPs, equipment list, menu — ready day one.</p></div></div>
-        <div class="feature-row"><div class="ic">🎓</div><div><h4>Full training</h4><p>Production, operations, and customer experience training.</p></div></div>
-        <div class="feature-row"><div class="ic">📈</div><div><h4>Platform onboarding</h4><p>Swiggy & Zomato setup, local marketing, social assets.</p></div></div>
+        <h3>Open a Scoopful parlour</h3>
+        <p class="lede">Two models: FOCO (you invest, we run it) and FOFO (you run it with our system). Founding Partner slots are open until 31 March 2027.</p>
+        <div class="feature-row"><div class="ic">📚</div><div><h4>The full system</h4><p>Product, central pricing, scored audits, and Zomato and Swiggy listings from day one.</p></div></div>
+        <div class="feature-row"><div class="ic">🎓</div><div><h4>Trained before you open</h4><p>A 10-day programme on your counter. Nobody serves a customer without scoring 95 out of 100.</p></div></div>
+        <div class="feature-row"><div class="ic">📈</div><div><h4>Numbers in plain sight</h4><p>Fees, setup costs and payback are published, including a conservative case.</p></div></div>
       </div>
       <div class="side-card">
-        <h4>Franchise advantages</h4>
+        <h4>Founding Partner Programme</h4>
         <ul class="check-list">
-          <li>4.8 Google rating from launch</li>
-          <li>25+ SKUs across 6 categories</li>
-          <li>Low capex entry model</li>
+          <li>12 founding slots, open until 31 March 2027</li>
+          <li>Food court counter: ₹7.6L–₹8.4L all-in</li>
+          <li>QSR scoop bar: ₹8.9L–₹9.9L all-in</li>
+          <li>Terms locked for five years</li>
         </ul>
         <a class="btn btn-solid" style="margin-top:20px;width:100%;justify-content:center;" href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27m+interested+in+a+Franchise.">Apply for franchise</a>
         <a href="franchise.html" style="display:block;text-align:center;margin-top:14px;font-weight:600;color:var(--mango-deep);text-decoration:underline;">Read the full franchise details →</a>
@@ -1244,24 +1298,6 @@
     </div>
     <div class="loc-reviews-grid">
       <div class="loc-col">
-        <h3>Rajajinagar <span style="font-size:12px;font-weight:600;color:var(--ink-soft);text-transform:none;">— our original outlet</span></h3>
-        <div class="rev-card">
-          <div class="rev-stars">★★★★★</div>
-          <p>"Absolutely loved the ice cream here, Scoopful is truly a paradise for ice cream lovers."</p>
-          <span>— Chandrashekar Rao</span>
-        </div>
-        <div class="rev-card">
-          <div class="rev-stars">★★★★★</div>
-          <p>"Tasted the ice cream after 3 months and the taste has increased so much, loved it."</p>
-          <span>— Kuldeep Sharma</span>
-        </div>
-        <div class="rev-card">
-          <div class="rev-stars">★★★★★</div>
-          <p>"Sugar-free ice creams with no preservatives or chemicals."</p>
-          <span>— Sathyavathi Magaji, Local Guide</span>
-        </div>
-      </div>
-      <div class="loc-col">
         <h3>Sahakarnagar</h3>
         <div class="rev-card">
           <div class="rev-stars">★★★★★</div>
@@ -1295,6 +1331,31 @@
           <div class="rev-stars">★★★★★</div>
           <p>"Good quality ice cream for a good price. Overall good."</p>
           <span>— Sahana</span>
+        </div>
+      </div>
+      <div class="loc-col">
+        <h3>Basavanagudi <span style="font-size:12px;font-weight:600;color:var(--ink-soft);text-transform:none;">— newest outlet</span></h3>
+        <div class="rev-card rev-new">
+          <p>Opened on 23 October 2026. Real reviews from this outlet will go up here as they come in. Been in? Tell us how it was.</p>
+          <a href="https://maps.app.goo.gl/d9NchxGLFNveLQxc6" target="_blank" rel="noopener">Review us on Google ↗</a>
+        </div>
+      </div>
+      <div class="loc-col">
+        <h3>Rajajinagar <span style="font-size:12px;font-weight:600;color:var(--ink-soft);text-transform:none;">— our original outlet, now closed</span></h3>
+        <div class="rev-card">
+          <div class="rev-stars">★★★★★</div>
+          <p>"Absolutely loved the ice cream here, Scoopful is truly a paradise for ice cream lovers."</p>
+          <span>— Chandrashekar Rao</span>
+        </div>
+        <div class="rev-card">
+          <div class="rev-stars">★★★★★</div>
+          <p>"Tasted the ice cream after 3 months and the taste has increased so much, loved it."</p>
+          <span>— Kuldeep Sharma</span>
+        </div>
+        <div class="rev-card">
+          <div class="rev-stars">★★★★★</div>
+          <p>"Sugar-free ice creams with no preservatives or chemicals."</p>
+          <span>— Sathyavathi Magaji, Local Guide</span>
         </div>
       </div>
     </div>
@@ -1586,6 +1647,48 @@
       document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
     });
   });
+</script>
+
+
+<script>
+/* Motion clips: load only when scrolled near, play muted, pause off-screen, play once then offer Replay.
+   Reduced-motion and Save-Data visitors get a Play button instead of autoplay. Without JS the poster still shows. */
+(function () {
+  var vids = [].slice.call(document.querySelectorAll('.motion video'));
+  if (!vids.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var saver = navigator.connection && navigator.connection.saveData;
+  var manual = reduce || saver || !('IntersectionObserver' in window);
+  function load(v) {
+    if (v.dataset.ready) return;
+    v.dataset.ready = '1';
+    [].forEach.call(v.querySelectorAll('source'), function (s) { s.src = s.dataset.src; });
+    v.load();
+  }
+  function play(v) {
+    load(v);
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  vids.forEach(function (v) {
+    var btn = v.parentNode.querySelector('.motion-btn');
+    var finished = false;
+    function showBtn(label) { btn.textContent = label; btn.hidden = false; }
+    btn.addEventListener('click', function () {
+      btn.hidden = true; finished = false;
+      if (v.ended) v.currentTime = 0;
+      play(v);
+    });
+    v.addEventListener('ended', function () { finished = true; showBtn('↻ Replay'); });
+    if (manual) { showBtn('▶ Play'); return; }
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { if (!finished) play(v); }
+        else if (!v.paused) v.pause();
+      });
+    }, { threshold: 0.45 }).observe(v);
+  });
+})();
 </script>
 
 <script src="assets/config.js" defer></script>
