@@ -262,7 +262,7 @@ textarea{min-height:96px;resize:vertical}
 
   <!-- STOCK 4: WASTAGE -->
   <section class="screen" id="s-waste">
-    <div class="sec-head"><div class="sec-letter">S4</div><div><h2>Wastage and tasting</h2><small>Stock part 4 · since last count</small></div></div>
+    <div class="sec-head"><div class="sec-letter">S3</div><div><h2>Wastage and tasting</h2><small>Stock part 3 · since last count</small></div></div>
     <div class="note purple" id="wasteNote"></div>
     <div class="chips" id="wasteChips" style="margin-bottom:12px">
       <button class="chip" data-v="none">No wastage<small>Nothing melted, thrown or tasted</small></button>
@@ -273,7 +273,7 @@ textarea{min-height:96px;resize:vertical}
 
   <!-- STOCK 5: RESULT -->
   <section class="screen" id="s-result">
-    <div class="sec-head"><div class="sec-letter">62</div><div><h2>Stock check result</h2><small>Check 62 · MUST PASS · fills by itself</small></div></div>
+    <div class="sec-head"><div class="sec-letter">62</div><div><h2>Stock check result</h2><small>Stock used since the last count</small></div></div>
     <div id="stockResult"></div>
   </section>
 
@@ -395,7 +395,7 @@ var SECTIONS = [
   [51,"Stock count was done this week.","Check the Stock Count tab for this outlet."],
   [52,"Dry stock is off the floor, clean and covered.","Look at where the cups and packets are kept."],
   [53,"At least 5 spare pairs of gloves.","Count."],
-  [62,"Stock count matches POS sales. Ice cream gap is 5% or less.","Fills by itself from the stock count pages.",1,"auto"]]},
+  [62,"Stock count matches POS sales. Ice cream gap is 5% or less.","Checked later by Revanth from the Petpooja report. NA on the day of the audit.",1,"auto"]]},
  {k:"H", t:"Display, billing and cleaning", q:[
   [54,"The menu board is in place and shows today's prices.","Compare the prices with check 42."],
   [55,"The Scoopful standee is in place and clean.","Look from the customer side."],
@@ -490,11 +490,11 @@ function clearDraft(){ try{ localStorage.removeItem(DRAFT_KEY); }catch(e){} }
 function order(){
   var o=["details","A","B","C","D","E","F","G","ice","other"];
   var b=S&&S.baseline;
-  if(!b || b.found) o.push("pos","waste");
+  if(!b || b.found) o.push("waste");
   o.push("result","H","finish");
   return o;
 }
-var LABELS={details:"Details",ice:"Stock 1: ice cream",other:"Stock 2: other items",pos:"Stock 3: POS",waste:"Stock 4: wastage",result:"Stock check",finish:"Finish"};
+var LABELS={details:"Details",ice:"Stock 1: ice cream",other:"Stock 2: other items",waste:"Stock 3: wastage",result:"Stock check",finish:"Finish"};
 
 /* ---------------- Build check screens ---------------- */
 function buildSections(){
@@ -503,7 +503,7 @@ function buildSections(){
     var shown=sec.q.filter(function(q){return !q[4];});
     html+='<section class="screen" id="s-'+sec.k+'"><div class="sec-head"><div class="sec-letter">'+sec.k+'</div><div><h2>'+esc(sec.t)+'</h2><small>Part '+(si+1)+' of 8 · '+shown.length+' checks</small></div></div>';
     html+='<div class="count" id="cnt-'+sec.k+'"></div>';
-    if(sec.k==="G") html+='<div class="note purple">After this page you will count all the stock. Check 62 fills by itself from that count.</div>';
+    if(sec.k==="G") html+='<div class="note purple">After this page you will count all the stock. Check 62 (stock vs POS) is checked later by Revanth from Petpooja.</div>';
     shown.forEach(function(q){
       var n=q[0], must=!!q[3];
       html+='<div class="card'+(must?' must':'')+'" id="q'+n+'">'+
@@ -756,18 +756,15 @@ function stockCalc(){
     var r={item:i.name,unit:/pc/i.test(i.unit)?"pcs":"g",ice:ice,now:now,last:null,deliv:null,waste:null,used:null,pos:null,gap:null,pct:null,status:""};
     if(!b||!b.found){ r.status=b?"First count":"Not checked"; rows.push(r); return; }
     r.last=(b.counts&&b.counts[i.name])||0; r.deliv=(b.delivered&&b.delivered[i.name])||0; r.waste=wasted[i.name]||0;
-    r.used=r.last+r.deliv-r.waste-now; r.pos=posUse[i.name]||0; r.gap=r.used-r.pos;
-    if(!used[i.name]) r.status="Count only";
-    else if(r.pos>0){ r.pct=r.gap/r.pos; r.status=Math.abs(r.pct)<=GAP_LIMIT?"OK":(r.gap>0?"Missing":"Extra"); }
-    else r.status=Math.abs(r.gap)<1?"OK":"No POS sales";
+    r.used=r.last+r.deliv-r.waste-now; r.pos=null; r.gap=null;
+    r.status=used[i.name]?"Waiting for Petpooja":"Count only";
     if(ice){ tot.last+=r.last; tot.deliv+=r.deliv; tot.waste+=r.waste; tot.now+=now; tot.used+=r.used; tot.pos+=r.pos; }
     rows.push(r);
   });
   var res={rows:rows,tot:tot,answer:"NA",pct:null,reason:""};
   if(!b){ res.reason="Last count could not be loaded."; }
   else if(!b.found){ res.reason="First stock count at this outlet. Starting point saved."; }
-  else if(tot.pos<=0){ res.reason="No ice cream sales typed from POS."; }
-  else { res.pct=(tot.used-tot.pos)/tot.pos; res.answer=Math.abs(res.pct)<=GAP_LIMIT?"Yes":"No"; }
+  else { res.reason="Revanth checks this against the Petpooja report later."; }
   tot.gap=tot.used-tot.pos;
   return res;
 }
@@ -792,15 +789,22 @@ function renderResult(){
     h+='<div class="note red">'+(r.pct>0?"More ice cream is gone than POS shows. Possible over-scooping, unbilled sales, unlogged wastage or theft.":"Less ice cream is gone than POS shows. Possible under-scooping, a delivery that was not logged, or a counting mistake.")+' This MUST PASS check fails the audit. Write what you found in Main problems.</div>';
   }
   if(S.baseline.found){
-    h+='<div class="hint">+ gap = missing (used more than POS). − gap = extra.</div>';
-    h+=table("Ice cream (grams)",r.rows.filter(function(x){return x.ice;}),r.tot);
-    h+=table("Sauces and toppings (grams)",r.rows.filter(function(x){return !x.ice&&x.unit==="g";}),null);
-    h+=table("Cups, lids, spoons, waffle rolls (pieces)",r.rows.filter(function(x){return !x.ice&&x.unit==="pcs";}),null);
-    h+='<div class="note purple">Only ice cream decides check 62. Sauces, toppings and packets are shown so you can spot problems (toppings use '+SPOON_G+' g per spoon).</div>';
+    h+='<div class="note purple">Stock used since the last count ('+esc(S.baseline.label||"")+'). Revanth checks it against the Petpooja sales later.'+(document.getElementById("s-H")?' Check 62 is filled then.':'')+'</div>';
+    h+=usedTable("Ice cream (grams)",r.rows.filter(function(x){return x.ice;}),r.tot);
+    h+=usedTable("Sauces and toppings (grams)",r.rows.filter(function(x){return !x.ice&&x.unit==="g";}),null);
+    h+=usedTable("Cups, lids, spoons, waffle rolls (pieces)",r.rows.filter(function(x){return !x.ice&&x.unit==="pcs";}),null);
   } else {
     h+=table("Ice cream counted today (grams)",r.rows.filter(function(x){return x.ice;}),null,true);
   }
   $("stockResult").innerHTML=h;
+}
+function usedTable(title,rows,tot){
+  var h='<div class="grp-title">'+esc(title)+'</div><table class="stbl"><thead><tr><th>Item</th><th>Now</th><th>Used</th></tr></thead><tbody>';
+  rows.forEach(function(r){ h+='<tr><td>'+esc(r.item)+'<small>Last '+fmt(r.last)+(r.deliv?' + in '+fmt(r.deliv):'')+(r.waste?' − waste '+fmt(r.waste):'')+'</small></td><td>'+fmt(r.now)+'</td><td class="'+(r.used<0?'bad':'')+'">'+fmt(r.used)+'</td></tr>'; });
+  if(tot) h+='<tr class="tot"><td>Total<small>Last '+fmt(tot.last)+(tot.deliv?' + in '+fmt(tot.deliv):'')+(tot.waste?' − waste '+fmt(tot.waste):'')+'</small></td><td>'+fmt(tot.now)+'</td><td>'+fmt(tot.used)+'</td></tr>';
+  h+='</tbody></table>';
+  if(rows.some(function(r){return r.used<0;})) h+='<div class="note">A red number means more stock now than expected. Was a delivery not logged? Count it again.</div>';
+  return h;
 }
 function table(title,rows,tot,simple){
   var h='<div class="grp-title">'+esc(title)+'</div><table class="stbl"><thead><tr><th>Item</th>';
@@ -991,10 +995,10 @@ function submit(){
   var b=S.baseline||{};
   var stock={
     items:items().map(function(i){ var ice=/ice/i.test(i.category); return {item:i.name,category:i.category,unit:i.unit,qty:Math.round(countNow(i.name)),tubs:ice&&!S.none[i.name]?(S.tubs[i.name]||[]).map(Number):[]}; }),
-    pos: b.found ? S.pos : null,
+    pos: null,
     waste: S.wasteMode==="some" ? S.waste.map(function(w){return {item:w.item,unit:unitOf(w.item),qty:num(w.qty),reason:w.reason};}) : [],
-    check: b.found ? sc.rows.map(function(x){return {item:x.item,unit:x.unit,last:x.last,deliv:x.deliv,waste:x.waste,now:Math.round(x.now),used:Math.round(x.used),pos:Math.round(x.pos),gap:Math.round(x.gap),pct:x.pct===null?null:Math.round(x.pct*1000)/1000,status:x.status};})
-                   .concat([{item:"TOTAL ICE CREAM",unit:"g",last:sc.tot.last,deliv:sc.tot.deliv,waste:sc.tot.waste,now:Math.round(sc.tot.now),used:Math.round(sc.tot.used),pos:Math.round(sc.tot.pos),gap:Math.round(sc.tot.gap),pct:sc.pct===null?null:Math.round(sc.pct*1000)/1000,status:"Check 62 = "+sc.answer}]) : [],
+    check: b.found ? sc.rows.map(function(x){return {item:x.item,unit:x.unit,last:x.last,deliv:x.deliv,waste:x.waste,now:Math.round(x.now),used:Math.round(x.used),pos:'',gap:'',pct:x.pct===null?null:Math.round(x.pct*1000)/1000,status:x.status};})
+                   .concat([{item:"TOTAL ICE CREAM",unit:"g",last:sc.tot.last,deliv:sc.tot.deliv,waste:sc.tot.waste,now:Math.round(sc.tot.now),used:Math.round(sc.tot.used),pos:'',gap:'',pct:sc.pct===null?null:Math.round(sc.pct*1000)/1000,status:"Check 62 = "+sc.answer}]) : [],
     from: b.found ? b.label : "", to: prettyDate(S.date)+" "+(S.countTime||S.start)
   };
   var payload={kind:"audit",id:S.id,pin:PIN,date:S.date,outlet:S.outlet,type:S.type,auditor:S.auditor,

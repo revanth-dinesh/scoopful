@@ -30,7 +30,7 @@
 
   <section class="screen" id="s-home">
     <div class="hero"><h1>What are you doing?</h1></div>
-    <button class="home-btn" id="goCount"><b>Weekly stock count</b><span>Every Monday at closing. Weigh every tub, count everything, check against POS.</span></button>
+    <button class="home-btn" id="goCount"><b>Weekly stock count</b><span>Every Monday at closing. Weigh every tub and count everything.</span></button>
     <button class="home-btn" id="goReq"><b>Request stock</b><span>When something is running low at an outlet</span></button>
     <button class="home-btn" id="goDeliv"><b>Log a stock delivery</b><span>Every time stock reaches an outlet</span></button>
   </section>
@@ -56,7 +56,7 @@
     <div class="note purple" id="posNote"></div><div id="posList"></div>
   </section>
   <section class="screen" id="s-waste">
-    <div class="sec-head"><div class="sec-letter">4</div><div><h2>Wastage and tasting</h2><small>Since last count</small></div></div>
+    <div class="sec-head"><div class="sec-letter">3</div><div><h2>Wastage and tasting</h2><small>Since last count</small></div></div>
     <div class="note purple" id="wasteNote"></div>
     <div class="chips" id="wasteChips" style="margin-bottom:12px">
       <button class="chip" data-v="none">No wastage<small>Nothing melted, thrown or tasted</small></button>
@@ -294,18 +294,15 @@ function stockCalc(){
     var r={item:i.name,unit:/pc/i.test(i.unit)?"pcs":"g",ice:ice,now:now,last:null,deliv:null,waste:null,used:null,pos:null,gap:null,pct:null,status:""};
     if(!b||!b.found){ r.status=b?"First count":"Not checked"; rows.push(r); return; }
     r.last=(b.counts&&b.counts[i.name])||0; r.deliv=(b.delivered&&b.delivered[i.name])||0; r.waste=wasted[i.name]||0;
-    r.used=r.last+r.deliv-r.waste-now; r.pos=posUse[i.name]||0; r.gap=r.used-r.pos;
-    if(!used[i.name]) r.status="Count only";
-    else if(r.pos>0){ r.pct=r.gap/r.pos; r.status=Math.abs(r.pct)<=GAP_LIMIT?"OK":(r.gap>0?"Missing":"Extra"); }
-    else r.status=Math.abs(r.gap)<1?"OK":"No POS sales";
+    r.used=r.last+r.deliv-r.waste-now; r.pos=null; r.gap=null;
+    r.status=used[i.name]?"Waiting for Petpooja":"Count only";
     if(ice){ tot.last+=r.last; tot.deliv+=r.deliv; tot.waste+=r.waste; tot.now+=now; tot.used+=r.used; tot.pos+=r.pos; }
     rows.push(r);
   });
   var res={rows:rows,tot:tot,answer:"NA",pct:null,reason:""};
   if(!b){ res.reason="Last count could not be loaded."; }
   else if(!b.found){ res.reason="First stock count at this outlet. Starting point saved."; }
-  else if(tot.pos<=0){ res.reason="No ice cream sales typed from POS."; }
-  else { res.pct=(tot.used-tot.pos)/tot.pos; res.answer=Math.abs(res.pct)<=GAP_LIMIT?"Yes":"No"; }
+  else { res.reason="Revanth checks this against the Petpooja report later."; }
   tot.gap=tot.used-tot.pos;
   return res;
 }
@@ -330,15 +327,22 @@ function renderResult(){
     h+='<div class="note red">'+(r.pct>0?"More ice cream is gone than POS shows. Possible over-scooping, unbilled sales, unlogged wastage or theft.":"Less ice cream is gone than POS shows. Possible under-scooping, a delivery that was not logged, or a counting mistake.")+' Tell Revanth today. Write what you found in the notes below.</div>';
   }
   if(S.baseline.found){
-    h+='<div class="hint">+ gap = missing (used more than POS). − gap = extra.</div>';
-    h+=table("Ice cream (grams)",r.rows.filter(function(x){return x.ice;}),r.tot);
-    h+=table("Sauces and toppings (grams)",r.rows.filter(function(x){return !x.ice&&x.unit==="g";}),null);
-    h+=table("Cups, lids, spoons, waffle rolls (pieces)",r.rows.filter(function(x){return !x.ice&&x.unit==="pcs";}),null);
-    h+='<div class="note purple">Only ice cream decides check 62. Sauces, toppings and packets are shown so you can spot problems (toppings use '+SPOON_G+' g per spoon).</div>';
+    h+='<div class="note purple">Stock used since the last count ('+esc(S.baseline.label||"")+'). Revanth checks it against the Petpooja sales later.'+(document.getElementById("s-H")?' Check 62 is filled then.':'')+'</div>';
+    h+=usedTable("Ice cream (grams)",r.rows.filter(function(x){return x.ice;}),r.tot);
+    h+=usedTable("Sauces and toppings (grams)",r.rows.filter(function(x){return !x.ice&&x.unit==="g";}),null);
+    h+=usedTable("Cups, lids, spoons, waffle rolls (pieces)",r.rows.filter(function(x){return !x.ice&&x.unit==="pcs";}),null);
   } else {
     h+=table("Ice cream counted today (grams)",r.rows.filter(function(x){return x.ice;}),null,true);
   }
   $("stockResult").innerHTML=h;
+}
+function usedTable(title,rows,tot){
+  var h='<div class="grp-title">'+esc(title)+'</div><table class="stbl"><thead><tr><th>Item</th><th>Now</th><th>Used</th></tr></thead><tbody>';
+  rows.forEach(function(r){ h+='<tr><td>'+esc(r.item)+'<small>Last '+fmt(r.last)+(r.deliv?' + in '+fmt(r.deliv):'')+(r.waste?' − waste '+fmt(r.waste):'')+'</small></td><td>'+fmt(r.now)+'</td><td class="'+(r.used<0?'bad':'')+'">'+fmt(r.used)+'</td></tr>'; });
+  if(tot) h+='<tr class="tot"><td>Total<small>Last '+fmt(tot.last)+(tot.deliv?' + in '+fmt(tot.deliv):'')+(tot.waste?' − waste '+fmt(tot.waste):'')+'</small></td><td>'+fmt(tot.now)+'</td><td>'+fmt(tot.used)+'</td></tr>';
+  h+='</tbody></table>';
+  if(rows.some(function(r){return r.used<0;})) h+='<div class="note">A red number means more stock now than expected. Was a delivery not logged? Count it again.</div>';
+  return h;
 }
 function table(title,rows,tot,simple){
   var h='<div class="grp-title">'+esc(title)+'</div><table class="stbl"><thead><tr><th>Item</th>';
@@ -362,8 +366,8 @@ function loadBaseline(force){
 }
 
 /* ---------- weekly count flow ---------- */
-function order(){ var o=["details","ice","other"]; if(!S.baseline||S.baseline.found) o.push("pos","waste"); o.push("result"); return o; }
-var LABELS={details:"Details",ice:"1 of 4: ice cream",other:"2 of 4: other items",pos:"3 of 4: POS",waste:"4 of 4: wastage",result:"Result"};
+function order(){ var o=["details","ice","other"]; if(!S.baseline||S.baseline.found) o.push("waste"); o.push("result"); return o; }
+var LABELS={details:"Details",ice:"1 of 3: ice cream",other:"2 of 3: other items",waste:"3 of 3: wastage",result:"Result"};
 function go(name){
   cur=name; SF.show("s-"+name); $("navbar").hidden=false; $("stepLabel").textContent=LABELS[name];
   var o=order(); $("backBtn").style.visibility="visible"; $("nextBtn").textContent=name==="result"?"Save count":"Next";
@@ -386,10 +390,10 @@ function submitCount(btn){
   var sc=stockCalc(), b=S.baseline||{};
   var stock={
     items:items().map(function(i){ var ice=/ice/i.test(i.category); return {item:i.name,category:i.category,unit:i.unit,qty:Math.round(countNow(i.name)),tubs:ice&&!S.none[i.name]?(S.tubs[i.name]||[]).map(Number):[]}; }),
-    pos: b.found ? S.pos : null,
+    pos: null,
     waste: S.wasteMode==="some" ? S.waste.map(function(w){return {item:w.item,unit:unitOf(w.item),qty:num(w.qty),reason:w.reason};}) : [],
-    check: b.found ? sc.rows.map(function(x){return {item:x.item,unit:x.unit,last:x.last,deliv:x.deliv,waste:x.waste,now:Math.round(x.now),used:Math.round(x.used),pos:Math.round(x.pos),gap:Math.round(x.gap),pct:x.pct===null?null:Math.round(x.pct*1000)/1000,status:x.status};})
-      .concat([{item:"TOTAL ICE CREAM",unit:"g",last:sc.tot.last,deliv:sc.tot.deliv,waste:sc.tot.waste,now:Math.round(sc.tot.now),used:Math.round(sc.tot.used),pos:Math.round(sc.tot.pos),gap:Math.round(sc.tot.gap),pct:sc.pct===null?null:Math.round(sc.pct*1000)/1000,status:"Weekly check = "+sc.answer}]) : [],
+    check: b.found ? sc.rows.map(function(x){return {item:x.item,unit:x.unit,last:x.last,deliv:x.deliv,waste:x.waste,now:Math.round(x.now),used:Math.round(x.used),pos:'',gap:'',pct:x.pct===null?null:Math.round(x.pct*1000)/1000,status:x.status};})
+      .concat([{item:"TOTAL ICE CREAM",unit:"g",last:sc.tot.last,deliv:sc.tot.deliv,waste:sc.tot.waste,now:Math.round(sc.tot.now),used:Math.round(sc.tot.used),pos:'',gap:'',pct:sc.pct===null?null:Math.round(sc.pct*1000)/1000,status:"Weekly check = "+sc.answer}]) : [],
     from: b.found ? b.label : "", to: prettyDate(S.date)+" "+(S.countTime||nowHM())
   };
   SF.busy(btn,"Saving");
