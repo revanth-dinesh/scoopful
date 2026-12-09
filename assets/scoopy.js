@@ -164,7 +164,7 @@
       c: ['Partner with us', 'Contact details', 'Main menu']
     },
     franchise: {
-      t: "Franchise options are available, with a franchise kit (brand guidelines, SOPs, equipment list and menu), training and platform onboarding. Details go to serious prospects directly, so please message Revanth on WhatsApp and say you're enquiring about a franchise.\n[Franchise page]({site}/franchise.html)\n" + waAbout('Enquire about a franchise', 'a Franchise'),
+      t: "Franchise parlours come in two models: FOCO (you invest, we run it) and FOFO (you run it with our system). Founding Partner outlets are open on special terms: 12 slots until 31 March 2027, either a food court counter at ₹7.6L–₹8.4L or a QSR scoop bar at ₹8.9L–₹9.9L, all-in including the rent deposit. Full parlours of 500 sq ft and up are also available. The guides give the fee, setup estimate and payback for each, including a conservative case. These are estimates, not promises.\n[Franchise page]({site}/franchise.html) | [Partner Guide (PDF)]({site}/downloads/scoopful-franchise-partner-guide-2026.pdf)\n" + waAbout('Enquire about a franchise', 'a Franchise'),
       c: ['Partner with us', 'Contact details', 'Main menu']
     },
     horeca: {
@@ -229,7 +229,7 @@
     ['whipped', [['whipped cream', 6], ['whipped', 5]]],
     ['branding', [['custom branding', 5], ['custom brand', 5], ['branded packaging', 5], ['logo on', 4], ['own logo', 4]]],
     ['whitelabel', [['white label', 5], ['whitelabel', 5], ['private label', 5], ['own brand', 4], ['custom flavour', 4], ['custom flavor', 4], ['oem', 4], ['manufacture', 3], ['manufacturing', 3], ['moq', 3]]],
-    ['franchise', [['franchise', 4], ['franchisee', 4], ['open an outlet', 4], ['start an outlet', 4], ['open my own', 3], ['own outlet', 3], ['fofo', 3], ['foco', 3]]],
+    ['franchise', [['franchise', 4], ['franchisee', 4], ['open an outlet', 4], ['start an outlet', 4], ['open my own', 3], ['own outlet', 3], ['fofo', 3], ['foco', 3], ['founding partner', 4], ['founding', 3], ['royalty', 3], ['parlour', 2], ['parlor', 2]]],
     ['distributor', [['distributor', 4], ['distribution', 3], ['dealer', 3], ['retail partner', 4], ['superstocker', 4], ['superstockist', 4], ['margin', 3], ['territory', 3], ['reseller', 3], ['retailer', 3]]],
     ['cafe', [['cafe programme', 6], ['cafe program', 6], ['my cafe', 4], ['our cafe', 4], ['own a cafe', 4], ['cafe owner', 4], ['freezer', 3], ['revenue share', 4], ['wholesale', 3], ['stock your', 3], ['sell your', 3], ['cafe', 1]]],
     ['horeca', [['horeca', 5], ['b2b', 5], ['bulk', 7], ['tubs', 3], ['4l', 3], ['4 litre', 3], ['catering', 3], ['event', 3], ['party', 3], ['corporate', 3], ['office', 2], ['gifting', 3], ['hotel', 2], ['restaurant', 2], ['live scoop', 4], ['minimum order', 3]]],
