@@ -78,7 +78,7 @@
 (function(){
 "use strict";
 var $=SF.$;
-var TASKS=["WhatsApp group review","Updating this workbook","Outlet audit","Training / re-training","Stock count","Replenishment / delivery","Travel between outlets","Freezer deep clean","Social media posting","Supplier / vendor work","Meeting / call with Revanth","Other (describe in Notes)"];
+var TASKS=["WhatsApp group review","Updating this workbook","Outlet audit","Training / re-training","Stock count","Replenishment / delivery","Travel between outlets","Freezer deep clean","Social media posting","Supplier / vendor work","Stall / event","Production support","Procurement / buying trip","Meeting / call with Revanth","Other (describe in Notes)"];
 var J={}, RUN=SF.store("scoopful_job_running"), tick=null;
 function places(){ return SF.S.lists.outlets.concat(["Office / home","On the road"]); }
 function jobsToday(){ var j=SF.store("scoopful_jobs_"+SF.today())||[]; return j; }
