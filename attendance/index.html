@@ -93,7 +93,7 @@
 "use strict";
 var ATT_URL = window.SCOOPFUL_ATT_URL;  /* set in /forms/attendance-nudge.js */
 var $=SF.$, PIN="", DAY=null, P={}, stream=null, watch=null, best=null, photo=null;
-var PLACES=["Sahakarnagar","Sarjapur","Basavanagudi","Manufacturing / production","Stall / event","Supplier / market","Office / home","Other"];
+var PLACES=["Sahakarnagar","Sarjapur","Basavanagudi","Manufacturing / production","1966 Central Kitchen","Stall / event","Supplier / market","Office / home","Other"];
 var ICON={"Punch in":"▶","Check in":"📍","Check out":"↩","Punch out":"■"};
 function device(){ var d=SF.store("scoopful_att_device"); if(!d){ d="P"+Date.now().toString(36)+Math.random().toString(36).slice(2,8); SF.store("scoopful_att_device",d); } return d; }
 function api(params){
