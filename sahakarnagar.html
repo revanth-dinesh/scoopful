@@ -83,6 +83,18 @@
   .rev-card p{font-size:14.5px;margin:0 0 10px;}
   .rev-card span{font-size:13px;color:var(--ink-soft);font-weight:600;}
   footer{padding:40px 0;text-align:center;font-size:13px;color:var(--ink-soft);}
+  .faq details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:12px;}
+  .faq summary{font-weight:600;cursor:pointer;}
+  .faq details p{margin:10px 0 0;font-size:15px;color:var(--ink-soft);}
+  .pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;}
+  .pick-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;}
+  .pick-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--line);}
+  .pick-card div{padding:16px 18px;}
+  .pick-card .tag{font-size:12px;font-weight:700;color:var(--mango-deep);text-transform:uppercase;letter-spacing:0.03em;margin-bottom:6px;}
+  .pick-card h3{font-size:17px;margin-bottom:6px;}
+  .pick-card p{font-size:14px;color:var(--ink-soft);margin:0;}
+  .prose p{margin:0 0 14px;max-width:680px;}
+  .prose ul{margin:0 0 14px;padding-left:20px;max-width:680px;}
 </style>
 <script type="application/ld+json">
 {
@@ -159,6 +171,51 @@
      "name": "Sahakarnagar"
     }
    ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What are the opening hours?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Scoopful Sahakarnagar is open every day, 9am to 11pm."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where exactly is it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Inside 1966 — The Mumbai Cafe, 1417, Ground Floor, B Block, 13th Main Road, near Kleidsys Technologies Pvt Ltd, Sahakara Nagar."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Scoopful ice cream eggless?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. All our products are vegetarian and eggless. Every flavour contains dairy, and some also contain nuts, gluten or soy. The allergens for each item are listed on our menu."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I order online?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. You can order Scoopful through Zomato, Swiggy and Ownly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you take bulk orders or do events?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. We do bulk 4 litre tubs (minimum 3 tubs, mix and match), office parties and live scoop stations at events. Message us on WhatsApp at +91 90194 14130, or see corporate and events."
+     }
+    }
+   ]
   }
  ]
 }
@@ -200,6 +257,28 @@
       <p>1417, Ground Floor, B Block, 13th Main Road,<br>Near Kleidsys Technologies Pvt Ltd, Sahakara Nagar, Bengaluru<br><span style="color:var(--ink-soft);font-size:13px;">Open daily, 9am to 11pm.</span></p>
       <a class="btn btn-outline" href="https://maps.app.goo.gl/Y1kCEeNxEKq9Fuwf6" target="_blank" rel="noopener">Open in Maps →</a>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap prose">
+    <div class="kicker">About this outlet</div>
+    <h2>Handcrafted eggless ice cream in Sahakarnagar.</h2>
+    <p>At Sahakarnagar, you will find our ice cream counter inside 1966 — The Mumbai Cafe, so you can have Mumbai street food and a sundae in the same visit. The most ordered items here are the Belgian Chocolate scoop and the Mango Raspberry sundae.</p>
+    <p>Every Scoopful flavour is made in small batches with real ingredients: real Alphonso mango, real pistachio, and Indian mithai flavours like Rasmalai and Kundha. Everything we make is <a href="eggless-ice-cream.html" style="color:var(--mango-deep);font-weight:600;">eggless and vegetarian</a>. Order a single scoop in a 250 ml cup, a sundae in Mini (2 scoops) or Regular (3 scoops), or the Six Wonders cup to share.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">Most ordered</div>
+    <h2>What guests order at Sahakarnagar.</h2>
+    <div class="pick-grid">
+      <div class="pick-card"><img src="assets/img/menu/belgian-chocolate.webp" alt="Belgian Chocolate from Scoopful" width="400" height="400" loading="lazy"><div><div class="tag">Best seller here · scoop</div><h3>Belgian Chocolate</h3><p>Deep, rich Belgian chocolate ice cream. Intensely chocolatey, exactly as it should be.</p></div></div>
+      <div class="pick-card"><img src="assets/img/menu/mango-raspberry.webp" alt="Mango Raspberry from Scoopful" width="400" height="400" loading="lazy"><div><div class="tag">Best seller here · sundae</div><h3>Mango Raspberry</h3><p>Real Alphonso mango ice cream swirled with mango pulp and a tart raspberry sauce.</p></div></div>
+      <div class="pick-card"><img src="assets/img/menu/sitaphal.webp" alt="Sitaphal from Scoopful" width="400" height="400" loading="lazy"><div><div class="tag">Reviewer favourite here</div><h3>Sitaphal</h3><p>Custard apple ice cream, naturally sweet and wonderfully fragrant.</p></div></div>
+    </div>
+    <p style="margin-top:20px;font-size:15px;"><a href="menu.html" style="color:var(--mango-deep);font-weight:600;">See the full menu with allergens →</a></p>
   </div>
 </section>
 
@@ -256,6 +335,18 @@
   </div>
 </section>
 
+<section id="good-to-know">
+  <div class="wrap faq">
+    <div class="kicker">Good to know</div>
+    <h2>Questions about Scoopful Sahakarnagar.</h2>
+      <details><summary>What are the opening hours?</summary><p>Scoopful Sahakarnagar is open every day, 9am to 11pm.</p></details>
+      <details><summary>Where exactly is it?</summary><p>Inside 1966 — The Mumbai Cafe, 1417, Ground Floor, B Block, 13th Main Road, near Kleidsys Technologies Pvt Ltd, Sahakara Nagar.</p></details>
+      <details><summary>Is Scoopful ice cream eggless?</summary><p>Yes. All our products are vegetarian and eggless. Every flavour contains dairy, and some also contain nuts, gluten or soy. The allergens for each item are listed on our <a href="menu.html">menu</a>.</p></details>
+      <details><summary>Can I order online?</summary><p>Yes. You can order Scoopful through Zomato, Swiggy and Ownly.</p></details>
+      <details><summary>Do you take bulk orders or do events?</summary><p>Yes. We do bulk 4 litre tubs (minimum 3 tubs, mix and match), office parties and live scoop stations at events. Message us on WhatsApp at +91 90194 14130, or see <a href="b2b.html">corporate and events</a>.</p></details>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
     <div class="kicker">Other outlets</div>
@@ -286,6 +377,8 @@
       <a href="menu.html">Menu</a>
       <a href="/#locations">All locations</a>
       <a href="/#partners">Partners</a>
+      <a href="eggless-ice-cream.html">Eggless ice cream</a>
+      <a href="b2b.html">Corporate &amp; events</a>
       <a href="privacy-policy.html">Privacy Policy</a>
       <a href="terms.html">Terms &amp; Conditions</a>
     </div>

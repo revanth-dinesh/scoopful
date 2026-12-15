@@ -83,6 +83,18 @@
   .rev-card p{font-size:14.5px;margin:0 0 10px;}
   .rev-card span{font-size:13px;color:var(--ink-soft);font-weight:600;}
   footer{padding:40px 0;text-align:center;font-size:13px;color:var(--ink-soft);}
+  .faq details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:12px;}
+  .faq summary{font-weight:600;cursor:pointer;}
+  .faq details p{margin:10px 0 0;font-size:15px;color:var(--ink-soft);}
+  .pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;}
+  .pick-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;}
+  .pick-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--line);}
+  .pick-card div{padding:16px 18px;}
+  .pick-card .tag{font-size:12px;font-weight:700;color:var(--mango-deep);text-transform:uppercase;letter-spacing:0.03em;margin-bottom:6px;}
+  .pick-card h3{font-size:17px;margin-bottom:6px;}
+  .pick-card p{font-size:14px;color:var(--ink-soft);margin:0;}
+  .prose p{margin:0 0 14px;max-width:680px;}
+  .prose ul{margin:0 0 14px;padding-left:20px;max-width:680px;}
 </style>
 <script type="application/ld+json">
 {
@@ -159,6 +171,51 @@
      "name": "Basavanagudi"
     }
    ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What are the opening hours?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Scoopful Basavanagudi is open every day, 9am to 11pm."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where exactly is it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Inside 1966 — The Mumbai Cafe, Basavanagudi. The map link has the exact spot."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Scoopful ice cream eggless?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. All our products are vegetarian and eggless. Every flavour contains dairy, and some also contain nuts, gluten or soy. The allergens for each item are listed on our menu."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I order online?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. You can order Scoopful through Zomato, Swiggy and Ownly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you take bulk orders or do events?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. We do bulk 4 litre tubs (minimum 3 tubs, mix and match), office parties and live scoop stations at events. Message us on WhatsApp at +91 90194 14130, or see corporate and events."
+     }
+    }
+   ]
   }
  ]
 }
@@ -200,6 +257,28 @@
       <p>Inside 1966 — The Mumbai Cafe, Basavanagudi, Bengaluru<br><span style="color:var(--ink-soft);font-size:13px;">Open daily, 9am to 11pm. Use the map link for exact directions.</span></p>
       <a class="btn btn-outline" href="https://maps.app.goo.gl/d9NchxGLFNveLQxc6" target="_blank" rel="noopener">Open in Maps →</a>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap prose">
+    <div class="kicker">About this outlet</div>
+    <h2>Handcrafted eggless ice cream in Basavanagudi.</h2>
+    <p>Basavanagudi is our newest outlet, open since 23 October 2026 inside 1966 — The Mumbai Cafe. The early favourites here are the Cookies N Cream and Sitaphal scoops and the Royal Dry Fruit sundae.</p>
+    <p>Every Scoopful flavour is made in small batches with real ingredients: real Alphonso mango, real pistachio, and Indian mithai flavours like Rasmalai and Kundha. Everything we make is <a href="eggless-ice-cream.html" style="color:var(--mango-deep);font-weight:600;">eggless and vegetarian</a>. Order a single scoop in a 250 ml cup, a sundae in Mini (2 scoops) or Regular (3 scoops), or the Six Wonders cup to share.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">Most ordered</div>
+    <h2>What guests order at Basavanagudi.</h2>
+    <div class="pick-grid">
+      <div class="pick-card"><img src="assets/img/menu/cookies-n-cream.webp" alt="Cookies N Cream from Scoopful" width="400" height="400" loading="lazy"><div><div class="tag">Early favourite here · scoop</div><h3>Cookies N Cream</h3><p>Vanilla ice cream loaded with crushed Oreo cookies. A crowd favourite in every scoop.</p></div></div>
+      <div class="pick-card"><img src="assets/img/menu/sitaphal.webp" alt="Sitaphal from Scoopful" width="400" height="400" loading="lazy"><div><div class="tag">Early favourite here · scoop</div><h3>Sitaphal</h3><p>Custard apple ice cream, naturally sweet and wonderfully fragrant.</p></div></div>
+      <div class="pick-card"><img src="assets/img/menu/royal-dry-fruit.webp" alt="Royal Dry Fruit from Scoopful" width="400" height="400" loading="lazy"><div><div class="tag">Early favourite here · sundae</div><h3>Royal Dry Fruit</h3><p>Vanilla ice cream loaded with almonds, cashews, pistachios and dry grapes, finished with caramel sauce.</p></div></div>
+    </div>
+    <p style="margin-top:20px;font-size:15px;"><a href="menu.html" style="color:var(--mango-deep);font-weight:600;">See the full menu with allergens →</a></p>
   </div>
 </section>
 
@@ -257,6 +336,18 @@
   </div>
 </section>
 
+<section id="good-to-know">
+  <div class="wrap faq">
+    <div class="kicker">Good to know</div>
+    <h2>Questions about Scoopful Basavanagudi.</h2>
+      <details><summary>What are the opening hours?</summary><p>Scoopful Basavanagudi is open every day, 9am to 11pm.</p></details>
+      <details><summary>Where exactly is it?</summary><p>Inside 1966 — The Mumbai Cafe, Basavanagudi. The map link has the exact spot.</p></details>
+      <details><summary>Is Scoopful ice cream eggless?</summary><p>Yes. All our products are vegetarian and eggless. Every flavour contains dairy, and some also contain nuts, gluten or soy. The allergens for each item are listed on our <a href="menu.html">menu</a>.</p></details>
+      <details><summary>Can I order online?</summary><p>Yes. You can order Scoopful through Zomato, Swiggy and Ownly.</p></details>
+      <details><summary>Do you take bulk orders or do events?</summary><p>Yes. We do bulk 4 litre tubs (minimum 3 tubs, mix and match), office parties and live scoop stations at events. Message us on WhatsApp at +91 90194 14130, or see <a href="b2b.html">corporate and events</a>.</p></details>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
     <div class="kicker">Other outlets</div>
@@ -287,6 +378,8 @@
       <a href="menu.html">Menu</a>
       <a href="/#locations">All locations</a>
       <a href="/#partners">Partners</a>
+      <a href="eggless-ice-cream.html">Eggless ice cream</a>
+      <a href="b2b.html">Corporate &amp; events</a>
       <a href="privacy-policy.html">Privacy Policy</a>
       <a href="terms.html">Terms &amp; Conditions</a>
     </div>
