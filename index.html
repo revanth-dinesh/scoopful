@@ -4,21 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Scoopful: Handcrafted Ice Cream in Bengaluru</title>
-<meta name="description" content="Small-batch ice cream in Bengaluru, rated 4.8★ on Google. Outlets in Sahakarnagar, Sarjapur and Basavanagudi. Café, distributor and franchise partnerships.">
+<meta name="description" content="Small-batch ice cream in Bengaluru. Outlets in Sahakarnagar, Sarjapur and Basavanagudi, open daily 9am to 11pm. Event stalls, café, distributor and franchise partnerships.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://scoopful.in/">
 
 <!-- Open Graph / social preview -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Scoopful: Handcrafted Ice Cream in Bengaluru">
-<meta property="og:description" content="Small-batch ice cream in Bengaluru, rated 4.8★ on Google. Outlets in Sahakarnagar, Sarjapur and Basavanagudi. Café, distributor and franchise partnerships.">
+<meta property="og:description" content="Small-batch ice cream in Bengaluru. Outlets in Sahakarnagar, Sarjapur and Basavanagudi, open daily 9am to 11pm. Event stalls, café, distributor and franchise partnerships.">
 <meta property="og:url" content="https://scoopful.in/">
 <meta property="og:image" content="https://scoopful.in/assets/social-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Scoopful: Handcrafted Ice Cream in Bengaluru">
-<meta name="twitter:description" content="Small-batch ice cream in Bengaluru, rated 4.8★ on Google. Outlets in Sahakarnagar, Sarjapur and Basavanagudi. Café, distributor and franchise partnerships.">
+<meta name="twitter:description" content="Small-batch ice cream in Bengaluru. Outlets in Sahakarnagar, Sarjapur and Basavanagudi, open daily 9am to 11pm. Event stalls, café, distributor and franchise partnerships.">
 <meta name="twitter:image" content="https://scoopful.in/assets/social-preview.png">
 
 <!-- Favicon (inline SVG — no external file needed; PNG fallback in /assets once deployed) -->
@@ -348,8 +348,6 @@
 
   /* ---------- Reviews (per-location) ---------- */
   .loc-reviews-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;}
-  @media (max-width:1100px){.loc-reviews-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
-  @media (max-width:640px){.loc-reviews-grid{grid-template-columns:1fr;}}
   .loc-col h3{font-size:19px;margin-bottom:16px;padding-bottom:10px;border-bottom:1.5px solid var(--ink);}
   .rev-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;}
   .rev-stars{color:var(--mango-deep);font-size:14px;margin-bottom:10px;}
@@ -417,6 +415,36 @@
     display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     font-size:13px;color:var(--ink-soft);
   }
+
+  /* ---------- Home refresh additions ---------- */
+  .hero-how{font-size:14px;color:var(--ink-soft);margin:18px 0 0;max-width:520px;}
+  .hero-how a{color:var(--mango-deep);font-weight:600;text-decoration:underline;}
+  .hero-copy [data-order-buttons]{justify-content:flex-start;}
+  .stat a b{text-decoration:underline;text-decoration-color:var(--mango);text-underline-offset:6px;text-decoration-thickness:2px;}
+  .stat a:hover b{color:var(--mango-deep);}
+  .mc-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+  .mc-badge{font-size:11.5px;font-weight:600;line-height:1.2;padding:5px 9px;border-radius:12px;background:#fff0d6;color:var(--mango-deep);border:1px solid #f4d9a8;}
+  .mc-badge.early{background:#eef3e6;color:var(--pistachio-deep);border-color:#d3dfbf;}
+  .how-order{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px 30px;margin-top:36px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+  .how-order h3{font-size:22px;margin-bottom:6px;}
+  .how-order p{margin:0;color:var(--ink-soft);font-size:15px;max-width:560px;}
+  .how-order .ho-actions{display:flex;flex-direction:column;gap:10px;align-items:flex-start;}
+  .how-order [data-order-buttons]{justify-content:flex-start;margin-top:0;}
+  .loc-best{border-top:1px solid var(--line);padding-top:12px;font-size:14px;}
+  .loc-best .lb-label{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mango-deep);margin-bottom:6px;}
+  .loc-best .lb-row{display:flex;gap:10px;align-items:baseline;padding:2px 0;}
+  .loc-best .lb-row span{width:56px;flex:none;color:var(--ink-soft);font-size:13px;}
+  .loc-best .lb-row b{font-weight:600;}
+  .motion-frame img{width:100%;height:100%;object-fit:cover;display:block;}
+  .ev-top{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-bottom:36px;}
+  .ev-top .sec-head{margin-bottom:0;max-width:700px;}
+  .ev-cta{display:flex;gap:12px;flex-wrap:wrap;}
+  .ev-bring{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0;padding:0;list-style:none;}
+  .ev-bring li{font-size:13.5px;font-weight:600;padding:7px 13px;border-radius:999px;background:var(--paper);border:1px solid var(--line);}
+  .ev-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
+  @media (max-width:700px){.ev-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}}
+  .loc-reviews-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+  @media (max-width:1000px){.loc-reviews-grid{grid-template-columns:1fr;}}
 </style>
 <script type="application/ld+json">
 {
@@ -469,7 +497,6 @@
    ],
    "description": "Handcrafted small-batch ice cream, served inside 1966 - The Mumbai Cafe in Sahakarnagar, Bengaluru.",
    "telephone": "+919019414130",
-   "priceRange": "₹100-₹699",
    "servesCuisine": "Ice cream",
    "hasMenu": "https://scoopful.in/menu.html",
    "address": {
@@ -520,7 +547,6 @@
    ],
    "description": "Handcrafted small-batch ice cream, served inside 1966 - The Mumbai Cafe on Sarjapur Road, Bengaluru.",
    "telephone": "+919019414130",
-   "priceRange": "₹100-₹699",
    "servesCuisine": "Ice cream",
    "hasMenu": "https://scoopful.in/menu.html",
    "address": {
@@ -571,7 +597,6 @@
    ],
    "description": "Handcrafted small-batch ice cream, served inside 1966 - The Mumbai Cafe in Basavanagudi, Bengaluru.",
    "telephone": "+919019414130",
-   "priceRange": "₹100-₹699",
    "servesCuisine": "Ice cream",
    "hasMenu": "https://scoopful.in/menu.html",
    "address": {
@@ -625,7 +650,7 @@
         <button type="button" class="nav-dd-btn" aria-expanded="false" aria-haspopup="true" aria-controls="dd-menu">Menu <span aria-hidden="true">▾</span></button>
         <ul class="dd-menu" id="dd-menu">
           <li><a href="menu.html">Full menu (flip-through)</a></li>
-          <li><a href="#flavours">Flavours &amp; prices</a></li>
+          <li><a href="#flavours">Flavours</a></li>
           <li class="dd-sep"><a href="assets/Scoopful-Menu.pdf" download>Download the menu (PDF)</a></li>
         </ul>
       </div>
@@ -640,6 +665,7 @@
         </ul>
       </div>
       <a href="#cares">Cares</a>
+      <a href="playground.html">Play</a>
       <div class="nav-dd">
         <button type="button" class="nav-dd-btn" aria-expanded="false" aria-haspopup="true" aria-controls="dd-partners">Partner with us <span aria-hidden="true">▾</span></button>
         <ul class="dd-menu" id="dd-partners">
@@ -653,17 +679,18 @@
         </ul>
       </div>
     </div>
-    <a class="nav-cta" href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+like+to+know+more+about+your+flavours+and+pricing.">Order on WhatsApp</a>
+    <a class="nav-cta" href="#locations">Find an outlet</a>
     <button class="nav-toggle" id="navToggle" aria-label="Open menu">☰</button>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+like+to+know+more+about+your+flavours+and+pricing." style="color:var(--mango-deep);font-weight:700;">Order on WhatsApp ↗</a>
+    <a href="#locations" style="color:var(--mango-deep);font-weight:700;">Find an outlet</a>
     <div class="mm-label">Menu</div>
     <a class="mm-sub" href="menu.html">Full menu (flip-through)</a>
-    <a class="mm-sub" href="#flavours">Flavours &amp; prices</a>
+    <a class="mm-sub" href="#flavours">Flavours</a>
     <a class="mm-sub" href="assets/Scoopful-Menu.pdf" download>Download the menu (PDF)</a>
     <a href="#story">Our Story</a>
     <a href="#cares">Cares</a>
+    <a href="playground.html">Play</a>
     <div class="mm-label">Locations</div>
     <a class="mm-sub" href="sahakarnagar.html">Sahakarnagar</a>
     <a class="mm-sub" href="sarjapur.html">Sarjapur</a>
@@ -687,19 +714,19 @@
     <h1>Pure magic,<br><span class="fr">one honest scoop</span> at a time.</h1>
     <p class="hero-sub">Handcrafted flavours. Real ingredients. Small batches. No shortcuts.</p>
     <div class="hero-ctas">
-      <a class="btn btn-solid" href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+like+to+know+more+about+your+flavours+and+pricing.">Order on WhatsApp</a>
+      <a class="btn btn-solid" href="#locations">Find an outlet</a>
       <a class="btn btn-outline" href="#flavours">Explore flavours</a>
     </div>
+    <p class="hero-how">Visit us, or order online through Zomato, Swiggy and Ownly. For bulk purchases, <a href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+like+to+place+a+bulk+order.">reach out to us directly</a>.</p>
+    <div data-order-buttons></div>
     <div class="stat-row">
-      <div class="stat"><b>4.8★</b><span>Google · 200+ reviews</span></div>
-      <div class="stat"><b>3</b><span>Outlets · open daily 9am–11pm</span></div>
-      <div class="stat"><b>10K+</b><span>Free scoops given</span></div>
-      <div class="stat"><b>Mar '25</b><span>Est. Bengaluru</span></div>
+      <div class="stat"><a href="https://share.google/SEZgqIIKLXwIXUWTM" target="_blank" rel="noopener"><b>Loved on Google</b></a><span>Read what guests say ↗</span></div>
+      <div class="stat"><b>Three outlets</b><span>Open daily, 9am to 11pm</span></div>
     </div>
     </div>
     <figure class="hero-photo">
-      <img src="assets/img/hero-mango-raspberry.webp" width="880" height="1100" fetchpriority="low" decoding="async" alt="Mango Raspberry sundae: three scoops of mango ice cream with raspberry sauce in a wooden bowl">
-      <figcaption>Mango Raspberry sundae</figcaption>
+      <img src="assets/img/ai/hero-mango-raspberry.webp" width="800" height="993" fetchpriority="high" decoding="async" alt="Illustration of a Mango Raspberry sundae in a wooden bowl, with fresh mango and raspberries beside it">
+      <figcaption>Mango Raspberry sundae · illustration</figcaption>
     </figure>
   </div>
   <div class="marquee">
@@ -744,8 +771,8 @@
         </div>
         <div class="tl-item" data-n="5">
           <div class="tl-date">Today</div>
-          <h3>Three outlets, 4.8 stars</h3>
-          <p>200+ Google reviews, three outlets open daily and a partner programme for cafés, distributors and franchisees. The next chapter is scale.</p>
+          <h3>Three outlets, and growing</h3>
+          <p>Three outlets open daily, guests who keep coming back, event stalls, and a partner programme for cafés, distributors and franchisees. The next chapter is scale.</p>
         </div>
       </div>
     </div>
@@ -753,7 +780,7 @@
     <div class="founder-card">
       <div>
         <h3>Beyond the scoop</h3>
-        <p>Revanth also consults on operations, growth, and brand-building for early-stage founders — the same playbook that took Scoopful from a kitchen counter to three outlets and a 4.8★ Google rating.</p>
+        <p>Revanth also consults on operations, growth, and brand-building for early-stage founders — the same playbook that took Scoopful from a kitchen counter to three outlets.</p>
       </div>
       <div class="founder-ctas">
         <a class="btn btn-solid" href="https://revanthdinesh.info" target="_blank" rel="noopener">View portfolio</a>
@@ -773,13 +800,13 @@
     </div>
 
     <div class="feature-menu">
-      <img src="assets/img/six-wonders-feature.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Six Wonders: scoops of ice cream with nuts and sauces in a dark footed bowl on a wooden tray">
+      <img src="assets/img/ai/six-wonders-feature.webp" width="800" height="993" loading="lazy" decoding="async" alt="Illustration of a tall sundae with many scoops, nuts and sauces in a glass bowl">
       <div class="fm-body">
         <div class="fm-tag">The showpiece</div>
         <h3>Six Wonders</h3>
-        <p class="fm-price">₹699 · one 700 ml cup</p>
+        <p class="fm-price">One 700 ml cup</p>
         <p>Six of our flavours in one cup: Vanilla, Belgian Chocolate, Pistachio, Mango Alphonso, Rasmalai and Chocolate Roasted Almond, finished with mixed nuts and sauces. Built for sharing.</p>
-        <a class="btn btn-solid" href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+order+Six+Wonders.">Order Six Wonders</a>
+        <a class="btn btn-solid" href="#locations">Find an outlet</a>
       </div>
     </div>
 
@@ -789,214 +816,185 @@
     </div>
 
     <div class="mtab-panel active" id="mpanel-scoops" role="tabpanel" aria-labelledby="mtab-scoops">
-      <div class="tier"><h3>Classic</h3><span>₹100 a scoop</span></div>
+      <div class="tier"><h3>Classic</h3></div>
       <div class="menu-grid">
         <article class="menu-card">
-          <img src="assets/img/menu/vanilla.webp" width="560" height="560" loading="lazy" decoding="async" alt="Vanilla ice cream in a wooden bowl">
+          <img src="assets/img/ai/vanilla.webp" width="640" height="640" loading="lazy" decoding="async" alt="Illustration of Vanilla ice cream in a wooden bowl">
           <div class="mc-body">
             <h4>Vanilla</h4>
-            <p class="mc-price">₹100</p>
-            <a class="mc-order" href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+order+Vanilla.">Order ↗</a>
           </div>
         </article>
         <article class="menu-card">
-          <img src="assets/img/menu/cookies-n-cream.webp" width="560" height="560" loading="lazy" decoding="async" alt="Cookies N Cream ice cream in a wooden bowl">
+          <img src="assets/img/ai/cookies-n-cream.webp" width="640" height="640" loading="lazy" decoding="async" alt="Illustration of Cookies N Cream ice cream in a wooden bowl">
           <div class="mc-body">
             <h4>Cookies N Cream</h4>
-            <p class="mc-price">₹100</p>
-            <a class="mc-order" href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+order+Cookies+N+Cream.">Order ↗</a>
+            <div class="mc-badges"><span class="mc-badge">Best seller · Sarjapur</span><span class="mc-badge early">Early favourite · Basavanagudi</span></div>
           </div>
         </article>
         <article class="menu-card">
-          <img src="assets/img/menu/jackfruit.webp" width="560" height="560" loading="lazy" decoding="async" alt="Jackfruit ice cream in a wooden bowl">
+          <img src="assets/img/ai/jackfruit.webp" width="640" height="640" loading="lazy" decoding="async" alt="Illustration of Jackfruit ice cream in a wooden bowl">
           <div class="mc-body">
             <h4>Jackfruit</h4>
-            <p class="mc-price">₹100</p>
-            <a class="mc-order" href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+order+Jackfruit.">Order ↗</a>
           </div>
         </article>
         <article class="menu-card">
-          <img src="assets/img/menu/sitaphal.webp" width="560" height="560" loading="lazy" decoding="async" alt="Sitaphal ice cream in a wooden bowl">
+          <img src="assets/img/ai/sitaphal.webp" width="640" height="640" loading="lazy" decoding="async" alt="Illustration of Sitaphal ice cream in a wooden bowl">
           <div class="mc-body">
             <h4>Sitaphal</h4>
-            <p class="mc-price">₹100</p>
-            <a class="mc-order" href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+order+Sitaphal.">Order ↗</a>
+            <div class="mc-badges"><span class="mc-badge early">Early favourite · Basavanagudi</span></div>
           </div>
         </article>
         <article class="menu-card">
-          <img src="assets/img/menu/butterscotch.webp" width="560" height="560" loading="lazy" decoding="async" alt="Butterscotch ice cream in a wooden bowl">
+          <img src="assets/img/ai/butterscotch.webp" width="640" height="640" loading="lazy" decoding="async" alt="Illustration of Butterscotch ice cream in a wooden bowl">
           <div class="mc-body">
             <h4>Butterscotch</h4>
-            <p class="mc-price">₹100</p>
-            <a class="mc-order" href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+order+Butterscotch.">Order ↗</a>
           </div>
         </article>
       </div>
-      <div class="tier"><h3>Signature</h3><span>₹110 a scoop</span></div>
+      <div class="tier"><h3>Signature</h3></div>
       <div class="menu-grid">
         <article class="menu-card">
-          <img src="assets/img/menu/belgian-chocolate.webp" width="560" height="560" loading="lazy" decoding="async" alt="Belgian Chocolate ice cream in a wooden bowl">
+          <img src="assets/img/ai/belgian-chocolate.webp" width="640" height="640" loading="lazy" decoding="async" alt="Illustration of Belgian Chocolate ice cream in a wooden bowl">
           <div class="mc-body">
             <h4>Belgian Chocolate</h4>
-            <p class="mc-price">₹110</p>
-            <a class="mc-order" href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+order+Belgian+Chocolate.">Order ↗</a>
+            <div class="mc-badges"><span class="mc-badge">Best seller · Sahakarnagar</span></div>
           </div>
         </article>
         <article class="menu-card">
-          <img src="assets/img/menu/mango-alphonso.webp" width="560" height="560" loading="lazy" decoding="async" alt="Mango Alphonso ice cream in a wooden bowl">
+          <img src="assets/img/ai/mango-alphonso.webp" width="640" height="640" loading="lazy" decoding="async" alt="Illustration of Mango Alphonso ice cream in a wooden bowl">
           <div class="mc-body">
             <h4>Mango Alphonso</h4>
-            <p class="mc-price">₹110</p>
-            <a class="mc-order" href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+order+Mango+Alphonso.">Order ↗</a>
           </div>
         </article>
         <article class="menu-card">
-          <img src="assets/img/menu/chocolate-roasted-almond.webp" width="560" height="560" loading="lazy" decoding="async" alt="Chocolate Roasted Almond ice cream in a wooden bowl">
+          <img src="assets/img/ai/chocolate-roasted-almond.webp" width="640" height="640" loading="lazy" decoding="async" alt="Illustration of Chocolate Roasted Almond ice cream in a wooden bowl">
           <div class="mc-body">
             <h4>Chocolate Roasted Almond</h4>
-            <p class="mc-price">₹110</p>
-            <a class="mc-order" href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+order+Chocolate+Roasted+Almond.">Order ↗</a>
           </div>
         </article>
       </div>
-      <div class="tier"><h3>Special</h3><span>₹120 a scoop</span></div>
+      <div class="tier"><h3>Special</h3></div>
       <div class="menu-grid">
         <article class="menu-card">
-          <img src="assets/img/menu/pistachio.webp" width="560" height="560" loading="lazy" decoding="async" alt="Pistachio ice cream in a wooden bowl">
+          <img src="assets/img/ai/pistachio.webp" width="640" height="640" loading="lazy" decoding="async" alt="Illustration of Pistachio ice cream in a wooden bowl">
           <div class="mc-body">
             <h4>Pistachio</h4>
-            <p class="mc-price">₹120</p>
-            <a class="mc-order" href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+order+Pistachio.">Order ↗</a>
           </div>
         </article>
         <article class="menu-card">
-          <img src="assets/img/menu/rasmalai.webp" width="560" height="560" loading="lazy" decoding="async" alt="Rasmalai ice cream in a wooden bowl">
+          <img src="assets/img/ai/rasmalai.webp" width="640" height="640" loading="lazy" decoding="async" alt="Illustration of Rasmalai ice cream in a wooden bowl">
           <div class="mc-body">
             <h4>Rasmalai</h4>
-            <p class="mc-price">₹120</p>
-            <a class="mc-order" href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+order+Rasmalai.">Order ↗</a>
           </div>
         </article>
         <article class="menu-card">
-          <img src="assets/img/menu/kundha.webp" width="560" height="560" loading="lazy" decoding="async" alt="Kundha ice cream in a wooden bowl">
+          <img src="assets/img/ai/kundha.webp" width="640" height="640" loading="lazy" decoding="async" alt="Illustration of Kundha ice cream in a wooden bowl">
           <div class="mc-body">
             <h4>Kundha</h4>
-            <p class="mc-price">₹120</p>
-            <a class="mc-order" href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+order+Kundha.">Order ↗</a>
           </div>
         </article>
         <article class="menu-card">
-          <img src="assets/img/menu/red-velvet.webp" width="560" height="560" loading="lazy" decoding="async" alt="Red Velvet ice cream in a wooden bowl">
+          <img src="assets/img/ai/red-velvet.webp" width="640" height="640" loading="lazy" decoding="async" alt="Illustration of Red Velvet ice cream in a wooden bowl">
           <div class="mc-body">
             <h4>Red Velvet</h4>
-            <p class="mc-price">₹120</p>
-            <a class="mc-order" href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+order+Red+Velvet.">Order ↗</a>
           </div>
         </article>
       </div>
     </div>
     <div class="mtab-panel" id="mpanel-sundaes" role="tabpanel" aria-labelledby="mtab-sundaes">
-      <div class="tier"><h3>Classic</h3><span>Mini ₹150 · Regular ₹180</span></div>
+      <div class="tier"><h3>Classic</h3></div>
       <div class="menu-grid">
         <article class="menu-card">
-          <img src="assets/img/menu/classic-vanilla-bean.webp" width="560" height="560" loading="lazy" decoding="async" alt="Classic Vanilla Bean sundae in a wooden bowl">
+          <img src="assets/img/ai/classic-vanilla-bean.webp" width="640" height="640" loading="lazy" decoding="async" alt="Illustration of Classic Vanilla Bean sundae in a wooden bowl">
           <div class="mc-body">
             <h4>Classic Vanilla Bean</h4>
-            <p class="mc-price">Mini ₹150 · Regular ₹180</p>
-            <a class="mc-order" href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+order+Classic+Vanilla+Bean.">Order ↗</a>
           </div>
         </article>
         <article class="menu-card">
-          <img src="assets/img/menu/cookie-crumble.webp" width="560" height="560" loading="lazy" decoding="async" alt="Cookie Crumble sundae in a wooden bowl">
+          <img src="assets/img/ai/cookie-crumble.webp" width="640" height="640" loading="lazy" decoding="async" alt="Illustration of Cookie Crumble sundae in a wooden bowl">
           <div class="mc-body">
             <h4>Cookie Crumble</h4>
-            <p class="mc-price">Mini ₹150 · Regular ₹180</p>
-            <a class="mc-order" href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+order+Cookie+Crumble.">Order ↗</a>
           </div>
         </article>
         <article class="menu-card">
-          <img src="assets/img/menu/jackfruit-delight.webp" width="560" height="560" loading="lazy" decoding="async" alt="Jackfruit Delight sundae in a wooden bowl">
+          <img src="assets/img/ai/jackfruit-delight.webp" width="640" height="640" loading="lazy" decoding="async" alt="Illustration of Jackfruit Delight sundae in a wooden bowl">
           <div class="mc-body">
             <h4>Jackfruit Delight</h4>
-            <p class="mc-price">Mini ₹150 · Regular ₹180</p>
-            <a class="mc-order" href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+order+Jackfruit+Delight.">Order ↗</a>
           </div>
         </article>
         <article class="menu-card">
-          <img src="assets/img/menu/royal-dry-fruit.webp" width="560" height="560" loading="lazy" decoding="async" alt="Royal Dry Fruit sundae in a wooden bowl">
+          <img src="assets/img/ai/royal-dry-fruit.webp" width="640" height="640" loading="lazy" decoding="async" alt="Illustration of Royal Dry Fruit sundae in a wooden bowl">
           <div class="mc-body">
             <h4>Royal Dry Fruit</h4>
-            <p class="mc-price">Mini ₹150 · Regular ₹180</p>
-            <a class="mc-order" href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+order+Royal+Dry+Fruit.">Order ↗</a>
+            <div class="mc-badges"><span class="mc-badge early">Early favourite · Basavanagudi</span></div>
           </div>
         </article>
         <article class="menu-card">
-          <img src="assets/img/menu/oreo-kitkat.webp" width="560" height="560" loading="lazy" decoding="async" alt="Oreo KitKat sundae in a wooden bowl">
+          <img src="assets/img/ai/oreo-kitkat.webp" width="640" height="640" loading="lazy" decoding="async" alt="Illustration of Oreo KitKat sundae in a wooden bowl">
           <div class="mc-body">
             <h4>Oreo KitKat</h4>
-            <p class="mc-price">Mini ₹150 · Regular ₹180</p>
-            <a class="mc-order" href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+order+Oreo+KitKat.">Order ↗</a>
+            <div class="mc-badges"><span class="mc-badge">Best seller · Sarjapur</span></div>
           </div>
         </article>
       </div>
-      <div class="tier"><h3>Signature</h3><span>Mini ₹170 · Regular ₹200</span></div>
+      <div class="tier"><h3>Signature</h3></div>
       <div class="menu-grid">
         <article class="menu-card">
-          <img src="assets/img/menu/mango-raspberry.webp" width="560" height="560" loading="lazy" decoding="async" alt="Mango Raspberry sundae in a wooden bowl">
+          <img src="assets/img/ai/mango-raspberry.webp" width="640" height="640" loading="lazy" decoding="async" alt="Illustration of Mango Raspberry sundae in a wooden bowl">
           <div class="mc-body">
             <h4>Mango Raspberry</h4>
-            <p class="mc-price">Mini ₹170 · Regular ₹200</p>
-            <a class="mc-order" href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+order+Mango+Raspberry.">Order ↗</a>
+            <div class="mc-badges"><span class="mc-badge">Best seller · Sahakarnagar</span></div>
           </div>
         </article>
         <article class="menu-card">
-          <img src="assets/img/menu/classic-duo.webp" width="560" height="560" loading="lazy" decoding="async" alt="Classic Duo sundae in a wooden bowl">
+          <img src="assets/img/ai/classic-duo.webp" width="640" height="640" loading="lazy" decoding="async" alt="Illustration of Classic Duo sundae in a wooden bowl">
           <div class="mc-body">
             <h4>Classic Duo</h4>
-            <p class="mc-price">Mini ₹170 · Regular ₹200</p>
-            <a class="mc-order" href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+order+Classic+Duo.">Order ↗</a>
           </div>
         </article>
         <article class="menu-card">
-          <img src="assets/img/menu/oreo-choco-storm.webp" width="560" height="560" loading="lazy" decoding="async" alt="Oreo Choco Storm sundae in a wooden bowl">
+          <img src="assets/img/ai/oreo-choco-storm.webp" width="640" height="640" loading="lazy" decoding="async" alt="Illustration of Oreo Choco Storm sundae in a wooden bowl">
           <div class="mc-body">
             <h4>Oreo Choco Storm</h4>
-            <p class="mc-price">Mini ₹170 · Regular ₹200</p>
-            <a class="mc-order" href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+order+Oreo+Choco+Storm.">Order ↗</a>
           </div>
         </article>
       </div>
-      <div class="tier"><h3>Special</h3><span>Mini ₹190 · Regular ₹220</span></div>
+      <div class="tier"><h3>Special</h3></div>
       <div class="menu-grid">
         <article class="menu-card">
-          <img src="assets/img/menu/pistachio-royale.webp" width="560" height="560" loading="lazy" decoding="async" alt="Pistachio Royale sundae in a wooden bowl">
+          <img src="assets/img/ai/pistachio-royale.webp" width="640" height="640" loading="lazy" decoding="async" alt="Illustration of Pistachio Royale sundae in a wooden bowl">
           <div class="mc-body">
             <h4>Pistachio Royale</h4>
-            <p class="mc-price">Mini ₹190 · Regular ₹220</p>
-            <a class="mc-order" href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+order+Pistachio+Royale.">Order ↗</a>
+            <div class="mc-badges"><span class="mc-badge">Best seller · Sarjapur</span></div>
           </div>
         </article>
         <article class="menu-card">
-          <img src="assets/img/menu/almond-fudge-crunch.webp" width="560" height="560" loading="lazy" decoding="async" alt="Almond Fudge Crunch sundae in a wooden bowl">
+          <img src="assets/img/ai/almond-fudge-crunch.webp" width="640" height="640" loading="lazy" decoding="async" alt="Illustration of Almond Fudge Crunch sundae in a wooden bowl">
           <div class="mc-body">
             <h4>Almond Fudge Crunch</h4>
-            <p class="mc-price">Mini ₹190 · Regular ₹220</p>
-            <a class="mc-order" href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+order+Almond+Fudge+Crunch.">Order ↗</a>
           </div>
         </article>
         <article class="menu-card">
-          <img src="assets/img/menu/cookie-almond-delight.webp" width="560" height="560" loading="lazy" decoding="async" alt="Cookie Almond Delight sundae in a wooden bowl">
+          <img src="assets/img/ai/cookie-almond-delight.webp" width="640" height="640" loading="lazy" decoding="async" alt="Illustration of Cookie Almond Delight sundae in a wooden bowl">
           <div class="mc-body">
             <h4>Cookie Almond Delight</h4>
-            <p class="mc-price">Mini ₹190 · Regular ₹220</p>
-            <a class="mc-order" href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+order+Cookie+Almond+Delight.">Order ↗</a>
           </div>
         </article>
       </div>
     </div>
 
-    <p class="menu-note">Photographed in our wooden bowls. In the outlets, everything is served in cups.</p>
-    <p class="more-flavours">A sugar-free range and individual jars are available too. <a href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+know+more+about+your+flavours+and+pricing.">Ask us on WhatsApp ↗</a></p>
+    <p class="menu-note">The flavour pictures on this page are illustrations made with AI. In the outlets, everything is served in cups.</p>
+    <div class="how-order">
+      <div>
+        <h3>How to order</h3>
+        <p>Visit us at any outlet, or order online through Zomato, Swiggy and Ownly. For bulk purchases, reach out to us directly.</p>
+      </div>
+      <div class="ho-actions">
+        <a class="btn btn-outline" href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+like+to+place+a+bulk+order.">Bulk orders on WhatsApp</a>
+        <div data-order-buttons></div>
+      </div>
+    </div>
+    <p class="more-flavours">A sugar-free range and individual jars are available too. <a href="https://wa.me/919019414130?text=Hi+Scoopful%21+I%27d+like+to+know+more+about+your+sugar-free+range+and+jars.">Ask us on WhatsApp ↗</a></p>
   </div>
 </section>
 
@@ -1005,30 +1003,87 @@
     <div class="sec-head" style="margin-bottom:28px;">
       <div class="kicker">Up close</div>
       <h2 style="font-size:28px;">Small batch, scoop by scoop.</h2>
-      <p style="color:var(--ink-soft);margin-top:12px;font-size:15px;">Two of our everyday flavours as short animated clips. The animation is AI-generated; the ice cream is made by us.</p>
+      <p style="color:var(--ink-soft);margin-top:12px;font-size:15px;">Two short clips, generated with AI.</p>
     </div>
     <div class="motion-grid">
       <figure class="motion">
         <div class="motion-frame">
-          <video muted playsinline preload="none" width="480" height="600" poster="assets/video/cookies-n-cream-poster.webp" aria-label="Animated clip of a scoop of Cookies N Cream ice cream in a wooden bowl, with cookie crumbs">
-            <source data-src="assets/video/cookies-n-cream.mp4" type="video/mp4">
-            <source data-src="assets/video/cookies-n-cream.webm" type="video/webm">
+          <video muted playsinline preload="none" width="480" height="600" poster="assets/video/ai-pour-poster.webp" aria-label="Animated clip: caramel being poured over a sundae in a wooden bowl">
+            <source data-src="assets/video/ai-pour.mp4" type="video/mp4">
           </video>
           <button class="motion-btn" type="button" hidden>▶ Play</button>
         </div>
-        <figcaption>Cookies N Cream · AI-generated animation</figcaption>
+        <figcaption>Caramel pour · AI-generated animation</figcaption>
       </figure>
       <figure class="motion">
         <div class="motion-frame">
-          <video muted playsinline preload="none" width="480" height="600" poster="assets/video/vanilla-poster.webp" aria-label="Animated clip of a scoop of Vanilla ice cream in a wooden bowl, with vanilla pods">
-            <source data-src="assets/video/vanilla.mp4" type="video/mp4">
-            <source data-src="assets/video/vanilla.webm" type="video/webm">
+          <video muted playsinline preload="none" width="480" height="600" poster="assets/video/ai-sprinkles-poster.webp" aria-label="Animated clip: a sundae with chocolate drizzle, sprinkles and wafer rolls, with a wisp of cold mist">
+            <source data-src="assets/video/ai-sprinkles.mp4" type="video/mp4">
           </video>
           <button class="motion-btn" type="button" hidden>▶ Play</button>
         </div>
-        <figcaption>Vanilla · AI-generated animation</figcaption>
+        <figcaption>Sprinkles and drizzle · AI-generated animation</figcaption>
       </figure>
     </div>
+  </div>
+</section>
+
+<section id="events" style="padding-top:0;">
+  <div class="wrap">
+    <div class="ev-top">
+      <div class="sec-head">
+        <div class="kicker">Scoopful at your event</div>
+        <h2>We bring the freezer to you.</h2>
+        <p style="color:var(--ink-soft);margin-top:14px;">Festivals, office parties, launches and community events. We set up a live Scoopful stall and serve on the spot. We were a part of Freedom Habba as well, and we would love to be part of yours.</p>
+        <ul class="ev-bring" aria-label="What a Scoopful event stall serves"><li>Scoops and sundaes</li><li>Kulfi and popsicles</li><li>Mousse cups</li><li>Cold drinks</li></ul>
+      </div>
+      <div class="ev-cta">
+        <a class="btn btn-solid" href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+like+to+book+a+Scoopful+stall+for+an+event.+Date%3A+%0AVenue%3A+%0AExpected+guests%3A+">Plan your event</a>
+        <a class="btn btn-outline" href="b2b.html">Corporate &amp; events</a>
+      </div>
+    </div>
+    <div class="ev-grid">
+      <figure class="motion">
+        <div class="motion-frame">
+          <video muted playsinline preload="none" width="540" height="675" poster="assets/video/event-stall-night-poster.webp" aria-label="Clip of a Scoopful event stall at night, with yellow and red drapes">
+            <source data-src="assets/video/event-stall-night.mp4" type="video/mp4">
+          </video>
+          <button class="motion-btn" type="button" hidden>▶ Play</button>
+        </div>
+        <figcaption>The stall, after dark</figcaption>
+      </figure>
+      <figure class="motion">
+        <div class="motion-frame"><img src="assets/img/events/photo-stall-banner.webp" width="640" height="761" loading="lazy" decoding="async" alt="The Scoopful banner above an event stall, under a white tent at night"></div>
+        <figcaption>Our banner, up and lit</figcaption>
+      </figure>
+      <figure class="motion">
+        <div class="motion-frame">
+          <video muted playsinline preload="none" width="540" height="675" poster="assets/video/event-freezer-lights-poster.webp" aria-label="Clip of the stall freezer and menu cards, then the yellow drape and string lights">
+            <source data-src="assets/video/event-freezer-lights.mp4" type="video/mp4">
+          </video>
+          <button class="motion-btn" type="button" hidden>▶ Play</button>
+        </div>
+        <figcaption>Freezer, menu cards, string lights</figcaption>
+      </figure>
+      <figure class="motion">
+        <div class="motion-frame"><img src="assets/img/events/photo-stall-tents.webp" width="640" height="800" loading="lazy" decoding="async" alt="White event tents with a yellow drape, ready for service"></div>
+        <figcaption>Setting up</figcaption>
+      </figure>
+      <figure class="motion">
+        <div class="motion-frame"><img src="assets/img/events/photo-freezer-tubs.webp" width="640" height="800" loading="lazy" decoding="async" alt="Open freezer at an event stall with tubs of ice cream"></div>
+        <figcaption>Tubs ready to scoop</figcaption>
+      </figure>
+      <figure class="motion">
+        <div class="motion-frame">
+          <video muted playsinline preload="none" width="540" height="600" poster="assets/video/event-festival-lights-poster.webp" aria-label="Clip of festival string lights and bunting at night">
+            <source data-src="assets/video/event-festival-lights.mp4" type="video/mp4">
+          </video>
+          <button class="motion-btn" type="button" hidden>▶ Play</button>
+        </div>
+        <figcaption>The festival around us</figcaption>
+      </figure>
+    </div>
+    <p class="menu-note">Photos and clips from events we have served. Event menu on request.</p>
   </div>
 </section>
 
@@ -1053,7 +1108,7 @@
         <div class="kicker">ScoopfulCares</div>
         <h2 style="color:var(--cream);font-size:clamp(28px,4vw,42px);">Joy that gives back.</h2>
       </div>
-      <div class="cares-num">10,000+<span>Free scoops served</span></div>
+      <div class="cares-num">Free scoops<span>served with care</span></div>
     </div>
     <div class="cares-grid">
       <div class="cares-item"><div class="ic">🏫</div><h3>Schools & orphanages</h3><p>Premium joy for children who deserve to celebrate every day.</p></div>
@@ -1261,6 +1316,7 @@
           <div class="loc-sub">Open now</div>
           <h3>Sahakarnagar</h3>
         </div>
+        <div class="loc-best"><div class="lb-label">Best sellers here</div><div class="lb-row"><span>Scoop</span><b>Belgian Chocolate</b></div><div class="lb-row"><span>Sundae</span><b>Mango Raspberry</b></div></div>
         <p class="loc-snippet">"The sundae was amazing! Smooth and creamy, looked great and tasted even better."</p>
         <div class="loc-links">
           <a class="btn btn-outline" href="sahakarnagar.html">View location →</a>
@@ -1271,6 +1327,7 @@
           <div class="loc-sub">Open now</div>
           <h3>Sarjapur</h3>
         </div>
+        <div class="loc-best"><div class="lb-label">Best sellers here</div><div class="lb-row"><span>Scoop</span><b>Cookies N Cream</b></div><div class="lb-row"><span>Sundae</span><b>Oreo KitKat · Pistachio Royale</b></div></div>
         <p class="loc-snippet">"The kundha ice cream flavour beats it all... it's the best I've ever had."</p>
         <div class="loc-links">
           <a class="btn btn-outline" href="sarjapur.html">View location →</a>
@@ -1281,6 +1338,7 @@
           <div class="loc-sub">Open now · newest outlet</div>
           <h3>Basavanagudi</h3>
         </div>
+        <div class="loc-best"><div class="lb-label">Early favourites</div><div class="lb-row"><span>Scoop</span><b>Cookies N Cream · Sitaphal</b></div><div class="lb-row"><span>Sundae</span><b>Royal Dry Fruit</b></div></div>
         <p class="loc-snippet">Open daily, 9am to 11pm.</p>
         <div class="loc-links">
           <a class="btn btn-outline" href="basavanagudi.html">View location →</a>
@@ -1340,32 +1398,14 @@
           <span>— Naveen Crush · left at Sarjapur</span>
         </div>
       </div>
-      <div class="loc-col">
-        <h3>Rajajinagar <span style="font-size:12px;font-weight:600;color:var(--ink-soft);text-transform:none;">— our original outlet, now closed</span></h3>
-        <div class="rev-card">
-          <div class="rev-stars">★★★★★</div>
-          <p>"Absolutely loved the ice cream here, Scoopful is truly a paradise for ice cream lovers."</p>
-          <span>— Chandrashekar Rao</span>
-        </div>
-        <div class="rev-card">
-          <div class="rev-stars">★★★★★</div>
-          <p>"Tasted the ice cream after 3 months and the taste has increased so much, loved it."</p>
-          <span>— Kuldeep Sharma</span>
-        </div>
-        <div class="rev-card">
-          <div class="rev-stars">★★★★★</div>
-          <p>"Sugar-free ice creams with no preservatives or chemicals."</p>
-          <span>— Sathyavathi Magaji, Local Guide</span>
-        </div>
-      </div>
     </div>
     <div class="reviews-band" style="margin-top:56px;">
       <div>
-        <div class="stars">★★★★★</div>
-        <div class="kicker" style="margin-top:8px;">4.8 · 200+ reviews · Google</div>
+        <div class="kicker" style="margin-top:8px;">Loved on Google</div>
+        <p style="margin:6px 0 0;color:var(--ink-soft);font-size:15px;max-width:460px;">Reviews come from real guests on our Google listings. Read them, and leave yours.</p>
       </div>
       <div class="rev-links">
-        <a href="https://share.google/SEZgqIIKLXwIXUWTM" target="_blank" rel="noopener">🔵 Google · 4.8 ⭐</a>
+        <a href="https://share.google/SEZgqIIKLXwIXUWTM" target="_blank" rel="noopener">Read our Google reviews ↗</a>
       </div>
     </div>
   </div>
@@ -1390,7 +1430,6 @@
       <div class="exp-chip"><span>Vasanth Nagar</span><em>Coming soon</em></div>
       <div class="exp-chip"><span>Chandra Layout</span><em>Coming soon</em></div>
       <div class="exp-chip"><span>Kammanahalli</span><em>Coming soon</em></div>
-      <div class="exp-chip"><span>Rajajinagar</span><em>Coming soon</em></div>
     </div>
     <p class="more-flavours">Want us in your neighbourhood sooner? <a href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+love+to+see+a+Scoopful+outlet+in+my+area.">Tell us on WhatsApp ↗</a></p>
   </div>
@@ -1446,11 +1485,12 @@
 <section class="final">
   <div class="wrap">
     <h2>Ready to taste the magic?</h2>
-    <p>Order on WhatsApp, or find us inside 1966 — The Mumbai Cafe at Sahakarnagar, Sarjapur &amp; Basavanagudi.</p>
+    <p>Find us inside 1966 — The Mumbai Cafe at Sahakarnagar, Sarjapur &amp; Basavanagudi, or order online through Zomato, Swiggy and Ownly.</p>
     <div class="hero-ctas">
-      <a class="btn btn-solid" href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+like+to+know+more+about+your+flavours+and+pricing.">Order on WhatsApp</a>
-      <a class="btn btn-outline" href="#locations">Find a location</a>
+      <a class="btn btn-solid" href="#locations">Find a location</a>
+      <a class="btn btn-outline" href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+like+to+place+a+bulk+order.">Bulk and event orders on WhatsApp</a>
     </div>
+    <div data-order-buttons></div>
   </div>
 </section>
 
@@ -1489,6 +1529,7 @@
           <li><a href="#story">Our Story</a></li>
           <li><a href="#locations">Locations</a></li>
           <li><a href="#cares">ScoopfulCares</a></li>
+          <li><a href="playground.html">Play: Scoopful Arcade</a></li>
           <li><a href="#reviews">Reviews</a></li>
           <li><a href="https://revanthdinesh.info" target="_blank" rel="noopener">Work With Revanth ↗</a></li>
         </ul>
@@ -1692,6 +1733,7 @@
 </script>
 
 <script src="assets/config.js" defer></script>
+<script src="assets/order.js" defer></script>
 <script src="assets/consent.js" defer></script>
 <script src="assets/scoopy.js" defer></script>
 </body>
