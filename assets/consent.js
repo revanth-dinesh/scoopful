@@ -49,7 +49,7 @@
       var base = { link_text: (a.textContent || '').trim().slice(0, 60), placement: place, page_path: location.pathname };
       if (/^https:\/\/wa\.me\//.test(href)) {
         var text = '';
-        try { text = decodeURIComponent((href.split('text=')[1] || '').replace(/\+/g, ' ')); } catch (err) {}
+        try { text = decodeURIComponent((href.split('text=')[1] || '').replace(/\+/g, ' ')).replace(/\(via [^)]*\)/g, ''); } catch (err) {}
         var type = leadTypeFrom(text);
         base.lead_type = type;
         window.scoopfulTrack('whatsapp_click', base);

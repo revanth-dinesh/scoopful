@@ -172,6 +172,17 @@ form{background:var(--paper);padding:28px;border-radius:22px;border:1px solid va
 label{font-size:14px;font-weight:600;color:var(--plum);display:grid;gap:6px}
 input,select,textarea{font:400 16px 'Work Sans',sans-serif;padding:12px 14px;border:1px solid #D5C6DF;border-radius:12px;background:#fff;color:var(--cocoa)}
 .err{color:#A3224A;font-size:14px;min-height:20px;margin:0}
+.fld{display:grid;gap:6px;min-width:0}
+.fld label{font-size:14px;font-weight:600;color:var(--plum);display:block}
+.fld [aria-invalid="true"]{border-color:#A3224A}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-foot{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.form-foot small{font-size:13.5px;color:var(--soft)}
+.form-foot small a{text-decoration:underline;font-weight:600;color:var(--plum)}
+.form-status{display:none;font-size:15px;margin:0}
+.form-status.success{display:block;color:#2E6B4F}
+.form-status.error{display:block;color:#A3224A}
+.form-status a{text-decoration:underline;font-weight:600}
 @media (max-width:900px){.enq-grid{grid-template-columns:minmax(0,1fr)}}
 .enq-grid>*{min-width:0}
 input,select,textarea{width:100%;min-width:0;box-sizing:border-box}
@@ -196,7 +207,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 <body>
 <header class="nav">
   <div class="wrap">
-    <a href="index.html" aria-label="Scoopful home"><img src="img/scoopful-logo.png" alt="Scoopful" width="110" height="40"></a>
+    <a href="index.html" aria-label="Scoopful home"><img src="assets/logo/wordmark-ink.svg" alt="Scoopful" width="120" height="44"></a>
     <ul>
       <li><a href="#menu">Menu</a></li>
       <li><a href="#models">Models</a></li>
@@ -446,16 +457,18 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
   <div class="wrap enq-grid">
     <div>
       <h2 id="enq-title">Talk to us</h2>
-      <p class="lede">Tell us where and how you want to partner. The form opens WhatsApp with your message filled in, so nothing is stored on this site.</p>
+      <p class="lede">Tell us where and how you want to partner. Your details go only to the Scoopful team, and we reply on WhatsApp or by phone, usually within a day.</p>
       <p>Prefer email? <a href="mailto:scoopsnswirlsicecream@gmail.com?subject=Scoopful%20franchise%20enquiry">scoopsnswirlsicecream@gmail.com</a><br>WhatsApp: <a href="https://wa.me/919019414130">+91 90194 14130</a></p>
     </div>
-    <form id="enq" novalidate>
-      <label>Your name<input name="name" autocomplete="name" required></label>
-      <label>City and area<input name="city" required placeholder="e.g. Kochi, Kakkanad"></label>
-      <label>Model<select name="model"><option>Not sure yet</option><option>Founding: food court counter</option><option>Founding: QSR scoop bar</option><option>FOCO parlour</option><option>FOFO parlour</option></select></label>
-      <label>Do you have a site?<select name="site"><option>Not yet</option><option>Yes, 500–999 sq ft</option><option>Yes, 1,000 sq ft or more</option></select></label>
-      <p class="err" id="err" role="alert"></p>
-      <button class="btn btn-gold" type="submit">Send on WhatsApp</button>
+    <form class="lead-form" id="enq" data-topic="Franchise" data-lead-type="franchise" novalidate>
+      <div class="fld"><label for="lf-name">Your name *</label><input id="lf-name" name="name" type="text" autocomplete="name" required aria-describedby="lf-name-err"><p class="err" id="lf-name-err" hidden></p></div>
+      <div class="fld"><label for="lf-contact">Mobile number or email *</label><input id="lf-contact" name="contact" type="text" autocomplete="tel" inputmode="text" required aria-describedby="lf-contact-err"><p class="err" id="lf-contact-err" hidden></p></div>
+      <div class="fld"><label for="lf-city">City and area *</label><input id="lf-city" name="city" type="text" autocomplete="address-level2" required placeholder="e.g. Kochi, Kakkanad" aria-describedby="lf-city-err"><p class="err" id="lf-city-err" hidden></p></div>
+      <div class="fld"><label for="lf-q1">Model *</label><select id="lf-q1" name="q1" data-q data-label="Model" required aria-describedby="lf-q1-err"><option value="">Select one</option><option>Not sure yet</option><option>Founding: food court counter</option><option>Founding: QSR scoop bar</option><option>FOCO parlour</option><option>FOFO parlour</option></select><p class="err" id="lf-q1-err" hidden></p></div>
+      <div class="fld"><label for="lf-q2">Do you have a site?</label><select id="lf-q2" name="q2" data-q data-label="Site" aria-describedby="lf-q2-err"><option value="">Select one</option><option>Not yet</option><option>Yes, 500–999 sq ft</option><option>Yes, 1,000 sq ft or more</option></select><p class="err" id="lf-q2-err" hidden></p></div>
+      <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="form-foot"><button class="btn btn-gold" type="submit">Send my enquiry</button><small>Prefer WhatsApp? <a href="https://wa.me/919019414130?text=Hi%20Scoopful!%20I%27m%20interested%20in%20a%20Franchise.">Chat with us</a></small></div>
+      <div class="form-status" role="status" aria-live="polite"></div>
     </form>
   </div>
 </section>
@@ -486,13 +499,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
     t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();render(n.dataset.m);}});
   });
   render('foco');
-  document.getElementById('enq').addEventListener('submit',function(e){
-    e.preventDefault();var f=e.target,err=document.getElementById('err');
-    if(!f.name.value.trim()||!f.city.value.trim()){err.textContent='Add your name and city so we know who and where.';return;}
-    err.textContent='';
-    var msg='Hi Scoopful, I am '+f.name.value.trim()+'. I am interested in a franchise in '+f.city.value.trim()+'. Model: '+f.model.value+'. Site: '+f.site.value+'.';
-    window.open('https://wa.me/919019414130?text='+encodeURIComponent(msg),'_blank','noopener');
-  });
 })();
 </script>
 
@@ -509,5 +515,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 </script>
 <script src="assets/config.js" defer></script>
 <script src="assets/consent.js" defer></script>
+<script src="assets/wa-source.js" defer></script>
+<script src="assets/scoopy.js" defer></script>
+<script src="assets/leadform.js" defer></script>
 </body>
 </html>
