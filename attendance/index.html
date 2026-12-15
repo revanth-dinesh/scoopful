@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" data-no-nudge>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#4C2A72">
+<title>Scoopful Attendance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/forms/forms.css">
+<style>
+.status{border-radius:18px;padding:16px 18px;margin-bottom:14px;font-weight:800}
+.status.off{background:var(--red-soft);color:#9b1c1c}
+.status.on{background:var(--pista-soft);color:#2f6b1c}
+.status.done{background:var(--lilac);color:var(--purple)}
+.status small{display:block;font-weight:600;color:var(--ink);opacity:.8;margin-top:2px}
+.punch{display:block;width:100%;border:0;border-radius:20px;padding:22px 18px;margin-bottom:12px;cursor:pointer;font:inherit;text-align:left;color:#fff}
+.punch b{display:block;font-family:"Baloo 2";font-size:26px;line-height:1.1}
+.punch span{font-weight:600;opacity:.92}
+.punch.in{background:linear-gradient(135deg,#5E9B45,var(--pista))}
+.punch.visit{background:linear-gradient(135deg,var(--purple),var(--purple2))}
+.punch.leave{background:linear-gradient(135deg,#C27A12,var(--mango))}
+.punch.out{background:linear-gradient(135deg,#B23434,var(--red))}
+.cam{position:relative;background:#000;border-radius:16px;overflow:hidden;aspect-ratio:3/4;max-height:60vh;margin:0 auto 10px}
+.cam video,.cam img{width:100%;height:100%;object-fit:cover;display:block}
+.cam img{object-fit:contain}
+.cam video{transform:scaleX(-1)}
+.gps{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;font-weight:700}
+.gps.good{border-color:var(--pista);background:var(--pista-soft);color:#2f6b1c}
+.gps.weak{border-color:var(--mango);background:var(--mango-soft);color:#6a4300}
+.gps.bad{border-color:var(--red);background:var(--red-soft);color:#9b1c1c}
+.ev{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:6px}
+.ev .t{flex:0 0 52px;font-weight:800;color:var(--purple)}
+.ev b{display:block}
+.ev small{color:var(--muted);font-weight:600}
+.ev .fl{color:#9b1c1c;font-weight:700;font-size:13.5px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <div class="brand">Scoop<span>ful</span> Attendance</div>
+    <div class="step-label" id="stepLabel"></div>
+  </div>
+</header>
+<main>
+  <section class="screen on" id="s-pin">
+    <div class="hero"><h1>Naveen's attendance</h1><p>Punch in, check in at every place, punch out.</p></div>
+    <div class="pin-wrap">
+      <div class="field"><label for="pin">Type your PIN</label><input type="password" id="pin" inputmode="numeric" autocomplete="off" maxlength="8"></div>
+      <button class="btn main big" id="pinBtn">Open</button>
+      <div class="err" id="pinErr"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-home">
+    <div class="hero"><h1>Hi Naveen</h1><p id="homeDate"></p></div>
+    <div id="statusBox"></div>
+    <div id="actions"></div>
+    <div class="grp-title">Today</div>
+    <div id="events"></div>
+    <details style="margin-top:16px"><summary style="font-weight:800;color:var(--purple);cursor:pointer">Forgot to punch? Ask Revanth to approve</summary>
+      <div class="card" style="margin-top:10px">
+        <div class="field"><label>What did you forget?</label><div class="chips" id="mType"></div></div>
+        <div class="field"><label for="mTime">At what time?</label><input type="time" id="mTime"></div>
+        <div class="field"><label for="mWhy">Why? (one line)</label><input type="text" id="mWhy"></div>
+        <div class="err" id="mErr"></div>
+        <button class="btn ghost big" id="mSend">Send for approval</button>
+      </div></details>
+    <div class="note purple" style="margin-top:16px">Rules: Punch in when you start work. Check in when you reach each outlet, the factory, a stall or the market. Check out when you leave. Punch out when you finish. Photo and GPS are needed every time. Time is taken from Google, not from your phone.</div>
+  </section>
+
+  <section class="screen" id="s-punch">
+    <div class="sec-head"><div class="sec-letter" id="pIcon">⏱</div><div><h2 id="pTitle"></h2><small id="pSub"></small></div></div>
+    <div class="field" id="placeBox"><label>Where are you?</label><div class="chips" id="places"></div></div>
+    <div class="gps" id="gps">📍 Finding your location…</div>
+    <div class="field"><label>Selfie (front camera, live)</label>
+      <div class="cam" id="cam"><video id="video" autoplay playsinline muted></video></div>
+      <button class="photo-btn" id="snap" type="button">📷 Take selfie</button>
+    </div>
+    <div class="field" id="noteBox"><label for="note" id="noteLbl">Note (optional)</label><input type="text" id="note"></div>
+    <div class="err" id="pErr"></div>
+    <button class="btn main big" id="pSave">Save</button>
+    <button class="btn back big" id="pBack">Back</button>
+  </section>
+</main>
+<script src="/forms/forms.js"></script>
+<script src="/forms/attendance-nudge.js"></script>
+<script>
+(function(){
+"use strict";
+var ATT_URL = window.SCOOPFUL_ATT_URL;  /* set in /forms/attendance-nudge.js */
+var $=SF.$, PIN="", DAY=null, P={}, stream=null, watch=null, best=null, photo=null;
+var PLACES=["Sahakarnagar","Sarjapur","Basavanagudi","Manufacturing / production","Stall / event","Supplier / market","Office / home","Other"];
+var ICON={"Punch in":"▶","Check in":"📍","Check out":"↩","Punch out":"■"};
+function device(){ var d=SF.store("scoopful_att_device"); if(!d){ d="P"+Date.now().toString(36)+Math.random().toString(36).slice(2,8); SF.store("scoopful_att_device",d); } return d; }
+function api(params){
+  var q="?pin="+encodeURIComponent(PIN); Object.keys(params||{}).forEach(function(k){ q+="&"+k+"="+encodeURIComponent(params[k]); });
+  return fetch(ATT_URL+q,{redirect:"follow"}).then(function(r){return r.json();}).then(function(j){ if(!j.ok) throw new Error(j.error||"ERR"); return j; });
+}
+function send(b){
+  b.pin=PIN; b.device=device(); b.phoneTime=Date.now(); b.id=b.id||("A"+Date.now()+Math.random().toString(36).slice(2,6));
+  return fetch(ATT_URL,{method:"POST",body:JSON.stringify(b),redirect:"follow"}).then(function(r){return r.json();})
+    .then(function(j){ if(!j.ok) throw new Error(j.error||"ERR"); return j; });
+}
+function errText(e){
+  var m=String(e&&e.message);
+  var map={WRONG_PIN:"Wrong PIN.",ALREADY_IN:"You already punched in today.",NOT_IN:"Punch in first.",ALREADY_OUT:"You already punched out today. Use 'Forgot to punch?' if you need a change.",NO_SELFIE:"Take the selfie first.",NO_GPS:"Location is needed. Turn on location and allow it for this page."};
+  if(map[m]) return map[m];
+  if(/fetch|network|load|JSON/i.test(m)) return "Not saved. No internet. Tap Save again when the internet is back.";
+  return "Not saved: "+m+". Send a screenshot to Revanth.";
+}
+/* ---------- home ---------- */
+function state(){
+  var t=DAY?DAY.today:[]; var has=function(x){return t.some(function(r){return r.type===x;});};
+  var open=null; t.forEach(function(r){ if(r.type==="Check in") open=r; if(r.type==="Check out") open=null; });
+  return {pin:has("Punch in"),pout:has("Punch out"),open:open,ev:t};
+}
+function home(){
+  stopCam(); var s=state();
+  $("homeDate").textContent=DAY.date+" · now "+DAY.time;
+  var first=s.ev.filter(function(r){return r.type==="Punch in";})[0], last=s.ev.filter(function(r){return r.type==="Punch out";}).pop();
+  $("statusBox").innerHTML = !s.pin ? '<div class="status off">Not punched in yet<small>Punch in by '+SF.esc(DAY.punchInBy)+'.</small></div>'
+    : s.pout ? '<div class="status done">Day closed<small>'+SF.esc(first.time)+' to '+SF.esc(last.time)+'. Thank you!</small></div>'
+    : '<div class="status on">On duty since '+SF.esc(first.time)+(s.open?'<small>Now at: '+SF.esc(s.open.place)+' (since '+SF.esc(s.open.time)+')</small>':'<small>Not checked in at a place right now.</small>')+'</div>';
+  var mo=DAY.month||{}, late=s.pin&&!s.pout&&DAY.time>=(DAY.punchOutRemind||"21:00");
+  if(late) $("statusBox").innerHTML+='<div class="note red">🌙 It is '+SF.esc(DAY.time)+'. Punch out before you finish for the day.</div>';
+  if(!s.pin&&DAY.time>DAY.punchInBy) $("statusBox").innerHTML+='<div class="note red">⏰ Punch in time was '+SF.esc(DAY.punchInBy)+'. Punch in now. It will show as late.</div>';
+  $("statusBox").innerHTML+='<div class="scores"><div>🔥 Full days in a row (in + out)</div><div class="v">'+(mo.streak||0)+'</div>'+
+    '<div>Days punched in this month</div><div class="v">'+(mo.daysIn||0)+'</div><div>On time (by '+SF.esc(DAY.punchInBy)+')</div><div class="v">'+(mo.onTime||0)+'</div>'+
+    '<div>Days with punch out</div><div class="v">'+(mo.closed||0)+'</div></div>';
+  var a=[];
+  if(!s.pin) a.push(['in','Punch in','Start your work day']);
+  else if(!s.pout){
+    if(s.open) a.push(['leave','Check out','Leaving '+s.open.place]); else a.push(['visit','Check in at a place','Outlet, factory, stall or market']);
+    a.push(['out','Punch out','Finish your work day']);
+  }
+  $("actions").innerHTML=a.map(function(x){return '<button class="punch '+x[0]+'" data-k="'+x[0]+'"><b>'+x[1]+'</b><span>'+SF.esc(x[2])+'</span></button>';}).join("");
+  document.querySelectorAll(".punch").forEach(function(b){ b.onclick=function(){ start(b.dataset.k); }; });
+  $("events").innerHTML=s.ev.length? s.ev.map(function(r){ return '<div class="ev"><div class="t">'+SF.esc(r.time)+'</div><div><b>'+SF.esc(ICON[r.type]||"•")+' '+SF.esc(r.type)+(r.place?' · '+SF.esc(r.place):'')+'</b>'+
+      (r.dist!==''&&r.dist!==undefined?'<small>'+SF.esc(r.dist)+' m from the place · GPS ±'+SF.esc(r.acc)+' m</small>':'')+(r.flags?'<div class="fl">⚠ '+SF.esc(r.flags)+'</div>':'')+'</div></div>'; }).join("")
+    : '<div class="hint">Nothing yet today.</div>';
+  SF.chips($("mType"),["Punch in","Check in","Check out","Punch out"],P.mType,function(v){P.mType=v;home();});
+  $("stepLabel").textContent="Attendance"; SF.show("s-home");
+}
+function refresh(){ return api({}).then(function(j){ DAY=j; home(); }); }
+/* ---------- punch screen ---------- */
+function start(k){
+  var s=state();
+  P={type:{in:"Punch in",visit:"Check in",leave:"Check out",out:"Punch out"}[k],place:""};
+  if(P.type==="Check out") P.place=s.open.place;
+  if(P.type==="Punch out"&&s.open){ alert("You are still checked in at "+s.open.place+". Check out first."); return; }
+  photo=null; best=null; $("note").value=""; $("pErr").textContent="";
+  $("pIcon").textContent=ICON[P.type]; $("pTitle").textContent=P.type; $("pSub").textContent=DAY.date;
+  $("placeBox").style.display=(P.type==="Check out")?"none":"block";
+  $("noteLbl").textContent=P.type==="Punch out"?"What did you do today? (one line, needed)":P.type==="Check in"?"What will you do here? (optional)":"Note (optional)";
+  paintPlaces(); startGps(); startCam();
+  $("stepLabel").textContent=P.type; SF.show("s-punch");
+}
+function paintPlaces(){ SF.chips($("places"),PLACES,P.place,function(v){P.place=v;paintPlaces();}); }
+function gpsPaint(msg,cls){ var g=$("gps"); g.className="gps "+(cls||""); g.innerHTML=msg; }
+function startGps(){
+  if(!navigator.geolocation){ gpsPaint("📍 This phone cannot share location. Use Chrome.","bad"); return; }
+  gpsPaint("📍 Finding your location… stand still for a few seconds.");
+  if(watch!==null) navigator.geolocation.clearWatch(watch);
+  watch=navigator.geolocation.watchPosition(function(p){
+    var c=p.coords; if(!best||c.accuracy<best.acc) best={lat:+c.latitude.toFixed(6),lng:+c.longitude.toFixed(6),acc:Math.round(c.accuracy)};
+    var cls=best.acc<=50?"good":best.acc<=100?"weak":"bad";
+    gpsPaint("📍 Location found · accurate to ±"+best.acc+" m"+(best.acc>50?"<br><small>Go near a window or outside for a better reading.</small>":""),cls);
+  },function(e){
+    gpsPaint(e.code===1?"📍 Location is blocked. Phone Settings → Chrome → Location → Allow, then reload.":"📍 Cannot get location. Turn on GPS and try again.","bad");
+  },{enableHighAccuracy:true,maximumAge:0,timeout:30000});
+}
+function startCam(){
+  var cam=$("cam"); cam.innerHTML='<video id="video" autoplay playsinline muted></video>';
+  $("snap").textContent="📷 Take selfie"; $("snap").classList.remove("done");
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ $("pErr").textContent="Camera not available. Open this page in Chrome."; return; }
+  navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:960}},audio:false}).then(function(s){ stream=s; $("video").srcObject=s; })
+    .catch(function(){ $("pErr").textContent="Camera is blocked. Allow the camera for this page and reload."; });
+}
+function stopCam(){
+  if(stream){ stream.getTracks().forEach(function(t){t.stop();}); stream=null; }
+  if(watch!==null&&navigator.geolocation){ navigator.geolocation.clearWatch(watch); watch=null; }
+}
+function snap(){
+  if(photo){ photo=null; startCam(); return; }
+  var v=$("video"); if(!v||!v.videoWidth){ $("pErr").textContent="Wait for the camera to start."; return; }
+  var w=720, h=Math.round(w*v.videoHeight/v.videoWidth), c=document.createElement("canvas"); c.width=w; c.height=h;
+  var x=c.getContext("2d"); x.translate(w,0); x.scale(-1,1); x.drawImage(v,0,0,w,h); x.setTransform(1,0,0,1,0,0);
+  var d=new Date(), stamp=[ "Naveen · "+P.type+(P.place?" · "+P.place:""), SF.prettyDate(SF.today())+" "+SF.pad(d.getHours())+":"+SF.pad(d.getMinutes())+":"+SF.pad(d.getSeconds())+" (phone)",
+    best?("GPS "+best.lat+", "+best.lng+" ±"+best.acc+" m"):"GPS not found yet" ];
+  x.fillStyle="rgba(76,42,114,.78)"; x.fillRect(0,h-92,w,92); x.fillStyle="#fff"; x.font="bold 24px sans-serif";
+  stamp.forEach(function(t,i){ x.fillText(t,14,h-62+i*28); });
+  photo=c.toDataURL("image/jpeg",0.72); stopCamOnly();
+  $("cam").innerHTML='<img alt="Selfie" src="'+photo+'">'; $("snap").textContent="✓ Selfie taken. Tap to take again"; $("snap").classList.add("done");
+}
+function stopCamOnly(){ if(stream){ stream.getTracks().forEach(function(t){t.stop();}); stream=null; } }
+$("snap").onclick=snap;
+$("pSave").onclick=function(){
+  var m=[]; if(P.type!=="Check out"&&!P.place) m.push("where you are"); if(!best) m.push("location (wait for GPS)"); if(!photo) m.push("selfie");
+  if(P.type==="Punch out"&&!$("note").value.trim()) m.push("what you did today");
+  if(P.place==="Other"&&!$("note").value.trim()) m.push("write the place in the note");
+  if(m.length){ $("pErr").textContent="Please add: "+m.join(", ")+"."; return; }
+  var btn=this; SF.busy(btn);
+  send({type:P.type,place:P.place,lat:best.lat,lng:best.lng,acc:best.acc,photo:photo,note:$("note").value.trim()}).then(function(j){
+    DAY.today=j.today; DAY.time=j.time||DAY.time; stopCam();
+    var nxt={"Punch in":"Next: check in when you reach your first place.","Check in":"Remember to check out when you leave.","Check out":"Next: check in at the next place, or punch out if you are done.","Punch out":"Good work today. See you tomorrow!"}[P.type];
+    alert("✓ "+P.type+" saved at "+j.time+".\n"+nxt+(j.flags&&j.flags.length?"\n\nNote: "+j.flags.join("; "):""));
+    refresh().catch(home);
+  }).catch(function(e){ $("pErr").textContent=errText(e); }).then(function(){ SF.idle(btn); });
+};
+$("pBack").onclick=function(){ stopCam(); home(); };
+$("mSend").onclick=function(){
+  if(!P.mType||!$("mTime").value||!$("mWhy").value.trim()){ $("mErr").textContent="Pick what you forgot, the time and why."; return; }
+  var btn=this; SF.busy(btn,"Sending");
+  send({type:"Missed punch",place:"",missedType:P.mType,missedTime:$("mTime").value,note:$("mWhy").value.trim()})
+    .then(function(j){ DAY.today=j.today; $("mWhy").value=""; $("mTime").value=""; P.mType=""; alert("Sent. Revanth will approve it in the sheet."); home(); })
+    .catch(function(e){ $("mErr").textContent=errText(e); }).then(function(){ SF.idle(btn); });
+};
+/* ---------- PIN ---------- */
+function open(pin,silent){
+  var btn=$("pinBtn"); SF.busy(btn,"Opening"); PIN=pin;
+  api({}).then(function(j){ SF.store("scoopful_att_pin",pin); DAY=j; home(); })
+    .catch(function(e){ if(String(e.message)==="WRONG_PIN"){ SF.store("scoopful_att_pin",null); $("pinErr").textContent=silent?"":"Wrong PIN. Try again."; }
+      else $("pinErr").textContent="No internet. Attendance needs the internet (time comes from Google)."; SF.show("s-pin"); })
+    .then(function(){ SF.idle(btn); });
+}
+$("pinBtn").onclick=function(){ var p=$("pin").value.trim(); if(!p){ $("pinErr").textContent="Type the PIN."; return; } open(p); };
+$("pin").addEventListener("keydown",function(e){ if(e.key==="Enter") $("pinBtn").click(); });
+document.addEventListener("visibilitychange",function(){ if(!document.hidden&&DAY&&$("s-home").classList.contains("on")) refresh().catch(function(){}); });
+var saved=SF.store("scoopful_att_pin"); if(saved) open(saved,true);
+})();
+</script>
+</body>
+</html>
