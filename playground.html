@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Scoopful Arcade: play, scratch, maybe win | Scoopful</title>
+<meta name="description" content="Stack scoops, build your own Six Wonders, match flavours and scratch a card for a chance at a discount. A free ice cream arcade from Scoopful, Bengaluru.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://scoopful.in/playground">
+<meta name="theme-color" content="#FFD84D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scoopful Arcade: play, scratch, maybe win">
+<meta property="og:description" content="Stack scoops, build your own Six Wonders, match flavours and scratch a card for a chance at a discount. A free ice cream arcade from Scoopful, Bengaluru.">
+<meta property="og:url" content="https://scoopful.in/playground">
+<meta property="og:image" content="https://scoopful.in/assets/play/og-playground.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scoopful Arcade: play, scratch, maybe win">
+<meta name="twitter:description" content="Stack scoops, build your own Six Wonders, match flavours and scratch a card for a chance at a discount. A free ice cream arcade from Scoopful, Bengaluru.">
+<meta name="twitter:image" content="https://scoopful.in/assets/play/og-playground.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/bagel-fat-one-latin.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/figtree-latin.woff2">
+<style>
+@font-face{font-family:'Bagel';src:url(assets/fonts/bagel-fat-one-latin.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Shrikhand';src:url(assets/fonts/shrikhand-latin.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Figtree';font-weight:300 900;src:url(assets/fonts/figtree-latin.woff2) format('woff2');font-display:swap}
+:root{--cream:#FFF6E6;--butter:#FFD84D;--lilac:#C9A8F0;--lilac-lt:#E6D6FB;--pink:#FF8FB1;--pink-lt:#FFD3E1;--mint:#A9E8CD;--peach:#FFB27A;--peach-lt:#FFDDBD;--ink:#2B1B3D;--ink2:#5A4670;
+--disp:'Bagel','Arial Rounded MT Bold',system-ui,sans-serif;--acc:'Shrikhand','Bagel',Georgia,serif;--sans:'Figtree',system-ui,-apple-system,sans-serif;
+--bounce:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.2,.7,.1,1);--pad:clamp(16px,5vw,72px);--dh:clamp(30px,5vw,64px);--drip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 64' preserveAspectRatio='none'%3E%3Cpath d='M0 0H700V14 H692.0 Q685.0 14 685.0 21 V21.0 A9.0 9.0 0 0 1 667.0 21.0 V21 Q667.0 14 660.0 14 H635.0 Q628.0 14 628.0 21 V35.0 A13.0 13.0 0 0 1 602.0 35.0 V21 Q602.0 14 595.0 14 H552.0 Q545.0 14 545.0 21 V24.0 A10.0 10.0 0 0 1 525.0 24.0 V21 Q525.0 14 518.0 14 H461.0 Q454.0 14 454.0 21 V40.0 A14.0 14.0 0 0 1 426.0 40.0 V21 Q426.0 14 419.0 14 H356.0 Q349.0 14 349.0 21 V29.0 A11.0 11.0 0 0 1 327.0 29.0 V21 Q327.0 14 320.0 14 H260.0 Q253.0 14 253.0 21 V45.0 A15.0 15.0 0 0 1 223.0 45.0 V21 Q223.0 14 216.0 14 H167.0 Q160.0 14 160.0 21 V28.0 A10.0 10.0 0 0 1 140.0 28.0 V21 Q140.0 14 133.0 14 H72.0 Q65.0 14 65.0 21 V37.0 A13.0 13.0 0 0 1 39.0 37.0 V21 Q39.0 14 32.0 14 H0Z'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:90px;scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font:500 17px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ul,ol{list-style:none}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-weight:400}
+h2{font:400 clamp(2.3rem,6vw,5.2rem)/.98 var(--disp);text-wrap:balance}
+h2 em,.acc{font:400 .92em/1 var(--acc);font-style:normal}
+.sec{position:relative;background:var(--c);padding:clamp(90px,10vw,140px) var(--pad) clamp(80px,9vw,120px);overflow-x:clip}
+.sec::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:var(--dh);background:var(--c);-webkit-mask:var(--drip) 0 0/700px 100% repeat-x;mask:var(--drip) 0 0/700px 100% repeat-x;pointer-events:none;z-index:4}
+.sec.nodrip::after{display:none}
+.wrap{max-width:1200px;margin:0 auto}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border:3px solid var(--ink);border-radius:999px;background:#fff;box-shadow:3px 3px 0 var(--ink);font:800 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.pill .dot{width:10px;height:10px;border-radius:50%;background:var(--pink);border:2px solid var(--ink);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.5)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border:3px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--ink);font:800 15px/1 var(--sans);letter-spacing:.02em;cursor:pointer;transition:transform .2s var(--bounce),box-shadow .2s;text-align:center}
+.btn:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 8px 0 var(--ink)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.hot{background:var(--pink)}.btn.gold{background:var(--butter)}.btn.mint{background:var(--mint)}
+.btn.dark{background:var(--ink);color:#fff;box-shadow:0 5px 0 var(--lilac)}
+.btn.sm{padding:11px 16px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 3px 0 var(--ink)}
+.chip{display:inline-block;padding:7px 13px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;font:800 11.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.sec-head{text-align:center;max-width:860px;margin:0 auto clamp(32px,4vw,56px)}
+.sec-head h2{margin:18px 0 12px}
+.sec-head p.sub{color:var(--ink2);font-size:clamp(1rem,1.3vw,1.15rem);max-width:36rem;margin:0 auto}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:95}
+[data-pop]{opacity:0;transform:translateY(30px) scale(.96);transition:opacity .6s var(--ease) calc(var(--d,0)*80ms),transform .8s var(--bounce) calc(var(--d,0)*80ms)}
+[data-pop].in{opacity:1;transform:none}
+
+/* nav */
+.nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:80;width:min(1100px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 8px 7px 16px;background:var(--cream);border:3px solid var(--ink);border-radius:999px;box-shadow:0 5px 0 var(--ink)}
+.nav .logo img{height:34px;width:auto}
+.nav ul{display:flex;gap:4px}
+.nav ul a{display:block;padding:9px 13px;border-radius:999px;font:800 13px/1 var(--sans);transition:background .2s}
+.nav ul a:hover{background:var(--butter)}
+.nav .right{display:flex;align-items:center;gap:8px}
+.credits{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:3px solid var(--ink);border-radius:999px;background:var(--butter);font:800 12.5px/1 var(--sans);white-space:nowrap}
+.credits b{display:grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--ink);color:#fff;font:800 12px/1 var(--sans)}
+.credits.pop{animation:cpop .7s var(--bounce)}
+@keyframes cpop{40%{transform:scale(1.25) rotate(-4deg)}}
+
+/* hero */
+.hero{--c:var(--butter);padding-top:clamp(110px,12vw,150px);background:radial-gradient(55% 65% at 76% 42%,#FFE98F,transparent 72%),var(--c)}
+.hero-in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,64px);align-items:center;position:relative;z-index:2}
+.hero h1{font:400 clamp(3.2rem,7vw,6.8rem)/.93 var(--disp);margin:22px 0 0}
+.hero h1 .acc{display:block;color:var(--pink);text-shadow:3px 3px 0 var(--ink)}
+.hero .lede{max-width:32rem;margin-top:22px;font-size:clamp(1.02rem,1.4vw,1.2rem);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero-art{position:relative;justify-self:center;width:min(100%,470px)}
+.blob{position:relative;aspect-ratio:4/5;border:4px solid var(--ink);box-shadow:10px 10px 0 var(--ink);background:#e8d9b8;overflow:hidden;border-radius:46% 54% 42% 58%/38% 44% 56% 62%;animation:morph 14s ease-in-out infinite alternate;rotate:2.5deg}
+.blob img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@keyframes morph{to{border-radius:56% 44% 58% 42%/50% 38% 62% 50%}}
+.stk{position:absolute;z-index:4;width:clamp(76px,9vw,118px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:#fff;animation:float 6s ease-in-out infinite;animation-delay:var(--fd,0s);rotate:var(--r,0deg)}
+.stk img{width:100%;height:100%;object-fit:cover}
+@keyframes float{50%{translate:0 -12px}}
+.s1{left:-8%;top:6%;--r:-8deg}.s2{right:-7%;top:2%;--r:7deg;--fd:-1.5s}.s3{right:-6%;bottom:14%;--r:-6deg;--fd:-3s}.s4{left:-6%;bottom:4%;--r:6deg;--fd:-4.5s}
+.spin{position:absolute;left:50%;bottom:-8%;translate:-50% 0;z-index:5;width:clamp(100px,12vw,150px);aspect-ratio:1;border-radius:50%;background:var(--lilac);border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);display:grid;place-items:center}
+.spin svg{position:absolute;inset:0;width:100%;height:100%;animation:turn 18s linear infinite}
+.spin text{font:800 14.5px var(--sans);letter-spacing:.06em;fill:var(--ink)}
+.spin em{position:relative;width:34%;aspect-ratio:1;display:grid;place-items:center;color:var(--ink)}
+.spin em svg{position:static;width:100%;height:100%;animation:none}
+@keyframes turn{to{transform:rotate(360deg)}}
+
+/* arcade cabinet */
+.arcade{--c:var(--lilac-lt)}
+.cab{max-width:1200px;margin:0 auto;border:4px solid var(--ink);border-radius:36px;background:#fff;box-shadow:10px 10px 0 var(--ink);overflow:hidden}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--ink);gap:3px;padding:0 0 3px}
+.tabs button{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 8px;background:var(--cream);font:800 14px/1.15 var(--sans);transition:background .2s}
+.tabs button svg{width:26px;height:26px;flex:none}
+.tabs button[aria-selected=true]{background:var(--butter)}
+.tabs button:not([aria-selected=true]):hover{background:var(--pink-lt)}
+.tabs button .done{display:none;width:18px;height:18px;border-radius:50%;background:var(--mint);border:2px solid var(--ink);flex:none}
+.tabs button.did .done{display:block}
+.panel{display:none;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,3vw,40px);padding:clamp(16px,3vw,36px);align-items:start}
+.panel.on{display:grid}
+.screen{position:relative;border:4px solid var(--ink);border-radius:26px;background:#FFF0C2;overflow:hidden}
+.side h3{font:400 clamp(1.8rem,3vw,2.6rem)/1 var(--disp);margin:6px 0 10px}
+.side p{color:var(--ink2);font-weight:600}
+.side ol{margin:14px 0 18px;display:grid;gap:8px;counter-reset:n}
+.side ol li{counter-increment:n;position:relative;padding-left:38px;font-weight:600}
+.side ol li::before{content:counter(n);position:absolute;left:0;top:-1px;width:28px;height:28px;display:grid;place-items:center;border:2.5px solid var(--ink);border-radius:50%;background:var(--butter);font:400 14px/1 var(--disp)}
+.score{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+.score div{flex:1;min-width:90px;border:3px solid var(--ink);border-radius:18px;padding:10px 12px;background:var(--cream);text-align:center}
+.score b{display:block;font:400 1.9rem/1 var(--disp)}
+.score span{font:800 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.reward-note{margin-top:14px;padding:12px 14px;border:3px dashed var(--ink);border-radius:18px;background:var(--pink-lt);font-size:.92rem;font-weight:700}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.over{position:absolute;inset:0;display:grid;place-items:center;background:rgba(43,27,61,.55);padding:16px;z-index:5}
+.over[hidden]{display:none}
+.over .box{width:min(100%,320px);text-align:center;background:#fff;border:4px solid var(--ink);border-radius:26px;box-shadow:6px 6px 0 var(--ink);padding:22px 18px}
+.over h4{font:400 2rem/1 var(--disp);margin-bottom:6px}
+.over p{font-weight:600;color:var(--ink2);margin-bottom:14px}
+.over .btns{justify-content:center}
+
+/* stack */
+#stack .screen{aspect-ratio:360/520;max-width:420px;margin:0 auto;width:100%;touch-action:manipulation}
+#stackCv{width:100%;height:100%;cursor:pointer;touch-action:manipulation}
+
+/* build */
+.bwrap{display:grid;gap:14px}
+.bstage{position:relative;border:4px solid var(--ink);border-radius:26px;background:linear-gradient(#FFE9F0,#FFF0C2);overflow:hidden;padding:6px}
+.bstage svg{width:100%;height:auto;max-height:420px;margin:0 auto}
+.bname{position:absolute;left:10px;right:10px;top:10px;text-align:center;font:400 clamp(1.15rem,2.4vw,1.6rem)/1.05 var(--disp);pointer-events:none;text-wrap:balance}
+.flv{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.flv button{position:relative;border:3px solid var(--ink);border-radius:16px;background:#fff;padding:3px 3px 5px;transition:transform .2s var(--bounce);display:grid;gap:3px;justify-items:center}
+.flv button:hover{transform:translateY(-3px) rotate(-2deg)}
+.flv button img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.flv button span{font:800 9.5px/1.1 var(--sans);text-align:center;min-height:2.2em;display:grid;place-items:center}
+.tops{display:flex;flex-wrap:wrap;gap:8px}
+.tops button{padding:9px 13px;border:3px solid var(--ink);border-radius:999px;background:#fff;font:800 12.5px/1 var(--sans);transition:background .2s,transform .2s var(--bounce)}
+.tops button[aria-pressed=true]{background:var(--butter);transform:rotate(-2deg) scale(1.05);box-shadow:2px 2px 0 var(--ink)}
+.lbl{font:800 11.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px}
+.bres{display:grid;gap:12px;text-align:center}
+.bres h4{font:400 clamp(1.5rem,3vw,2.2rem)/1.05 var(--disp)}
+.bres .btns{justify-content:center}
+#build .panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+
+/* match */
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,1.4vw,12px);max-width:520px;margin:0 auto;padding:clamp(8px,1.6vw,16px)}
+.mc{position:relative;aspect-ratio:3/4;perspective:700px;border-radius:16px}
+.mc .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s var(--bounce)}
+.mc.up .in,.mc.ok .in{transform:rotateY(180deg)}
+.mc .f,.mc .b{position:absolute;inset:0;border:3px solid var(--ink);border-radius:16px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mc .b{background:var(--lilac) radial-gradient(circle at 30% 25%,rgba(255,255,255,.55),transparent 55%);display:grid;place-items:center}
+.mc .b svg{width:56%;height:auto}
+.mc .f{transform:rotateY(180deg);background:#fff}
+.mc .f img{width:100%;height:100%;object-fit:cover}
+.mc .f span{position:absolute;left:0;right:0;bottom:0;padding:3px 2px;background:rgba(255,255,255,.92);border-top:2.5px solid var(--ink);font:800 clamp(8px,2.1vw,11px)/1.1 var(--sans);text-align:center}
+.mc.ok{box-shadow:0 0 0 4px var(--mint)}
+.mc:focus-visible{outline-offset:4px}
+
+/* quiz */
+.qcard{position:relative;border:4px solid var(--ink);border-radius:26px;background:var(--cream);padding:clamp(16px,3vw,32px);min-height:340px}
+.qprog{display:flex;gap:8px;margin-bottom:18px}
+.qprog i{flex:1;height:10px;border:2.5px solid var(--ink);border-radius:9px;background:#fff}
+.qprog i.on{background:var(--pink)}
+.qq{font:400 clamp(1.6rem,3vw,2.2rem)/1.05 var(--disp);margin-bottom:16px}
+.qopts{display:grid;gap:10px}
+.qopts button{padding:15px 18px;border:3px solid var(--ink);border-radius:18px;background:#fff;text-align:left;font:800 15.5px/1.25 var(--sans);box-shadow:0 4px 0 var(--ink);transition:transform .2s var(--bounce),background .2s}
+.qopts button:hover{background:var(--butter);transform:translateY(-2px) rotate(-.6deg)}
+.qres{display:grid;grid-template-columns:140px 1fr;gap:18px;align-items:center}
+.qres .qimg{border:4px solid var(--ink);border-radius:24px;overflow:hidden;aspect-ratio:1;box-shadow:5px 5px 0 var(--ink);rotate:-3deg}
+.qres h3{font:400 clamp(1.8rem,3.4vw,2.6rem)/1 var(--disp);margin:8px 0}
+.qres .line{font-weight:600;color:var(--ink2);margin-bottom:14px}
+
+/* reward */
+.reward{--c:var(--pink-lt)}
+.rgrid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.steps{display:grid;gap:14px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:16px 16px 16px 66px;border:3px solid var(--ink);border-radius:22px;background:#fff;box-shadow:4px 4px 0 var(--ink);font-weight:600}
+.steps li b{display:block;font:400 1.25rem/1.1 var(--disp);margin-bottom:2px}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:38px;height:38px;display:grid;place-items:center;border:3px solid var(--ink);border-radius:50%;background:var(--butter);font:400 1.2rem/1 var(--disp)}
+.terms{margin-top:18px;padding:16px 18px;border:3px dashed var(--ink);border-radius:20px;background:rgba(255,255,255,.6);font-size:.9rem;font-weight:600}
+.terms h3{font:400 1.2rem/1 var(--disp);margin-bottom:8px}
+.terms li{position:relative;padding-left:16px;margin:4px 0}
+.terms li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.ticketbox{display:grid;gap:14px;justify-items:center}
+.card3d{position:relative;width:min(100%,420px);aspect-ratio:7/5;border:4px solid var(--ink);border-radius:26px;box-shadow:8px 8px 0 var(--ink);background:var(--butter);overflow:hidden;rotate:-1.5deg}
+.card3d canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.cface{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:14px;gap:4px}
+.cface .big{font:400 clamp(3.2rem,12vw,5rem)/.9 var(--disp)}
+.cface .big small{font-size:.4em}
+.cface .t1{font:800 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.cface .code{font:800 clamp(15px,4.6vw,20px)/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;padding:8px 12px;border:2.5px dashed var(--ink);border-radius:12px;background:#fff;justify-self:center}
+.cface .when{font:700 12.5px/1.3 var(--sans)}
+.cface.lose{background:var(--lilac-lt)}
+.cface.lock{background:repeating-linear-gradient(135deg,#e9ddf7 0 14px,#f3ebfc 14px 28px)}
+.rinfo{text-align:center;font-weight:700;min-height:2.6em;max-width:420px}
+.tix{display:grid;gap:8px;width:min(100%,420px)}
+.tix button{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border:3px solid var(--ink);border-radius:16px;background:#fff;font:800 13px/1.2 var(--sans);text-align:left}
+.tix button:hover{background:var(--butter)}
+.staff{margin-top:24px;border:3px solid var(--ink);border-radius:22px;background:#fff;padding:14px 16px;max-width:1100px;margin-left:auto;margin-right:auto}
+.staff summary{cursor:pointer;font:800 13px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.staff form{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.staff input{flex:1;min-width:200px;padding:13px 14px;border:3px solid var(--ink);border-radius:14px;background:var(--cream);font:800 16px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}
+.staff .res{margin-top:12px;padding:12px 14px;border:3px solid var(--ink);border-radius:14px;font-weight:700}
+.staff .res.ok{background:var(--mint)}.staff .res.bad{background:var(--pink-lt)}.staff .res.warn{background:var(--butter)}
+.staff p.hint{margin-top:10px;font-size:.88rem;color:var(--ink2);font-weight:600}
+
+/* footer */
+.foot{background:var(--ink);color:#fff;padding:clamp(50px,6vw,80px) var(--pad) 36px}
+.foot-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px}
+.foot img{height:44px;width:auto}
+.foot h4{font:800 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--lilac);margin-bottom:12px}
+.foot li{margin:7px 0;font-weight:600}
+.foot a:hover{color:var(--butter)}
+.foot .small{max-width:1100px;margin:30px auto 0;padding-top:18px;border-top:2px solid rgba(255,255,255,.18);font-size:.82rem;color:#cdbfe3;font-weight:500}
+
+@media (max-width:900px){
+  .hero-in{grid-template-columns:1fr}.hero-art{width:min(100%,380px);margin-top:20px}
+  .panel{grid-template-columns:1fr}.rgrid{grid-template-columns:1fr}.foot-in{grid-template-columns:1fr 1fr}.foot-in>div:first-child{grid-column:1/-1}
+  .tabs button{flex-direction:column;gap:4px;font-size:12px;padding:12px 4px}
+  .nav ul{display:none}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .flv{grid-template-columns:repeat(4,1fr)}
+  .qres{grid-template-columns:1fr}.qres .qimg{max-width:150px}
+  .credits span{display:none}
+  .stk{width:70px}.s1{left:-3%}.s2{right:-3%}.s3{right:-3%}.s4{left:-3%}
+  .cab{border-radius:26px;box-shadow:6px 6px 0 var(--ink)}
+  .tabs button svg{width:22px;height:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  [data-pop]{opacity:1;transform:none}
+}
+
+#stackCv{display:block;width:100%;height:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+.sr{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.sr:focus{left:12px;top:12px;width:auto;height:auto;z-index:200;background:#fff;color:#2B1B3D;padding:10px 14px;border:3px solid #2B1B3D;border-radius:12px}
+[hidden]{display:none!important}
+.over[hidden]{display:none!important}
+.reward-note a{text-decoration:underline;font-weight:800}
+.cface.win{background:var(--butter)}
+
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<a class="sr" href="#arcade">Skip to the games</a>
+
+<header class="nav" role="banner">
+  <a class="logo" href="index.html" aria-label="Scoopful home"><img src="assets/logo/wordmark-ink.svg" alt="Scoopful" width="120" height="44"></a>
+  <ul>
+    <li><a href="#arcade">Games</a></li>
+    <li><a href="#reward">Scratch card</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="index.html">Home</a></li>
+  </ul>
+  <div class="right">
+    <a class="credits" id="credits" href="#reward" aria-label="Scratch cards ready"><span>Cards ready</span><b id="creditN">0</b></a>
+  </div>
+</header>
+
+<main id="main">
+<section class="sec hero" aria-label="Scoopful Arcade">
+  <div class="hero-in">
+    <div>
+      <p class="pill"><i class="dot"></i>Free to play</p>
+      <h1>Scoopful <span class="acc">Arcade</span></h1>
+      <p class="lede">Stack scoops, build your own Six Wonders, match flavours. Finish a game and you get a scratch card. Some cards win a discount, some don't. Winners show their ticket at the counter.</p>
+      <div class="cta"><a class="btn hot" href="#arcade">Start playing</a><a class="btn" href="#reward">How the scratch card works</a></div>
+    </div>
+    <div class="hero-art">
+      <div class="blob"><img src="assets/play/shoot-sprinkles.webp" alt="Ice cream scoops with rainbow sprinkles (AI-made image)" width="1000" height="1241" fetchpriority="high"></div>
+      <div class="stk s1"><img src="assets/play/thumb-pistachio.webp" alt="" width="260" height="260"></div>
+      <div class="stk s2"><img src="assets/play/thumb-mango-alphonso.webp" alt="" width="260" height="260"></div>
+      <div class="stk s3"><img src="assets/play/thumb-rasmalai.webp" alt="" width="260" height="260"></div>
+      <div class="stk s4"><img src="assets/play/thumb-belgian-chocolate.webp" alt="" width="260" height="260"></div>
+      <div class="spin" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="cp" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs><text><textPath href="#cp">PLAY &middot; SCRATCH &middot; MAYBE WIN &middot; </textPath></text></svg><em><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg></em></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec arcade" id="arcade" aria-label="Games">
+  <div class="sec-head"><p class="pill">Pick a game</p><h2>Four ways to <em>waste time.</em></h2><p class="sub">Finish any game and a scratch card is yours. You can earn up to 3 a day.</p></div>
+  <div class="cab">
+    <div class="tabs" role="tablist" aria-label="Games">
+      <button type="button" role="tab" id="t-stack" aria-controls="stack" aria-selected="true"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="9" r="6" fill="#FF8FB1" stroke="#2B1B3D" stroke-width="2"/><circle cx="16" cy="18" r="6" fill="#FFD84D" stroke="#2B1B3D" stroke-width="2"/><path d="M9 24h14l-7 7z" fill="#FFB27A" stroke="#2B1B3D" stroke-width="2" stroke-linejoin="round"/></svg>Stack the Scoop<i class="done"></i></button>
+      <button type="button" role="tab" id="t-build" aria-controls="build" aria-selected="false"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18h26c0 7-5 11-13 11S3 25 3 18z" fill="#8B5A3C" stroke="#2B1B3D" stroke-width="2" stroke-linejoin="round"/><circle cx="10" cy="14" r="5" fill="#A9E8CD" stroke="#2B1B3D" stroke-width="2"/><circle cx="22" cy="14" r="5" fill="#C9A8F0" stroke="#2B1B3D" stroke-width="2"/><circle cx="16" cy="9" r="5" fill="#FFD84D" stroke="#2B1B3D" stroke-width="2"/></svg>Build a Six Wonders<i class="done"></i></button>
+      <button type="button" role="tab" id="t-match" aria-controls="match" aria-selected="false"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="12" height="17" rx="3" fill="#C9A8F0" stroke="#2B1B3D" stroke-width="2"/><rect x="17" y="10" width="12" height="17" rx="3" fill="#FFD84D" stroke="#2B1B3D" stroke-width="2"/><circle cx="23" cy="18" r="3.5" fill="#FF8FB1" stroke="#2B1B3D" stroke-width="2"/></svg>Flavour Match<i class="done"></i></button>
+      <button type="button" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#A9E8CD" stroke="#2B1B3D" stroke-width="2"/><path d="M12 12.5c0-2.5 2-4 4.2-4 2.4 0 4.1 1.5 4.1 3.6 0 2.7-3.2 3-3.2 5.6" fill="none" stroke="#2B1B3D" stroke-width="2.4" stroke-linecap="round"/><circle cx="17" cy="23" r="1.6" fill="#2B1B3D"/></svg>Which scoop are you?<i class="done"></i></button>
+    </div>
+
+    <!-- STACK -->
+    <div class="panel on" id="stack" role="tabpanel" aria-labelledby="t-stack">
+      <div class="screen">
+        <canvas id="stackCv" width="720" height="1040" aria-label="Stack the Scoop game. Tap or press space to drop the swinging scoop."></canvas>
+        <div class="over" id="stackOver"><div class="box"><h4 id="soT">Ready?</h4><p id="soP">Tap anywhere to drop the swinging scoop. Line it up with the one below.</p><div class="btns"><button class="btn hot" type="button" id="soGo">Start</button></div></div></div>
+      </div>
+      <div class="side">
+        <p class="chip" style="background:var(--pink-lt)">Game 1</p>
+        <h3>Stack the Scoop</h3>
+        <p>How tall can you build before it all topples?</p>
+        <ol><li>A scoop swings across the top. Tap, click or press space to drop it.</li><li>Land it right on the scoop below. A perfect landing is a clean snap.</li><li>Lean too far and the whole tower goes. Stack 6 or more for a scratch card.</li></ol>
+        <div class="score"><div><b id="stScore">0</b><span>Scoops</span></div><div><b id="stBest">0</b><span>Best</span></div><div><b id="stPerf">0</b><span>Perfect</span></div></div>
+        <div class="btns"><button class="btn gold" type="button" id="stDrop">Drop</button><button class="btn" type="button" id="stRestart">Restart</button></div>
+        <p class="reward-note" id="stNote" aria-live="polite">Stack 6 or more to earn a scratch card.</p>
+      </div>
+    </div>
+
+    <!-- BUILD -->
+    <div class="panel" id="build" role="tabpanel" aria-labelledby="t-build" hidden>
+      <div class="bwrap">
+        <div class="bstage"><p class="bname" id="bName" aria-live="polite">Fill six scoops</p><div id="bSvg"></div></div>
+        <div><p class="lbl">1. Pick six flavours (tap a flavour to fill the next empty scoop)</p><div class="flv" id="flv"></div></div>
+      </div>
+      <div class="side">
+        <p class="chip" style="background:var(--lilac-lt)">Game 2</p>
+        <h3>Build a Six Wonders</h3>
+        <p>Make your dream sundae and we'll give it a name. It's a game: none of this is on the menu.</p>
+        <p class="lbl" style="margin-top:16px">2. Add toppings</p>
+        <div class="tops" id="tops"></div>
+        <div class="btns" style="margin-top:16px"><button class="btn sm" type="button" id="bRand">Surprise me</button><button class="btn sm" type="button" id="bClear">Clear</button><button class="btn hot" type="button" id="bDone" disabled>Name my sundae</button></div>
+        <p class="reward-note" id="bNote" aria-live="polite">Fill all six scoops, then name your sundae to earn a scratch card.</p>
+        <div class="bres" id="bRes" hidden style="margin-top:18px"><h4 id="bResName"></h4><p id="bResLine"></p><div class="btns"><button class="btn mint sm" type="button" id="bSave">Save picture</button><a class="btn sm" id="bWa" target="_blank" rel="noopener">Share on WhatsApp</a><button class="btn sm" type="button" id="bAgain">Build another</button></div></div>
+      </div>
+    </div>
+
+    <!-- MATCH -->
+    <div class="panel" id="match" role="tabpanel" aria-labelledby="t-match" hidden>
+      <div class="screen" style="background:#E8F8EF"><div class="mgrid" id="mgrid"></div>
+        <div class="over" id="matchOver" hidden><div class="box"><h4>All matched!</h4><p id="mwP"></p><div class="btns"><button class="btn hot" type="button" id="mwAgain">Play again</button></div></div></div>
+      </div>
+      <div class="side">
+        <p class="chip" style="background:var(--mint)">Game 3</p>
+        <h3>Flavour Match</h3>
+        <p>Eight pairs hiding eight flavours. Flip two at a time.</p>
+        <ol><li>Tap a card to flip it, then tap another.</li><li>Same flavour? They stay face up. If not, they flip back.</li><li>Match all eight pairs for a scratch card. Fewer moves is better.</li></ol>
+        <div class="score"><div><b id="mMoves">0</b><span>Moves</span></div><div><b id="mTime">0s</b><span>Time</span></div><div><b id="mBest">-</b><span>Best moves</span></div></div>
+        <div class="btns"><button class="btn" type="button" id="mRestart">New board</button></div>
+        <p class="reward-note" id="mNote" aria-live="polite">Match all eight pairs to earn a scratch card.</p>
+      </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+      <div class="qcard"><div class="qprog" aria-hidden="true"><i class="on"></i><i></i></div><div id="qbody" aria-live="polite"></div></div>
+      <div class="side">
+        <p class="chip" style="background:var(--butter)">Game 4</p>
+        <h3>Which scoop are you?</h3>
+        <p>Two questions. Scientifically meaningless, strangely accurate.</p>
+        <p class="reward-note" id="qNote" aria-live="polite" style="margin-top:20px">Finish the quiz to earn a scratch card.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec reward nodrip" id="reward" aria-label="Scratch and win">
+  <div class="sec-head"><p class="pill">Scratch and win</p><h2>Some win. <em>Some don't.</em></h2><p class="sub">Win a discount, take a screenshot, show it at the counter. Lose, and the next game is a fresh chance.</p></div>
+  <div class="rgrid">
+    <div>
+      <ol class="steps">
+        <li data-pop><b>Finish a game</b>Any of the four. That earns you one scratch card. Up to 3 a day.</li>
+        <li data-pop style="--d:1"><b>Scratch it</b>Some cards win 10% off, some win 20%, a few win 50%, and some win nothing.</li>
+        <li data-pop style="--d:2"><b>Show it in store</b>Screenshot the winning ticket and show it at any Scoopful counter within 7 days.</li>
+      </ol>
+      <div class="terms"><h3>The small print</h3><ul>
+        <li>Valid in store at Scoopful counters inside 1966 &ndash; The Mumbai Cafe (Sahakarnagar, Sarjapur, Basavanagudi). Not valid on Zomato, Swiggy, Ownly, bulk or event orders.</li>
+        <li>One ticket per bill. The discount is on Scoopful ice cream and sundaes, up to &#8377;500 off per bill.</li>
+        <li>Valid for 7 days from the date on the ticket. Not combinable with other offers. No cash value.</li>
+        <li>Staff check the ticket code. Fake or edited tickets are not accepted. Scoopful can change or end this offer at any time.</li>
+      </ul></div>
+    </div>
+    <div class="ticketbox">
+      <div class="card3d" id="card3d"><div class="cface lock" id="cFace"><span class="t1">Scoopful scratch card</span><span class="big">?</span><span class="when">Finish a game to unlock</span></div><canvas id="scratch" width="840" height="600" hidden aria-label="Scratch card. Drag over the silver area to reveal."></canvas></div>
+      <p class="rinfo" id="rInfo" aria-live="polite">No cards yet. Play a game above.</p>
+      <div class="btns"><button class="btn hot" type="button" id="rOpen" disabled>Scratch a card</button><button class="btn" type="button" id="rReveal" hidden>Reveal it</button><button class="btn mint" type="button" id="rSave" hidden>Save ticket</button></div>
+      <div class="tix" id="tix" hidden></div>
+    </div>
+  </div>
+  <details class="staff" id="staff"><summary>For outlet staff: check a ticket</summary>
+    <form id="staffForm" autocomplete="off"><label class="sr" for="staffCode">Ticket code</label><input id="staffCode" inputmode="text" autocapitalize="characters" placeholder="SF-20-0A2-K3-Q9X" maxlength="24"><button class="btn dark sm" type="submit">Check</button></form>
+    <div class="res" id="staffRes" hidden></div>
+    <p class="hint">Check that the date on the ticket is within 7 days, apply one ticket per bill, and cap the discount at &#8377;500. If the code says invalid, do not apply it.</p>
+  </details>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div><img src="assets/logo/wordmark-flat.svg" alt="Scoopful" width="150" height="44"><p style="margin-top:14px;max-width:26rem;font-weight:500;color:#e6dcf3">Small-batch, eggless ice cream, made in Bengaluru. Open daily 9am to 11pm.</p></div>
+    <div><h4>Visit</h4><ul><li><a href="sahakarnagar.html">Sahakarnagar</a></li><li><a href="sarjapur.html">Sarjapur Road</a></li><li><a href="basavanagudi.html">Basavanagudi</a></li></ul></div>
+    <div><h4>More</h4><ul><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="https://wa.me/919019414130?text=Hi+Scoopful%2C+I+have+a+bulk+or+event+enquiry." target="_blank" rel="noopener">Bulk and events: WhatsApp</a></li><li><a href="privacy-policy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></li></ul></div>
+  </div>
+  <p class="small">The flavour pictures on this page are illustrations made with AI. In the outlets, everything is served in cups. Game progress and scratch cards are saved only in your browser on this device.</p>
+</footer>
+
+<script src="assets/config.js" defer></script>
+<script src="assets/consent.js" defer></script>
+<script>
+window.PLAY_DATA={"img":"assets/play/","flavours":[{"slug":"vanilla","name":"Vanilla","c":"#FFE9A6"},{"slug":"cookies-n-cream","name":"Cookies N Cream","c":"#CFC6F4"},{"slug":"jackfruit","name":"Jackfruit","c":"#F4E46A"},{"slug":"sitaphal","name":"Sitaphal","c":"#AEE5D2"},{"slug":"butterscotch","name":"Butterscotch","c":"#FFCB52"},{"slug":"belgian-chocolate","name":"Belgian Chocolate","c":"#EBA98F"},{"slug":"mango-alphonso","name":"Mango Alphonso","c":"#FFAE57"},{"slug":"chocolate-roasted-almond","name":"Chocolate Roasted Almond","c":"#F2C192"},{"slug":"pistachio","name":"Pistachio","c":"#C3EAA6"},{"slug":"rasmalai","name":"Rasmalai","c":"#FFCADD"},{"slug":"kundha","name":"Kundha","c":"#E9B58C"},{"slug":"red-velvet","name":"Red Velvet","c":"#FF8EA4"}],"quiz":{"groups":[{"q":"Slow brunch, nowhere to be","f":["vanilla","butterscotch","rasmalai"]},{"q":"A late-night dessert run","f":["belgian-chocolate","chocolate-roasted-almond","cookies-n-cream"]},{"q":"Market, mangoes, chaos","f":["mango-alphonso","jackfruit","sitaphal"]},{"q":"A wedding, obviously","f":["kundha","red-velvet","pistachio"]}],"sound":["Rain on a tin roof","Auto horns in traffic","A song you know every word to"],"lines":{"vanilla":"Steady and warm. You make everything around you a little nicer.","butterscotch":"A bit of crunch, a bit of caramel. You're the friend who brings snacks.","rasmalai":"Soft, festive, a little fancy. You say 'just one' and mean it for ten minutes.","belgian-chocolate":"Serious about chocolate. Zero apologies.","chocolate-roasted-almond":"Chocolate with a crunch. Your comfort comes with texture.","cookies-n-cream":"You always order the cookie one. We see you.","mango-alphonso":"Sunny, loud, slightly sticky. Everyone's glad you're here.","jackfruit":"Not for everyone, and that's the point. Quietly different.","sitaphal":"You know the good stuff. You've been telling people for years.","kundha":"Old-school sweet tooth, and proud of it.","red-velvet":"Dressed for the occasion, whatever the occasion.","pistachio":"Rich, a little fancy, nothing artificial. Pistachio, and only pistachio."}}};
+(function(){
+'use strict';
+/* ===== core ===== */
+const D = window.PLAY_DATA, IMG = D.img;
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const INK = '#2B1B3D';
+const CFG = {
+  STORE: 'sf_play_v1', SALT: 'scoopful-arcade-2026', VALID: 7, CAP: 500, DAILY: 3, STACK_MIN: 6,
+  /* odds by number of wins in the last 7 days: [discount %, weight] (0 = no discount) */
+  ODDS: {
+    first: [[0, 35], [10, 45], [20, 17], [50, 3]],
+    second: [[0, 55], [10, 38], [20, 7], [50, 0]],
+    later: [[0, 75], [10, 25], [20, 0], [50, 0]]
+  }
+};
+const FL = D.flavours, FBY = {};
+FL.forEach(f => { FBY[f.slug] = f; });
+
+function track(n, p) { try { if (window.scoopfulTrack) window.scoopfulTrack(n, p || {}); } catch (e) { /* analytics is optional */ } }
+function rnd() { try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; } catch (e) { return Math.random(); } }
+function ri(n) { return Math.floor(rnd() * n); }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = ri(i + 1); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function fnv(str) { let h = 0x811c9dc5; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
+function mulberry(seed) { let a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const b36 = (n, len) => Math.abs(Math.floor(n)).toString(36).toUpperCase().padStart(len, '0').slice(-len);
+
+/* dates in India time */
+const fmtISO = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' });
+const fmtNice = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' });
+const todayISO = () => fmtISO.format(new Date());
+const dayNum = iso => { const p = iso.split('-').map(Number); return Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(2026, 0, 1)) / 864e5); };
+const isoFromDay = n => new Date(Date.UTC(2026, 0, 1) + n * 864e5).toISOString().slice(0, 10);
+const nice = iso => fmtNice.format(new Date(iso + 'T12:00:00Z'));
+
+/* saved state (this browser only) */
+function freshState() { return { v: 1, credits: 0, day: '', earned: 0, did: {}, best: { stack: 0, match: 0 }, pending: null, tix: [] }; }
+function loadState() {
+  const s = freshState();
+  try {
+    const o = JSON.parse(localStorage.getItem(CFG.STORE) || 'null');
+    if (o && typeof o === 'object') {
+      s.credits = Math.max(0, Math.min(99, o.credits | 0));
+      s.day = typeof o.day === 'string' ? o.day : '';
+      s.earned = Math.max(0, o.earned | 0);
+      s.did = o.did && typeof o.did === 'object' ? o.did : {};
+      if (o.best && typeof o.best === 'object') { s.best.stack = o.best.stack | 0; s.best.match = o.best.match | 0; }
+      if (o.pending && typeof o.pending === 'object' && /^\d{4}-\d{2}-\d{2}$/.test(o.pending.date || '')) s.pending = { pct: o.pending.pct | 0, date: o.pending.date, code: String(o.pending.code || '') };
+      if (Array.isArray(o.tix)) s.tix = o.tix.filter(t => t && /^\d{4}-\d{2}-\d{2}$/.test(t.date || '') && (t.pct | 0) > 0).map(t => ({ pct: t.pct | 0, date: t.date, code: String(t.code || ''), t: +t.t || 0 })).slice(0, 20);
+    }
+  } catch (e) { /* storage blocked: play without saving */ }
+  return s;
+}
+const S = loadState();
+function save() { try { localStorage.setItem(CFG.STORE, JSON.stringify(S)); } catch (e) { /* ignore */ } }
+function rollDay() { const t = todayISO(); if (S.day !== t) { S.day = t; S.earned = 0; S.did = {}; save(); } }
+
+/* confetti */
+const fx = $('#fx'), fc = fx ? fx.getContext('2d') : null;
+let parts = [], fxOn = false, fdpr = 1;
+function fxFit() { if (!fx) return; fdpr = Math.min(2, window.devicePixelRatio || 1); fx.width = Math.round(innerWidth * fdpr); fx.height = Math.round(innerHeight * fdpr); }
+function burst(x, y, n) {
+  if (!fc) return;
+  n = n || 60; if (RM) n = Math.min(n, 12);
+  const cols = ['#FF8FB1', '#FFD84D', '#A9E8CD', '#C9A8F0', '#FFB27A', '#ffffff'];
+  for (let i = 0; i < n; i++) {
+    const a = rnd() * Math.PI * 2, s = 3 + rnd() * 9;
+    parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 6, r: 3 + rnd() * 4, c: cols[ri(cols.length)], rot: rnd() * 6, vr: (rnd() - 0.5) * 0.4, life: 1, sq: rnd() > 0.45 });
+  }
+  if (!fxOn) { fxOn = true; requestAnimationFrame(fxLoop); }
+}
+function burstEl(el, n) { if (!el) return; const r = el.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, n); }
+function fxLoop() {
+  fc.setTransform(1, 0, 0, 1, 0, 0); fc.clearRect(0, 0, fx.width, fx.height); fc.scale(fdpr, fdpr);
+  parts = parts.filter(p => p.life > 0 && p.y < innerHeight + 30);
+  for (const p of parts) {
+    p.vy += 0.35; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= 0.009;
+    fc.save(); fc.translate(p.x, p.y); fc.rotate(p.rot); fc.globalAlpha = Math.max(0, Math.min(1, p.life * 1.6)); fc.fillStyle = p.c;
+    if (p.sq) fc.fillRect(-p.r, -p.r * 0.6, p.r * 2, p.r * 1.2); else { fc.beginPath(); fc.arc(0, 0, p.r * 0.8, 0, 7); fc.fill(); }
+    fc.restore();
+  }
+  if (parts.length) requestAnimationFrame(fxLoop); else { fxOn = false; fc.clearRect(0, 0, fx.width, fx.height); }
+}
+fxFit(); addEventListener('resize', fxFit);
+
+/* tabs */
+const TABS = ['stack', 'build', 'match', 'quiz'];
+function openTab(k, focus) {
+  if (TABS.indexOf(k) < 0) k = 'stack';
+  TABS.forEach(t => {
+    const b = $('#t-' + t), p = $('#' + t), on = t === k;
+    b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+    p.hidden = !on; p.classList.toggle('on', on);
+  });
+  stackPanel(k === 'stack');
+  if (focus) $('#t-' + k).focus();
+}
+TABS.forEach((t, i) => {
+  const b = $('#t-' + t);
+  b.addEventListener('click', () => openTab(t));
+  b.addEventListener('keydown', e => {
+    let j = -1;
+    if (e.key === 'ArrowRight') j = (i + 1) % 4; else if (e.key === 'ArrowLeft') j = (i + 3) % 4; else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = 3;
+    if (j >= 0) { e.preventDefault(); openTab(TABS[j], true); }
+  });
+});
+
+/* scroll reveal */
+(function () {
+  const els = $$('[data-pop]');
+  if (!('IntersectionObserver' in window) || RM) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+  els.forEach(e => io.observe(e));
+})();
+
+/* ===== rewards ===== */
+const creditsEl = $('#credits'), creditN = $('#creditN');
+const rOpen = $('#rOpen'), rReveal = $('#rReveal'), rSave = $('#rSave'), rInfo = $('#rInfo');
+const cFace = $('#cFace'), scr = $('#scratch'), sctx = scr.getContext('2d'), tixEl = $('#tix'), card3d = $('#card3d');
+let curTicket = null, msg = '', gridHit = null, gridN = 0;
+const GC = 28, GW = Math.ceil(scr.width / GC), GH = Math.ceil(scr.height / GC);
+
+function isExpired(t) { return dayNum(todayISO()) > dayNum(t.date) + CFG.VALID; }
+function untilISO(t) { return isoFromDay(dayNum(t.date) + CFG.VALID); }
+function makeCode(pct, dn, nonce) {
+  const pp = String(pct).padStart(2, '0'), dd = b36(dn, 3);
+  return 'SF-' + pp + '-' + dd + '-' + nonce + '-' + b36(fnv(pp + '|' + dd + '|' + nonce + '|' + CFG.SALT) % 46656, 3);
+}
+function checkCode(raw) {
+  const c = String(raw || '').toUpperCase().replace(/\s+/g, '');
+  const m = /^SF-(\d{2})-([0-9A-Z]{3})-([0-9A-Z]{2})-([0-9A-Z]{3})$/.exec(c);
+  if (!m) return { ok: false, why: 'That does not look like a Scoopful ticket code.' };
+  const pct = +m[1];
+  if ([10, 20, 50].indexOf(pct) < 0) return { ok: false, why: 'Invalid code.' };
+  const want = b36(fnv(m[1] + '|' + m[2] + '|' + m[3] + '|' + CFG.SALT) % 46656, 3);
+  if (want !== m[4]) return { ok: false, why: 'Invalid code. The code does not match the ticket.' };
+  const dn = parseInt(m[2], 36), tn = dayNum(todayISO());
+  if (dn > tn + 1) return { ok: false, why: 'The ticket date is in the future. Do not apply it.' };
+  const on = isoFromDay(dn), until = isoFromDay(dn + CFG.VALID);
+  if (tn > dn + CFG.VALID) return { ok: false, expired: true, why: 'Expired on ' + nice(until) + '. Do not apply it.' };
+  return { ok: true, pct, on, until };
+}
+function pickPct() {
+  const tn = dayNum(todayISO());
+  const wins = S.tix.filter(t => tn - dayNum(t.date) <= CFG.VALID).length;
+  const tbl = wins === 0 ? CFG.ODDS.first : wins === 1 ? CFG.ODDS.second : CFG.ODDS.later;
+  const total = tbl.reduce((a, r) => a + r[1], 0);
+  let x = rnd() * total;
+  for (const r of tbl) { x -= r[1]; if (x < 0) return r[0]; }
+  return 0;
+}
+function earn(game, noteEl) {
+  rollDay();
+  S.did[game] = true;
+  let got = false;
+  if (S.earned < CFG.DAILY) { S.earned++; S.credits++; got = true; }
+  save(); ui();
+  if (noteEl) noteEl.innerHTML = got ? 'Scratch card earned. <a href="#reward">Scratch it now</a>' : 'You have earned your ' + CFG.DAILY + ' cards for today. Play on for fun. New cards tomorrow.';
+  if (got && creditsEl) { creditsEl.classList.remove('pop'); void creditsEl.offsetWidth; creditsEl.classList.add('pop'); }
+  track('play_game_complete', { game: game, card: got ? 1 : 0 });
+  return got;
+}
+
+function faceLock(txt) { cFace.className = 'cface lock'; cFace.innerHTML = '<span class="t1">Scoopful scratch card</span><span class="big">?</span><span class="when">' + esc(txt) + '</span>'; }
+function faceWin(t) {
+  cFace.className = 'cface win';
+  cFace.innerHTML = '<span class="t1">Scoopful scratch card</span><span class="big">' + t.pct + '<small>% off</small></span><span class="code">' + esc(t.code) + '</span><span class="when">' + esc(nice(t.date)) + ' &middot; valid till ' + esc(nice(untilISO(t))) + '<br>Up to &#8377;' + CFG.CAP + ' off one bill, in store</span>';
+}
+function faceLose() { cFace.className = 'cface lose'; cFace.innerHTML = '<span class="t1">Scoopful scratch card</span><span class="big" style="font-size:clamp(2rem,8vw,3.2rem)">Not this time</span><span class="when">No discount on this one.<br>Play another game for a fresh card.</span>'; }
+
+function ui() {
+  rollDay();
+  creditN.textContent = S.credits;
+  creditsEl.setAttribute('aria-label', S.credits + ' scratch cards ready');
+  TABS.forEach(t => $('#t-' + t).classList.toggle('did', !!S.did[t]));
+  const left = S.credits;
+  if (S.pending) {
+    rOpen.disabled = true; rOpen.textContent = 'Scratching...'; rReveal.hidden = false;
+    rInfo.textContent = 'Scratch the silver area with your finger or mouse.';
+  } else {
+    rReveal.hidden = true; rOpen.disabled = left < 1; rOpen.textContent = left > 0 ? 'Scratch a card (' + left + ')' : 'Scratch a card';
+    rInfo.textContent = msg || (left > 0 ? left + (left === 1 ? ' card is ready. Scratch it.' : ' cards are ready. Scratch one.') : (S.earned >= CFG.DAILY ? 'That is your ' + CFG.DAILY + ' cards for today. New cards tomorrow.' : 'No cards yet. Play a game above.'));
+  }
+  rSave.hidden = !curTicket;
+  const wins = S.tix.slice(0, 6);
+  tixEl.hidden = wins.length === 0;
+  tixEl.innerHTML = wins.length ? '<p class="lbl" style="margin:6px 0 0">Your winning tickets</p>' + wins.map((t, i) => '<button type="button" data-i="' + i + '"' + (isExpired(t) ? ' style="opacity:.55"' : '') + '><span>' + t.pct + '% off &middot; ' + esc(t.code) + '</span><span>' + (isExpired(t) ? 'Expired' : 'till ' + esc(nice(untilISO(t)))) + '</span></button>').join('') : '';
+}
+tixEl.addEventListener('click', e => {
+  const b = e.target.closest('button[data-i]'); if (!b || S.pending) return;
+  const t = S.tix[+b.dataset.i]; if (!t) return;
+  scr.hidden = true; faceWin(t); curTicket = t;
+  msg = isExpired(t) ? 'This ticket expired on ' + nice(untilISO(t)) + '.' : 'Valid till ' + nice(untilISO(t)) + '. Screenshot it or save it, then show it at the counter.';
+  ui(); card3d.scrollIntoView({ block: 'center', behavior: RM ? 'auto' : 'smooth' });
+});
+
+function paintCoat() {
+  const w = scr.width, h = scr.height;
+  sctx.globalCompositeOperation = 'source-over'; sctx.globalAlpha = 1;
+  const g = sctx.createLinearGradient(0, 0, w, h);
+  g.addColorStop(0, '#dcdce6'); g.addColorStop(0.5, '#b2b2c1'); g.addColorStop(1, '#d3d3df');
+  sctx.fillStyle = g; sctx.fillRect(0, 0, w, h);
+  sctx.strokeStyle = 'rgba(255,255,255,.55)'; sctx.lineWidth = 6;
+  for (let x = -h; x < w; x += 46) { sctx.beginPath(); sctx.moveTo(x, h); sctx.lineTo(x + h, 0); sctx.stroke(); }
+  sctx.fillStyle = 'rgba(43,27,61,.55)'; sctx.textAlign = 'center'; sctx.textBaseline = 'middle';
+  sctx.font = '400 86px Bagel, "Arial Rounded MT Bold", system-ui, sans-serif';
+  sctx.fillText('SCRATCH', w / 2, h / 2 - 40); sctx.fillText('HERE', w / 2, h / 2 + 56);
+}
+function resetGrid() { gridHit = new Uint8Array(GW * GH); gridN = 0; }
+function markGrid(x, y) {
+  const rr = 52, x0 = Math.max(0, Math.floor((x - rr) / GC)), x1 = Math.min(GW - 1, Math.floor((x + rr) / GC));
+  const y0 = Math.max(0, Math.floor((y - rr) / GC)), y1 = Math.min(GH - 1, Math.floor((y + rr) / GC));
+  for (let gy = y0; gy <= y1; gy++) for (let gx = x0; gx <= x1; gx++) {
+    const cx = gx * GC + GC / 2, cy = gy * GC + GC / 2;
+    if ((cx - x) * (cx - x) + (cy - y) * (cy - y) < rr * rr && !gridHit[gy * GW + gx]) { gridHit[gy * GW + gx] = 1; gridN++; }
+  }
+}
+function startScratch() {
+  curTicket = null; msg = '';
+  const p = S.pending;
+  if (p.pct > 0) faceWin({ pct: p.pct, date: p.date, code: p.code }); else faceLose();
+  scr.hidden = false; scr.style.transition = 'none'; scr.style.opacity = '1';
+  paintCoat(); resetGrid(); ui();
+}
+function openCard() {
+  if (S.pending || S.credits < 1) return;
+  const pct = pickPct(), td = todayISO();
+  S.credits--;
+  S.pending = { pct, date: td, code: pct ? makeCode(pct, dayNum(td), b36(Math.floor(rnd() * 1296), 2)) : '' };
+  save(); startScratch(); track('scratch_card_open');
+  card3d.scrollIntoView({ block: 'center', behavior: RM ? 'auto' : 'smooth' });
+}
+function finishReveal() {
+  const p = S.pending; if (!p) return;
+  S.pending = null;
+  scr.style.transition = RM ? 'none' : 'opacity .5s'; scr.style.opacity = '0';
+  setTimeout(() => { scr.hidden = true; }, RM ? 0 : 520);
+  if (p.pct > 0) {
+    const t = { pct: p.pct, date: p.date, code: p.code, t: Date.now() };
+    S.tix.unshift(t); S.tix = S.tix.slice(0, 20); curTicket = t;
+    msg = 'You won ' + p.pct + '% off. Save the ticket or take a screenshot, and show it at a Scoopful counter before ' + nice(untilISO(t)) + '.';
+    burstEl(card3d, 90);
+  } else { curTicket = null; msg = 'No discount on this one. The next game is a fresh chance.'; }
+  track('scratch_card_result', { pct: p.pct });
+  save(); ui();
+}
+rOpen.addEventListener('click', openCard);
+rReveal.addEventListener('click', finishReveal);
+
+(function scratchInput() {
+  let down = false, lx = 0, ly = 0;
+  function pt(e) { const r = scr.getBoundingClientRect(); return [(e.clientX - r.left) * scr.width / r.width, (e.clientY - r.top) * scr.height / r.height]; }
+  function dot(x, y) { sctx.globalCompositeOperation = 'destination-out'; sctx.beginPath(); sctx.arc(x, y, 46, 0, 7); sctx.fill(); markGrid(x, y); }
+  scr.addEventListener('pointerdown', e => {
+    if (!S.pending) return;
+    down = true; try { scr.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ }
+    const p = pt(e); lx = p[0]; ly = p[1]; dot(lx, ly); e.preventDefault();
+  });
+  scr.addEventListener('pointermove', e => {
+    if (!down || !S.pending) return;
+    const p = pt(e), dx = p[0] - lx, dy = p[1] - ly, n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 16));
+    for (let i = 1; i <= n; i++) dot(lx + dx * i / n, ly + dy * i / n);
+    lx = p[0]; ly = p[1];
+    if (gridN / (GW * GH) > 0.5) { down = false; finishReveal(); }
+  });
+  const up = () => { down = false; };
+  scr.addEventListener('pointerup', up); scr.addEventListener('pointercancel', up);
+})();
+
+/* save a ticket as a picture */
+function wrapText(c, text, x, y, maxW, lh) {
+  const words = text.split(' '); let line = '';
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (c.measureText(t).width > maxW && line) { c.fillText(line, x, y); line = w; y += lh; } else line = t; }
+  if (line) { c.fillText(line, x, y); y += lh; }
+  return y;
+}
+function canvasDownload(cv, name, shareTitle) {
+  cv.toBlob(blob => {
+    if (!blob) return;
+    const file = (window.File && new File([blob], name, { type: 'image/png' })) || null;
+    if (file && navigator.canShare && navigator.canShare({ files: [file] }) && /Android|iPhone|iPad/i.test(navigator.userAgent)) {
+      navigator.share({ files: [file], title: shareTitle }).catch(() => { });
+      return;
+    }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }, 'image/png');
+}
+function saveTicketPNG(t) {
+  const c = document.createElement('canvas'); c.width = 1260; c.height = 900; const x = c.getContext('2d');
+  const go = () => {
+    x.fillStyle = '#FFD84D'; x.fillRect(0, 0, 1260, 900);
+    x.fillStyle = '#FFF6E6'; x.fillRect(40, 40, 1180, 820);
+    x.lineWidth = 10; x.strokeStyle = INK; x.strokeRect(40, 40, 1180, 820);
+    x.fillStyle = INK; x.textAlign = 'center';
+    x.font = '800 34px Figtree, system-ui, sans-serif'; x.fillText('SCOOPFUL SCRATCH CARD', 630, 130);
+    x.fillStyle = '#FF8FB1'; x.strokeStyle = INK; x.lineWidth = 12; x.font = '400 250px Bagel, system-ui, sans-serif';
+    x.strokeText(t.pct + '% OFF', 630, 380); x.fillText(t.pct + '% OFF', 630, 380);
+    x.fillStyle = '#fff'; x.fillRect(250, 430, 760, 110); x.setLineDash([14, 10]); x.lineWidth = 5; x.strokeStyle = INK; x.strokeRect(250, 430, 760, 110); x.setLineDash([]);
+    x.fillStyle = INK; x.font = '800 62px ui-monospace, Menlo, monospace'; x.fillText(t.code, 630, 505);
+    x.font = '700 36px Figtree, system-ui, sans-serif';
+    x.fillText('Ticket date ' + nice(t.date) + '  |  Valid till ' + nice(untilISO(t)), 630, 600);
+    x.font = '600 30px Figtree, system-ui, sans-serif'; x.fillStyle = '#5A4670';
+    let y = 662;
+    y = wrapText(x, 'Show this at a Scoopful counter inside 1966 - The Mumbai Cafe (Sahakarnagar, Sarjapur, Basavanagudi). One ticket per bill. Up to Rs ' + CFG.CAP + ' off Scoopful ice cream and sundaes. Not valid on delivery apps, bulk or event orders.', 630, y, 1000, 42);
+    x.font = '800 28px Figtree, system-ui, sans-serif'; x.fillStyle = INK; x.fillText('scoopful.in/playground', 630, 828);
+    canvasDownload(c, 'scoopful-ticket-' + t.pct + 'off.png', 'My Scoopful ticket');
+  };
+  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('400 40px Bagel'), document.fonts.load('800 30px Figtree')]).then(go, go); else go();
+}
+rSave.addEventListener('click', () => { if (curTicket) { saveTicketPNG(curTicket); track('ticket_saved'); } });
+
+/* outlet staff check */
+$('#staffForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const r = checkCode($('#staffCode').value), out = $('#staffRes');
+  out.hidden = false;
+  if (r.ok) { out.className = 'res ok'; out.innerHTML = '<b>Valid: ' + r.pct + '% off.</b> Ticket date ' + esc(nice(r.on)) + ', valid till ' + esc(nice(r.until)) + '. One ticket per bill, Scoopful ice cream and sundaes only, up to &#8377;' + CFG.CAP + ' off.'; }
+  else { out.className = 'res ' + (r.expired ? 'warn' : 'bad'); out.innerHTML = '<b>Do not apply.</b> ' + esc(r.why); }
+});
+
+/* ===== shared scoop shape ===== */
+function scoopD(r) {
+  const w = r * 1.06, y0 = r * 0.28, n = 5, st = 2 * w / n;
+  let d = 'M' + (-w) + ' ' + y0 + 'C' + (-w) + ' ' + (-r * 1.15) + ' ' + w + ' ' + (-r * 1.15) + ' ' + w + ' ' + y0;
+  for (let i = 0; i < n; i++) { const x1 = w - i * st, x2 = x1 - st; d += 'Q' + ((x1 + x2) / 2) + ' ' + (y0 + r * 0.62) + ' ' + x2 + ' ' + y0; }
+  return d + 'Z';
+}
+
+/* ===== game 1: stack the scoop ===== */
+const cv = $('#stackCv'), cx = cv.getContext('2d');
+const SW = 360, SH = 520, SCL = cv.width / SW;
+const R = 34, SP = 40, GY = 486, CONE_H = 112, BASEY = 356;
+const scoopPath = new Path2D(scoopD(R));
+const stackOver = $('#stackOver');
+let sSt = 'ready', tower = [], cur = null, fall = null, cam = 0, swingT = 0, score = 0, perfect = 0, awarded = false;
+let swayA = 0, swayT = 0, floaters = [], flying = [], missed = false, overT = 0, lastCol = '', raf = 0, lastTs = 0;
+let panelOn = true, inView = true, tabVis = !document.hidden;
+const stBest = () => S.best.stack | 0;
+
+function nextCol() { let c; do { c = FL[ri(FL.length)].c; } while (c === lastCol && FL.length > 1); lastCol = c; return c; }
+function spawn() { cur = { x: SW / 2, y: 96 - cam, c: nextCol() }; }
+function stackReset() {
+  tower = []; flying = []; floaters = []; cam = 0; swingT = rnd() * 3; score = 0; perfect = 0; awarded = false; swayA = 0; fall = null; missed = false;
+  spawn(); stHud();
+}
+function stHud() { $('#stScore').textContent = score; $('#stBest').textContent = stBest(); $('#stPerf').textContent = perfect; }
+function omega() { return Math.min(4.3, 1.7 + 0.11 * score); }
+
+function stable() {
+  const xs = [SW / 2].concat(tower.map(t => t.x));
+  for (let i = 0; i < xs.length - 1; i++) {
+    let m = 0, n = 0; for (let j = i + 1; j < xs.length; j++) { m += xs[j]; n++; }
+    const lim = i === 0 ? 1.15 * R : 0.95 * R;
+    if (Math.abs(m / n - xs[i]) > lim) return false;
+  }
+  return true;
+}
+function dropIt() {
+  if (sSt !== 'play' || !cur) return;
+  const topX = tower.length ? tower[tower.length - 1].x : SW / 2;
+  const dx = cur.x - topX;
+  missed = Math.abs(dx) > (tower.length ? 1.7 * R : 1.15 * R);
+  fall = { x: cur.x, y: cur.y, c: cur.c, vy: 0 };
+  cur = null; sSt = 'fall';
+}
+function land() {
+  const topX = tower.length ? tower[tower.length - 1].x : SW / 2;
+  const dx = fall.x - topX; let x = fall.x, perf = false;
+  if (Math.abs(dx) < 0.14 * R) { x = topX; perf = true; perfect++; }
+  const y = BASEY - SP * tower.length;
+  tower.push({ x, y, c: fall.c });
+  score = tower.length; swayA = Math.min(14, Math.abs(dx) * 0.35 + 2); swayT = 0;
+  floaters.push({ x, y: y - 40, t: 0, s: perf ? 'Perfect' : (Math.abs(dx) > R * 0.8 ? 'Wobbly' : '+1'), k: perf });
+  if (perf && !RM) { const r = cv.getBoundingClientRect(); burst(r.left + (x / SW) * r.width, r.top + ((y + cam) / SH) * r.height, 16); }
+  fall = null;
+  if (score > stBest()) { S.best.stack = score; save(); }
+  stHud();
+  if (score >= CFG.STACK_MIN && !awarded) { awarded = true; earn('stack', $('#stNote')); }
+  if (!stable()) { topple(); return; }
+  sSt = 'play'; spawn();
+}
+function topple() {
+  sSt = 'topple'; overT = 0; cur = null;
+  const mx = tower.reduce((a, t) => a + t.x, 0) / tower.length;
+  tower.forEach((t, i) => { flying.push({ x: t.x, y: t.y, c: t.c, vx: (t.x - mx) * 2.2 + (rnd() - 0.5) * 90 + (i % 2 ? 30 : -30), vy: -60 - rnd() * 160, rot: 0, vr: (rnd() - 0.5) * 7 }); });
+  tower = [];
+}
+function overShow(title, text) {
+  $('#soT').textContent = title; $('#soP').textContent = text; $('#soGo').textContent = 'Play again'; stackOver.hidden = false;
+}
+function endGame(why) {
+  sSt = 'over';
+  const text = score + (score === 1 ? ' scoop. ' : ' scoops. ') + 'Best: ' + stBest() + '. ' + (awarded ? 'Scratch card earned.' : 'Reach ' + CFG.STACK_MIN + ' for a scratch card.');
+  overShow(why === 'miss' ? 'Missed!' : 'Timber!', text);
+  track('stack_over', { score: score });
+}
+function startGame() { stackReset(); sSt = 'play'; stackOver.hidden = true; $('#stNote').textContent = 'Stack ' + CFG.STACK_MIN + ' or more to earn a scratch card.'; ensureLoop(); }
+
+function stackStep(dt) {
+  if (sSt === 'ready' || sSt === 'play') { swingT += dt * omega(); cur.x = SW / 2 + 124 * Math.sin(swingT); cur.y = 96 - cam; }
+  if (sSt === 'fall' && fall) {
+    fall.vy += 1500 * dt; fall.y += fall.vy * dt;
+    const target = BASEY - SP * tower.length;
+    if (!missed && fall.y >= target) land();
+    else if (missed && fall.y > GY + 140) { fall = null; endGame('miss'); }
+  }
+  if (sSt === 'topple') {
+    overT += dt;
+    flying.forEach(f => { f.vy += 1100 * dt; f.x += f.vx * dt; f.y += f.vy * dt; f.rot += f.vr * dt; });
+    if (overT > 1.25) endGame('topple');
+  }
+  const top = tower.length ? tower[tower.length - 1].y : BASEY;
+  const camT = Math.max(0, 290 - top);
+  cam += (camT - cam) * Math.min(1, dt * 5);
+  swayT += dt; swayA *= Math.pow(0.04, dt);
+  floaters.forEach(f => { f.t += dt; }); floaters = floaters.filter(f => f.t < 0.9);
+}
+function drawScoopAt(x, y, c) {
+  cx.save(); cx.translate(x, y);
+  cx.fillStyle = c; cx.strokeStyle = INK; cx.lineWidth = 3; cx.lineJoin = 'round';
+  cx.fill(scoopPath); cx.stroke(scoopPath);
+  cx.fillStyle = 'rgba(255,255,255,.55)'; cx.beginPath(); cx.ellipse(-R * 0.38, -R * 0.42, R * 0.2, R * 0.12, -0.6, 0, 7); cx.fill();
+  cx.restore();
+}
+function stackDraw() {
+  cx.setTransform(SCL, 0, 0, SCL, 0, 0); cx.clearRect(0, 0, SW, SH);
+  /* soft dots that drift with the camera */
+  cx.fillStyle = 'rgba(255,255,255,.55)';
+  for (let i = 0; i < 16; i++) { const px = (i * 97 + 31) % SW, py = (((i * 61 + 17) % 640) + cam * 0.35) % 560 - 20; cx.beginPath(); cx.arc(px, py, 5 + (i % 3) * 3, 0, 7); cx.fill(); }
+  /* table */
+  const gy = GY + cam;
+  if (gy < SH) { cx.fillStyle = '#E8C48A'; cx.fillRect(-4, gy, SW + 8, SH - gy + 8); cx.strokeStyle = INK; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(-4, gy); cx.lineTo(SW + 4, gy); cx.stroke(); }
+  /* cone */
+  const ct = GY - CONE_H + cam;
+  cx.save(); cx.beginPath(); cx.moveTo(SW / 2 - 38, ct); cx.lineTo(SW / 2 + 38, ct); cx.lineTo(SW / 2, gy); cx.closePath();
+  cx.fillStyle = '#F0B567'; cx.fill(); cx.clip();
+  cx.strokeStyle = 'rgba(43,27,61,.35)'; cx.lineWidth = 2;
+  for (let k = -4; k < 7; k++) { cx.beginPath(); cx.moveTo(SW / 2 - 60 + k * 18, ct - 6); cx.lineTo(SW / 2 + 10 + k * 18, gy); cx.stroke(); cx.beginPath(); cx.moveTo(SW / 2 + 60 - k * 18, ct - 6); cx.lineTo(SW / 2 - 10 - k * 18, gy); cx.stroke(); }
+  cx.restore();
+  cx.strokeStyle = INK; cx.lineWidth = 3; cx.lineJoin = 'round'; cx.beginPath(); cx.moveTo(SW / 2 - 38, ct); cx.lineTo(SW / 2 + 38, ct); cx.lineTo(SW / 2, gy); cx.closePath(); cx.stroke();
+  /* tower */
+  tower.forEach((t, i) => { const sw = Math.sin(swayT * 11) * swayA * ((i + 1) / tower.length) * (i / Math.max(1, tower.length)); drawScoopAt(t.x + sw, t.y + cam, t.c); });
+  flying.forEach(f => { cx.save(); cx.translate(f.x, f.y + cam); cx.rotate(f.rot); cx.translate(-f.x, -(f.y + cam)); drawScoopAt(f.x, f.y + cam, f.c); cx.restore(); });
+  if (cur) drawScoopAt(cur.x, 96, cur.c);
+  if (fall) drawScoopAt(fall.x, fall.y + cam, fall.c);
+  /* floaters */
+  floaters.forEach(f => {
+    cx.save(); cx.globalAlpha = 1 - f.t / 0.9; cx.textAlign = 'center'; cx.font = '400 ' + (f.k ? 26 : 20) + 'px Bagel, system-ui, sans-serif';
+    cx.lineWidth = 5; cx.strokeStyle = INK; cx.fillStyle = f.k ? '#FFD84D' : '#fff'; const yy = f.y + cam - f.t * 46;
+    cx.strokeText(f.s, f.x, yy); cx.fillText(f.s, f.x, yy); cx.restore();
+  });
+  /* score badge */
+  cx.save(); cx.fillStyle = '#fff'; cx.strokeStyle = INK; cx.lineWidth = 3; cx.beginPath(); cx.roundRect ? cx.roundRect(10, 10, 84, 42, 21) : cx.rect(10, 10, 84, 42); cx.fill(); cx.stroke();
+  cx.fillStyle = INK; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.font = '400 24px Bagel, system-ui, sans-serif'; cx.fillText(String(score), 52, 32); cx.restore();
+}
+function loop(ts) {
+  raf = 0;
+  if (!(panelOn && inView && tabVis)) { lastTs = 0; return; }
+  const dt = lastTs ? Math.min(0.033, (ts - lastTs) / 1000) : 0.016; lastTs = ts;
+  stackStep(dt); stackDraw();
+  raf = requestAnimationFrame(loop);
+}
+function ensureLoop() { if (!raf && panelOn && inView && tabVis) raf = requestAnimationFrame(loop); }
+function stackPanel(on) { panelOn = on; if (on) ensureLoop(); }
+document.addEventListener('visibilitychange', () => { tabVis = !document.hidden; if (tabVis) ensureLoop(); });
+if ('IntersectionObserver' in window) new IntersectionObserver(es => { inView = es[0].isIntersecting; if (inView) ensureLoop(); }, { threshold: 0.05 }).observe($('#stack .screen'));
+
+$('#stack .screen').addEventListener('pointerdown', e => { if (e.target.closest('.over')) return; dropIt(); });
+$('#soGo').addEventListener('click', startGame);
+$('#stDrop').addEventListener('click', () => { if (sSt === 'ready' || sSt === 'over') startGame(); else dropIt(); });
+$('#stRestart').addEventListener('click', startGame);
+document.addEventListener('keydown', e => {
+  if (e.code !== 'Space' || !panelOn || !inView) return;
+  const tg = e.target && e.target.tagName;
+  if (tg === 'BUTTON' || tg === 'INPUT' || tg === 'A' || tg === 'SUMMARY' || tg === 'TEXTAREA') return;
+  e.preventDefault(); if (sSt === 'play') dropIt();
+});
+stackReset(); stackDraw(); ensureLoop();
+
+/* ===== game 2: build a six wonders ===== */
+const SLOTS = [[150, 298], [240, 298], [330, 298], [195, 228], [285, 228], [240, 158]];
+const BR = 46;
+const TOPS = [['choc', 'Chocolate sauce'], ['caramel', 'Caramel'], ['sprinkles', 'Sprinkles'], ['wafer', 'Wafer'], ['cherry', 'Cherry'], ['almonds', 'Almonds'], ['oreo', 'Oreo crumble']];
+const bSvg = $('#bSvg'), bName = $('#bName'), bNote = $('#bNote'), bRes = $('#bRes'), bDone = $('#bDone');
+let slots = [null, null, null, null, null, null], tops = {}, named = false, lastKey = '', bTitle = '';
+
+function capD(r, lens) {
+  const a = r * 0.9, n = lens.length, st = 2 * a / n;
+  let d = 'M' + (-a) + ' 0C' + (-a) + ' ' + (-r * 0.95) + ' ' + a + ' ' + (-r * 0.95) + ' ' + a + ' 0';
+  for (let i = 0; i < n; i++) { const x1 = a - i * st, x2 = x1 - st; d += 'Q' + ((x1 + x2) / 2) + ' ' + (lens[i] * r * 1.7) + ' ' + x2 + ' 0'; }
+  return d + 'Z';
+}
+function sundaeSVG(sl, tp, opts) {
+  opts = opts || {};
+  const key = sl.join('|') + '#' + Object.keys(tp).filter(k => tp[k]).sort().join(',');
+  const rng = mulberry(fnv(key) || 1);
+  let s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 440"' + (opts.size ? ' width="' + opts.size[0] + '" height="' + opts.size[1] + '"' : '') + ' role="img" aria-label="Your sundae">';
+  s += '<ellipse cx="240" cy="428" rx="150" ry="9" fill="rgba(43,27,61,.18)"/>';
+  s += '<path d="M62 332H418C418 398 352 424 240 424C128 424 62 398 62 332Z" fill="#B9814F" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>';
+  s += '<path d="M84 352C130 392 350 392 396 352" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="5" stroke-linecap="round"/>';
+  s += '<rect x="54" y="322" width="372" height="18" rx="9" fill="#C99262" stroke="' + INK + '" stroke-width="4"/>';
+  let hi = -1; sl.forEach((f, i) => { if (f) hi = i; });
+  SLOTS.forEach((p, i) => {
+    const f = sl[i] ? FBY[sl[i]] : null;
+    if (!f) {
+      if (opts.plain) return;
+      s += '<g data-slot="' + i + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (BR - 3) + '" fill="rgba(255,255,255,.55)" stroke="' + INK + '" stroke-width="3" stroke-dasharray="7 7"/><text x="' + p[0] + '" y="' + (p[1] + 9) + '" text-anchor="middle" font-family="Bagel,system-ui,sans-serif" font-size="28" fill="' + INK + '" opacity=".55">' + (i + 1) + '</text></g>';
+      return;
+    }
+    s += '<g data-slot="' + i + '"' + (opts.plain ? '' : ' tabindex="0" role="button" aria-label="Scoop ' + (i + 1) + ': ' + esc(f.name) + '. Press to remove."') + ' transform="translate(' + p[0] + ' ' + p[1] + ')" style="cursor:pointer">';
+    s += '<path d="' + scoopD(BR) + '" fill="' + f.c + '" stroke="' + INK + '" stroke-width="3.5" stroke-linejoin="round"/>';
+    s += '<ellipse cx="' + (-BR * 0.38) + '" cy="' + (-BR * 0.42) + '" rx="' + (BR * 0.2) + '" ry="' + (BR * 0.12) + '" fill="rgba(255,255,255,.6)" transform="rotate(-34 ' + (-BR * 0.38) + ' ' + (-BR * 0.42) + ')"/>';
+    if (tp.choc) s += '<path d="' + capD(BR, [0.16, 0.34, 0.2, 0.28]) + '" fill="#5A2F1B" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round" transform="translate(0 -4)"/>';
+    if (tp.caramel) s += '<path d="' + capD(BR * 0.78, [0.14, 0.3, 0.18]) + '" fill="#E08F2E" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round" transform="translate(' + ((rng() - 0.5) * 8) + ' -10)"/>';
+    if (tp.sprinkles) { const cols = ['#FF8FB1', '#FFD84D', '#A9E8CD', '#C9A8F0', '#ffffff', '#FFB27A']; for (let k = 0; k < 9; k++) { const a = -Math.PI + rng() * Math.PI, rr = rng() * BR * 0.62; s += '<rect x="' + (Math.cos(a) * rr - 6) + '" y="' + (Math.sin(a) * rr * 0.8 - BR * 0.18) + '" width="12" height="4.5" rx="2.2" fill="' + cols[k % 6] + '" stroke="' + INK + '" stroke-width="1.2" transform="rotate(' + Math.round(rng() * 180) + ' ' + (Math.cos(a) * rr) + ' ' + (Math.sin(a) * rr * 0.8 - BR * 0.18) + ')"/>'; } }
+    if (tp.almonds) for (let k = 0; k < 4; k++) { const ax = (rng() - 0.5) * BR * 1.3, ay = -BR * 0.5 + rng() * BR * 0.5; s += '<ellipse cx="' + ax + '" cy="' + ay + '" rx="7" ry="3.8" fill="#E9C58E" stroke="' + INK + '" stroke-width="1.6" transform="rotate(' + Math.round(rng() * 160 - 80) + ' ' + ax + ' ' + ay + ')"/>'; }
+    if (tp.oreo) for (let k = 0; k < 6; k++) { const ax = (rng() - 0.5) * BR * 1.5, ay = -BR * 0.6 + rng() * BR * 0.9; s += '<polygon points="0,-5 6,-2 4,4 -3,5 -6,0" fill="#3B2A2F" stroke="' + INK + '" stroke-width="1.2" transform="translate(' + ax + ' ' + ay + ') rotate(' + Math.round(rng() * 360) + ')"/>'; }
+    s += '</g>';
+  });
+  if (hi >= 0) {
+    const p = SLOTS[hi], tx = p[0], ty = p[1] - BR * 0.78;
+    if (tp.wafer) s += '<g transform="translate(' + (tx + 14) + ' ' + (ty + 6) + ') rotate(24)"><rect x="-10" y="-74" width="22" height="76" rx="4" fill="#E8C48A" stroke="' + INK + '" stroke-width="3"/><path d="M-10 -52H12M-10 -30H12M-10 -10H12" stroke="' + INK + '" stroke-width="2" opacity=".5"/></g>';
+    if (tp.cherry) s += '<g transform="translate(' + (tx - 4) + ' ' + (ty - 12) + ')"><path d="M0 -4C2 -22 10 -30 22 -32" fill="none" stroke="#2E7D4F" stroke-width="4" stroke-linecap="round"/><circle r="15" fill="#E0243B" stroke="' + INK + '" stroke-width="3.5"/><ellipse cx="-5" cy="-6" rx="4.5" ry="3" fill="rgba(255,255,255,.7)"/></g>';
+  }
+  return s + '</svg>';
+}
+
+const ADJ = { 'vanilla': 'Quietly Confident', 'cookies-n-cream': 'Crumbly', 'jackfruit': 'Jackfruit-Powered', 'sitaphal': 'Custard-Apple', 'butterscotch': 'Buttery', 'belgian-chocolate': 'Brooding', 'mango-alphonso': 'Mango-Mad', 'chocolate-roasted-almond': 'Nutty', 'pistachio': 'Pistachio-Posh', 'rasmalai': 'Rasmalai-Royal', 'kundha': 'Kundha-Kissed', 'red-velvet': 'Velvet-Draped' };
+const NOUN = { choc: 'Landslide', caramel: 'Waterfall', sprinkles: 'Parade', wafer: 'Flagpole', cherry: 'Coronation', almonds: 'Crunch Situation', oreo: 'Rubble' };
+const QUIP = ['Serves one. Judges nobody.', 'A questionable choice, and the right one.', 'Napkins strongly recommended.', 'Built in under a minute. Eaten in less.', 'Not on the menu. Order two scoops and imagine.', 'Your doctor was not consulted.', 'Eggless, like everything we make.', 'Please do not tell the diet.'];
+function sundaeName(sl, tp) {
+  const key = sl.join('|') + '#' + Object.keys(tp).filter(k => tp[k]).sort().join(',');
+  const h = fnv(key), cnt = {}; sl.forEach(f => { cnt[f] = (cnt[f] || 0) + 1; });
+  const order = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a] || (a < b ? -1 : 1));
+  const a1 = ADJ[order[0]] || 'Mystery', a2 = ADJ[order[1] || order[0]] || a1;
+  const on = TOPS.map(t => t[0]).filter(k => tp[k]);
+  const noun = on.length ? NOUN[on[h % on.length]] : 'Minimalist';
+  const t = h % 3;
+  const name = t === 0 ? 'The ' + a1 + ' ' + noun : (t === 1 && a1 !== a2 ? a1 + ' and ' + a2 + ' ' + noun : 'Sir ' + a1 + ' of the ' + noun);
+  return { name, quip: QUIP[(h >>> 4) % QUIP.length], key };
+}
+function bRender(focus) {
+  bSvg.innerHTML = sundaeSVG(slots, tops);
+  const filled = slots.filter(Boolean).length;
+  bDone.disabled = filled < 6;
+  if (!named) bName.textContent = filled === 6 ? 'Ready to name' : (filled ? filled + ' of 6 scoops' : 'Fill six scoops');
+  if (focus != null) { const g = bSvg.querySelector('[data-slot="' + focus + '"]'); if (g && g.focus) g.focus(); }
+}
+function bUnname() { named = false; bRes.hidden = true; }
+$('#flv').innerHTML = FL.map(f => '<button type="button" data-f="' + f.slug + '" aria-label="Add ' + esc(f.name) + '"><img src="' + IMG + 'thumb-' + f.slug + '.webp" alt="" width="96" height="96" loading="lazy"><span>' + esc(f.name) + '</span></button>').join('');
+$('#tops').innerHTML = TOPS.map(t => '<button type="button" data-t="' + t[0] + '" aria-pressed="false">' + t[1] + '</button>').join('');
+$('#flv').addEventListener('click', e => {
+  const b = e.target.closest('button[data-f]'); if (!b) return;
+  const i = slots.indexOf(null);
+  if (i < 0) { bNote.textContent = 'All six are filled. Tap a scoop in the picture to swap it out.'; return; }
+  slots[i] = b.dataset.f; bUnname(); bRender();
+  if (slots.indexOf(null) < 0) bNote.textContent = 'Six scoops. Add toppings, then name your sundae.';
+});
+$('#tops').addEventListener('click', e => {
+  const b = e.target.closest('button[data-t]'); if (!b) return;
+  const k = b.dataset.t; tops[k] = !tops[k]; b.setAttribute('aria-pressed', tops[k] ? 'true' : 'false'); bUnname(); bRender();
+});
+function bRemove(el) {
+  const g = el.closest('[data-slot]'); if (!g) return;
+  const i = +g.dataset.slot; if (!slots[i]) return;
+  slots[i] = null; bUnname(); bRender(i);
+}
+bSvg.addEventListener('click', e => bRemove(e.target));
+bSvg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bRemove(e.target); } });
+function bClear() { slots = [null, null, null, null, null, null]; tops = {}; $$('#tops button').forEach(b => b.setAttribute('aria-pressed', 'false')); bUnname(); bRender(); bNote.textContent = 'Fill all six scoops, then name your sundae to earn a scratch card.'; }
+$('#bClear').addEventListener('click', bClear);
+$('#bAgain').addEventListener('click', bClear);
+$('#bRand').addEventListener('click', () => {
+  slots = slots.map(() => FL[ri(FL.length)].slug);
+  tops = {}; TOPS.forEach(t => { tops[t[0]] = rnd() < 0.35; });
+  $$('#tops button').forEach(b => b.setAttribute('aria-pressed', tops[b.dataset.t] ? 'true' : 'false'));
+  bUnname(); bRender(); bNote.textContent = 'Surprise! Name it to earn a scratch card.';
+});
+bDone.addEventListener('click', () => {
+  if (slots.indexOf(null) >= 0) return;
+  const r = sundaeName(slots, tops);
+  named = true; bTitle = r.name; bName.textContent = r.name;
+  $('#bResName').textContent = r.name; $('#bResLine').textContent = r.quip; bRes.hidden = false;
+  $('#bWa').href = 'https://wa.me/?text=' + encodeURIComponent('I built "' + r.name + '" on the Scoopful Arcade. Build yours: https://scoopful.in/playground');
+  if (r.key !== lastKey) { lastKey = r.key; earn('build', bNote); burstEl(bSvg, 50); }
+  track('build_named');
+});
+$('#bSave').addEventListener('click', () => {
+  const svg = sundaeSVG(slots, tops, { size: [960, 880], plain: true });
+  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })), img = new Image();
+  img.onload = () => {
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 0, 1350); g.addColorStop(0, '#FFD3E1'); g.addColorStop(1, '#FFF0A8'); x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+    x.lineWidth = 14; x.strokeStyle = INK; x.strokeRect(30, 30, 1020, 1290);
+    x.textAlign = 'center'; x.fillStyle = INK; x.font = '400 78px Bagel, system-ui, sans-serif';
+    wrapText(x, bTitle || 'My Six Wonders', 540, 170, 900, 86);
+    x.drawImage(img, 60, 340, 960, 880);
+    x.font = '800 32px Figtree, system-ui, sans-serif'; x.fillText('Built on the Scoopful Arcade  |  scoopful.in/playground', 540, 1280);
+    URL.revokeObjectURL(url); canvasDownload(c, 'scoopful-six-wonders.png', bTitle);
+  };
+  img.src = url;
+});
+bRender();
+
+/* ===== game 3: flavour match ===== */
+const mgrid = $('#mgrid'), mOver = $('#matchOver');
+let mCards = [], mOpen = [], mLock = false, mMoves = 0, mT0 = 0, mTimer = 0, mDone = 0;
+const scoopIcon = '<svg viewBox="-40 -40 80 80" aria-hidden="true"><path d="' + scoopD(28) + '" fill="#FFD84D" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/></svg>';
+function mBest() { $('#mBest').textContent = S.best.match ? S.best.match : '-'; }
+function mTick() { $('#mTime').textContent = (mT0 ? Math.round((Date.now() - mT0) / 1000) : 0) + 's'; }
+function mNew() {
+  clearInterval(mTimer); mT0 = 0; mMoves = 0; mOpen = []; mLock = false; mDone = 0; mOver.hidden = true;
+  const pick = shuffle(FL).slice(0, 8);
+  mCards = shuffle(pick.concat(pick));
+  mgrid.innerHTML = mCards.map((f, i) => '<button type="button" class="mc" data-i="' + i + '" aria-label="Card ' + (i + 1) + ', face down"><span class="in"><span class="b">' + scoopIcon + '</span><span class="f"><img src="' + IMG + 'thumb-' + f.slug + '.webp" alt="" width="160" height="160" loading="lazy"><span>' + esc(f.name) + '</span></span></span></button>').join('');
+  $('#mMoves').textContent = '0'; mTick(); mBest(); $('#mNote').textContent = 'Match all eight pairs to earn a scratch card.';
+}
+function mFace(el, up) { const i = +el.dataset.i; el.setAttribute('aria-label', 'Card ' + (i + 1) + (up ? ', ' + mCards[i].name : ', face down')); }
+mgrid.addEventListener('click', e => {
+  const el = e.target.closest('.mc'); if (!el || mLock || el.classList.contains('up') || el.classList.contains('ok')) return;
+  if (!mT0) { mT0 = Date.now(); mTimer = setInterval(mTick, 500); }
+  el.classList.add('up'); mFace(el, true); mOpen.push(el);
+  if (mOpen.length < 2) return;
+  mMoves++; $('#mMoves').textContent = mMoves; mLock = true;
+  const a = mOpen[0], b = mOpen[1];
+  if (mCards[+a.dataset.i].slug === mCards[+b.dataset.i].slug) {
+    setTimeout(() => {
+      [a, b].forEach(x => { x.classList.remove('up'); x.classList.add('ok'); });
+      mOpen = []; mLock = false; mDone++;
+      if (mDone === 8) mWin();
+    }, 380);
+  } else {
+    setTimeout(() => { [a, b].forEach(x => { x.classList.remove('up'); mFace(x, false); }); mOpen = []; mLock = false; }, 800);
+  }
+});
+function mWin() {
+  clearInterval(mTimer); mTick();
+  const secs = Math.round((Date.now() - mT0) / 1000);
+  if (!S.best.match || mMoves < S.best.match) { S.best.match = mMoves; save(); }
+  mBest();
+  $('#mwP').textContent = mMoves + ' moves in ' + secs + ' seconds.';
+  mOver.hidden = false; burstEl(mgrid, 70);
+  earn('match', $('#mNote'));
+}
+$('#mRestart').addEventListener('click', mNew);
+$('#mwAgain').addEventListener('click', mNew);
+mNew();
+
+/* ===== game 4: which scoop are you ===== */
+const qbody = $('#qbody'), qdots = $$('.qprog i');
+let qa = -1;
+function qDots(n) { qdots.forEach((d, i) => d.classList.toggle('on', i <= n)); }
+function qStep1() {
+  qa = -1; qDots(0);
+  qbody.innerHTML = '<p class="qq">Pick a Sunday.</p><div class="qopts">' + D.quiz.groups.map((g, i) => '<button type="button" data-g="' + i + '">' + esc(g.q) + '</button>').join('') + '</div>';
+}
+function qStep2() {
+  qDots(1);
+  qbody.innerHTML = '<p class="qq">Now pick a soundtrack.</p><div class="qopts">' + D.quiz.sound.map((s, i) => '<button type="button" data-s="' + i + '">' + esc(s) + '</button>').join('') + '</div>';
+}
+function qResult(k) {
+  const slug = D.quiz.groups[qa].f[k], f = FBY[slug];
+  qDots(1);
+  qbody.innerHTML = '<div class="qres"><div class="qimg"><img src="' + IMG + 'scoop-' + slug + '.webp" alt="" width="480" height="480"></div><div><p class="chip">Your scoop</p><h3>You are ' + esc(f.name) + '.</h3><p class="line">' + esc(D.quiz.lines[slug]) + '</p><div class="btns"><a class="btn hot sm" href="index.html#locations">Where to find it</a><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('I am ' + f.name + ' on the Scoopful quiz. Which scoop are you? https://scoopful.in/playground') + '">Share</a><button class="btn sm" type="button" id="qAgain">Again</button></div></div></div>';
+  burstEl(qbody, 40);
+  earn('quiz', $('#qNote')); track('quiz_result', { scoop: slug });
+}
+qbody.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.g != null) { qa = +b.dataset.g; qStep2(); }
+  else if (b.dataset.s != null) qResult(+b.dataset.s);
+  else if (b.id === 'qAgain') qStep1();
+});
+qStep1();
+
+/* ===== start ===== */
+(function init() {
+  rollDay();
+  if (S.pending) { startScratch(); } else { scr.hidden = true; faceLock('Finish a game to unlock'); }
+  ui();
+  const h = (location.hash || '').replace('#', '');
+  openTab(TABS.indexOf(h) >= 0 ? h : 'stack');
+  if (TABS.indexOf(h) >= 0) { const a = $('#arcade'); if (a) a.scrollIntoView(); }
+  window.addEventListener('hashchange', () => { const k = (location.hash || '').replace('#', ''); if (TABS.indexOf(k) >= 0) openTab(k); });
+})();
+
+})();
+</script>
+</body>
+</html>
