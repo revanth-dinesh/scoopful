@@ -3,7 +3,7 @@
    - Checked in at a place for 4+ hours: "Still at <place>? Check out when you leave."
    - After the punch-out reminder time (21:00) and still on duty: "Punch out before you finish".
    "Later" hides it for 20 minutes. The attendance page itself loads this file only for the URL. */
-window.SCOOPFUL_ATT_URL = 'PASTE_ATTENDANCE_WEB_APP_URL_HERE';
+window.SCOOPFUL_ATT_URL = 'https://script.google.com/macros/s/AKfycbzejSk7XW_BAzAsoH2Ma1H8pGw83tXoLLE5tvbHUiIyeLwgl8qKB8rKsbJ3S20JmVQTJg/exec';
 (function () {
   "use strict";
   if (document.documentElement.hasAttribute("data-no-nudge")) return;
