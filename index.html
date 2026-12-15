@@ -1234,7 +1234,7 @@
           <li>White-label options</li>
           <li>No lock-in for first orders</li>
         </ul>
-        <a class="btn btn-solid" style="margin-top:20px;width:100%;justify-content:center;" href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+like+to+know+more+about+your+flavours+and+pricing.">Enquire for HORECA</a>
+        <a class="btn btn-solid" style="margin-top:20px;width:100%;justify-content:center;" href="https://wa.me/919019414130?text=Hi+Scoopful!+I%27d+like+to+know+more+about+your+flavours+and+outlets.">Enquire for HORECA</a>
         <a href="horeca.html" style="display:block;text-align:center;margin-top:14px;font-weight:600;color:var(--mango-deep);text-decoration:underline;">See the full HORECA details →</a>
       </div>
     </div>
@@ -1254,7 +1254,7 @@
           <li>12 flavours in 4L tubs</li>
           <li>GST invoicing</li>
         </ul>
-        <a class="btn btn-solid" style="margin-top:20px;width:100%;justify-content:center;" href="https://wa.me/919019414130?text=Hi+Scoopful!+%F0%9F%8D%A6+I%27d+like+to+know+more+about+your+flavours+and+pricing.">Place enquiry</a>
+        <a class="btn btn-solid" style="margin-top:20px;width:100%;justify-content:center;" href="https://wa.me/919019414130?text=Hi+Scoopful!+%F0%9F%8D%A6+I%27d+like+to+know+more+about+your+flavours+and+outlets.">Place enquiry</a>
         <a href="b2b.html" style="display:block;text-align:center;margin-top:14px;font-weight:600;color:var(--mango-deep);text-decoration:underline;">See corporate gifting and events →</a>
       </div>
     </div>
@@ -1629,7 +1629,7 @@
     // and put it in assets/config.js.
     const ACCESS_KEY = (window.SCOOPFUL_CONFIG && window.SCOOPFUL_CONFIG.WEB3FORMS_KEY) || 'YOUR_ACCESS_KEY_HERE';
     const keyReady = ACCESS_KEY.indexOf('YOUR_ACCESS') === -1;
-    const waText = "Hi Scoopful! Enquiry about " + reason.value + " from " + name.value.trim() + " (" + contactVal + "): " + message.value.trim();
+    const waText = "Hi Scoopful! Enquiry about " + reason.value + " from " + name.value.trim() + " (" + contactVal + "): " + message.value.trim() + (window.scoopfulSource ? "\n" + window.scoopfulSource(form) : "");
     const waUrl = 'https://wa.me/919019414130?text=' + encodeURIComponent(waText);
     const track = (method) => { if (window.scoopfulTrack) window.scoopfulTrack('generate_lead', { lead_type: reason.value, method: method, page_path: location.pathname }); };
     const showWhatsAppLink = (msg) => {
@@ -1656,6 +1656,8 @@
           contact: contactVal,
           reason: reason.value,
           message: message.value.trim(),
+          page: window.scoopfulPagePath ? window.scoopfulPagePath() : location.pathname,
+          came_from: window.scoopfulOrigin ? (window.scoopfulOrigin() || 'direct') : 'direct',
         })
       });
       if(res.ok){
@@ -1735,6 +1737,7 @@
 <script src="assets/config.js" defer></script>
 <script src="assets/order.js" defer></script>
 <script src="assets/consent.js" defer></script>
+<script src="assets/wa-source.js" defer></script>
 <script src="assets/scoopy.js" defer></script>
 </body>
 </html>

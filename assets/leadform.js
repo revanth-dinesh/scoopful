@@ -59,7 +59,8 @@
       var lines = 'Hi Scoopful! ' + topic + ' enquiry from ' + f.name.value.trim() + ' (' + contact + '), ' + f.city.value.trim() + '.' +
         (biz ? ' Business: ' + biz + '.' : '') +
         qs.map(function (q) { return ' ' + q.label + ': ' + q.value + '.'; }).join('') +
-        (msg ? ' ' + msg : '');
+        (msg ? ' ' + msg : '') +
+        (window.scoopfulSource ? '\n' + window.scoopfulSource(form) : '');
       var waUrl = WA + '?text=' + encodeURIComponent(lines);
 
       var key = keyReady();
@@ -74,7 +75,7 @@
       var btn = form.querySelector('button[type="submit"]');
       if (btn) btn.disabled = true;
       try {
-        var payload = { access_key: key, subject: 'Scoopful website: ' + topic + ' enquiry', from_name: 'Scoopful website', topic: topic, name: f.name.value.trim(), contact: contact, city: f.city.value.trim(), business: biz, message: msg };
+        var payload = { access_key: key, subject: 'Scoopful website: ' + topic + ' enquiry', from_name: 'Scoopful website', topic: topic, name: f.name.value.trim(), contact: contact, city: f.city.value.trim(), business: biz, message: msg, page: window.scoopfulPagePath ? window.scoopfulPagePath() : location.pathname, came_from: window.scoopfulOrigin ? (window.scoopfulOrigin() || 'direct') : 'direct' };
         qs.forEach(function (q) { payload[q.label] = q.value; });
         var res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
         if (!res.ok) throw new Error('submit failed');
