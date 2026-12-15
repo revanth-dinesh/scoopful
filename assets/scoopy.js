@@ -25,31 +25,31 @@
   /* ------------------------------------------------------------------ data */
 
   var SCOOPS = [
-    { t: 'scoop', n: 'Vanilla', tier: 'Classic', p: 100, a: ['vanilla'] },
-    { t: 'scoop', n: 'Cookies N Cream', tier: 'Classic', p: 100, a: ['cookies n cream', 'cookies and cream', 'cookie and cream', 'cookies cream', 'oreo'] },
-    { t: 'scoop', n: 'Jackfruit', tier: 'Classic', p: 100, a: ['jackfruit', 'jack fruit'] },
-    { t: 'scoop', n: 'Sitaphal', tier: 'Classic', p: 100, a: ['sitaphal', 'sitafal', 'seetaphal', 'custard apple'] },
-    { t: 'scoop', n: 'Belgian Chocolate', tier: 'Signature', p: 110, a: ['belgian chocolate', 'belgian choco', 'belgian', 'chocolate', 'choco'] },
-    { t: 'scoop', n: 'Mango Alphonso', tier: 'Signature', p: 110, a: ['mango alphonso', 'alphonso', 'mango'] },
-    { t: 'scoop', n: 'Chocolate Roasted Almond', tier: 'Signature', p: 110, a: ['chocolate roasted almond', 'choco roasted almond', 'choco almond', 'roasted almond', 'almond'] },
-    { t: 'scoop', n: 'Pistachio', tier: 'Special', p: 120, a: ['pistachio', 'pista'] },
-    { t: 'scoop', n: 'Rasmalai', tier: 'Special', p: 120, a: ['rasmalai', 'ras malai'] },
-    { t: 'scoop', n: 'Kundha', tier: 'Special', p: 120, a: ['kundha', 'kunda'] },
-    { t: 'scoop', n: 'Red Velvet', tier: 'Special', p: 120, a: ['red velvet'] },
-    { t: 'scoop', n: 'Butterscotch', tier: 'Classic', p: 100, a: ['butterscotch', 'butter scotch'] }
+    { t: 'scoop', n: 'Vanilla', tier: 'Classic', a: ['vanilla'] },
+    { t: 'scoop', n: 'Cookies N Cream', tier: 'Classic', a: ['cookies n cream', 'cookies and cream', 'cookie and cream', 'cookies cream', 'oreo'] },
+    { t: 'scoop', n: 'Jackfruit', tier: 'Classic', a: ['jackfruit', 'jack fruit'] },
+    { t: 'scoop', n: 'Sitaphal', tier: 'Classic', a: ['sitaphal', 'sitafal', 'seetaphal', 'custard apple'] },
+    { t: 'scoop', n: 'Belgian Chocolate', tier: 'Signature', a: ['belgian chocolate', 'belgian choco', 'belgian', 'chocolate', 'choco'] },
+    { t: 'scoop', n: 'Mango Alphonso', tier: 'Signature', a: ['mango alphonso', 'alphonso', 'mango'] },
+    { t: 'scoop', n: 'Chocolate Roasted Almond', tier: 'Signature', a: ['chocolate roasted almond', 'choco roasted almond', 'choco almond', 'roasted almond', 'almond'] },
+    { t: 'scoop', n: 'Pistachio', tier: 'Special', a: ['pistachio', 'pista'] },
+    { t: 'scoop', n: 'Rasmalai', tier: 'Special', a: ['rasmalai', 'ras malai'] },
+    { t: 'scoop', n: 'Kundha', tier: 'Special', a: ['kundha', 'kunda'] },
+    { t: 'scoop', n: 'Red Velvet', tier: 'Special', a: ['red velvet'] },
+    { t: 'scoop', n: 'Butterscotch', tier: 'Classic', a: ['butterscotch', 'butter scotch'] }
   ];
   var SUNDAES = [
-    { t: 'sundae', n: 'Classic Vanilla Bean', tier: 'Classic', mini: 150, reg: 180, a: ['classic vanilla bean', 'vanilla bean', 'vanilla'] },
-    { t: 'sundae', n: 'Cookie Crumble', tier: 'Classic', mini: 150, reg: 180, a: ['cookie crumble', 'cookies crumble'] },
-    { t: 'sundae', n: 'Jackfruit Delight', tier: 'Classic', mini: 150, reg: 180, a: ['jackfruit delight', 'jackfruit'] },
-    { t: 'sundae', n: 'Royal Dry Fruit', tier: 'Classic', mini: 150, reg: 180, a: ['royal dry fruit', 'dry fruit', 'dryfruit'] },
-    { t: 'sundae', n: 'Oreo KitKat', tier: 'Classic', mini: 150, reg: 180, a: ['oreo kitkat', 'oreo kit kat', 'kitkat', 'kit kat', 'oreo'] },
-    { t: 'sundae', n: 'Mango Raspberry', tier: 'Signature', mini: 170, reg: 200, a: ['mango raspberry', 'raspberry', 'mango'] },
-    { t: 'sundae', n: 'Classic Duo', tier: 'Signature', mini: 170, reg: 200, a: ['classic duo', 'duo'] },
-    { t: 'sundae', n: 'Oreo Choco Storm', tier: 'Signature', mini: 170, reg: 200, a: ['oreo choco storm', 'choco storm', 'oreo'] },
-    { t: 'sundae', n: 'Pistachio Royale', tier: 'Special', mini: 190, reg: 220, a: ['pistachio royale', 'royale', 'pistachio'] },
-    { t: 'sundae', n: 'Almond Fudge Crunch', tier: 'Special', mini: 190, reg: 220, a: ['almond fudge crunch', 'almond fudge', 'fudge crunch', 'almond'] },
-    { t: 'sundae', n: 'Cookie Almond Delight', tier: 'Special', mini: 190, reg: 220, a: ['cookie almond delight', 'cookie almond', 'almond'] }
+    { t: 'sundae', n: 'Classic Vanilla Bean', tier: 'Classic', a: ['classic vanilla bean', 'vanilla bean', 'vanilla'] },
+    { t: 'sundae', n: 'Cookie Crumble', tier: 'Classic', a: ['cookie crumble', 'cookies crumble'] },
+    { t: 'sundae', n: 'Jackfruit Delight', tier: 'Classic', a: ['jackfruit delight', 'jackfruit'] },
+    { t: 'sundae', n: 'Royal Dry Fruit', tier: 'Classic', a: ['royal dry fruit', 'dry fruit', 'dryfruit'] },
+    { t: 'sundae', n: 'Oreo KitKat', tier: 'Classic', a: ['oreo kitkat', 'oreo kit kat', 'kitkat', 'kit kat', 'oreo'] },
+    { t: 'sundae', n: 'Mango Raspberry', tier: 'Signature', a: ['mango raspberry', 'raspberry', 'mango'] },
+    { t: 'sundae', n: 'Classic Duo', tier: 'Signature', a: ['classic duo', 'duo'] },
+    { t: 'sundae', n: 'Oreo Choco Storm', tier: 'Signature', a: ['oreo choco storm', 'choco storm', 'oreo'] },
+    { t: 'sundae', n: 'Pistachio Royale', tier: 'Special', a: ['pistachio royale', 'royale', 'pistachio'] },
+    { t: 'sundae', n: 'Almond Fudge Crunch', tier: 'Special', a: ['almond fudge crunch', 'almond fudge', 'fudge crunch', 'almond'] },
+    { t: 'sundae', n: 'Cookie Almond Delight', tier: 'Special', a: ['cookie almond delight', 'cookie almond', 'almond'] }
   ];
   var SIX = { t: 'six', n: 'Six Wonders', a: ['six wonders', '6 wonders', 'sixwonders'] };
   var ITEMS = SCOOPS.concat(SUNDAES, [SIX]);
@@ -58,12 +58,12 @@
 
   function wa(text) { return WA + '?text=' + encodeURIComponent(text); }
   function waLink(label, text) { return '[' + label + '](' + wa(text) + ')'; }
-  var WA_GENERAL = waLink('Chat on WhatsApp', "Hi Scoopful! I'd like to know more about your flavours and pricing.");
+  var WA_GENERAL = waLink('Chat on WhatsApp', "Hi Scoopful! I'd like to know more about your flavours.");
   function waAbout(label, topic) { return waLink(label, "Hi Scoopful! I'm interested in " + topic + '.'); }
 
   /* --------------------------------------------------------------- answers */
 
-  var MAIN = ['Menu & prices', 'Our outlets', 'How to order', 'Partner with us', 'Allergies & diet', 'ScoopfulCares', 'Talk to a person'];
+  var MAIN = ['Menu', 'Our outlets', 'How to order', 'Partner with us', 'Allergies & diet', 'ScoopfulCares', 'Talk to a person'];
 
   var ANS = {
     main: { t: 'What would you like to know?', c: MAIN },
@@ -75,24 +75,24 @@
     },
 
     menu: {
-      t: 'Our menu has three parts:\n- Scoops, ₹100 to ₹120\n- Sundaes, Mini from ₹150 and Regular from ₹180\n- Six Wonders, ₹699 (six flavours in one 700 ml cup)\nEverything is served in cups, not cones. Tap one for details, or type a flavour name to get its price.\n[Open the full menu with photos and allergens]({site}/menu.html) | [Download the menu (PDF)]({site}/assets/Scoopful-Menu.pdf)',
+      t: 'Our menu has three parts:\n- Scoops: Classic, Signature and Special flavours\n- Sundaes: in Mini and Regular\n- Six Wonders: six flavours in one 700 ml cup\nEverything is served in cups, not cones. We do not list prices online. Visit us at an outlet, or order online through Zomato, Swiggy and Ownly.\n[Open the full menu with photos and allergens]({site}/menu.html) | [Download the menu (PDF)]({site}/assets/Scoopful-Menu.pdf)',
       c: ['Scoops', 'Sundaes', 'Six Wonders', 'New flavours', 'Sugar-free & jars', 'Main menu']
     },
     scoops: {
-      t: 'Scoops (single scoop, 250 ml cup):\n- Classic ₹100: Vanilla, Cookies N Cream, Jackfruit, Sitaphal, Butterscotch\n- Signature ₹110: Belgian Chocolate, Mango Alphonso, Chocolate Roasted Almond\n- Special ₹120: Pistachio, Rasmalai, Kundha, Red Velvet',
+      t: 'Scoops (single scoop, 250 ml cup):\n- Classic: Vanilla, Cookies N Cream, Jackfruit, Sitaphal, Butterscotch\n- Signature: Belgian Chocolate, Mango Alphonso, Chocolate Roasted Almond\n- Special: Pistachio, Rasmalai, Kundha, Red Velvet',
       c: ['Sundaes', 'Six Wonders', 'How to order', 'Main menu']
     },
     sundaes: {
-      t: 'Sundaes (450 ml cup). Mini has 2 scoops, Regular has 3.\n- Classic, Mini ₹150 / Regular ₹180: Classic Vanilla Bean, Cookie Crumble, Jackfruit Delight, Royal Dry Fruit, Oreo KitKat\n- Signature, ₹170 / ₹200: Mango Raspberry, Classic Duo, Oreo Choco Storm\n- Special, ₹190 / ₹220: Pistachio Royale, Almond Fudge Crunch, Cookie Almond Delight',
+      t: 'Sundaes (450 ml cup). Mini has 2 scoops, Regular has 3.\n- Classic: Classic Vanilla Bean, Cookie Crumble, Jackfruit Delight, Royal Dry Fruit, Oreo KitKat\n- Signature: Mango Raspberry, Classic Duo, Oreo Choco Storm\n- Special: Pistachio Royale, Almond Fudge Crunch, Cookie Almond Delight',
       c: ['Scoops', 'Six Wonders', 'How to order', 'Main menu']
     },
     six: {
-      t: 'Six Wonders is ₹699 for one 700 ml cup: Vanilla, Belgian Chocolate, Pistachio, Mango Alphonso, Rasmalai and Chocolate Roasted Almond, finished with mixed nuts and sauces. Built for sharing.\n' + waLink('Order Six Wonders on WhatsApp', "Hi Scoopful! I'd like to order Six Wonders."),
+      t: 'Six Wonders is one 700 ml cup: Vanilla, Belgian Chocolate, Pistachio, Mango Alphonso, Rasmalai and Chocolate Roasted Almond, finished with mixed nuts and sauces. Built for sharing.\nVisit us at an outlet, or order online through Zomato, Swiggy and Ownly.\n[Find an outlet]({site}/#locations)',
       c: ['Scoops', 'Sundaes', 'Main menu']
     },
     newf: {
-      t: 'Red Velvet (Special scoop, ₹120) and Butterscotch (Classic scoop, ₹100) were added to the menu in October 2026.\n' + waLink('Order on WhatsApp', "Hi Scoopful! I'd like to order Red Velvet and Butterscotch."),
-      c: ['Scoops', 'Menu & prices', 'Main menu']
+      t: 'Red Velvet (a Special scoop) and Butterscotch (a Classic scoop) were added to the menu in October 2026.\nVisit us at an outlet, or order online through Zomato, Swiggy and Ownly.\n[Find an outlet]({site}/#locations)',
+      c: ['Scoops', 'Menu', 'Main menu']
     },
     sugarfree: {
       t: "We make a sugar-free range, plus individual jars and popsicles (Belgian Bliss, Choco Classic, Cookie Crave). What's in stock changes, so please ask on WhatsApp which flavours are available.\nWe can't say sugar-free suits any medical condition. If that matters, please check with your doctor first.\n" + waLink('Ask about sugar-free', "Hi Scoopful! Which sugar-free flavours do you have right now?"),
@@ -100,7 +100,7 @@
     },
     allergy: {
       t: "Our ice creams contain dairy, and several contain nuts. I can't promise anything about allergies, ingredients or dietary needs from here, so please confirm on WhatsApp or with the staff at the outlet before ordering.\n" + waLink('Ask on WhatsApp', "Hi Scoopful! I have a question about ingredients and allergens."),
-      c: ['Sugar-free & jars', 'Menu & prices', 'Talk to a person', 'Main menu']
+      c: ['Sugar-free & jars', 'Menu', 'Talk to a person', 'Main menu']
     },
     recommend: {
       t: "Going by our own outlet sales from August to November 2026, the most ordered scoops are Belgian Chocolate, Cookies N Cream, Sitaphal, Kundha and Chocolate Roasted Almond. The most ordered sundaes are Oreo KitKat, Royal Dry Fruit and Mango Raspberry. Taste is personal, though, so browse the menu or ask on WhatsApp what's good right now.",
@@ -108,18 +108,18 @@
     },
     notmenu: {
       t: "That isn't on the Scoopful menu I have. You can see everything I know about under Menu & prices, or ask on WhatsApp.\n" + WA_GENERAL,
-      c: ['Menu & prices', 'Main menu']
+      c: ['Menu', 'Main menu']
     },
-    cups: { t: 'Everything is served in cups, not cones.', c: ['Menu & prices', 'Our outlets', 'Main menu'] },
-    whipped: { t: "We don't serve whipped cream on anything.", c: ['Menu & prices', 'Main menu'] },
+    cups: { t: 'Everything is served in cups, not cones.', c: ['Menu', 'Our outlets', 'Main menu'] },
+    whipped: { t: "We don't serve whipped cream on anything.", c: ['Menu', 'Main menu'] },
     offers: {
       t: "I can't see current offers from here. Please ask on WhatsApp or check Instagram @Scoopfulicecream.\n" + WA_GENERAL,
       c: ['How to order', 'Contact details', 'Main menu']
     },
 
     order: {
-      t: "I can't take orders or payments in this chat. The surest way to order is WhatsApp: " + waLink('Order on WhatsApp', "Hi Scoopful! I'd like to place an order.") + "\nOr visit us inside 1966 - The Mumbai Cafe at Sahakarnagar, Sarjapur or Basavanagudi. Some outlets are also on delivery apps, but I don't have live links, and app prices can be higher than in-store prices.",
-      c: ['Our outlets', 'Menu & prices', 'Main menu']
+      t: "I can't take orders or payments in this chat. Visit us inside 1966 - The Mumbai Cafe at Sahakarnagar, Sarjapur or Basavanagudi, or order online through Zomato, Swiggy and Ownly.\nFor bulk purchases and events, message us directly: " + waLink('Bulk or event enquiry', "Hi Scoopful! I have a bulk or event enquiry."),
+      c: ['Our outlets', 'Menu', 'Main menu']
     },
 
     outlets: {
@@ -198,7 +198,7 @@
     },
     about: {
       t: 'Scoopful makes handcrafted, small-batch ice cream in Bengaluru. We launched on 2 March 2025 and are rated 4.8 on Google from 200+ reviews. We use real Alphonso mango fruit and Van Houten cocoa, and our pistachio has no artificial flavours or colours. Everything is served in cups, not cones.',
-      c: ['Menu & prices', 'Our outlets', 'Partner with us', 'Main menu']
+      c: ['Menu', 'Our outlets', 'Partner with us', 'Main menu']
     },
     reviews: {
       t: 'We are rated 4.8 on Google from 200+ reviews. [Read them on Google](https://share.google/SEZgqIIKLXwIXUWTM)',
@@ -212,7 +212,7 @@
 
   /* Chip label -> answer id */
   var LABEL = {
-    'Menu & prices': 'menu', 'Scoops': 'scoops', 'Sundaes': 'sundaes', 'Six Wonders': 'six', 'New flavours': 'newf', 'Sugar-free & jars': 'sugarfree',
+    'Menu': 'menu', 'Scoops': 'scoops', 'Sundaes': 'sundaes', 'Six Wonders': 'six', 'New flavours': 'newf', 'Sugar-free & jars': 'sugarfree',
     'Our outlets': 'outlets', 'Sahakarnagar': 'sahakarnagar', 'Sarjapur': 'sarjapur', 'Basavanagudi': 'basavanagudi', 'Opening hours': 'hours', 'Coming soon': 'comingsoon',
     'How to order': 'order', 'Partner with us': 'partner', 'Café programme': 'cafe', 'Distributor & retail': 'distributor', 'Franchise': 'franchise',
     'HORECA & B2B': 'horeca', 'White label': 'whitelabel', 'Allergies & diet': 'allergy', 'ScoopfulCares': 'cares', 'Talk to a person': 'person',
@@ -310,9 +310,9 @@
   }
 
   function itemLine(it) {
-    if (it.t === 'scoop') return it.n + ': ' + it.tier + ' scoop, ₹' + it.p;
-    if (it.t === 'sundae') return it.n + ': ' + it.tier + ' sundae, Mini ₹' + it.mini + ' or Regular ₹' + it.reg;
-    return 'Six Wonders: ₹699, one 700 ml cup with six flavours (Vanilla, Belgian Chocolate, Pistachio, Mango Alphonso, Rasmalai and Chocolate Roasted Almond), finished with mixed nuts and sauces.';
+    if (it.t === 'scoop') return it.n + ': ' + it.tier + ' scoop';
+    if (it.t === 'sundae') return it.n + ': ' + it.tier + ' sundae, in Mini or Regular';
+    return 'Six Wonders: one 700 ml cup with six flavours (Vanilla, Belgian Chocolate, Pistachio, Mango Alphonso, Rasmalai and Chocolate Roasted Almond), finished with mixed nuts and sauces.';
   }
 
   function flavourAnswer(items, n) {
@@ -321,9 +321,9 @@
     else if (wantsScoop && !wantsSundae) { a = items.filter(function (i) { return i.t === 'scoop'; }); if (a.length) f = a; }
     if (f.length === 1) {
       name = f[0].n;
-      text = itemLine(f[0]) + (f[0].t === 'sundae' ? '\n(Mini has 2 scoops, Regular has 3.)' : '') + '\n' + waLink('Order ' + name + ' on WhatsApp', "Hi Scoopful! I'd like to order " + name + '.');
+      text = itemLine(f[0]) + (f[0].t === 'sundae' ? '\n(Mini has 2 scoops, Regular has 3.)' : '') + '\nVisit us at an outlet, or order online through Zomato, Swiggy and Ownly.\n[Find an outlet](' + SITE + '/#locations)';
     } else {
-      text = "Here's what I found:\n" + f.map(function (i) { return '- ' + itemLine(i); }).join('\n') + '\n' + waLink('Order on WhatsApp', "Hi Scoopful! I'd like to place an order.");
+      text = "Here's what I found:\n" + f.map(function (i) { return '- ' + itemLine(i); }).join('\n') + '\nVisit us at an outlet, or order online through Zomato, Swiggy and Ownly.\n[Find an outlet](' + SITE + '/#locations)';
     }
     return { t: text, c: ['Scoops', 'Sundaes', 'How to order', 'Main menu'] };
   }
