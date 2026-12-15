@@ -61,6 +61,9 @@
     <div id="actions"></div>
     <div class="grp-title">Today</div>
     <div id="events"></div>
+    <div class="grp-title">Company expenses</div>
+    <button class="home-btn" id="goExp"><b>➕ Add an expense</b><span>Fuel, auto, stock, packaging, repairs… with a bill photo</span></button>
+    <div id="expBox"></div>
     <details style="margin-top:16px"><summary style="font-weight:800;color:var(--purple);cursor:pointer">Forgot to punch? Ask Revanth to approve</summary>
       <div class="card" style="margin-top:10px">
         <div class="field"><label>What did you forget?</label><div class="chips" id="mType"></div></div>
@@ -69,14 +72,15 @@
         <div class="err" id="mErr"></div>
         <button class="btn ghost big" id="mSend">Send for approval</button>
       </div></details>
-    <div class="note purple" style="margin-top:16px">Rules: Punch in when you start work. Check in when you reach each outlet, the factory, a stall or the market. Check out when you leave. Punch out when you finish. Photo and GPS are needed every time. Time is taken from Google, not from your phone.</div>
+    <div class="note purple" style="margin-top:16px">Rules: Punch in when you start work. Check in when you reach each outlet, the factory, a stall or the market. Check out when you leave. Punch out when you finish. A selfie is needed at punch in. GPS is needed every time. Time is taken from Google, not from your phone.</div>
   </section>
 
   <section class="screen" id="s-punch">
     <div class="sec-head"><div class="sec-letter" id="pIcon">⏱</div><div><h2 id="pTitle"></h2><small id="pSub"></small></div></div>
     <div class="field" id="placeBox"><label>Where are you?</label><div class="chips" id="places"></div></div>
+    <div class="field" id="errBox" style="display:none"><label>What is the errand?</label><div class="chips" id="errType"></div></div>
     <div class="gps" id="gps">📍 Finding your location…</div>
-    <div class="field"><label>Selfie (front camera, live)</label>
+    <div class="field" id="camBox"><label>Selfie (front camera, live) - only at punch in</label>
       <div class="cam" id="cam"><video id="video" autoplay playsinline muted></video></div>
       <button class="photo-btn" id="snap" type="button">📷 Take selfie</button>
     </div>
@@ -84,6 +88,25 @@
     <div class="err" id="pErr"></div>
     <button class="btn main big" id="pSave">Save</button>
     <button class="btn back big" id="pBack">Back</button>
+  </section>
+
+  <section class="screen" id="s-exp">
+    <div class="sec-head"><div class="sec-letter">₹</div><div><h2>Add an expense</h2><small>Revanth approves and pays it back</small></div></div>
+    <div class="field"><label for="eDate">Date you paid</label><input type="date" id="eDate"></div>
+    <div class="field"><label>What type?</label><div class="chips" id="eCat"></div></div>
+    <div class="field"><label for="eAmt">Amount (Rs)</label><input type="number" id="eAmt" inputmode="decimal" min="1" step="0.01" placeholder="e.g. 250"></div>
+    <div class="field"><label for="eWhat">Paid to / what for</label><input type="text" id="eWhat" placeholder="e.g. Petrol, Sahakarnagar to factory and back"></div>
+    <div class="field"><label>For which place?</label><div class="chips" id="ePlace"></div></div>
+    <div class="field"><label>How did you pay?</label><div class="toggle" id="ePaid"></div></div>
+    <div class="field"><label>Bill or payment screenshot</label>
+      <div class="hint">A photo of the bill, or a screenshot of the UPI payment. No bill = cannot be paid back.</div>
+      <div class="row-btns"><button type="button" id="eCam">📷 Photo of bill</button><button type="button" id="eGal">🖼 Screenshot</button></div>
+      <img class="thumb" id="eImg" alt="Bill">
+    </div>
+    <div class="field"><label for="eNote">Note (optional)</label><input type="text" id="eNote"></div>
+    <div class="err" id="eErr"></div>
+    <button class="btn main big" id="eSave">Send claim</button>
+    <button class="btn back big" id="eBack">Back</button>
   </section>
 </main>
 <script src="/forms/forms.js"></script>
@@ -93,7 +116,7 @@
 "use strict";
 var ATT_URL = window.SCOOPFUL_ATT_URL;  /* set in /forms/attendance-nudge.js */
 var $=SF.$, PIN="", DAY=null, P={}, stream=null, watch=null, best=null, photo=null;
-var PLACES=["Sahakarnagar","Sarjapur","Basavanagudi","Manufacturing / production","1966 Central Kitchen","Stall / event","Supplier / market","Office / home","Other"];
+var PLACES=["Sahakarnagar","Sarjapur","Basavanagudi","Office / home","Scoopful errand","Stall / event","Supplier / market","Other","Manufacturing / production","1966 Central Kitchen"];
 var ICON={"Punch in":"▶","Check in":"📍","Check out":"↩","Punch out":"■"};
 function device(){ var d=SF.store("scoopful_att_device"); if(!d){ d="P"+Date.now().toString(36)+Math.random().toString(36).slice(2,8); SF.store("scoopful_att_device",d); } return d; }
 function api(params){
@@ -142,6 +165,7 @@ function home(){
   $("events").innerHTML=s.ev.length? s.ev.map(function(r){ return '<div class="ev"><div class="t">'+SF.esc(r.time)+'</div><div><b>'+SF.esc(ICON[r.type]||"•")+' '+SF.esc(r.type)+(r.place?' · '+SF.esc(r.place):'')+'</b>'+
       (r.dist!==''&&r.dist!==undefined?'<small>'+SF.esc(r.dist)+' m from the place · GPS ±'+SF.esc(r.acc)+' m</small>':'')+(r.flags?'<div class="fl">⚠ '+SF.esc(r.flags)+'</div>':'')+'</div></div>'; }).join("")
     : '<div class="hint">Nothing yet today.</div>';
+  paintExp();
   SF.chips($("mType"),["Punch in","Check in","Check out","Punch out"],P.mType,function(v){P.mType=v;home();});
   $("stepLabel").textContent="Attendance"; SF.show("s-home");
 }
@@ -156,10 +180,16 @@ function start(k){
   $("pIcon").textContent=ICON[P.type]; $("pTitle").textContent=P.type; $("pSub").textContent=DAY.date;
   $("placeBox").style.display=(P.type==="Check out")?"none":"block";
   $("noteLbl").textContent=P.type==="Punch out"?"What did you do today? (one line, needed)":P.type==="Check in"?"What will you do here? (optional)":"Note (optional)";
-  paintPlaces(); startGps(); startCam();
+  var needSelfie=P.type==="Punch in"; $("camBox").style.display=needSelfie?"block":"none";
+  paintPlaces(); startGps(); if(needSelfie) startCam();
   $("stepLabel").textContent=P.type; SF.show("s-punch");
 }
-function paintPlaces(){ SF.chips($("places"),PLACES,P.place,function(v){P.place=v;paintPlaces();}); }
+var ERR=["Buying ingredients","Buying raw materials","Buying packaging","Getting something fixed","Other errand"];
+var ERR_CAT={"Buying ingredients":"Stock / ingredients","Buying raw materials":"Stock / ingredients","Buying packaging":"Packaging / cups","Getting something fixed":"Repairs / service","Other errand":"Other"};
+function paintPlaces(){ SF.chips($("places"),PLACES,P.place,function(v){P.place=v;paintPlaces();});
+  var er=P.type==="Check in"&&P.place==="Scoopful errand"; $("errBox").style.display=er?"block":"none";
+  if(er) SF.chips($("errType"),ERR,P.errand,function(v){P.errand=v;paintPlaces();});
+  if(P.type==="Check in") $("noteLbl").textContent=P.place==="Scoopful errand"?"Where are you going, and for what? (needed)":P.place==="Other"?"Which place? (needed)":"What will you do here? (optional)"; }
 function gpsPaint(msg,cls){ var g=$("gps"); g.className="gps "+(cls||""); g.innerHTML=msg; }
 function startGps(){
   if(!navigator.geolocation){ gpsPaint("📍 This phone cannot share location. Use Chrome.","bad"); return; }
@@ -199,15 +229,19 @@ function snap(){
 function stopCamOnly(){ if(stream){ stream.getTracks().forEach(function(t){t.stop();}); stream=null; } }
 $("snap").onclick=snap;
 $("pSave").onclick=function(){
-  var m=[]; if(P.type!=="Check out"&&!P.place) m.push("where you are"); if(!best) m.push("location (wait for GPS)"); if(!photo) m.push("selfie");
+  var m=[]; if(P.type!=="Check out"&&!P.place) m.push("where you are"); if(!best) m.push("location (wait for GPS)"); if(P.type==="Punch in"&&!photo) m.push("selfie");
   if(P.type==="Punch out"&&!$("note").value.trim()) m.push("what you did today");
   if(P.place==="Other"&&!$("note").value.trim()) m.push("write the place in the note");
+  if(P.type==="Check in"&&P.place==="Scoopful errand"&&!P.errand) m.push("what the errand is");
+  if(P.type==="Check in"&&P.place==="Scoopful errand"&&$("note").value.trim().length<5) m.push("where you are going (in the note)");
   if(m.length){ $("pErr").textContent="Please add: "+m.join(", ")+"."; return; }
   var btn=this; SF.busy(btn);
-  send({type:P.type,place:P.place,lat:best.lat,lng:best.lng,acc:best.acc,photo:photo,note:$("note").value.trim()}).then(function(j){
+  var noteTxt=(P.type==="Check in"&&P.place==="Scoopful errand"?P.errand+": ":"")+$("note").value.trim(); var wasErr=P.type==="Check out"&&P.place==="Scoopful errand", openNote=(state().open||{}).note||"";
+  send({type:P.type,place:P.place,lat:best.lat,lng:best.lng,acc:best.acc,photo:P.type==="Punch in"?photo:"",note:noteTxt}).then(function(j){
     DAY.today=j.today; DAY.time=j.time||DAY.time; stopCam();
     var nxt={"Punch in":"Next: check in when you reach your first place.","Check in":"Remember to check out when you leave.","Check out":"Next: check in at the next place, or punch out if you are done.","Punch out":"Good work today. See you tomorrow!"}[P.type];
     alert("✓ "+P.type+" saved at "+j.time+".\n"+nxt+(j.flags&&j.flags.length?"\n\nNote: "+j.flags.join("; "):""));
+    if(wasErr&&confirm("Did you spend money on this errand?\nTap OK to add the expense now.")){ openExp(openNote); return; }
     refresh().catch(home);
   }).catch(function(e){ $("pErr").textContent=errText(e); }).then(function(){ SF.idle(btn); });
 };
@@ -218,6 +252,62 @@ $("mSend").onclick=function(){
   send({type:"Missed punch",place:"",missedType:P.mType,missedTime:$("mTime").value,note:$("mWhy").value.trim()})
     .then(function(j){ DAY.today=j.today; $("mWhy").value=""; $("mTime").value=""; P.mType=""; alert("Sent. Revanth will approve it in the sheet."); home(); })
     .catch(function(e){ $("mErr").textContent=errText(e); }).then(function(){ SF.idle(btn); });
+};
+/* ---------- expenses ---------- */
+var E={}, CATS=["Fuel / travel","Auto / cab / bus","Stock / ingredients","Packaging / cups","Repairs / service","Stall / event","Courier / delivery","Food during work","Phone / internet","Other"];
+function rs(n){ return "Rs "+(Math.round((n||0)*100)/100).toLocaleString("en-IN"); }
+function paintExp(){
+  var x=DAY.expenses||{items:[],pending:0,approved:0,paid:0};
+  var pill={Pending:"Planned",Approved:"Ready",Paid:"Posted"};
+  $("expBox").innerHTML='<div class="scores"><div>Waiting for Revanth to approve</div><div class="v">'+rs(x.pending)+'</div>'+
+    '<div>Approved, to be paid to you</div><div class="v">'+rs(x.approved)+'</div><div>Paid back this month</div><div class="v">'+rs(x.paid)+'</div></div>'+
+    (x.items.length? x.items.map(function(i){ return '<div class="ev"><div class="t">'+SF.esc(i.date.slice(0,6))+'</div><div style="flex:1"><b>'+SF.esc(i.cat)+' · '+rs(i.amt)+
+      ' <span class="pill '+pill[i.status]+'">'+SF.esc(i.status)+'</span></b><small>'+SF.esc(i.what)+'</small>'+(i.flags?'<div class="fl">⚠ '+SF.esc(i.flags)+'</div>':'')+
+      (i.note?'<small><br>Revanth: '+SF.esc(i.note)+'</small>':'')+'</div></div>'; }).join("") : '<div class="hint">No claims yet.</div>');
+}
+function expForm(){
+  SF.chips($("eCat"),CATS,E.cat,function(v){E.cat=v;expForm();});
+  SF.chips($("ePlace"),PLACES,E.place,function(v){E.place=v;expForm();});
+  SF.chips($("ePaid"),["Cash","UPI (my account)","My card"],E.paidBy,function(v){E.paidBy=v;expForm();});
+}
+function pickBill(useCam){
+  var inp=document.createElement("input"); inp.type="file"; inp.accept="image/*"; if(useCam) inp.setAttribute("capture","environment");
+  inp.onchange=function(){
+    var f=inp.files&&inp.files[0]; if(!f) return;
+    var url=window.URL.createObjectURL(f), img=new Image();
+    img.onload=function(){
+      var max=1400, r=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)), c=document.createElement("canvas");
+      c.width=Math.round(img.naturalWidth*r); c.height=Math.round(img.naturalHeight*r);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height); window.URL.revokeObjectURL(url);
+      E.photo=c.toDataURL("image/jpeg",0.75); $("eImg").src=E.photo; $("eImg").classList.add("on");
+    };
+    img.onerror=function(){ $("eErr").textContent="This picture could not be read. Try again."; };
+    img.src=url;
+  };
+  inp.click();
+}
+function openExp(errNote){
+  E={}; $("eDate").value=SF.today(); $("eDate").max=SF.today(); $("eAmt").value=""; $("eWhat").value=""; $("eNote").value=""; $("eErr").textContent="";
+  $("eImg").classList.remove("on"); $("eImg").removeAttribute("src");
+  var s=state(); if(s.open) E.place=s.open.place;
+  if(errNote){ var t=errNote.split(":")[0]; E.place="Scoopful errand"; E.cat=ERR_CAT[t]||""; $("eWhat").value=errNote; }
+  expForm(); $("stepLabel").textContent="Expense"; SF.show("s-exp");
+}
+$("goExp").onclick=function(){ openExp(""); };
+$("eCam").onclick=function(){ pickBill(true); }; $("eGal").onclick=function(){ pickBill(false); };
+$("eBack").onclick=home;
+$("eSave").onclick=function(){
+  var amt=parseFloat($("eAmt").value), m=[];
+  if(!$("eDate").value) m.push("date"); if(!E.cat) m.push("type"); if(!(amt>0)) m.push("amount");
+  if($("eWhat").value.trim().length<3) m.push("what it was for"); if(!E.place) m.push("place"); if(!E.paidBy) m.push("how you paid"); if(!E.photo) m.push("bill photo");
+  if(m.length){ $("eErr").textContent="Please add: "+m.join(", ")+"."; return; }
+  if(amt>2000&&!confirm("Rs "+amt+" is a big claim. Is the amount correct?")) return;
+  $("eErr").textContent=""; var btn=this; SF.busy(btn,"Sending");
+  send({kind:"expense",expDate:$("eDate").value,category:E.cat,amount:amt,what:$("eWhat").value.trim(),place:E.place,paidBy:E.paidBy,photo:E.photo,note:$("eNote").value.trim(),id:"E"+Date.now()+Math.random().toString(36).slice(2,6)})
+    .then(function(j){ DAY.expenses=j.expenses; alert("✓ Claim sent: "+E.cat+", Rs "+amt+".\nRevanth will approve it."+(j.flags&&j.flags.length?"\n\nNote: "+j.flags.join("; "):"")); home(); })
+    .catch(function(e){ var x=String(e&&e.message), em={BAD_AMOUNT:"Check the amount.",NO_BILL:"Add the bill photo.",TOO_OLD:"This bill is older than 30 days. Talk to Revanth.",FUTURE_DATE:"The date is in the future.",NO_DETAIL:"Write what it was for."};
+      $("eErr").textContent=em[x]||errText(e); })
+    .then(function(){ SF.idle(btn); });
 };
 /* ---------- PIN ---------- */
 function open(pin,silent){
