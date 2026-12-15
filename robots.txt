@@ -6,5 +6,8 @@ Disallow: /stock/
 Disallow: /training/
 Disallow: /tasks/
 Disallow: /forms/
+Disallow: /attendance/
+Disallow: /scoopful-website-upload/
+Disallow: /Scoopful_Website_Redesign.html
 
 Sitemap: https://scoopful.in/sitemap.xml

@@ -260,12 +260,12 @@ h2 em,.acc{font:400 .92em/1 var(--acc);font-style:normal}
 <a class="sr" href="#arcade">Skip to the games</a>
 
 <header class="nav" role="banner">
-  <a class="logo" href="index.html" aria-label="Scoopful home"><img src="assets/logo/wordmark-ink.svg" alt="Scoopful" width="120" height="44"></a>
+  <a class="logo" href="/" aria-label="Scoopful home"><img src="assets/logo/wordmark-ink.svg" alt="Scoopful" width="120" height="44"></a>
   <ul>
     <li><a href="#arcade">Games</a></li>
     <li><a href="#reward">Scratch card</a></li>
     <li><a href="menu.html">Menu</a></li>
-    <li><a href="index.html">Home</a></li>
+    <li><a href="/">Home</a></li>
   </ul>
   <div class="right">
     <a class="credits" id="credits" href="#reward" aria-label="Scratch cards ready"><span>Cards ready</span><b id="creditN">0</b></a>
@@ -401,7 +401,7 @@ h2 em,.acc{font:400 .92em/1 var(--acc);font-style:normal}
   <div class="foot-in">
     <div><img src="assets/logo/wordmark-flat.svg" alt="Scoopful" width="150" height="44"><p style="margin-top:14px;max-width:26rem;font-weight:500;color:#e6dcf3">Small-batch, eggless ice cream, made in Bengaluru. Open daily 9am to 11pm.</p></div>
     <div><h4>Visit</h4><ul><li><a href="sahakarnagar.html">Sahakarnagar</a></li><li><a href="sarjapur.html">Sarjapur Road</a></li><li><a href="basavanagudi.html">Basavanagudi</a></li></ul></div>
-    <div><h4>More</h4><ul><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="https://wa.me/919019414130?text=Hi+Scoopful%2C+I+have+a+bulk+or+event+enquiry." target="_blank" rel="noopener">Bulk and events: WhatsApp</a></li><li><a href="privacy-policy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></li></ul></div>
+    <div><h4>More</h4><ul><li><a href="/">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="https://wa.me/919019414130?text=Hi+Scoopful%2C+I+have+a+bulk+or+event+enquiry." target="_blank" rel="noopener">Bulk and events: WhatsApp</a></li><li><a href="privacy-policy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></li></ul></div>
   </div>
   <p class="small">The flavour pictures on this page are illustrations made with AI. In the outlets, everything is served in cups. Game progress and scratch cards are saved only in your browser on this device.</p>
 </footer>
@@ -1077,7 +1077,7 @@ function qStep2() {
 function qResult(k) {
   const slug = D.quiz.groups[qa].f[k], f = FBY[slug];
   qDots(1);
-  qbody.innerHTML = '<div class="qres"><div class="qimg"><img src="' + IMG + 'scoop-' + slug + '.webp" alt="" width="480" height="480"></div><div><p class="chip">Your scoop</p><h3>You are ' + esc(f.name) + '.</h3><p class="line">' + esc(D.quiz.lines[slug]) + '</p><div class="btns"><a class="btn hot sm" href="index.html#locations">Where to find it</a><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('I am ' + f.name + ' on the Scoopful quiz. Which scoop are you? https://scoopful.in/playground') + '">Share</a><button class="btn sm" type="button" id="qAgain">Again</button></div></div></div>';
+  qbody.innerHTML = '<div class="qres"><div class="qimg"><img src="' + IMG + 'scoop-' + slug + '.webp" alt="" width="480" height="480"></div><div><p class="chip">Your scoop</p><h3>You are ' + esc(f.name) + '.</h3><p class="line">' + esc(D.quiz.lines[slug]) + '</p><div class="btns"><a class="btn hot sm" href="/#locations">Where to find it</a><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('I am ' + f.name + ' on the Scoopful quiz. Which scoop are you? https://scoopful.in/playground') + '">Share</a><button class="btn sm" type="button" id="qAgain">Again</button></div></div></div>';
   burstEl(qbody, 40);
   earn('quiz', $('#qNote')); track('quiz_result', { scoop: slug });
 }
