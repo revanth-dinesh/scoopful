@@ -88,6 +88,12 @@
       <button class="photo-btn" id="nativeCam" type="button" style="display:none;margin-top:8px">🤳 Use the phone camera instead</button>
     </div>
     <div class="field" id="noteBox"><label for="note" id="noteLbl">Note (optional)</label><input type="text" id="note"></div>
+    <div id="dayLog" style="display:none">
+      <div class="grp-title">Jobs you timed today</div>
+      <div class="hint">Write one line on each job: what got done, what is pending.</div>
+      <div id="jobs"></div>
+      <div class="field"><label for="tmrw">What is left for tomorrow? (optional)</label><input type="text" id="tmrw"></div>
+    </div>
     <div class="err" id="pErr"></div>
     <button class="btn main big" id="pSave">Save</button>
     <button class="btn back big" id="pBack">Back</button>
@@ -187,10 +193,24 @@ function start(k){
   photo=null; best=null; $("note").value=""; $("pErr").textContent="";
   $("pIcon").textContent=ICON[P.type]; $("pTitle").textContent=P.type; $("pSub").textContent=DAY.date;
   $("placeBox").style.display=(P.type==="Check out")?"none":"block";
-  $("noteLbl").textContent=P.type==="Punch out"?"What did you do today? (one line, needed)":P.type==="Check in"?"What will you do here? (optional)":"Note (optional)";
+  $("dayLog").style.display=P.type==="Punch out"?"block":"none"; if(P.type==="Punch out") paintJobs();
+  $("noteLbl").textContent=P.type==="Punch out"?"What did you do today? (needed)":P.type==="Check in"?"What will you do here? (optional)":"Note (optional)";
   var needSelfie=P.type==="Punch in"; $("camBox").style.display=needSelfie?"block":"none";
   $("stepLabel").textContent=P.type; SF.show("s-punch"); paintPlaces();
   if(needSelfie) startCam(startGps); else startGps();   /* one permission question at a time */
+}
+function paintJobs(){
+  var jobs=(DAY&&DAY.jobs)||[]; $("tmrw").value="";
+  $("jobs").innerHTML=jobs.length?jobs.map(function(j,i){ return '<div class="card"><b>'+SF.esc(j.task)+'</b> <small style="color:var(--muted)">'+SF.esc([j.place,(j.start&&j.end?j.start+"-"+j.end:""),(j.mins?j.mins+" min":"")].filter(String).join(" · "))+'</small>'+
+    '<input type="text" data-job="'+i+'" value="'+SF.esc(j.notes||"")+'" placeholder="How did it go?" style="margin-top:8px"></div>'; }).join("")
+    :'<div class="hint">No jobs timed today. From tomorrow, tap Start and Stop on the Tasks page for every job.</div>';
+}
+function dayNote(){
+  var lines=[$("note").value.trim()], jobs=(DAY&&DAY.jobs)||[];
+  var j=jobs.map(function(x,i){ var el=document.querySelector('[data-job="'+i+'"]'), c=el?el.value.trim():""; return "- "+x.task+(x.place?" ("+x.place+(x.mins?", "+x.mins+" min":"")+")":"")+(c?": "+c:""); });
+  if(j.length) lines.push("Jobs:\n"+j.join("\n"));
+  if($("tmrw").value.trim()) lines.push("Tomorrow: "+$("tmrw").value.trim());
+  return lines.join("\n").slice(0,1500);
 }
 var ERR=["Buying ingredients","Buying raw materials","Buying packaging","Getting something fixed","Other errand"];
 var ERR_CAT={"Buying ingredients":"Stock / ingredients","Buying raw materials":"Stock / ingredients","Buying packaging":"Packaging / cups","Getting something fixed":"Repairs / service","Other errand":"Other"};
@@ -306,7 +326,7 @@ $("pSave").onclick=function(){
   if(P.type==="Check in"&&P.place==="Scoopful errand"&&$("note").value.trim().length<5) m.push("where you are going (in the note)");
   if(m.length){ $("pErr").textContent="Please add: "+m.join(", ")+"."; return; }
   var btn=this; SF.busy(btn);
-  var noteTxt=(P.type==="Check in"&&P.place==="Scoopful errand"?P.errand+": ":"")+$("note").value.trim(); var wasErr=P.type==="Check out"&&P.place==="Scoopful errand", openNote=(state().open||{}).note||"";
+  var noteTxt=P.type==="Punch out"?dayNote():(P.type==="Check in"&&P.place==="Scoopful errand"?P.errand+": ":"")+$("note").value.trim(); var wasErr=P.type==="Check out"&&P.place==="Scoopful errand", openNote=(state().open||{}).note||"";
   send({type:P.type,place:P.place,lat:best.lat,lng:best.lng,acc:best.acc,photo:P.type==="Punch in"?photo:"",note:noteTxt}).then(function(j){
     DAY.today=j.today; DAY.time=j.time||DAY.time; stopCam();
     var nxt={"Punch in":"Next: check in when you reach your first place.","Check in":"Remember to check out when you leave.","Check out":"Next: check in at the next place, or punch out if you are done.","Punch out":"Good work today. See you tomorrow!"}[P.type];
