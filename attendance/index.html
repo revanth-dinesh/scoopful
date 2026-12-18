@@ -155,6 +155,7 @@ function home(){
   $("statusBox").innerHTML = !s.pin ? '<div class="status off">Not punched in yet<small>Punch in by '+SF.esc(DAY.punchInBy)+'.</small></div>'
     : s.pout ? '<div class="status done">Day closed<small>'+SF.esc(first.time)+' to '+SF.esc(last.time)+'. Thank you!</small></div>'
     : '<div class="status on">On duty since '+SF.esc(first.time)+(s.open?'<small>Now at: '+SF.esc(s.open.place)+' (since '+SF.esc(s.open.time)+')</small>':'<small>Not checked in at a place right now.</small>')+'</div>';
+  if(!s.pout) $("statusBox").innerHTML+='<div class="note purple">🕚 Shift: '+SF.esc(DAY.punchInBy)+' to '+SF.esc(DAY.punchOutRemind||"21:00")+'. Breaks: 40 min lunch and 20 min snacks.</div>';
   var mo=DAY.month||{}, late=s.pin&&!s.pout&&DAY.time>=(DAY.punchOutRemind||"21:00");
   if(late) $("statusBox").innerHTML+='<div class="note red">🌙 It is '+SF.esc(DAY.time)+'. Punch out before you finish for the day.</div>';
   if(!s.pin&&DAY.time>DAY.punchInBy) $("statusBox").innerHTML+='<div class="note red">⏰ Punch in time was '+SF.esc(DAY.punchInBy)+'. Punch in now. It will show as late.</div>';
