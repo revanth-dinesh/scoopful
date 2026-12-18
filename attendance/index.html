@@ -27,6 +27,8 @@
 .cam video,.cam img{width:100%;height:100%;object-fit:cover;display:block}
 .cam img{object-fit:contain}
 .cam video{transform:scaleX(-1)}
+.cam .camnote{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:#fff;font-weight:700;line-height:1.4;white-space:pre-line;background:rgba(0,0,0,.55)}
+.cam .camnote:empty{display:none}
 .gps{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;font-weight:700}
 .gps.good{border-color:var(--pista);background:var(--pista-soft);color:#2f6b1c}
 .gps.weak{border-color:var(--mango);background:var(--mango-soft);color:#6a4300}
@@ -83,6 +85,7 @@
     <div class="field" id="camBox"><label>Selfie (front camera, live) - only at punch in</label>
       <div class="cam" id="cam"><video id="video" autoplay playsinline muted></video></div>
       <button class="photo-btn" id="snap" type="button">📷 Take selfie</button>
+      <button class="photo-btn" id="nativeCam" type="button" style="display:none;margin-top:8px">🤳 Use the phone camera instead</button>
     </div>
     <div class="field" id="noteBox"><label for="note" id="noteLbl">Note (optional)</label><input type="text" id="note"></div>
     <div class="err" id="pErr"></div>
@@ -114,6 +117,10 @@
 <script>
 (function(){
 "use strict";
+/* Camera and GPS only work on https pages */
+if(location.protocol==="http:"&&location.hostname!=="localhost"){ location.replace("https:"+location.href.slice(5)); return; }
+var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+var INAPP=/FBAN|FBAV|Instagram|WhatsApp|Line\/|Snapchat|GSA\//i.test(navigator.userAgent);
 var ATT_URL = window.SCOOPFUL_ATT_URL;  /* set in /forms/attendance-nudge.js */
 var $=SF.$, PIN="", DAY=null, P={}, stream=null, watch=null, best=null, photo=null;
 var PLACES=["Sahakarnagar","Sarjapur","Basavanagudi","Office / home","Scoopful errand","Stall / event","Supplier / market","Other","Manufacturing / production","1966 Central Kitchen"];
@@ -181,8 +188,8 @@ function start(k){
   $("placeBox").style.display=(P.type==="Check out")?"none":"block";
   $("noteLbl").textContent=P.type==="Punch out"?"What did you do today? (one line, needed)":P.type==="Check in"?"What will you do here? (optional)":"Note (optional)";
   var needSelfie=P.type==="Punch in"; $("camBox").style.display=needSelfie?"block":"none";
-  paintPlaces(); startGps(); if(needSelfie) startCam();
-  $("stepLabel").textContent=P.type; SF.show("s-punch");
+  $("stepLabel").textContent=P.type; SF.show("s-punch"); paintPlaces();
+  if(needSelfie) startCam(startGps); else startGps();   /* one permission question at a time */
 }
 var ERR=["Buying ingredients","Buying raw materials","Buying packaging","Getting something fixed","Other errand"];
 var ERR_CAT={"Buying ingredients":"Stock / ingredients","Buying raw materials":"Stock / ingredients","Buying packaging":"Packaging / cups","Getting something fixed":"Repairs / service","Other errand":"Other"};
@@ -200,33 +207,95 @@ function startGps(){
     var cls=best.acc<=50?"good":best.acc<=100?"weak":"bad";
     gpsPaint("📍 Location found · accurate to ±"+best.acc+" m"+(best.acc>50?"<br><small>Go near a window or outside for a better reading.</small>":""),cls);
   },function(e){
-    gpsPaint(e.code===1?"📍 Location is blocked. Phone Settings → Chrome → Location → Allow, then reload.":"📍 Cannot get location. Turn on GPS and try again.","bad");
+    gpsPaint(e.code===1?(IOS?"📍 Location is blocked. iPhone Settings → Privacy &amp; Security → Location Services → Safari Websites (or Chrome) → While Using the App. Then reload this page."
+      :"📍 Location is blocked. Phone Settings → Chrome → Location → Allow, then reload."):"📍 Cannot get location. Turn on GPS and try again.","bad");
   },{enableHighAccuracy:true,maximumAge:0,timeout:30000});
 }
-function startCam(){
-  var cam=$("cam"); cam.innerHTML='<video id="video" autoplay playsinline muted></video>';
-  $("snap").textContent="📷 Take selfie"; $("snap").classList.remove("done");
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ $("pErr").textContent="Camera not available. Open this page in Chrome."; return; }
-  navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:960}},audio:false}).then(function(s){ stream=s; $("video").srcObject=s; })
-    .catch(function(){ $("pErr").textContent="Camera is blocked. Allow the camera for this page and reload."; });
+var camWanted=false, camTry=0;
+function camNote(t){ var n=$("camNote"); if(n) n.textContent=t||""; }
+function camHelp(e){
+  var n=e&&e.name;
+  if(n==="NotAllowedError"||n==="SecurityError") return IOS
+    ? "Camera is blocked for this page.\n1. In Safari, tap aA (left of the address) → Website Settings → Camera → Allow.\n2. Also check iPhone Settings → Apps → Safari (or Chrome) → Camera is not Deny.\nThen tap Try again."
+    : "Camera is blocked for this page. Tap the icon left of the address → Permissions → Camera → Allow. Then tap Try again.";
+  if(n==="NotReadableError"||n==="AbortError") return "The camera is busy. Close any call or camera app, then tap Try again.";
+  if(n==="NotFoundError"||n==="OverconstrainedError") return "No front camera found. Tap Try again.";
+  return "The camera did not start"+(n?" ("+n+")":"")+". Tap Try again.";
 }
+function camFail(msg){
+  camWanted=false; stopTracks(); camNote(msg);
+  $("snap").textContent="🔄 Try again"; $("snap").classList.remove("done"); $("nativeCam").style.display="flex";
+}
+function getCam(){
+  var md=navigator.mediaDevices;
+  return md.getUserMedia({video:{facingMode:"user"},audio:false}).catch(function(e){
+    if(e&&(e.name==="OverconstrainedError"||e.name==="NotFoundError")) return md.getUserMedia({video:true,audio:false});
+    throw e;
+  });
+}
+function startCam(then){
+  var done=false; function settle(){ if(!done){ done=true; if(then&&$("s-punch").classList.contains("on")) then(); } }
+  stopTracks(); camWanted=true; var my=++camTry;
+  var cam=$("cam"); cam.innerHTML=""; cam.onclick=null;
+  /* iPhone Safari only shows a live camera in a muted, inline video that is told to play */
+  var v=document.createElement("video"); v.id="video";
+  v.muted=true; v.defaultMuted=true; v.playsInline=true; v.autoplay=true;
+  v.setAttribute("muted",""); v.setAttribute("playsinline",""); v.setAttribute("webkit-playsinline",""); v.setAttribute("autoplay","");
+  var note=document.createElement("div"); note.className="camnote"; note.id="camNote";
+  cam.appendChild(v); cam.appendChild(note);
+  $("snap").textContent="📷 Take selfie"; $("snap").classList.remove("done"); $("nativeCam").style.display="none";
+  if(window.isSecureContext===false||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    camFail(INAPP ? "This app's browser cannot open the camera. Tap ⋯ and choose Open in "+(IOS?"Safari":"Chrome")+", or type scoopful.in/attendance in "+(IOS?"Safari":"Chrome")+"."
+                  : "This browser cannot open the live camera. Open scoopful.in/attendance in "+(IOS?"Safari":"Chrome")+".");
+    settle(); return;
+  }
+  camNote("Starting the camera… tap Allow if the phone asks.");
+  getCam().then(function(s){
+    if(!camWanted||my!==camTry){ s.getTracks().forEach(function(t){t.stop();}); settle(); return; }
+    stream=s; v.srcObject=s; settle();
+    v.onplaying=function(){ camNote(""); };
+    var p=v.play();
+    if(p&&p.catch) p.catch(function(){
+      camNote("Tap here to start the camera");
+      cam.onclick=function(){ cam.onclick=null; v.play().then(function(){ camNote(""); }).catch(function(){ camFail("The camera could not start. Tap Try again, or use the phone camera button below."); }); };
+    });
+  }).catch(function(e){ if(my!==camTry) return; camFail(camHelp(e)); settle(); });
+}
+function stopTracks(){ if(stream){ stream.getTracks().forEach(function(t){t.stop();}); stream=null; } }
+function stopCamOnly(){ camWanted=false; stopTracks(); }
 function stopCam(){
-  if(stream){ stream.getTracks().forEach(function(t){t.stop();}); stream=null; }
+  stopCamOnly();
   if(watch!==null&&navigator.geolocation){ navigator.geolocation.clearWatch(watch); watch=null; }
 }
-function snap(){
-  if(photo){ photo=null; startCam(); return; }
-  var v=$("video"); if(!v||!v.videoWidth){ $("pErr").textContent="Wait for the camera to start."; return; }
-  var w=720, h=Math.round(w*v.videoHeight/v.videoWidth), c=document.createElement("canvas"); c.width=w; c.height=h;
-  var x=c.getContext("2d"); x.translate(w,0); x.scale(-1,1); x.drawImage(v,0,0,w,h); x.setTransform(1,0,0,1,0,0);
-  var d=new Date(), stamp=[ "Naveen · "+P.type+(P.place?" · "+P.place:""), SF.prettyDate(SF.today())+" "+SF.pad(d.getHours())+":"+SF.pad(d.getMinutes())+":"+SF.pad(d.getSeconds())+" (phone)",
+function keepSelfie(src,w,h,mirror,how){
+  var c=document.createElement("canvas"); c.width=w; c.height=h; var x=c.getContext("2d");
+  if(mirror){ x.translate(w,0); x.scale(-1,1); } x.drawImage(src,0,0,w,h); x.setTransform(1,0,0,1,0,0);
+  var d=new Date(), stamp=[ "Naveen · "+P.type+(P.place?" · "+P.place:"")+(how?" · "+how:""), SF.prettyDate(SF.today())+" "+SF.pad(d.getHours())+":"+SF.pad(d.getMinutes())+":"+SF.pad(d.getSeconds())+" (phone)",
     best?("GPS "+best.lat+", "+best.lng+" ±"+best.acc+" m"):"GPS not found yet" ];
   x.fillStyle="rgba(76,42,114,.78)"; x.fillRect(0,h-92,w,92); x.fillStyle="#fff"; x.font="bold 24px sans-serif";
   stamp.forEach(function(t,i){ x.fillText(t,14,h-62+i*28); });
-  photo=c.toDataURL("image/jpeg",0.72); stopCamOnly();
-  $("cam").innerHTML='<img alt="Selfie" src="'+photo+'">'; $("snap").textContent="✓ Selfie taken. Tap to take again"; $("snap").classList.add("done");
+  photo=c.toDataURL("image/jpeg",0.72); stopCamOnly(); $("pErr").textContent="";
+  $("cam").onclick=null; $("cam").innerHTML='<img alt="Selfie" src="'+photo+'">'; $("snap").textContent="✓ Selfie taken. Tap to take again"; $("snap").classList.add("done");
+  $("nativeCam").style.display="none";
 }
-function stopCamOnly(){ if(stream){ stream.getTracks().forEach(function(t){t.stop();}); stream=null; } }
+function snap(){
+  if(photo){ photo=null; startCam(); return; }
+  if(!stream){ if(camWanted){ $("pErr").textContent="Wait for the camera to start."; return; } startCam(); return; }   /* camera failed: try again */
+  var v=$("video"); if(!v||!v.videoWidth){ $("pErr").textContent="Wait for the camera to start."; if(v&&v.paused) v.play().catch(function(){}); return; }
+  var w=720; keepSelfie(v,w,Math.round(w*v.videoHeight/v.videoWidth),true,"");
+}
+/* Fallback when the live camera can't run here: the phone's own front camera */
+$("nativeCam").onclick=function(){
+  var inp=document.createElement("input"); inp.type="file"; inp.accept="image/*"; inp.setAttribute("capture","user");
+  inp.onchange=function(){
+    var f=inp.files&&inp.files[0]; if(!f) return;
+    var url=window.URL.createObjectURL(f), img=new Image();
+    img.onload=function(){ var w=720, h=Math.round(w*img.naturalHeight/img.naturalWidth); keepSelfie(img,w,h,false,"phone camera"); window.URL.revokeObjectURL(url); };
+    img.onerror=function(){ $("pErr").textContent="This photo could not be read. Try again."; };
+    img.src=url;
+  };
+  inp.click();
+};
 $("snap").onclick=snap;
 $("pSave").onclick=function(){
   var m=[]; if(P.type!=="Check out"&&!P.place) m.push("where you are"); if(!best) m.push("location (wait for GPS)"); if(P.type==="Punch in"&&!photo) m.push("selfie");
