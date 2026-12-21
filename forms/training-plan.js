@@ -20,12 +20,12 @@ window.SCOOPFUL_TRAINING = {
         ["Close the shift. Tubs closed, scoop washed, counter clean, closing temperature and freezer photo sent to the group.", "Trainee does the closing steps in order."]
       ] },
     "2": { part: "Scoop Start", code: "S2", name: "Scoop & Serve", when: "Between orders. Finish all steps the same day.",
-      proof: "Photo of one Regular sundae and one Six Wonders made by the trainee",
+      proof: "Photo of the Mini Classic Vanilla Bean and Mini Oreo KitKat made by the trainee",
       steps: [
         ["Prices. Scoops 69, 79, 89. Sundaes Mini / Regular: 119 / 159, 139 / 169, 159 / 199. Six Wonders 499.", "Trainee says the price of any 5 items you ask."],
-        ["Sundaes. Mini = 2 scoops of 60 g. Regular = 3 scoops of 60 g. Read the recipe card. Trainee makes one Mini and one Regular.", "Right flavours, right number of scoops, right cup."],
-        ["Sauce and toppings. Sauce weighed (15 g Mini, 25 g Regular). Toppings with the spoon. Sticker on, cup edge clean.", "Both sundaes pass the check."],
-        ["Six Wonders. 6 flavours, 80 g each. Almond, cashew, pistachio 2 spoons each. Caramel 15 g, chocolate sauce 15 g. No wafer. 700 ml cup.", "Trainee makes one without looking at the card."],
+        ["Sundaes. Mini = 2 scoops of 60 g. Regular = 3 scoops of 60 g. Practice only these two Minis: Classic Vanilla Bean (Vanilla x2) and Oreo KitKat (Vanilla + Cookies N Cream). Read the recipe card. Do not make a Regular or any other sundae for practice.", "Right flavours, 2 scoops each, 450 ml cup."],
+        ["Sauce and toppings. Sauce weighed (15 g Mini, 25 g Regular). Classic Vanilla Bean: chocolate sauce, 1 spoon sprinkles, 1 wafer. Oreo KitKat: chocolate sauce, 1 spoon Oreo, 1 spoon KitKat. Sticker on, cup edge clean.", "Both Minis pass the check."],
+        ["Six Wonders. Do not make one in training, it uses 6 scoops, nuts and 2 sauces. Read the card together: 6 flavours, 80 g each. Almond, cashew, pistachio 2 spoons each. Caramel 15 g, chocolate sauce 15 g. No wafer. 700 ml cup.", "Trainee says what goes in a Six Wonders without looking at the card."],
         ["Customers. Greet. Offer a bigger size once, politely. Not sure: say 'let me check'. Nut allergy: show the allergy card, never guess. Belgian Chocolate is the name of the flavour, it is not from Belgium.", "Trainee plays the staff for a flavour question, a bigger size offer and a nut allergy question."],
         ["Complaints. Do not argue. Make a new one. Write it down. Tell Naveen.", "Trainee says the 4 steps."],
         ["Billing. Bill Scoopful items under Scoopful. No discount without permission.", "Trainee makes 2 test bills, both under Scoopful."],
