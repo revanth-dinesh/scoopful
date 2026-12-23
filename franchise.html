@@ -115,8 +115,8 @@ section{padding:88px 0}
 table{width:100%;border-collapse:collapse;min-width:640px;font-size:15px}
 th,td{padding:15px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.12)}
 th{font-weight:600;color:var(--gold);font-size:14px}
-td:first-child{color:#D9C8E3}
-tbody tr:last-child td{border-bottom:0}
+tbody th{color:#D9C8E3;font-weight:400;font-size:15px}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 .note{margin-top:22px;font-size:14px;color:#CDB9D9;max-width:760px}
 
 /* support */
@@ -400,7 +400,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 
 <main>
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-img"><img src="img/cover_dusk.jpg" alt="A Scoopful parlour on a street corner at dusk, lit from inside" width="896" height="1026"></div>
+  <div class="hero-img"><img src="img/cover_dusk.webp" alt="A Scoopful parlour on a street corner at dusk, lit from inside" width="896" height="1026" fetchpriority="high" decoding="async"></div>
   <div class="hero-copy">
     <h1 id="hero-title">Own a Scoopful parlour. Run it yourself, or let us run it for you.</h1>
     <p class="lede">Handcrafted ice cream, a parlour people want to sit in, and the full system behind it: product, training, audits, pricing and delivery. Made in our own kitchen in Bengaluru, and open to franchise partners anywhere in India.</p>
@@ -428,37 +428,37 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
     </div>
   </div>
   <ul class="rail" id="menuRail" tabindex="0" aria-label="Menu photos, scroll sideways">
-    <li><img src="img/menu/menu-01.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager" decoding="async"></li>
-    <li><img src="img/menu/menu-02.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager" decoding="async"></li>
-    <li><img src="img/menu/menu-03.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager" decoding="async"></li>
-    <li><img src="img/menu/menu-04.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="eager" decoding="async"></li>
-    <li><img src="img/menu/menu-05.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-06.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-07.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-08.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-09.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-10.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-11.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-12.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-13.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-14.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-15.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-16.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-17.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-18.jpg" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-19.jpg" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-20.jpg" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-21.jpg" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-22.jpg" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-23.jpg" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-24.jpg" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-25.jpg" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-26.jpg" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-27.jpg" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-28.jpg" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-29.jpg" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-30.jpg" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
-    <li><img src="img/menu/menu-31.jpg" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-01.webp" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-02.webp" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-03.webp" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-04.webp" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-05.webp" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-06.webp" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-07.webp" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-08.webp" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-09.webp" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-10.webp" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-11.webp" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-12.webp" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-13.webp" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-14.webp" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-15.webp" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-16.webp" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-17.webp" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-18.webp" alt="A scoop of Scoopful ice cream" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-19.webp" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-20.webp" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-21.webp" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-22.webp" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-23.webp" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-24.webp" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-25.webp" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-26.webp" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-27.webp" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-28.webp" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-29.webp" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-30.webp" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
+    <li><img src="img/menu/menu-31.webp" alt="A Scoopful sundae" width="660" height="880" loading="lazy" decoding="async"></li>
   </ul>
 </section>
 
@@ -510,18 +510,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
     <p class="lede">Both carry the full menu: 15–16 flavours, sundaes, shakes, coffee and frozen desserts. Ground floor only.</p>
     <div class="formats-grid">
       <article class="format">
-        <img src="img/day_exterior.jpg" alt="A compact Scoopful parlour on a high street with a striped awning" loading="lazy" width="1100" height="681">
+        <img src="img/day_exterior.webp" alt="A compact Scoopful parlour on a high street with a striped awning" loading="lazy" width="1100" height="681">
         <div class="body"><h3>Compact Parlour</h3>
           <ul><li><span>Area</span><span>500–999 sq ft</span></li><li><span>Seating</span><span>12–16</span></li><li><span>Team</span><span>About 6</span></li>
           <li><span>Fee</span><span>FOCO ₹7L, FOFO ₹4L + GST</span></li><li><span>Setup estimate</span><span>₹19.5L–₹24.5L</span></li></ul></div>
       </article>
       <article class="format">
-        <img src="img/wide_interior.jpg" alt="Inside a Signature Scoopful parlour: walnut counter, lavender arches, lit logo" loading="lazy" width="1100" height="676">
+        <img src="img/wide_interior.webp" alt="Inside a Signature Scoopful parlour: walnut counter, lavender arches, lit logo" loading="lazy" width="1100" height="676">
         <div class="body"><h3>Signature Parlour</h3>
           <ul><li><span>Area</span><span>1,000 sq ft and above</span></li><li><span>Seating</span><span>28–32</span></li><li><span>Team</span><span>About 9</span></li>
           <li><span>Fee</span><span>FOCO ₹8L, FOFO ₹5L + GST</span></li><li><span>Setup estimate</span><span>₹25.8L–₹32.8L</span></li></ul></div>
       </article>
     </div>
+    <p class="note" style="color:var(--soft)">The parlour pictures on this page are concept visuals of the planned formats, not photographs of existing outlets.</p>
   </div>
 </section>
 
@@ -533,12 +534,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
       <table>
         <thead><tr><th scope="col"></th><th scope="col">FOCO Compact</th><th scope="col">FOCO Signature</th><th scope="col">FOFO Compact</th><th scope="col">FOFO Signature</th></tr></thead>
         <tbody>
-          <tr><td>Franchise fee (+ GST)</td><td>₹7L</td><td>₹8L</td><td>₹4L</td><td>₹5L</td></tr>
-          <tr><td>Setup cost (estimate)</td><td>₹19.5L–₹24.5L</td><td>₹25.8L–₹32.8L</td><td>₹19.5L–₹24.5L</td><td>₹25.8L–₹32.8L</td></tr>
-          <tr><td>Rent deposit</td><td>Paid by you, refundable</td><td>Paid by you, refundable</td><td>Paid by you, refundable</td><td>Paid by you, refundable</td></tr>
-          <tr><td>How you earn</td><td>5% of net sales (months 1–3), then 12%</td><td>5% of net sales (months 1–3), then 12%</td><td>Outlet profit after 6% royalty + 2% brand fund</td><td>Outlet profit after 6% royalty + 2% brand fund</td></tr>
-          <tr><td>Payback, realistic</td><td>2.7 years</td><td>2.5 years</td><td>23 months</td><td>2.1 years</td></tr>
-          <tr><td>Payback, conservative</td><td>3.5 years</td><td>3.3 years</td><td>4.8 years</td><td>over 5 years</td></tr>
+          <tr><th scope="row">Franchise fee (+ GST)</th><td>₹7L</td><td>₹8L</td><td>₹4L</td><td>₹5L</td></tr>
+          <tr><th scope="row">Setup cost (estimate)</th><td>₹19.5L–₹24.5L</td><td>₹25.8L–₹32.8L</td><td>₹19.5L–₹24.5L</td><td>₹25.8L–₹32.8L</td></tr>
+          <tr><th scope="row">Rent deposit</th><td>Paid by you, refundable</td><td>Paid by you, refundable</td><td>Paid by you, refundable</td><td>Paid by you, refundable</td></tr>
+          <tr><th scope="row">How you earn</th><td>5% of net sales (months 1–3), then 12%</td><td>5% of net sales (months 1–3), then 12%</td><td>Outlet profit after 6% royalty + 2% brand fund</td><td>Outlet profit after 6% royalty + 2% brand fund</td></tr>
+          <tr><th scope="row">Payback, realistic</th><td>2.7 years</td><td>2.5 years</td><td>23 months</td><td>2.1 years</td></tr>
+          <tr><th scope="row">Payback, conservative</th><td>3.5 years</td><td>3.3 years</td><td>4.8 years</td><td>over 5 years</td></tr>
         </tbody>
       </table>
     </div>
@@ -561,9 +562,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
       </ul>
     </div>
     <div class="mosaic">
-      <img src="img/counter_queue.jpg" alt="Customers choosing flavours at a Scoopful counter" loading="lazy" width="1210" height="430">
-      <img src="img/training.jpg" alt="A Scoopful trainer checking new staff at the counter" loading="lazy" width="900" height="553">
-      <img src="img/coldchain.jpg" alt="Ice cream tubs being handed over from a refrigerated van" loading="lazy" width="900" height="419">
+      <img src="img/counter_queue.webp" alt="Customers choosing flavours at a Scoopful counter" loading="lazy" width="1210" height="430">
+      <img src="img/training.webp" alt="A Scoopful trainer checking new staff at the counter" loading="lazy" width="900" height="553">
+      <img src="img/coldchain.webp" alt="Ice cream tubs being handed over from a refrigerated van" loading="lazy" width="900" height="419">
     </div>
   </div>
 </section>

@@ -127,7 +127,7 @@ h2 em,.acc{font:400 .92em/1 var(--acc);font-style:normal}
 .over{position:absolute;inset:0;display:grid;place-items:center;background:rgba(43,27,61,.55);padding:16px;z-index:5}
 .over[hidden]{display:none}
 .over .box{width:min(100%,320px);text-align:center;background:#fff;border:4px solid var(--ink);border-radius:26px;box-shadow:6px 6px 0 var(--ink);padding:22px 18px}
-.over h4{font:400 2rem/1 var(--disp);margin-bottom:6px}
+.over h4,.over .ot{font:400 2rem/1 var(--disp);margin:0 0 6px}
 .over p{font-weight:600;color:var(--ink2);margin-bottom:14px}
 .over .btns{justify-content:center}
 
@@ -306,7 +306,7 @@ h2 em,.acc{font:400 .92em/1 var(--acc);font-style:normal}
     <div class="panel on" id="stack" role="tabpanel" aria-labelledby="t-stack">
       <div class="screen">
         <canvas id="stackCv" width="720" height="1040" aria-label="Stack the Scoop game. Tap or press space to drop the swinging scoop."></canvas>
-        <div class="over" id="stackOver"><div class="box"><h4 id="soT">Ready?</h4><p id="soP">Tap anywhere to drop the swinging scoop. Line it up with the one below.</p><div class="btns"><button class="btn hot" type="button" id="soGo">Start</button></div></div></div>
+        <div class="over" id="stackOver"><div class="box"><p class="ot" id="soT">Ready?</p><p id="soP">Tap anywhere to drop the swinging scoop. Line it up with the one below.</p><div class="btns"><button class="btn hot" type="button" id="soGo">Start</button></div></div></div>
       </div>
       <div class="side">
         <p class="chip" style="background:var(--pink-lt)">Game 1</p>

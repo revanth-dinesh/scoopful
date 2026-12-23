@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <style>
 :root{
-  --ivory:#FBF5E9; --paper:#FFFDF8; --ink:#3A1A48; --ink-2:#5B4766; --gold:#9C7A2E; --gold-line:#C9A45C;
+  --ivory:#FBF5E9; --paper:#FFFDF8; --ink:#3A1A48; --ink-2:#5B4766; --gold:#9C7A2E; --gold-text:#7A5C1E; --gold-line:#C9A45C;
   --lilac:#EFE4F4; --lilac-2:#CDA3CF; --line:#E6DCC8; --green:#1B7F3B;
   --serif:'Fraunces',Georgia,serif; --sans:'Work Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
 }
@@ -41,7 +41,7 @@ header.top .wa{font-size:14px;font-weight:600;text-decoration:none;border:1.5px 
 header.top .wa:hover{background:var(--ink);color:var(--paper)}
 
 .hero{text-align:center;padding:44px 0 26px}
-.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--gold)}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--gold-text)}
 h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,6vw,54px);line-height:1.08;margin:10px 0 12px;text-wrap:balance}
 .hero p{max-width:560px;margin:0 auto;color:var(--ink-2);text-wrap:pretty}
 .rule{width:56px;height:2px;background:var(--gold-line);margin:18px auto 0;border:0}
@@ -97,9 +97,9 @@ td.ind{padding-left:16px;white-space:nowrap;color:var(--ink-2)}
 .ideas{display:grid;gap:12px;margin:0;padding:0;list-style:none}
 @media(min-width:760px){.ideas{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .idea{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--ivory)}
-.idea h4{font-family:var(--serif);font-weight:600;font-size:18px;margin:0 0 4px}
+.idea h3{font-family:var(--serif);font-weight:600;font-size:18px;margin:0 0 4px}
 .idea p{margin:0;font-size:14.5px;color:var(--ink-2)}
-.tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--gold);margin-bottom:4px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--gold-text);margin-bottom:4px}
 
 .shakes{display:grid;gap:12px}
 @media(min-width:760px){.shakes{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -160,7 +160,7 @@ footer a{color:var(--ink)}
       <table><caption>Per 100 g and per single scoop (80 g)</caption><thead><tr><th scope="col">Nutrient</th><th scope="col">Per 100 g</th><th scope="col">Per scoop</th></tr></thead><tbody><tr><td class="">Energy (kcal)</td><td>232</td><td>186</td></tr><tr><td class="">Protein (g)</td><td>5.5</td><td>4.4</td></tr><tr><td class="">Carbohydrate (g)</td><td>26.1</td><td>20.9</td></tr><tr><td class="ind">Total sugars (g)</td><td>25.0</td><td>20.0</td></tr><tr><td class="ind">Added sugars (g)</td><td>17.6</td><td>14.1</td></tr><tr><td class="">Total fat (g)</td><td>11.7</td><td>9.4</td></tr><tr><td class="ind">Saturated fat (g)</td><td>7.3</td><td>5.8</td></tr><tr><td class="ind">Trans fat (g)</td><td>0.3</td><td>0.2</td></tr><tr><td class="">Sodium (mg)</td><td>66</td><td>53</td></tr></tbody></table></section>
   </div>
   <section class="card"><h2 style="font-family:var(--serif);font-weight:600;font-size:24px;margin:0 0 4px">Ways to enjoy Rasmalai</h2><p class="sub">Sundae and shake ideas.</p>
-    <ul class="ideas"><li class="idea"><span class="tag">Try this</span><h4>Rasmalai Royale</h4><p>Rabri-rose drizzle, chopped pistachios, saffron and rose petals.</p></li><li class="idea"><span class="tag">Try this</span><h4>Saffron rasmalai shake</h4><p>Soak a pinch of saffron in 1 tbsp warm milk; add before blending. Top with pistachios.</p></li></ul></section>
+    <ul class="ideas"><li class="idea"><span class="tag">Try this</span><h3>Rasmalai Royale</h3><p>Rabri-rose drizzle, chopped pistachios, saffron and rose petals.</p></li><li class="idea"><span class="tag">Try this</span><h3>Saffron rasmalai shake</h3><p>Soak a pinch of saffron in 1 tbsp warm milk; add before blending. Top with pistachios.</p></li></ul></section>
   <section class="card"><h2 style="font-family:var(--serif);font-weight:600;font-size:24px;margin:0 0 12px">More Scoopful flavours</h2>
     <ul class="more"><li><a href="/flavours/vanilla.html">Vanilla</a></li><li><a href="/flavours/cookies-n-cream.html">Cookies N Cream</a></li><li><a href="/flavours/jackfruit.html">Jackfruit</a></li><li><a href="/flavours/sitaphal.html">Sitaphal</a></li><li><a href="/flavours/butterscotch.html">Butterscotch</a></li><li><a href="/flavours/belgian-chocolate.html">Belgian Chocolate</a></li><li><a href="/flavours/mango-alphonso.html">Mango Alphonso</a></li><li><a href="/flavours/chocolate-roasted-almond.html">Chocolate Roasted Almond</a></li><li><a href="/flavours/pistachio.html">Pistachio</a></li><li><a href="/flavours/kundha.html">Kundha</a></li><li><a href="/flavours/red-velvet.html">Red Velvet</a></li></ul>
     <p class="sub" style="margin:14px 0 0"><a href="/menu.html">See the full menu</a> · <a href="/eggless-ice-cream.html">Eggless ice cream in Bengaluru</a></p></section>
