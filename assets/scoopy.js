@@ -138,16 +138,12 @@
       t: 'Basavanagudi is our newest outlet, inside 1966 - The Mumbai Cafe. Open daily, 9am to 11pm.\n[Directions](https://maps.app.goo.gl/d9NchxGLFNveLQxc6) | [Outlet page]({site}/basavanagudi.html)',
       c: ['Opening hours', 'Our outlets', 'How to order', 'Main menu']
     },
-    rajajinagar: {
-      t: 'Our original Rajajinagar shop is currently closed. Rajajinagar is on the list of planned outlets, with no date yet.',
-      c: ['Our outlets', 'Coming soon', 'Main menu']
-    },
     hours: {
       t: 'All three outlets (Sahakarnagar, Sarjapur and Basavanagudi) are open daily, 9am to 11pm.',
       c: ['Our outlets', 'How to order', 'Main menu']
     },
     comingsoon: {
-      t: "More outlets are planned: Indiranagar, Koramangala, Brookfield, Munnekollal, JP Nagar, BTM Layout, HSR Layout, Jayanagar, Vasanth Nagar, Chandra Layout, Kammanahalli and Rajajinagar. There are no dates yet.\nWant us in your area sooner? " + waLink('Tell us on WhatsApp', "Hi Scoopful! I'd love to see a Scoopful outlet in my area."),
+      t: "More outlets are planned: Indiranagar, Koramangala, Brookfield, Munnekollal, JP Nagar, BTM Layout, HSR Layout, Jayanagar, Vasanth Nagar, Chandra Layout and Kammanahalli. There are no dates yet.\nWant us in your area sooner? " + waLink('Tell us on WhatsApp', "Hi Scoopful! I'd love to see a Scoopful outlet in my area."),
       c: ['Our outlets', 'Contact details', 'Main menu']
     },
 
@@ -224,7 +220,6 @@
     ['sahakarnagar', [['sahakarnagar', 5], ['sahakar nagar', 5], ['sahakara nagar', 5]]],
     ['sarjapur', [['sarjapur', 5]]],
     ['basavanagudi', [['basavanagudi', 5], ['basavangudi', 5], ['basvanagudi', 5]]],
-    ['rajajinagar', [['rajajinagar', 5], ['original outlet', 3]]],
     ['notmenu', [['chocolate chip', 7], ['choco chip', 7], ['brownie', 7], ['cake', 7], ['shake', 7], ['milkshake', 7], ['lassi', 7], ['falooda', 7], ['faluda', 7], ['kulfi', 7], ['cheesecake', 7]]],
     ['whipped', [['whipped cream', 6], ['whipped', 5]]],
     ['branding', [['custom branding', 5], ['custom brand', 5], ['branded packaging', 5], ['logo on', 4], ['own logo', 4]]],
