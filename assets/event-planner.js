@@ -1,14 +1,17 @@
 /**
  * Scoopful event planner (event-planner.html).
  *
- * - Shows which package fits the guest count (Starter, Standard or Premium) and marks that package card.
- * - Adds up the fee line by line (ice cream, team, transport) for that guest count, with scoops or with sundaes.
+ * - Shows which package fits the guest count (Starter, Standard or Premium; a wedding or large-event setup above 500 guests)
+ *   and marks that package card. Under the minimum guest count it shows no fee and asks the visitor to reach out.
+ * - Adds up the fee line by line (ice cream, team, transport) for that guest count, with scoops or with sundaes,
+ *   then GST as separate lines (one rate on ice cream, one on the team and transport), then the total payable.
  * - Copies the answers and the fee shown into hidden fields, so assets/leadform.js sends them with the enquiry.
  * - Builds the "Prefer WhatsApp?" link from the same answers.
  *
- * Guest limits, team sizes and rates are read from the page itself (data attributes written by the page generator),
- * so there is one place to change them. Without JavaScript the page still shows all three packages with their fee
- * breakup and a plain WhatsApp link. Nothing is stored, nothing is sent until the visitor presses the send button.
+ * Guest limits, team sizes, rates, GST rates and sizing rules are read from the page itself (data attributes written by
+ * the page generator), so there is one place to change them. Without JavaScript the page still shows every package and
+ * wedding card with its fee breakup and a plain WhatsApp link. Nothing is stored, nothing is sent until the visitor
+ * presses the send button.
  */
 (function () {
   'use strict';
@@ -25,10 +28,11 @@
 
   var guests = $('ep-guests'), dateIn = $('ep-date'), dateOpen = $('ep-date-open'), city = $('ep-city'), serv = $('ep-serv');
   var outType = $('ep-type-out'), outDate = $('ep-date-out'), outPkg = $('ep-pkg-out'), outFee = $('ep-fee-out');
-  var fit = $('ep-fit'), fitTitle = $('ep-fit-title'), fitSub = $('ep-fit-sub'), fitList = $('ep-fit-list'), fitTip = $('ep-fit-tip');
-  var fee = $('ep-fee'), feeLive = $('ep-fee-live');
+  var fit = $('ep-fit'), fitKicker = $('ep-fit-kicker'), fitTitle = $('ep-fit-title'), fitSub = $('ep-fit-sub'), fitList = $('ep-fit-list'), fitTip = $('ep-fit-tip');
+  var fee = $('ep-fee'), feeLive = $('ep-fee-live'), largeTpl = $('ep-large-tpl');
   var dateNote = $('ep-date-note'), wa = $('ep-wa');
   var cards = document.querySelectorAll('.tier[data-pkg]');
+  var weds = document.querySelectorAll('.tier[data-wed]');
   var tracked = '';
   var timer = 0;
 
@@ -38,50 +42,69 @@
     PK.push({ key: c.getAttribute('data-pkg'), name: c.getAttribute('data-name'), hi: num(c, 'data-hi'), team: num(c, 'data-team'), span: c.getAttribute('data-span') });
   });
   if (!PK.length || !fee || !serv) return;
-  var RATE = { scoop: num(fee, 'data-scoop'), sundae: num(fee, 'data-sundae'), transport: num(fee, 'data-transport'), staff: num(fee, 'data-staff') };
-  var TOP = PK[PK.length - 1].hi;
+  var R = {
+    scoop: num(fee, 'data-scoop'), sundae: num(fee, 'data-sundae'), transport: num(fee, 'data-transport'), staff: num(fee, 'data-staff'),
+    gstIce: num(fee, 'data-gst-ice'), gstSvc: num(fee, 'data-gst-svc'),
+    min: num(fee, 'data-min'), perTeam: num(fee, 'data-per-team') || 1, perTruck: num(fee, 'data-per-truck') || 1, top: num(fee, 'data-top')
+  };
+  // wedding cards, smallest first (each card is priced at its own guest count and applies from that count up)
+  var WED = [];
+  Array.prototype.forEach.call(weds, function (c) { WED.push(num(c, 'data-wed')); });
+  WED.sort(function (a, b) { return a - b; });
+  var LARGE = { key: 'large', name: 'Wedding and large-event setup', team: 1 };
 
   function pkgOf(key) {
+    if (key === 'large') return LARGE;
     for (var i = 0; i < PK.length; i++) if (PK[i].key === key) return PK[i];
     return null;
   }
 
   function pick(n) {
     if (!(n >= 1)) return '';
+    if (n < R.min) return 'below';
     for (var i = 0; i < PK.length; i++) if (n <= PK[i].hi) return PK[i].key;
-    return 'custom';
+    return n <= R.top ? 'large' : 'custom';
   }
 
-  // rupees with Indian digit grouping, e.g. 11500 -> "₹11,500"
-  function inr(n) {
+  // digits with Indian grouping, e.g. 1100000 -> "11,00,000"
+  function group(n) {
     var s = String(Math.round(n)), last = s.slice(-3), rest = s.slice(0, -3);
     if (rest) last = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + last;
-    return '\u20B9' + last;
+    return last;
   }
+
+  function inr(n) { return '\u20B9' + group(n); }
 
   function servings() {
     var s = Math.floor(Number(serv.value));
     return s >= 1 ? s : 1;
   }
 
+  // GST in whole rupees, half a rupee rounds up
+  function gstOn(amount, pct) { return Math.floor((amount * pct + 50) / 100); }
+
+  // The same sizing rule for every size: one team member for each perTeam servings (never fewer than the package
+  // includes) and one vehicle for each perTruck servings.
   function feeFor(p, n, s) {
-    var count = n * s, team = p.team * RATE.staff;
+    var count = n * s;
+    var team = Math.max(p.team, Math.ceil(count / R.perTeam));
+    var trucks = Math.max(1, Math.ceil(count / R.perTruck));
+    var teamFee = team * R.staff, trFee = trucks * R.transport, svc = teamFee + trFee;
+    var iceS = count * R.scoop, iceD = count * R.sundae;
+    var giS = gstOn(iceS, R.gstIce), giD = gstOn(iceD, R.gstIce), gs = gstOn(svc, R.gstSvc);
     return {
-      count: count,
-      iceScoops: count * RATE.scoop,
-      iceSundaes: count * RATE.sundae,
-      team: team,
-      transport: RATE.transport,
-      totalScoops: count * RATE.scoop + team + RATE.transport,
-      totalSundaes: count * RATE.sundae + team + RATE.transport
+      count: count, team: team, trucks: trucks, teamFee: teamFee, trFee: trFee,
+      iceS: iceS, iceD: iceD,
+      subS: iceS + svc, subD: iceD + svc,
+      giS: giS, giD: giD, gs: gs,
+      totS: iceS + svc + giS + gs, totD: iceD + svc + giD + gs
     };
   }
 
   function each(s) { return s + (s === 1 ? ' serving' : ' servings') + ' each'; }
 
-  function feeSentence(p, n, s) {
-    var f = feeFor(p, n, s);
-    return inr(f.totalScoops) + ' with scoops or ' + inr(f.totalSundaes) + ' with sundaes';
+  function feeSentence(f) {
+    return inr(f.totS) + ' with scoops or ' + inr(f.totD) + ' with sundaes, GST included';
   }
 
   function ymd(d) {
@@ -112,25 +135,43 @@
       var next = PK[i + 1];
       return 'That is close to the top of ' + PK[i].name + '. ' + (next
         ? 'If your list could grow, ' + next.name + ' gives you more room.'
-        : 'If your list could pass ' + PK[i].hi + ', tell us and we will plan it separately.');
+        : 'If your list could pass ' + group(PK[i].hi) + ', the wedding and large-event setup applies and the team grows with the count.');
     }
     return '';
   }
 
   function renderFee(p, n, s) {
     var f = feeFor(p, n, s);
-    set('ep-fee-ice-sub', f.count + (f.count === 1 ? ' serving' : ' servings') + (s > 1 ? ' (' + n + ' \u00D7 ' + s + ')' : ''));
-    set('ep-fee-ice-s', inr(f.iceScoops));
-    set('ep-fee-ice-d', inr(f.iceSundaes));
-    set('ep-fee-team-sub', p.team + ' \u00D7 ' + inr(RATE.staff) + ' each');
-    set('ep-fee-team-s', inr(f.team));
-    set('ep-fee-team-d', inr(f.team));
-    set('ep-fee-tr-s', inr(f.transport));
-    set('ep-fee-tr-d', inr(f.transport));
-    set('ep-fee-tot-s', inr(f.totalScoops));
-    set('ep-fee-tot-d', inr(f.totalSundaes));
-    feeLive.textContent = 'Estimated total for ' + n + ' guests: ' + feeSentence(p, n, s) + '.';
+    set('ep-fee-ice-sub', group(f.count) + (f.count === 1 ? ' serving' : ' servings') + (s > 1 ? ' (' + group(n) + ' \u00D7 ' + s + ')' : ''));
+    set('ep-fee-ice-s', inr(f.iceS));
+    set('ep-fee-ice-d', inr(f.iceD));
+    set('ep-fee-team-sub', f.team + ' \u00D7 ' + inr(R.staff) + ' each');
+    set('ep-fee-team-s', inr(f.teamFee));
+    set('ep-fee-team-d', inr(f.teamFee));
+    set('ep-fee-tr-sub', f.trucks + (f.trucks === 1 ? ' vehicle' : ' vehicles') + ' \u00D7 ' + inr(R.transport));
+    set('ep-fee-tr-s', inr(f.trFee));
+    set('ep-fee-tr-d', inr(f.trFee));
+    set('ep-fee-sub-s', inr(f.subS));
+    set('ep-fee-sub-d', inr(f.subD));
+    set('ep-fee-gi-s', inr(f.giS));
+    set('ep-fee-gi-d', inr(f.giD));
+    set('ep-fee-gs-s', inr(f.gs));
+    set('ep-fee-gs-d', inr(f.gs));
+    set('ep-fee-tot-s', inr(f.totS));
+    set('ep-fee-tot-d', inr(f.totD));
+    feeLive.textContent = 'Estimated total for ' + group(n) + ' guests: ' + feeSentence(f) + '.';
     fee.hidden = false;
+    return f;
+  }
+
+  function largeList(f) {
+    var ul = largeTpl.cloneNode(true);
+    ul.removeAttribute('id');
+    ul.hidden = false;
+    ul.querySelector('[data-team]').textContent = f.team;
+    ul.querySelector('[data-trucks]').textContent = f.trucks;
+    ul.querySelector('[data-veh]').textContent = f.trucks === 1 ? 'vehicle' : 'vehicles';
+    return ul;
   }
 
   function renderFit(pkg, n, s) {
@@ -139,22 +180,35 @@
     fee.hidden = true;
     feeLive.textContent = '';
     var p = pkgOf(pkg);
+    fitKicker.textContent = (pkg === 'custom' || pkg === 'below') ? 'Your event' : 'Best fit';
     if (pkg === 'custom') {
       fit.setAttribute('data-state', 'custom');
-      fitTitle.textContent = 'That is a big one. We plan events above ' + TOP + ' guests one at a time.';
+      fitTitle.textContent = 'That is a big one. We plan events above ' + group(R.top) + ' guests one at a time.';
       fitSub.textContent = 'Send your details and we will come back with a plan and a quote.';
+      return;
+    }
+    if (pkg === 'below') {
+      fit.setAttribute('data-state', 'below');
+      fitTitle.textContent = 'Our events start at ' + R.min + ' guests.';
+      fitSub.textContent = 'For a smaller event, send your details below and we will confirm whether we can do it, and what it would cost.';
       return;
     }
     if (!p) {
       fit.setAttribute('data-state', 'empty');
       fitTitle.textContent = 'Add your guest count to see the package that fits.';
-      fitSub.textContent = 'Starter, Standard and Premium are compared further down the page.';
+      fitSub.textContent = 'Starter, Standard and Premium are compared further down the page, with weddings and large events after them.';
+      return;
+    }
+    fit.setAttribute('data-state', 'ready');
+    if (pkg === 'large') {
+      fitTitle.textContent = 'A wedding or large-event setup fits ' + group(n) + ' guests.';
+      fitSub.textContent = 'You said about ' + group(n) + ' guests. We add team members and vehicles as the count grows. This is what it includes:';
+      fitList.appendChild(largeList(renderFee(p, n, s)));
       return;
     }
     var src = document.querySelector('.tier[data-pkg="' + pkg + '"] ul');
-    fit.setAttribute('data-state', 'ready');
     fitTitle.textContent = p.name + ' fits ' + p.span + '.';
-    fitSub.textContent = 'You said about ' + n + ' guests. This is what ' + p.name + ' includes:';
+    fitSub.textContent = 'You said about ' + group(n) + ' guests. This is what ' + p.name + ' includes:';
     if (src) fitList.appendChild(src.cloneNode(true));
     var tip = tipFor(pkg, n);
     if (tip) { fitTip.textContent = tip; fitTip.hidden = false; }
@@ -178,14 +232,16 @@
   function whatsapp(type, n, when, pkg, s) {
     var c = city.value.trim();
     var p = pkgOf(pkg);
+    var f = p ? feeFor(p, n, s) : null;
     var t = "Hi Scoopful! I'd like to plan an event." +
       (type ? ' Occasion: ' + type + '.' : '') +
       (n >= 1 ? ' Guests: ' + n + '.' : '') +
       (when ? ' Date: ' + when + '.' : '') +
       (c ? ' City: ' + c + '.' : '') +
       (p ? ' Package that fits: ' + p.name + '.' : '') +
-      (p ? ' Estimate shown (' + each(s) + '): ' + feeSentence(p, n, s) + '.' : '') +
-      (pkg === 'custom' ? ' Over ' + TOP + ' guests.' : '');
+      (f ? ' Estimate shown (' + each(s) + '): ' + feeSentence(f) + '.' : '') +
+      (pkg === 'below' ? ' Under ' + R.min + ' guests.' : '') +
+      (pkg === 'custom' ? ' Over ' + group(R.top) + ' guests.' : '');
     wa.href = WA + '?text=' + encodeURIComponent(t);
     wa.removeAttribute('data-src-done'); // wa-source.js adds the "(via ...)" line when the link is clicked
   }
@@ -199,10 +255,20 @@
     var when = renderDate();
     renderFit(pkg, n, s);
     for (var i = 0; i < cards.length; i++) cards[i].classList.toggle('fit-hit', cards[i].getAttribute('data-pkg') === pkg);
+    var wedHit = 0;
+    if (pkg === 'large') for (var k = 0; k < WED.length; k++) if (n >= WED[k]) wedHit = WED[k];
+    for (var j = 0; j < weds.length; j++) weds[j].classList.toggle('fit-hit', num(weds[j], 'data-wed') === wedHit && wedHit > 0);
     outType.value = type;
     outDate.value = when;
-    outPkg.value = pkg === 'custom' ? 'Over ' + TOP + ' guests, needs its own plan' : (p ? p.name : '');
-    outFee.value = p ? p.name + ', ' + n + ' guests, ' + each(s) + ': ' + feeSentence(p, n, s) : '';
+    outPkg.value = pkg === 'custom' ? 'Over ' + group(R.top) + ' guests, needs its own plan'
+      : pkg === 'below' ? 'Under ' + R.min + ' guests, to be confirmed'
+      : (p ? p.name : '');
+    if (p) {
+      var f = feeFor(p, n, s);
+      outFee.value = p.name + ', ' + n + ' guests, ' + each(s) + ': ' + feeSentence(f) + ' (before GST: ' + inr(f.subS) + ' or ' + inr(f.subD) + ')';
+    } else {
+      outFee.value = '';
+    }
     whatsapp(type, n, when, pkg, s);
     return pkg;
   }
