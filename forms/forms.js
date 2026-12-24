@@ -1,4 +1,5 @@
-/* Scoopful forms: shared helpers. Loaded by /daily, /stock, /training and /tasks. */
+/* Scoopful forms: shared helpers. Loaded by /daily, /stock, /training, /staff, /attendance, /outlets and /issues.
+   SF.get / SF.post talk to the forms script. SF.att talks to the attendance script (Today list, punches, offs, issues, outlets). */
 var SF = (function () {
   "use strict";
   var URL = 'https://script.google.com/macros/s/AKfycbzu17YoCUnYGgXjFDQ_nN9-Oakc24vh8jt4zvhg5Bc7jAJd9bS2Jg2U1eNWw2phAPBpeA/exec';
@@ -70,22 +71,61 @@ var SF = (function () {
   function get(action, params) {
     var q = "?action=" + action + "&pin=" + encodeURIComponent(S.pin);
     Object.keys(params || {}).forEach(function (k) { q += "&" + k + "=" + encodeURIComponent(params[k]); });
-    return fetch(URL + q, { redirect: "follow" }).then(function (r) { return r.json(); })
-      .then(function (j) { if (!j.ok) throw new Error(j.error || "ERR"); return j; });
+    return fetch(URL + q, { redirect: "follow" }).then(function (r) { return r.json(); }).then(check);
   }
   function post(payload) {
     payload.pin = S.pin;
     payload.id = payload.id || ("f" + Date.now() + Math.random().toString(36).slice(2, 7));
     return fetch(URL, { method: "POST", body: JSON.stringify(payload), redirect: "follow" })
-      .then(function (r) { return r.json(); })
-      .then(function (j) { if (!j.ok) throw new Error(j.error || "ERR"); return j; });
+      .then(function (r) { return r.json(); }).then(check);
   }
+  function check(j) { if (!j.ok) { var e = new Error(j.error || "ERR"); e.data = j; throw e; } return j; }
   function errText(err) {
     var m = String(err && err.message);
+    if (m === "BAD_QTY") return "Not saved. The amount for " + (err.data && err.data.item || "one item") + " is too big. Tubs and grams are separate boxes. Check it and save again.";
     if (m === "WRONG_PIN") return "Wrong PIN. Close the page and open it again.";
     if (/fetch|network|load|timed out|JSON/i.test(m)) return "Not saved. Check the internet and tap again. What you typed is still here.";
     return "Not saved. The sheet gave an error: " + m + ". Do NOT tap again. Send a screenshot of this to Revanth.";
   }
+
+  /* ---------- attendance script ---------- */
+  var ATT = { pin: "" };
+  function attUrl() { return window.SCOOPFUL_ATT_URL; }
+  function device() { var d = store("scoopful_att_device"); if (!d) { d = "P" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); store("scoopful_att_device", d); } return d; }
+  ATT.get = function (action) { return fetch(attUrl() + "?pin=" + encodeURIComponent(ATT.pin) + "&action=" + action, { redirect: "follow" }).then(function (r) { return r.json(); }).then(check); };
+  ATT.post = function (b) {
+    b.pin = ATT.pin; b.device = device(); b.phoneTime = Date.now(); b.rid = b.rid || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+    return fetch(attUrl(), { method: "POST", body: JSON.stringify(b), redirect: "follow" }).then(function (r) { return r.json(); }).then(check);
+  };
+  /* Opens a page with Naveen's PIN and remembers it on this phone. load(first) must return a promise. */
+  ATT.login = function (load) {
+    var saved = store("scoopful_att_pin");
+    function go(pin, silent) {
+      var btn = $("pinBtn"); busy(btn, "Opening"); ATT.pin = pin;
+      load().then(function () { store("scoopful_att_pin", pin); })
+        .catch(function (e) {
+          var wrong = String(e.message) === "WRONG_PIN"; if (wrong) store("scoopful_att_pin", null);
+          $("pinErr").textContent = wrong ? (silent ? "" : "Wrong PIN. Try again.") : "No internet right now. Try again."; show("s-pin");
+        }).then(function () { idle(btn); });
+    }
+    $("pinBtn").onclick = function () { var p = $("pin").value.trim(); if (!p) { $("pinErr").textContent = "Type the PIN."; return; } go(p); };
+    $("pin").addEventListener("keydown", function (e) { if (e.key === "Enter") $("pinBtn").click(); });
+    if (saved) go(saved, true);
+  };
+  /* Best location within about 10 seconds, or null when there is none. */
+  function place() {
+    return new Promise(function (done) {
+      if (!navigator.geolocation) { done(null); return; }
+      var best = null, w = null, over = false;
+      function end() { if (over) return; over = true; if (w !== null) navigator.geolocation.clearWatch(w); done(best); }
+      w = navigator.geolocation.watchPosition(function (p) {
+        var c = p.coords; if (!best || c.accuracy < best.acc) best = { lat: +c.latitude.toFixed(6), lng: +c.longitude.toFixed(6), acc: Math.round(c.accuracy) };
+        if (best.acc <= 40) end();
+      }, function () { end(); }, { enableHighAccuracy: true, maximumAge: 60000, timeout: 10000 });
+      setTimeout(end, 10500);
+    });
+  }
+  function hm(m) { m = Math.max(0, Math.round(m || 0)); var h = Math.floor(m / 60); return (h ? h + " h" : "") + (h && m % 60 ? " " : "") + (m % 60 || !h ? (m % 60) + " min" : ""); }
 
   /* PIN screen. needRole: 'admin' or 'any'. Remembers the PIN on this phone. */
   function login(needRole, onReady) {
@@ -118,5 +158,5 @@ var SF = (function () {
 
   return { S: S, $: $, pad: pad, nowHM: nowHM, today: today, esc: esc, fmt: fmt, num: num, prettyDate: prettyDate, store: store, uniq: uniq,
            chips: chips, options: options, show: show, busy: busy, idle: idle, jump: jump, photo: photo, photoField: photoField,
-           get: get, post: post, errText: errText, login: login, logout: logout, FALLBACK_ITEMS: FALLBACK_ITEMS };
+           get: get, post: post, errText: errText, att: ATT, place: place, hm: hm, login: login, logout: logout, FALLBACK_ITEMS: FALLBACK_ITEMS };
 })();

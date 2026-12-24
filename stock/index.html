@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/forms/forms.css">
+<link rel="stylesheet" href="/forms/forms.css?v=2412">
 </head>
 <body>
 <header class="top">
@@ -20,7 +20,7 @@
 </header>
 <main>
   <section class="screen on" id="s-pin">
-    <div class="hero"><h1>Stock</h1><p>Weekly count, request stock, log a delivery.</p></div>
+    <div class="hero"><h1>Stock</h1><p>Count, move, ask for stock, log a delivery.</p></div>
     <div class="pin-wrap">
       <div class="field"><label for="pin">Type your PIN</label><input type="password" id="pin" inputmode="numeric" autocomplete="off" maxlength="8"></div>
       <button class="btn main big" id="pinBtn">Open</button>
@@ -29,16 +29,16 @@
   </section>
 
   <section class="screen" id="s-home">
-    <div class="hero"><h1>What are you doing?</h1></div>
-    <button class="home-btn" id="goCount"><b>Weekly stock count</b><span>Every Monday at closing. Weigh every tub and count everything.</span></button>
-    <button class="home-btn" id="goReq"><b>Request stock</b><span>When something is running low at an outlet</span></button>
-    <button class="home-btn" id="goDeliv"><b>Log a stock delivery</b><span>Every time stock reaches an outlet</span></button>
+    <button class="home-btn" id="goMove"><b>Move stock</b><span>From one outlet, warehouse, cold storage or event to another</span></button>
+    <button class="home-btn" id="goCount"><b>Count stock</b><span>Every week at each outlet. Once at the warehouse and the cold storage.</span></button>
+    <button class="home-btn" id="goDeliv"><b>Log a delivery</b><span>New stock from the factory or a supplier</span></button>
+    <button class="home-btn" id="goReq"><b>Ask for stock</b><span>When something is running low at an outlet</span></button>
   </section>
 
   <section class="screen" id="s-details">
-    <div class="sec-head"><div class="sec-letter">✓</div><div><h2>Weekly stock count</h2><small>Fill these first</small></div></div>
+    <div class="sec-head"><div class="sec-letter">✓</div><div><h2>Stock count</h2><small>Fill these first</small></div></div>
     <div class="field"><label for="date">Date</label><input type="date" id="date"></div>
-    <div class="field"><label>Outlet</label><div class="chips" id="outletChips"></div></div>
+    <div class="field"><label>Where?</label><div class="chips" id="outletChips"></div></div>
     <div class="field"><label for="by">Counted by</label><select id="by"></select></div>
     <div class="err" id="detailsErr"></div>
   </section>
@@ -70,42 +70,68 @@
     <div class="err" id="saveErr"></div>
   </section>
 
+  <section class="screen" id="s-store">
+    <div class="sec-head"><div class="sec-letter">✓</div><div><h2 id="stTitle"></h2><small>Count what is there now</small></div></div>
+    <div class="note purple">Count sealed tubs in the first box. For an open tub, type the grams of ice cream in the second box. Leave a line empty if there is none.</div>
+    <div class="partcap"><span>Sealed tubs</span><span>Open tub (g)</span></div><div id="stIce"></div>
+    <details><summary class="grp-title" style="cursor:pointer">Other items</summary><div id="stOther"></div></details>
+    <div class="err" id="stErr" role="alert"></div>
+    <button class="btn main big" id="stSave">Save count</button><button class="btn back big" id="stCancel">Cancel</button>
+  </section>
+
+  <section class="screen" id="s-move">
+    <div class="sec-head"><div class="sec-letter">⇄</div><div><h2>Move stock</h2><small>Both places change at once</small></div></div>
+    <div class="field"><label>From</label><div class="chips" id="mFrom"></div></div>
+    <div class="field"><label>To</label><div class="chips" id="mTo"></div></div>
+    <div id="mItems" style="display:none">
+      <div class="partcap"><span>Sealed tubs</span><span>Open tub (g)</span></div><div id="mIce"></div>
+      <details><summary class="grp-title" style="cursor:pointer">Cups, sauces and toppings</summary><div id="mOther"></div></details>
+      <div class="field" style="margin-top:14px"><label for="mNotes">Note (optional)</label><input type="text" id="mNotes" placeholder="Example: for the event at Orion Mall"></div>
+      <div class="field"><label>Photo (optional)</label><button class="photo-btn" id="pm-btn" type="button">📷 Take photo</button><img class="thumb" id="pm-img" alt=""></div>
+      <div id="mWarn"></div>
+    </div>
+    <div class="err" id="mErr" role="alert"></div>
+    <button class="btn main big" id="mSend">Move stock</button><button class="btn back big" id="mCancel">Cancel</button>
+  </section>
+
   <section class="screen" id="s-req">
-    <div class="sec-head"><div class="sec-letter">📦</div><div><h2>Request stock</h2><small>Goes to the Replenishment tab</small></div></div>
+    <div class="sec-head"><div class="sec-letter">📦</div><div><h2>Ask for stock</h2><small>Revanth sees it in the daily report</small></div></div>
     <div class="field"><label>Outlet</label><div class="chips" id="rOutlets"></div></div>
-    <div class="field"><label for="rBy">Requested by</label><select id="rBy"></select></div>
+    <div class="field"><label for="rBy">Asked by</label><select id="rBy"></select></div>
     <div class="field"><label for="rNeed">Needed by</label><input type="date" id="rNeed"></div>
-    <div class="grp-title">Ice cream (tubs)</div><div id="rIce"></div>
-    <div class="grp-title">Other items</div><div class="hint">Leave empty if not needed.</div><div id="rOther"></div>
+    <div class="partcap"><span>Tubs</span><span>or grams</span></div><div id="rIce"></div>
+    <details><summary class="grp-title" style="cursor:pointer">Other items</summary><div id="rOther"></div></details>
     <div class="field" style="margin-top:12px"><label for="rNotes">Notes (optional)</label><textarea id="rNotes"></textarea></div>
     <div class="err" id="rErr"></div>
     <button class="btn main big" id="rSend">Send request</button><button class="btn back big" id="rCancel">Cancel</button>
   </section>
 
   <section class="screen" id="s-deliv">
-    <div class="sec-head"><div class="sec-letter">🚚</div><div><h2>Log a stock delivery</h2><small>Fill this when the stock reaches the outlet</small></div></div>
+    <div class="sec-head"><div class="sec-letter">🚚</div><div><h2>Log a delivery</h2><small>New stock from the factory or a supplier. For stock from another outlet use Move stock.</small></div></div>
     <div class="field"><label for="dDate">Date</label><input type="date" id="dDate"></div>
     <div class="field"><label for="dTime">Time</label><input type="time" id="dTime"></div>
-    <div class="field"><label>Outlet</label><div class="chips" id="dOutlets"></div></div>
+    <div class="field"><label>Where did it arrive?</label><div class="chips" id="dOutlets"></div></div>
     <div class="field"><label for="dBy">Logged by</label><select id="dBy"></select></div>
-    <div class="grp-title">Ice cream (sealed tubs)</div><div class="hint">1 sealed tub = 2,300 g of ice cream.</div><div id="dIce"></div>
-    <div class="grp-title">Other items</div><div class="hint">Leave empty if not delivered.</div><div id="dOther"></div>
+    <div class="partcap"><span>Sealed tubs</span><span>Open tub (g)</span></div><div id="dIce"></div>
+    <details><summary class="grp-title" style="cursor:pointer">Other items</summary><div id="dOther"></div></details>
     <div class="field" style="margin-top:14px"><label>Photo of the gate pass or delivery slip</label><button class="photo-btn" id="pg-btn" type="button">📷 Take photo</button><img class="thumb" id="pg-img" alt=""></div>
     <div class="field"><label for="dNotes">Notes (optional)</label><textarea id="dNotes"></textarea></div>
     <div class="err" id="dErr"></div>
     <button class="btn main big" id="dSend">Save delivery</button><button class="btn back big" id="dCancel">Cancel</button>
   </section>
 
-  <section class="screen" id="s-done"><div id="doneBox"></div><button class="btn main big" id="backHome">Back to start</button></section>
+  <section class="screen" id="s-done"><div id="doneBox"></div><a class="btn main big" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="/staff/">Back to Today</a><button class="btn back big" id="backHome">More stock work</button></section>
 </main>
 <nav class="navbar" id="navbar" hidden><div class="in"><button class="btn back" id="backBtn">Back</button><button class="btn main" id="nextBtn">Next</button></div></nav>
-<script src="/forms/forms.js"></script>
+<script src="/forms/forms.js?v=2412"></script>
 <script>
 (function(){
 "use strict";
 var $=SF.$, pad=SF.pad, nowHM=SF.nowHM, today=SF.today, esc=SF.esc, fmt=SF.fmt, num=SF.num, prettyDate=SF.prettyDate, jump=SF.jump;
 var TUB_TARE_G=60, SEALED_TUB_G=2300, SPOON_G=10, GAP_LIMIT=0.05, TEST=false, SCRIPT_URL="", PIN="";
 var lists=SF.S.lists, S=null, cur="", POS=[];
+function stores(){return lists.stores||[];}
+function places(){return lists.outlets.concat(stores());}
 function items(){return lists.items&&lists.items.length?lists.items:SF.FALLBACK_ITEMS;}
 function iceItems(){return items().filter(function(i){return /ice/i.test(i.category);});}
 function otherItems(){return items().filter(function(i){return !/ice/i.test(i.category);});}
@@ -371,13 +397,13 @@ var LABELS={details:"Details",ice:"1 of 3: ice cream",other:"2 of 3: other items
 function go(name){
   cur=name; SF.show("s-"+name); $("navbar").hidden=false; $("stepLabel").textContent=LABELS[name];
   var o=order(); $("backBtn").style.visibility="visible"; $("nextBtn").textContent=name==="result"?"Save count":"Next";
-  if(name==="details"){ $("date").value=S.date; SF.chips($("outletChips"),lists.outlets,S.outlet,function(o){ if(S.outlet!==o){S.outlet=o;S.baseline=null;} go("details"); save(); }); SF.options($("by"),lists.auditors,S.by,"Pick"); }
+  if(name==="details"){ $("date").value=S.date; SF.chips($("outletChips"),places(),S.outlet,function(o){ if(S.outlet!==o){S.outlet=o;S.baseline=null;} go("details"); save(); }); SF.options($("by"),lists.auditors,S.by,"Pick"); }
   if(name==="ice") renderIce(); if(name==="other") renderOther(); if(name==="pos") renderPOS(); if(name==="waste") renderWaste(); if(name==="result") renderResult();
   S.screen=name; save();
 }
 $("date").oninput=function(){S.date=this.value;save();}; $("by").onchange=function(){S.by=this.value;save();};
 $("nextBtn").onclick=function(){
-  if(cur==="details"){ var m=[]; if(!S.date) m.push("date"); if(!S.outlet) m.push("outlet"); if(!S.by) m.push("counted by"); $("detailsErr").textContent=m.length?"Please fill: "+m.join(", ")+".":""; if(m.length) return; loadBaseline(); }
+  if(cur==="details"){ var m=[]; if(!S.date) m.push("date"); if(!S.outlet) m.push("outlet"); if(!S.by) m.push("counted by"); $("detailsErr").textContent=m.length?"Please fill: "+m.join(", ")+".":""; if(m.length) return; if(stores().indexOf(S.outlet)>=0){ startStore(); return; } loadBaseline(); }
   else if(cur==="ice"){ if(!checkIce()) return; if(!S.countTime) S.countTime=nowHM(); if(!S.baseline) loadBaseline(); }
   else if(cur==="other"){ if(!checkOther()) return; }
   else if(cur==="pos"){ if(!checkPOS()) return; }
@@ -399,8 +425,8 @@ function submitCount(btn){
   SF.busy(btn,"Saving");
   SF.post({kind:"stockcount",id:S.id,date:S.date,outlet:S.outlet,by:S.by,countTime:S.countTime||nowHM(),photos:S.photos,stock:stock}).then(function(){
     SF.store("scoopful_count_draft",null);
-    $("doneBox").innerHTML='<div class="result '+(sc.answer==="No"?"fail":"pass")+'"><div class="big">Saved</div><div class="sub">'+esc(S.outlet)+' · '+(sc.answer==="NA"?"first count / no POS check":"gap "+pctS(sc.pct))+'</div></div>'+
-      '<div class="note green">Saved in Inventory Counts, Stock Count and Stock Check. Stock Status is updated.</div>'+(sc.answer==="No"?'<div class="note red">Gap is more than 5%. Tell Revanth today.</div>':'');
+    $("doneBox").innerHTML='<div class="result '+(sc.answer==="No"?"fail":"pass")+'"><div class="big">Saved</div><div class="sub">'+esc(S.outlet)+(sc.answer==="NA"?"":' · gap '+pctS(sc.pct))+'</div></div>'+
+      '<div class="note green">The Outlets page now shows this count.</div>'+(sc.answer==="No"?'<div class="note red">Gap is more than 5%. Tell Revanth today.</div>':'');
     $("navbar").hidden=true; SF.show("s-done");
   }).catch(function(e){ $("saveErr").textContent=SF.errText(e); }).then(function(){ SF.idle(btn); });
 }
@@ -413,7 +439,7 @@ document.addEventListener("click",function(e){
   var dt=t.closest("[data-deltub]"); if(dt){ var nm2=iceItems()[+dt.dataset.deltub].name; S.tubs[nm2].splice(+dt.dataset.ti,1); save(); renderIce(); return; }
   var no=t.closest("[data-none]"); if(no){ var nm3=iceItems()[+no.dataset.none].name; S.none[nm3]=!S.none[nm3]; if(S.none[nm3]) S.tubs[nm3]=[]; save(); renderIce(); return; }
   var dw=t.closest("[data-delw]"); if(dw){ S.waste.splice(+dw.dataset.delw,1); if(!S.waste.length) S.wasteMode=""; save(); renderWaste(); return; }
-  var st=t.closest("[data-step]"); if(st){ var box=st.parentNode.querySelector("input"); box.value=Math.max(0,(+box.value||0)+(+st.dataset.step)); return; }
+  var st=t.closest("[data-step]"); if(st){ var box=st.parentNode.querySelector("input"); box.value=Math.max(0,(+box.value||0)+(+st.dataset.step))||""; return; }
 });
 document.addEventListener("input",function(e){
   var el=e.target; if(!S) return;
@@ -423,21 +449,90 @@ document.addEventListener("input",function(e){
   if(el.dataset.w!==undefined){ S.waste[+el.dataset.w][el.dataset.f]=el.value; save(); if(el.dataset.f==="item") renderWaste(); return; }
 });
 
-function startCount(){
+function startCount(where){
   var d=SF.store("scoopful_count_draft");
-  if(d && d.outlet && confirm("Continue the unfinished count at "+d.outlet+"?")){ S=d; }
-  else S={id:"w"+Date.now(),date:today(),outlet:"",by:lists.auditors.length===1?lists.auditors[0]:"",tubs:{},none:{},qty:{},pos:{},waste:[],wasteMode:"",countTime:"",baseline:null,photos:{},answers:{}};
+  if(typeof where!=="string") where="";
+  if(d && d.outlet && (!where || d.outlet===where) && confirm("Continue the unfinished count at "+d.outlet+"?")){ S=d; }
+  else S={id:"w"+Date.now(),date:today(),outlet:where,by:lists.auditors.length===1?lists.auditors[0]:"",tubs:{},none:{},qty:{},pos:{},waste:[],wasteMode:"",countTime:"",baseline:null,photos:{},answers:{}};
   go(S.screen&&order().indexOf(S.screen)>=0?S.screen:"details");
 }
 
-/* ---------- request + delivery ---------- */
+/* ---------- amounts: sealed tubs in one box, grams of an open tub in the other ---------- */
+var MAX_TUBS=40, MAX_G=100000, MAX_PCS=10000;
+function isIce(i){return /ice/i.test(i.category);}
 function qtyRows(box,list,prefix){
-  box.innerHTML=list.map(function(i){ var ice=/ice/i.test(i.category);
-    return '<div class="qrow"><div class="lbl">'+esc(i.name)+'<small>'+(ice?"tubs":(/pc/i.test(i.unit)?"pieces":"grams"))+'</small></div>'+
-      (ice?'<div class="stepper"><button type="button" data-step="-1">−</button><input type="number" inputmode="numeric" min="0" placeholder="0" data-'+prefix+'="'+esc(i.name)+'"><button type="button" data-step="1">+</button></div>'
-          :'<input type="number" inputmode="numeric" min="0" placeholder="0" data-'+prefix+'="'+esc(i.name)+'">')+'</div>'; }).join("");
+  box.innerHTML=list.map(function(i){ var ice=isIce(i), small=ice?"":(/pc/i.test(i.unit)?"pieces":"grams");
+    return '<div class="qrow'+(ice?' part':'')+'" data-row="'+esc(i.name)+'"><div class="lbl">'+esc(i.name)+(small?'<small>'+small+'</small>':'')+'</div>'+
+      (ice?'<div class="stepper"><button type="button" data-step="-1" aria-label="One tub less">−</button><input type="number" inputmode="numeric" min="0" placeholder="0" aria-label="'+esc(i.name)+', sealed tubs" data-'+prefix+'="'+esc(i.name)+'"><button type="button" data-step="1" aria-label="One tub more">+</button></div>'+
+           '<input type="number" inputmode="numeric" min="0" placeholder="g" aria-label="'+esc(i.name)+', grams of an open tub" data-'+prefix+'g="'+esc(i.name)+'"><div class="sum"></div>'
+          :'<input type="number" inputmode="numeric" min="0" placeholder="0" aria-label="'+esc(i.name)+'" data-'+prefix+'="'+esc(i.name)+'">')+'</div>'; }).join("");
+  box.oninput=box.onclick=function(e){ var r=e.target.closest("[data-row]"); if(r&&r.classList.contains("part")) setTimeout(function(){ paintSum(r); },0); };
 }
-function readQty(prefix){ var out=[]; document.querySelectorAll("[data-"+prefix+"]").forEach(function(inp){ var q=num(inp.value)||0; if(q>0){ var it=items().filter(function(i){return i.name===inp.dataset[prefix];})[0]; out.push({item:it.name,unit:it.unit,ice:/ice/i.test(it.category),q:q}); } }); return out; }
+function paintSum(r){
+  var inp=r.querySelectorAll("input"), t=num(inp[0].value)||0, g=num(inp[1].value)||0, box=r.querySelector(".sum"), big=t>MAX_TUBS;
+  box.textContent=big?t+" tubs? Type grams in the second box.":(t||g)?"= "+fmt(t*SEALED_TUB_G+g)+" g":""; box.style.color=big?"#9b1c1c":""; r.classList.toggle("missing",big||g>MAX_G);
+}
+/* the filled lines; .bad names the first line with an impossible amount */
+function readQty(prefix){
+  var out=[]; out.bad="";
+  items().forEach(function(it){
+    var a=document.querySelector('[data-'+prefix+'="'+CSS.escape(it.name)+'"]'), b=document.querySelector('[data-'+prefix+'g="'+CSS.escape(it.name)+'"]'); if(!a) return;
+    var q=num(a.value)||0, g=b?num(b.value)||0:0, ice=isIce(it); if(q<=0&&g<=0) return;
+    if(q<0||g<0||(ice&&(q>MAX_TUBS||q%1||g>MAX_G))||(!ice&&q>(/pc/i.test(it.unit)?MAX_PCS:MAX_G))) out.bad=out.bad||it.name;
+    out.push({item:it.name,unit:it.unit,category:it.category,ice:ice,tubs:ice?q:0,part:g,qty:ice?q*SEALED_TUB_G+g:q});
+  });
+  return out;
+}
+function badText(n){ return "The amount for "+n+" is too big. Type tubs in the first box and grams in the second box."; }
+function line(l){ return {item:l.item,unit:l.unit,tubs:l.ice&&l.tubs?l.tubs:"",qty:l.qty}; }
+function saved(big,sub,note){ $("doneBox").innerHTML='<div class="result pass"><div class="big">'+big+'</div><div class="sub">'+sub+'</div></div>'+(note?'<div class="note green">'+note+'</div>':''); $("navbar").hidden=true; SF.show("s-done"); }
+
+/* ---------- count at the warehouse or cold storage ---------- */
+function startStore(){ $("navbar").hidden=true; $("stTitle").textContent=S.outlet; $("stErr").textContent=""; qtyRows($("stIce"),iceItems(),"sq"); qtyRows($("stOther"),otherItems(),"sq"); $("stepLabel").textContent="Count"; SF.show("s-store"); }
+$("stSave").onclick=function(){
+  var L=readQty("sq"), by={}, btn=this; if(L.bad){ $("stErr").textContent=badText(L.bad); return; }
+  if(!L.length&&!confirm("Nothing is filled. Save "+S.outlet+" as empty?")) return;
+  L.forEach(function(l){by[l.item]=l;}); SF.busy(btn);
+  SF.post({kind:"stockcount",id:S.id,date:S.date,outlet:S.outlet,by:S.by,countTime:nowHM(),photos:{},stock:{items:items().map(function(i){ var l=by[i.name]; return {item:i.name,category:i.category,unit:i.unit,qty:l?l.qty:0,tubs:l&&l.ice?[l.tubs?l.tubs+" sealed":"",l.part?l.part+" g open":""].filter(String):[]}; })}})
+   .then(function(){ SF.store("scoopful_count_draft",null); saved("Saved",esc(S.outlet)+" · "+L.length+" items","From now on, Log a delivery and Move stock keep this right."); })
+   .catch(function(e){ $("stErr").textContent=SF.errText(e); }).then(function(){ SF.idle(btn); });
+};
+
+/* ---------- move stock ---------- */
+var MV={};
+function startMove(to){
+  MV={id:"m"+Date.now()+Math.random().toString(36).slice(2,5),from:"",to:places().indexOf(to)>=0?to:"",photo:"",sure:false}; $("mNotes").value=""; $("mErr").textContent=""; $("mWarn").innerHTML=""; $("mItems").style.display="none"; $("mSend").textContent="Move stock"; $("mSend").dataset.label="Move stock";
+  SF.photoField($("pm-btn"),$("pm-img"),""); paintMove(); $("stepLabel").textContent="Move"; SF.show("s-move");
+}
+function paintMove(){
+  var all=places().concat([lists.event||"Event / stall"]);
+  SF.chips($("mFrom"),all,MV.from,function(v){ if(MV.from===v) return; MV.from=v; if(MV.to===v) MV.to=""; paintMove(); loadFrom(); });
+  SF.chips($("mTo"),all.filter(function(x){return x!==MV.from;}),MV.to,function(v){ MV.to=v; paintMove(); });
+}
+function loadFrom(){
+  var from=MV.from; $("mItems").style.display="block"; qtyRows($("mIce"),iceItems(),"mq"); qtyRows($("mOther"),otherItems(),"mq");
+  SF.get("baseline",{outlet:from}).then(function(b){ if(MV.from!==from||!b.found) return;   // show what is there, without touching what he typed
+    document.querySelectorAll("#mItems [data-row]").forEach(function(r){ var n=r.dataset.row, h=Math.max(0,(b.counts[n]||0)+(b.delivered[n]||0)), pcs=unitOf(n)==="pcs", el=r.querySelector(".lbl small")||r.querySelector(".lbl").appendChild(document.createElement("small")); el.textContent=h>0?"up to "+fmt(h)+(pcs?" pieces":" g")+" there":"none at the last count"; });
+    var box=$("mIce"); Array.prototype.slice.call(box.children).filter(function(r){ return ((b.counts[r.dataset.row]||0)+(b.delivered[r.dataset.row]||0))<=0; }).forEach(function(r){ box.appendChild(r); });   // flavours that are not there go last
+  }).catch(function(){});
+}
+$("pm-btn").onclick=function(){ SF.photo(function(d){ MV.photo=d; SF.photoField($("pm-btn"),$("pm-img"),d); }); };
+$("mItems").addEventListener("input",function(){ if(MV.sure){ MV.sure=false; $("mWarn").innerHTML=""; $("mSend").textContent="Move stock"; $("mSend").dataset.label="Move stock"; } });
+$("mSend").onclick=function(){
+  var L=readQty("mq"), m=[], btn=this; if(!MV.from) m.push("where it is from"); if(!MV.to) m.push("where it goes"); if(MV.from&&!L.length) m.push("at least one item");
+  if(m.length){ $("mErr").textContent="Please add "+m.join(", ")+"."; return; } if(L.bad){ $("mErr").textContent=badText(L.bad); return; }
+  $("mErr").textContent=""; SF.busy(btn,"Saving");
+  SF.post({kind:"move",id:MV.id,date:today(),time:nowHM(),from:MV.from,to:MV.to,by:lists.auditors[0],notes:$("mNotes").value.trim(),photos:MV.photo?{pm:MV.photo}:{},sure:MV.sure,items:L.map(line)})
+   .then(function(){ saved("Moved",esc(MV.from)+" → "+esc(MV.to),L.map(function(l){return esc(l.item)+": "+(l.tubs?l.tubs+(l.tubs===1?" tub":" tubs"):"")+(l.tubs&&l.part?" + ":"")+(l.part?fmt(l.part)+" g":"")+(!l.ice?fmt(l.qty)+(unitOf(l.item)==="pcs"?" pieces":" g"):"");}).join("<br>")); })
+   .catch(function(e){
+     if(String(e.message)==="MORE_THAN_STOCK"){
+       MV.sure=true; $("mWarn").innerHTML='<div class="note red">'+e.data.over.map(function(o){ var u=/pc/i.test(o.unit)?" pieces":" g"; return "<b>"+esc(o.item)+"</b>: you are moving "+fmt(o.want)+u+", but "+esc(MV.from)+" has only "+fmt(o.have)+u+" by the last count."; }).join("<br>")+"<br>Check the amount. If it is right, tap Yes, it is right.</div>"; btn.dataset.label="Yes, it is right"; $("mWarn").scrollIntoView({block:"center"});
+     } else $("mErr").textContent=SF.errText(e);
+   }).then(function(){ SF.idle(btn); });
+};
+$("mCancel").onclick=$("stCancel").onclick=function(){ $("stepLabel").textContent="Stock"; SF.show("s-home"); };
+
+/* ---------- ask for stock + delivery ---------- */
 var R={}, D={};
 function startReq(){
   R={outlet:"",by:lists.auditors[0]};
@@ -448,35 +543,39 @@ function startReq(){
   $("stepLabel").textContent="Request"; SF.show("s-req");
 }
 $("rSend").onclick=function(){
-  var lines=readQty("rq"), m=[]; if(!R.outlet) m.push("outlet"); if(!R.by) m.push("requested by"); if(!lines.length) m.push("at least one item");
+  var lines=readQty("rq"), m=[]; if(lines.bad){ $("rErr").textContent=badText(lines.bad); return; } if(!R.outlet) m.push("outlet"); if(!R.by) m.push("asked by"); if(!lines.length) m.push("at least one item");
   if(m.length){ $("rErr").textContent="Please fill: "+m.join(", ")+"."; return; }
   var btn=this; SF.busy(btn,"Sending");
-  SF.post({kind:"request",date:today(),outlet:R.outlet,by:R.by,needBy:$("rNeed").value,notes:$("rNotes").value.trim(),items:lines.map(function(l){return {item:l.item,unit:l.ice?"Tubs":l.unit,qty:l.q};})})
-   .then(function(){ $("doneBox").innerHTML='<div class="result pass"><div class="big">Sent</div><div class="sub">'+esc(R.outlet)+' · '+lines.length+' items</div></div><div class="note green">Added to the Replenishment tab as Requested. When it arrives, log the delivery and it will be marked Delivered.</div>'; SF.show("s-done"); })
+  SF.post({kind:"request",date:today(),outlet:R.outlet,by:R.by,needBy:$("rNeed").value,notes:$("rNotes").value.trim(),items:lines.map(function(l){return l.ice&&!l.part?{item:l.item,unit:"Tubs",qty:l.tubs}:{item:l.item,unit:l.unit,qty:l.qty};})})
+   .then(function(){ saved("Sent",esc(R.outlet)+" · "+lines.length+(lines.length===1?" item":" items"),"Revanth sees it in the daily report. When it arrives, save it with Move stock or Log a delivery. The request closes by itself."); })
    .catch(function(e){ $("rErr").textContent=SF.errText(e); }).then(function(){ SF.idle(btn); });
 };
 function startDeliv(){
   D={outlet:"",by:lists.auditors[0],photo:""}; $("dDate").value=today(); $("dTime").value=nowHM(); $("dNotes").value=""; $("dErr").textContent="";
-  var paint=function(){ SF.chips($("dOutlets"),lists.outlets,D.outlet,function(o){D.outlet=o;paint();}); }; paint();
+  var paint=function(){ SF.chips($("dOutlets"),places(),D.outlet,function(o){D.outlet=o;paint();}); }; paint();
   SF.options($("dBy"),lists.auditors,D.by,"Pick"); $("dBy").onchange=function(){D.by=this.value;};
   qtyRows($("dIce"),iceItems(),"dq"); qtyRows($("dOther"),otherItems(),"dq"); SF.photoField($("pg-btn"),$("pg-img"),"");
   $("stepLabel").textContent="Delivery"; SF.show("s-deliv");
 }
 $("pg-btn").onclick=function(){ SF.photo(function(d){ D.photo=d; SF.photoField($("pg-btn"),$("pg-img"),d); }); };
 $("dSend").onclick=function(){
-  var lines=readQty("dq"), m=[]; if(!D.outlet) m.push("outlet"); if(!D.by) m.push("logged by"); if(!lines.length) m.push("at least one item"); if(!D.photo) m.push("gate pass photo");
+  var lines=readQty("dq"), m=[]; if(lines.bad){ $("dErr").textContent=badText(lines.bad); return; } if(!D.outlet) m.push("outlet"); if(!D.by) m.push("logged by"); if(!lines.length) m.push("at least one item"); if(!D.photo) m.push("gate pass photo");
   if(m.length){ $("dErr").textContent="Please fill: "+m.join(", ")+"."; return; }
   var btn=this; SF.busy(btn);
   SF.post({kind:"delivery",date:$("dDate").value,time:$("dTime").value,outlet:D.outlet,by:D.by,notes:$("dNotes").value.trim(),photos:{pg:D.photo},
-           items:lines.map(function(l){return l.ice?{item:l.item,unit:l.unit,tubs:l.q,qty:l.q*SEALED_TUB_G}:{item:l.item,unit:l.unit,tubs:"",qty:l.q};})})
-   .then(function(){ $("doneBox").innerHTML='<div class="result pass"><div class="big">Saved</div><div class="sub">'+esc(D.outlet)+' · '+lines.length+' items</div></div><div class="note green">Saved in the Deliveries tab. Matching requests are marked Delivered.</div>'; SF.show("s-done"); })
+           items:lines.map(line)})
+   .then(function(){ saved("Saved",esc(D.outlet)+" · "+lines.length+(lines.length===1?" item":" items"),"Matching requests are closed."); })
    .catch(function(e){ $("dErr").textContent=SF.errText(e); }).then(function(){ SF.idle(btn); });
 };
 $("rCancel").onclick=$("dCancel").onclick=$("backHome").onclick=function(){ $("navbar").hidden=true; $("stepLabel").textContent="Stock"; SF.show("s-home"); };
-$("goCount").onclick=startCount; $("goReq").onclick=startReq; $("goDeliv").onclick=startDeliv;
-SF.login("admin",function(l){ lists=l; buildPOS(); $("stepLabel").textContent="Stock"; SF.show("s-home"); });
+$("goCount").onclick=startCount; $("goReq").onclick=startReq; $("goDeliv").onclick=startDeliv; $("goMove").onclick=function(){ startMove(""); };
+/* links from the Today and Outlets pages: #count=Sarjapur, #move=Sarjapur, #ask, #delivery */
+function link(){ var h=location.hash.slice(1).split("="), v=decodeURIComponent(h[1]||""); if(h[0]) history.replaceState(null,"",location.pathname);
+  if(h[0]==="count") startCount(v); else if(h[0]==="move") startMove(v); else if(h[0]==="ask") startReq(); else if(h[0]==="delivery") startDeliv(); else return false; return true; }
+window.addEventListener("hashchange",link);
+SF.login("admin",function(l){ lists=l; buildPOS(); $("stepLabel").textContent="Stock"; SF.show("s-home"); link(); });
 })();
 </script>
-<script src="/forms/attendance-nudge.js"></script>
+<script src="/forms/attendance-nudge.js?v=2412"></script>
 </body>
 </html>

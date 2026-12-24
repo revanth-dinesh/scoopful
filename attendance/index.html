@@ -9,13 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/forms/forms.css">
+<link rel="stylesheet" href="/forms/forms.css?v=2412">
 <style>
-.status{border-radius:18px;padding:16px 18px;margin-bottom:14px;font-weight:800}
-.status.off{background:var(--red-soft);color:#9b1c1c}
-.status.on{background:var(--pista-soft);color:#2f6b1c}
-.status.done{background:var(--lilac);color:var(--purple)}
-.status small{display:block;font-weight:600;color:var(--ink);opacity:.8;margin-top:2px}
 .punch{display:block;width:100%;border:0;border-radius:20px;padding:22px 18px;margin-bottom:12px;cursor:pointer;font:inherit;text-align:left;color:#fff}
 .punch b{display:block;font-family:"Baloo 2";font-size:26px;line-height:1.1}
 .punch span{font-weight:600;opacity:.92}
@@ -58,11 +53,11 @@
   </section>
 
   <section class="screen" id="s-home">
-    <div class="hero"><h1>Hi Naveen</h1><p id="homeDate"></p></div>
     <div id="statusBox"></div>
     <div id="actions"></div>
-    <div class="grp-title">Today</div>
     <div id="events"></div>
+    <div class="grp-title" id="off">Weekly off and leave</div>
+    <div class="card" id="offBox"></div>
     <div class="grp-title">Company expenses</div>
     <button class="home-btn" id="goExp"><b>➕ Add an expense</b><span>Fuel, auto, stock, packaging, repairs… with a bill photo</span></button>
     <div id="expBox"></div>
@@ -74,7 +69,8 @@
         <div class="err" id="mErr"></div>
         <button class="btn ghost big" id="mSend">Send for approval</button>
       </div></details>
-    <div class="note purple" style="margin-top:16px">Rules: Punch in when you start work. Check in when you reach each outlet, the factory, a stall or the market. Check out when you leave. Punch out when you finish. A selfie is needed at punch in. GPS is needed every time. Time is taken from Google, not from your phone.</div>
+    <div class="note purple" style="margin-top:16px">A day is 9 hours from punch in to punch out, breaks included (40 min lunch, 20 min snacks). Starting a job at an outlet checks you in there by itself. For an errand, the market, the factory or a stall, tap "Check in at a place". Punch in needs a selfie. The time comes from Google, not from your phone.</div>
+    <div id="monthBox"></div>
   </section>
 
   <section class="screen" id="s-punch">
@@ -87,17 +83,14 @@
       <button class="photo-btn" id="snap" type="button">📷 Take selfie</button>
       <button class="photo-btn" id="nativeCam" type="button" style="display:none;margin-top:8px">🤳 Use the phone camera instead</button>
     </div>
+    <div id="dayLog" style="display:none"></div>
     <div class="field" id="noteBox"><label for="note" id="noteLbl">Note (optional)</label><input type="text" id="note"></div>
-    <div id="dayLog" style="display:none">
-      <div class="grp-title">Jobs you timed today</div>
-      <div class="hint">Write one line on each job: what got done, what is pending.</div>
-      <div id="jobs"></div>
-      <div class="field"><label for="tmrw">What is left for tomorrow? (optional)</label><input type="text" id="tmrw"></div>
-    </div>
     <div class="err" id="pErr"></div>
     <button class="btn main big" id="pSave">Save</button>
     <button class="btn back big" id="pBack">Back</button>
   </section>
+
+  <section class="screen" id="s-ok"><div id="okBox"></div><a class="btn main big" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="/staff/">Back to Today</a></section>
 
   <section class="screen" id="s-exp">
     <div class="sec-head"><div class="sec-letter">₹</div><div><h2>Add an expense</h2><small>Revanth approves and pays it back</small></div></div>
@@ -118,8 +111,8 @@
     <button class="btn back big" id="eBack">Back</button>
   </section>
 </main>
-<script src="/forms/forms.js"></script>
-<script src="/forms/attendance-nudge.js"></script>
+<script src="/forms/forms.js?v=2412"></script>
+<script src="/forms/attendance-nudge.js?v=2412"></script>
 <script>
 (function(){
 "use strict";
@@ -133,13 +126,13 @@ var PLACES=["Sahakarnagar","Sarjapur","Basavanagudi","Office / home","Scoopful e
 var ICON={"Punch in":"▶","Check in":"📍","Check out":"↩","Punch out":"■"};
 function device(){ var d=SF.store("scoopful_att_device"); if(!d){ d="P"+Date.now().toString(36)+Math.random().toString(36).slice(2,8); SF.store("scoopful_att_device",d); } return d; }
 function api(params){
-  var q="?pin="+encodeURIComponent(PIN); Object.keys(params||{}).forEach(function(k){ q+="&"+k+"="+encodeURIComponent(params[k]); });
+  var q="?action=att&pin="+encodeURIComponent(PIN); Object.keys(params||{}).forEach(function(k){ q+="&"+k+"="+encodeURIComponent(params[k]); });
   return fetch(ATT_URL+q,{redirect:"follow"}).then(function(r){return r.json();}).then(function(j){ if(!j.ok) throw new Error(j.error||"ERR"); return j; });
 }
 function send(b){
   b.pin=PIN; b.device=device(); b.phoneTime=Date.now(); b.id=b.id||("A"+Date.now()+Math.random().toString(36).slice(2,6));
   return fetch(ATT_URL,{method:"POST",body:JSON.stringify(b),redirect:"follow"}).then(function(r){return r.json();})
-    .then(function(j){ if(!j.ok) throw new Error(j.error||"ERR"); return j; });
+    .then(function(j){ if(!j.ok){ var x=new Error(j.error||"ERR"); x.data=j; throw x; } return j; });
 }
 function errText(e){
   var m=String(e&&e.message);
@@ -154,64 +147,87 @@ function state(){
   var open=null; t.forEach(function(r){ if(r.type==="Check in") open=r; if(r.type==="Check out") open=null; });
   return {pin:has("Punch in"),pout:has("Punch out"),open:open,ev:t};
 }
+function mins(t){ var p=String(t).split(":"); return +p[0]*60+ +p[1]; }
 function home(){
-  stopCam(); var s=state();
-  $("homeDate").textContent=DAY.date+" · now "+DAY.time;
-  var first=s.ev.filter(function(r){return r.type==="Punch in";})[0], last=s.ev.filter(function(r){return r.type==="Punch out";}).pop();
-  $("statusBox").innerHTML = !s.pin ? '<div class="status off">Not punched in yet<small>Punch in by '+SF.esc(DAY.punchInBy)+'.</small></div>'
-    : s.pout ? '<div class="status done">Day closed<small>'+SF.esc(first.time)+' to '+SF.esc(last.time)+'. Thank you!</small></div>'
-    : '<div class="status on">On duty since '+SF.esc(first.time)+(s.open?'<small>Now at: '+SF.esc(s.open.place)+' (since '+SF.esc(s.open.time)+')</small>':'<small>Not checked in at a place right now.</small>')+'</div>';
-  if(!s.pout) $("statusBox").innerHTML+='<div class="note purple">🕚 Shift: '+SF.esc(DAY.punchInBy)+' to '+SF.esc(DAY.punchOutRemind||"21:00")+'. Breaks: 40 min lunch and 20 min snacks.</div>';
-  var mo=DAY.month||{}, late=s.pin&&!s.pout&&DAY.time>=(DAY.punchOutRemind||"21:00");
-  if(late) $("statusBox").innerHTML+='<div class="note red">🌙 It is '+SF.esc(DAY.time)+'. Punch out before you finish for the day.</div>';
-  if(!s.pin&&DAY.time>DAY.punchInBy) $("statusBox").innerHTML+='<div class="note red">⏰ Punch in time was '+SF.esc(DAY.punchInBy)+'. Punch in now. It will show as late.</div>';
-  $("statusBox").innerHTML+='<div class="scores"><div>🔥 Full days in a row (in + out)</div><div class="v">'+(mo.streak||0)+'</div>'+
-    '<div>Days punched in this month</div><div class="v">'+(mo.daysIn||0)+'</div><div>On time (by '+SF.esc(DAY.punchInBy)+')</div><div class="v">'+(mo.onTime||0)+'</div>'+
-    '<div>Days with punch out</div><div class="v">'+(mo.closed||0)+'</div></div>';
+  stopCam(); var s=state(), esc=SF.esc;
+  $("stepLabel").textContent=DAY.day.slice(0,3)+" "+DAY.date.slice(0,6).replace("-"," ")+", "+DAY.time;
+  var first=s.ev.filter(function(r){return r.type==="Punch in";})[0], last=s.ev.filter(function(r){return r.type==="Punch out";}).pop(), m=DAY.mins||0, need=DAY.need||540, end=first?mins(first.time)+need:0;
+  $("statusBox").innerHTML = !s.pin ? (DAY.off ? '<div class="shift rest"><b>'+esc(DAY.off)+' today</b><small>Enjoy your day.</small></div>' : '<div class="shift off"><b>Not punched in</b><small>Take a selfie and punch in when you start work.</small></div>')
+    : s.pout ? '<div class="shift closed"><b>Day closed: '+SF.hm(mins(last.time)-mins(first.time))+'</b><small>'+esc(first.time.slice(0,5))+' to '+esc(last.time.slice(0,5))+'. Thank you!</small></div>'
+    : '<div class="shift"><b>'+SF.hm(m)+' of '+need/60+' h</b><div class="meter"><i style="width:'+Math.min(100,m/need*100)+'%"></i></div><small>In since '+esc(first.time.slice(0,5))+(s.open?' · at '+esc(s.open.place):'')+' · '+(m>=need?'9 hours done':'9 hours at '+SF.pad(Math.floor(end/60)%24)+':'+SF.pad(end%60))+'</small></div>';
   var a=[];
-  if(!s.pin) a.push(['in','Punch in','Start your work day']);
+  if(!s.pin) a.push(['in','Punch in',DAY.off?'Only if you are working today':'Start your work day']);
   else if(!s.pout){
-    if(s.open) a.push(['leave','Check out','Leaving '+s.open.place]); else a.push(['visit','Check in at a place','Outlet, factory, stall or market']);
+    if(s.open) a.push(['leave','Check out','Leaving '+s.open.place]); else a.push(['visit','Check in at a place','Errand, market, factory or stall']);
     a.push(['out','Punch out','Finish your work day']);
   }
-  $("actions").innerHTML=a.map(function(x){return '<button class="punch '+x[0]+'" data-k="'+x[0]+'"><b>'+x[1]+'</b><span>'+SF.esc(x[2])+'</span></button>';}).join("");
+  $("actions").innerHTML=a.map(function(x){return '<button class="punch '+x[0]+'" data-k="'+x[0]+'"><b>'+x[1]+'</b><span>'+esc(x[2])+'</span></button>';}).join("");
   document.querySelectorAll(".punch").forEach(function(b){ b.onclick=function(){ start(b.dataset.k); }; });
-  $("events").innerHTML=s.ev.length? s.ev.map(function(r){ return '<div class="ev"><div class="t">'+SF.esc(r.time)+'</div><div><b>'+SF.esc(ICON[r.type]||"•")+' '+SF.esc(r.type)+(r.place?' · '+SF.esc(r.place):'')+'</b>'+
-      (r.dist!==''&&r.dist!==undefined?'<small>'+SF.esc(r.dist)+' m from the place · GPS ±'+SF.esc(r.acc)+' m</small>':'')+(r.flags?'<div class="fl">⚠ '+SF.esc(r.flags)+'</div>':'')+'</div></div>'; }).join("")
-    : '<div class="hint">Nothing yet today.</div>';
-  paintExp();
+  $("events").innerHTML=s.ev.length? '<details><summary style="font-weight:800;color:var(--purple);cursor:pointer;padding:6px 0 10px">Today: '+s.ev.length+(s.ev.length===1?' entry':' entries')+'</summary>'+s.ev.map(function(r){ return '<div class="ev"><div class="t">'+esc(r.time.slice(0,5))+'</div><div><b>'+esc(ICON[r.type]||"•")+' '+esc(r.type)+(r.place?' · '+esc(r.place):'')+'</b>'+
+      (r.dist!==''&&r.dist!==undefined?'<small>'+esc(r.dist)+' m from the place · GPS ±'+esc(r.acc)+' m</small>':'')+(r.flags?'<div class="fl">⚠ '+esc(r.flags)+'</div>':'')+'</div></div>'; }).join("")+'</details>' : '';
+  var mo=DAY.month||{};
+  $("monthBox").innerHTML='<div class="scores"><div>Days worked this month</div><div class="v">'+(mo.daysIn||0)+'</div><div>Full days (9 hours or more)</div><div class="v">'+(mo.full||0)+'</div><div>Days in a row with punch in and out</div><div class="v">'+(mo.streak||0)+'</div></div>';
+  paintOff(); paintExp();
   SF.chips($("mType"),["Punch in","Check in","Check out","Punch out"],P.mType,function(v){P.mType=v;home();});
-  $("stepLabel").textContent="Attendance"; SF.show("s-home");
+  SF.show("s-home");
 }
+/* ---------- weekly off and leave ---------- */
+var L={open:false};
+function paintOff(){
+  var o=DAY.offInfo, esc=SF.esc; if(!o){ $("offBox").innerHTML='<div class="hint">Loading…</div>'; return; }
+  var pick=o.days.filter(function(d){return d.key===o.pick;})[0], auto=o.days.filter(function(d){return d.key===o.auto;})[0]||o.days[0];
+  $("offBox").innerHTML='<b style="font-size:18px">'+(pick?'Next week you are off on '+esc(pick.label):'Pick your day off for next week')+'</b>'+
+    '<div class="hint" style="margin:4px 0 10px">'+(o.open?(pick?'You can change it until '+esc(o.deadline)+' night.':'Pick by '+esc(o.deadline)+' night. If you do not pick, it is '+esc(auto.label)+'.'):'The time to pick is over. A change now goes to Revanth.')+' One Saturday or Sunday a month is allowed.</div>'+
+    '<div class="days">'+o.days.map(function(d){ return '<button type="button" data-off="'+d.key+'" class="'+(d.key===o.pick?"sel":"")+'"'+(d.ok?'':' disabled')+'>'+esc(d.label)+(d.why?'<small>'+esc(d.why)+'</small>':d.weekend&&d.ok?'<small>once a month</small>':'')+'</button>'; }).join("")+'</div>'+
+    (o.list.length?'<div class="grp-title" style="font-size:18px;margin-top:16px">Coming up</div>'+o.list.map(function(x){ return '<div class="list-row"><span>'+esc(x.label)+' · '+esc(x.kind)+'<br><small>'+esc(x.status)+(x.note&&x.status!=="Approved"?': '+esc(x.note):'')+'</small></span>'+(x.can?'<button type="button" class="link-btn" data-cancel="'+esc(x.id)+'">Cancel</button>':'')+'</div>'; }).join(""):'')+
+    '<div style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px"><b style="font-size:18px">Paid leave left: '+o.left+' day'+(o.left===1?'':'s')+'</b><div class="hint" style="margin:4px 0 10px">You get 1 day every month'+(o.starts?', from '+esc(o.starts):'')+'. Days you do not use carry forward. Ask at least 1 day before.</div>'+
+    (L.open?'<div class="field"><label for="lDate">Which day?</label><input type="date" id="lDate" min="'+SF.today()+'" value="'+esc(L.date||"")+'"></div><div class="field"><label for="lWhy">Why? (one line)</label><input type="text" id="lWhy" maxlength="200" value="'+esc(L.why||"")+'"></div><button type="button" class="btn main big" id="lSend">Ask for leave</button><button type="button" class="btn back big" id="lNo">Close</button>'
+      :'<button type="button" class="btn ghost big" id="lOpen">Ask for leave</button>')+'<div class="err" id="oErr" role="alert"></div></div>';
+  if($("lOpen")) $("lOpen").onclick=function(){ L.open=true; paintOff(); };
+  if($("lNo")) $("lNo").onclick=function(){ L={open:false}; paintOff(); };
+  if($("lDate")) $("lDate").onchange=function(){ L.date=this.value; }; if($("lWhy")) $("lWhy").oninput=function(){ L.why=this.value; };
+  if($("lSend")) $("lSend").onclick=function(){ if(!L.date||String(L.why||"").trim().length<3){ $("oErr").textContent="Pick the day and write why."; return; } askOff({act:"leave",date:L.date,why:L.why.trim()},this); };
+}
+function askOff(b,btn){
+  if(btn) SF.busy(btn,"Sending"); b.kind="off";
+  send(b).then(function(j){ DAY.offInfo=j.offInfo; if(b.act==="leave") L={open:false}; paintOff();
+    if(j.status) $("oErr").innerHTML='<span style="color:'+(j.status==="Approved"?"#2f6b1c":"#7a4a00")+'">'+(j.status==="Approved"?"Approved. It is saved.":"Sent to Revanth: "+SF.esc(j.note)+". He will answer you.")+'</span>'; })
+   .catch(function(e){ var m=String(e.message), d=e.data||{}; if(btn) SF.idle(btn);
+    $("oErr").textContent={NEXT_WEEK_ONLY:"You can pick only next week's day.",DAY_TAKEN:"You already have an off or leave on that day.",WEEKEND_USED:"This month's weekend off is already used. Pick a weekday.",BAD_DATE:"Pick a day from today, up to 3 months ahead.",NO_REASON:"Write why in one line.",TOO_LATE:"It is too late to cancel this one. Call Revanth."}[m]||errText(e); });
+}
+$("offBox").addEventListener("click",function(e){
+  var d=e.target.closest("[data-off]"), c=e.target.closest("[data-cancel]");
+  if(d&&!d.disabled){ if(d.classList.contains("sel")) return; if(confirm("Take "+d.firstChild.textContent+" as your weekly off?")) askOff({act:"weekly",date:d.dataset.off}); }
+  if(c&&confirm("Cancel this day?")) askOff({act:"cancel",id:c.dataset.cancel});
+});
 function refresh(){ return api({}).then(function(j){ DAY=j; home(); }); }
 /* ---------- punch screen ---------- */
 function start(k){
   var s=state();
   P={type:{in:"Punch in",visit:"Check in",leave:"Check out",out:"Punch out"}[k],place:""};
   if(P.type==="Check out") P.place=s.open.place;
-  if(P.type==="Punch out"&&s.open){ alert("You are still checked in at "+s.open.place+". Check out first."); return; }
   photo=null; best=null; $("note").value=""; $("pErr").textContent="";
   $("pIcon").textContent=ICON[P.type]; $("pTitle").textContent=P.type; $("pSub").textContent=DAY.date;
   $("placeBox").style.display=(P.type==="Check out")?"none":"block";
-  $("dayLog").style.display=P.type==="Punch out"?"block":"none"; if(P.type==="Punch out") paintJobs();
-  $("noteLbl").textContent=P.type==="Punch out"?"What did you do today? (needed)":P.type==="Check in"?"What will you do here? (optional)":"Note (optional)";
+  $("dayLog").style.display=P.type==="Punch out"?"block":"none"; if(P.type==="Punch out"){ P.why={}; if(s.open) P.place=s.open.place; paintLeft(); }
+  $("noteLbl").textContent=P.type==="Punch out"?"Anything Revanth should know? (optional)":P.type==="Check in"?"What will you do here? (optional)":"Note (optional)";
   var needSelfie=P.type==="Punch in"; $("camBox").style.display=needSelfie?"block":"none";
   $("stepLabel").textContent=P.type; SF.show("s-punch"); paintPlaces();
   if(needSelfie) startCam(startGps); else startGps();   /* one permission question at a time */
 }
-function paintJobs(){
-  var jobs=(DAY&&DAY.jobs)||[]; $("tmrw").value="";
-  $("jobs").innerHTML=jobs.length?jobs.map(function(j,i){ return '<div class="card"><b>'+SF.esc(j.task)+'</b> <small style="color:var(--muted)">'+SF.esc([j.place,(j.start&&j.end?j.start+"-"+j.end:""),(j.mins?j.mins+" min":"")].filter(String).join(" · "))+'</small>'+
-    '<input type="text" data-job="'+i+'" value="'+SF.esc(j.notes||"")+'" placeholder="How did it go?" style="margin-top:8px"></div>'; }).join("")
-    :'<div class="hint">No jobs timed today. From tomorrow, tap Start and Stop on the Tasks page for every job.</div>';
+/* punch out: one tap for every job that is left. The day note writes itself. */
+var WHY=["No time","Staff not there","No stock","Outlet was busy","Shop or supplier closed","Not needed"];
+function leftJobs(){ return (DAY.jobs||[]).filter(function(j){return j.status==="Open"||j.status==="Doing";}); }
+function paintLeft(){
+  var J=DAY.jobs||[], done=J.filter(function(j){return j.status==="Done";}), left=leftJobs(), m=DAY.mins||0, need=DAY.need||540;
+  $("dayLog").innerHTML=(m<need?'<div class="note">Only '+SF.hm(m)+' today. A full day is 9 hours. If you finish now, it is saved as a short day.</div>':'<div class="note green">'+SF.hm(m)+' today. Full day done.</div>')+
+    (done.length?'<div class="note green">Done today: '+SF.esc(done.map(function(j){return j.job+(j.place==="Anywhere"?"":" ("+j.place+")");}).join(", "))+'.</div>':'')+
+    (left.length?'<div class="grp-title">Not finished. Why?</div>'+(left.length>1?whyCard("Same reason for all","","*"):"")+left.map(function(j){ return whyCard(j.job,j.place==="Anywhere"?"":j.place,j.id); }).join(""):(J.length?'<div class="note green">Every job on the list is done.</div>':''));
 }
-function dayNote(){
-  var lines=[$("note").value.trim()], jobs=(DAY&&DAY.jobs)||[];
-  var j=jobs.map(function(x,i){ var el=document.querySelector('[data-job="'+i+'"]'), c=el?el.value.trim():""; return "- "+x.task+(x.place?" ("+x.place+(x.mins?", "+x.mins+" min":"")+")":"")+(c?": "+c:""); });
-  if(j.length) lines.push("Jobs:\n"+j.join("\n"));
-  if($("tmrw").value.trim()) lines.push("Tomorrow: "+$("tmrw").value.trim());
-  return lines.join("\n").slice(0,1500);
-}
+function whyCard(name,place,id){ return '<div class="job"><div class="h"><b>'+SF.esc(name)+'</b><span>'+SF.esc(place)+'</span></div><div class="why" data-j="'+SF.esc(id)+'">'+WHY.map(function(w){return '<button type="button" data-w="'+w+'" class="'+(P.why[id]===w?"sel":"")+'">'+w+'</button>';}).join("")+'</div></div>'; }
+$("dayLog").addEventListener("click",function(e){ var b=e.target.closest("[data-w]"); if(!b) return; var id=b.parentNode.dataset.j; P.why[id]=b.dataset.w;
+  if(id==="*") leftJobs().forEach(function(j){ P.why[j.id]=b.dataset.w; }); else delete P.why["*"];
+  $("dayLog").querySelectorAll(".why button").forEach(function(x){ x.classList.toggle("sel",P.why[x.parentNode.dataset.j]===x.dataset.w); }); });
 var ERR=["Buying ingredients","Buying raw materials","Buying packaging","Getting something fixed","Other errand"];
 var ERR_CAT={"Buying ingredients":"Stock / ingredients","Buying raw materials":"Stock / ingredients","Buying packaging":"Packaging / cups","Getting something fixed":"Repairs / service","Other errand":"Other"};
 function paintPlaces(){ SF.chips($("places"),PLACES,P.place,function(v){P.place=v;paintPlaces();});
@@ -320,21 +336,29 @@ $("nativeCam").onclick=function(){
 $("snap").onclick=snap;
 $("pSave").onclick=function(){
   var m=[]; if(P.type!=="Check out"&&!P.place) m.push("where you are"); if(!best) m.push("location (wait for GPS)"); if(P.type==="Punch in"&&!photo) m.push("selfie");
-  if(P.type==="Punch out"&&!$("note").value.trim()) m.push("what you did today");
+  if(P.type==="Punch out"&&leftJobs().some(function(j){return !P.why[j.id];})) m.push("a reason for each job that is not finished");
   if(P.place==="Other"&&!$("note").value.trim()) m.push("write the place in the note");
   if(P.type==="Check in"&&P.place==="Scoopful errand"&&!P.errand) m.push("what the errand is");
   if(P.type==="Check in"&&P.place==="Scoopful errand"&&$("note").value.trim().length<5) m.push("where you are going (in the note)");
   if(m.length){ $("pErr").textContent="Please add: "+m.join(", ")+"."; return; }
   var btn=this; SF.busy(btn);
-  var noteTxt=P.type==="Punch out"?dayNote():(P.type==="Check in"&&P.place==="Scoopful errand"?P.errand+": ":"")+$("note").value.trim(); var wasErr=P.type==="Check out"&&P.place==="Scoopful errand", openNote=(state().open||{}).note||"";
-  send({type:P.type,place:P.place,lat:best.lat,lng:best.lng,acc:best.acc,photo:P.type==="Punch in"?photo:"",note:noteTxt}).then(function(j){
+  var noteTxt=(P.type==="Check in"&&P.place==="Scoopful errand"?P.errand+": ":"")+$("note").value.trim(); var wasErr=P.type==="Check out"&&P.place==="Scoopful errand", openNote=(state().open||{}).note||"";
+  send({type:P.type,place:P.place,lat:best.lat,lng:best.lng,acc:best.acc,photo:P.type==="Punch in"?photo:"",note:noteTxt,left:P.type==="Punch out"?leftJobs().map(function(j){return {id:j.id,why:P.why[j.id]};}):undefined}).then(function(j){
     DAY.today=j.today; DAY.time=j.time||DAY.time; stopCam();
-    var nxt={"Punch in":"Next: check in when you reach your first place.","Check in":"Remember to check out when you leave.","Check out":"Next: check in at the next place, or punch out if you are done.","Punch out":"Good work today. See you tomorrow!"}[P.type];
-    alert("✓ "+P.type+" saved at "+j.time+".\n"+nxt+(j.flags&&j.flags.length?"\n\nNote: "+j.flags.join("; "):""));
+    if(P.type==="Punch in"){ location.href="/staff/"; return; }
+    if(P.type==="Punch out"){ dayDone(j); return; }
+    alert("✓ "+P.type+" saved at "+j.time+"."+(P.type==="Check in"?"\nCheck out when you leave.":"")+(j.flags&&j.flags.length?"\n\nNote: "+j.flags.join("; "):""));
     if(wasErr&&confirm("Did you spend money on this errand?\nTap OK to add the expense now.")){ openExp(openNote); return; }
     refresh().catch(home);
   }).catch(function(e){ $("pErr").textContent=errText(e); }).then(function(){ SF.idle(btn); });
 };
+function dayDone(j){
+  var s=state(), first=s.ev.filter(function(r){return r.type==="Punch in";})[0], n=j.next, txt="";
+  if(n) txt=(n.off&&n.off.length?"You are off on "+n.off.join(" and ")+". ":"")+"Next working day, "+n.day+": "+(n.places.length?n.places.map(function(p){return p.place+" ("+p.jobs.join(", ").toLowerCase()+")";}).join(", then "):"no outlet jobs yet")+". The full list is ready in the morning.";
+  SF.store("scoopful_next",{on:DAY.date,text:txt});
+  $("okBox").innerHTML='<div class="result pass"><div class="big">'+SF.hm(mins(j.time)-mins(first.time))+'</div><div class="sub">Punched out at '+SF.esc(j.time)+'</div></div>'+(txt?'<div class="note purple">'+SF.esc(txt)+'</div>':'')+(j.flags&&j.flags.length?'<div class="note">'+SF.esc(j.flags.join("; "))+'</div>':'');
+  SF.show("s-ok");
+}
 $("pBack").onclick=function(){ stopCam(); home(); };
 $("mSend").onclick=function(){
   if(!P.mType||!$("mTime").value||!$("mWhy").value.trim()){ $("mErr").textContent="Pick what you forgot, the time and why."; return; }
@@ -402,7 +426,7 @@ $("eSave").onclick=function(){
 /* ---------- PIN ---------- */
 function open(pin,silent){
   var btn=$("pinBtn"); SF.busy(btn,"Opening"); PIN=pin;
-  api({}).then(function(j){ SF.store("scoopful_att_pin",pin); DAY=j; home(); })
+  api({}).then(function(j){ SF.store("scoopful_att_pin",pin); DAY=j; home(); link(); })
     .catch(function(e){ if(String(e.message)==="WRONG_PIN"){ SF.store("scoopful_att_pin",null); $("pinErr").textContent=silent?"":"Wrong PIN. Try again."; }
       else $("pinErr").textContent="No internet. Attendance needs the internet (time comes from Google)."; SF.show("s-pin"); })
     .then(function(){ SF.idle(btn); });
@@ -410,6 +434,10 @@ function open(pin,silent){
 $("pinBtn").onclick=function(){ var p=$("pin").value.trim(); if(!p){ $("pinErr").textContent="Type the PIN."; return; } open(p); };
 $("pin").addEventListener("keydown",function(e){ if(e.key==="Enter") $("pinBtn").click(); });
 document.addEventListener("visibilitychange",function(){ if(!document.hidden&&DAY&&$("s-home").classList.contains("on")) refresh().catch(function(){}); });
+/* links from the Today page: #in, #out, #off, #expense */
+function link(){ var h=location.hash, s=state(); if(h) history.replaceState(null,"",location.pathname);
+  if(h==="#in"&&!s.pin) start("in"); else if(h==="#out"&&s.pin&&!s.pout) start("out"); else if(h==="#expense") openExp(""); else if(h==="#off") $("off").scrollIntoView(); }
+window.addEventListener("hashchange",function(){ if(DAY) link(); });
 var saved=SF.store("scoopful_att_pin"); if(saved) open(saved,true);
 })();
 </script>
