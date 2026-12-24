@@ -39,6 +39,41 @@
 .tier.fit-hit .badge{display:block;}
 .tier .min{margin-top:4px;}
 
+/* fee breakup on each package card: lines, then a total, pinned to the bottom so the three cards line up */
+.tier ul{margin-bottom:18px;}
+.tfee{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;}
+.tfee h4{font-size:15px;font-weight:600;margin:0;}
+.tfee-sub{margin:2px 0 8px;font-size:13px;color:var(--ink-soft);}
+.tfee dl{margin:0;font-size:14.5px;}
+.tfee dl div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:5px 0;}
+.tfee dt{color:var(--ink-soft);}
+.tfee dd{margin:0;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.tfee .tot{border-top:2px solid var(--ink);margin-top:4px;padding-top:9px;}
+.tfee .tot dt{color:var(--ink);font-weight:700;}
+.tfee .tot dd{font-size:19px;font-weight:700;}
+.tfee-alt{margin:8px 0 0;font-size:13px;color:var(--ink-soft);}
+
+/* the live fee breakup inside the "best fit" panel */
+.fee{margin-top:18px;padding-top:16px;border-top:1px dashed var(--mango-deep);}
+.fee[hidden]{display:none;}
+.fee-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin-bottom:6px;}
+.fee-top h4{font-size:18px;font-weight:600;margin:0;}
+.fld.fee-serv{flex-direction:row;align-items:center;gap:10px;}
+.fld.fee-serv label{font-size:14px;font-weight:500;}
+.fld.fee-serv select{width:auto;min-width:68px;min-height:44px;padding:8px 12px;}
+.fee-table{width:100%;border-collapse:collapse;font-size:15px;}
+.fee-table th,.fee-table td{padding:10px 0 10px 12px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;font-variant-numeric:tabular-nums;}
+.fee-table thead th{font-size:14px;font-weight:600;line-height:1.3;}
+.fee-table tbody th,.fee-table tfoot th{text-align:left;padding-left:0;font-weight:500;}
+.fee-table tbody td{font-weight:600;white-space:nowrap;}
+.fee-table .sub{display:block;font-size:12.5px;font-weight:400;color:var(--ink-soft);line-height:1.35;margin-top:1px;}
+.fee-table tfoot th,.fee-table tfoot td{font-size:18px;font-weight:700;border-bottom:0;border-top:2px solid var(--ink);padding-top:12px;white-space:nowrap;}
+.fee-note{margin:12px 0 0;font-size:13px;color:var(--ink-soft);}
+@media (max-width:640px){.fee-table td,.fee-table thead th+th{padding-left:16px;}.fee-table tfoot th,.fee-table tfoot td{font-size:16.5px;}}
+
+/* text for screen readers only */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
 /* what every package includes */
 .ep-incl{margin-top:26px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;}
 .ep-incl h3{font-size:18px;margin-bottom:10px;}
