@@ -47,7 +47,7 @@
       check(f.name, f.name.value.trim().length >= 2, 'Please enter your name.');
       check(f.contact, EMAIL.test(contact) || PHONE.test(digits), 'Please enter a valid email or 10-digit mobile number.');
       check(f.city, f.city.value.trim().length >= 2, 'Please tell us your city.');
-      Array.prototype.forEach.call(form.querySelectorAll('[data-q][required]'), function (q) { check(q, q.value !== '', 'Please choose one.'); });
+      Array.prototype.forEach.call(form.querySelectorAll('[data-q][required]'), function (q) { check(q, q.value !== '', q.getAttribute('data-required-msg') || 'Please choose one.'); });
       if (!ok) { say('Please fix the highlighted fields.', 'error'); var first = form.querySelector('[aria-invalid="true"]'); if (first) first.focus(); return; }
 
       var qs = [];
