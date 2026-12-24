@@ -160,7 +160,7 @@
       c: ['Partner with us', 'Contact details', 'Main menu']
     },
     distributor: {
-      t: 'Partner tiers:\n- Retail Partner: 20% margin, minimum purchase ₹20,000\n- Distributor: 30% margin, minimum ₹50,000, exclusive territory\n- Superstocker: 50% margin, minimum ₹2,00,000\n[Distribution page]({site}/distributor.html) | [Distributor brochure (PDF)]({site}/assets/Scoopful-Distributor-Brochure.pdf)\n' + waAbout('Apply on WhatsApp', 'becoming a distributor'),
+      t: 'The distributor programme has three tiers: Retail Partner, Distributor and Superstocker. Each has its own margin and minimum purchase, and exclusive territory starts at the Distributor tier.\nThe numbers are on the distribution page, and we can walk you through them on WhatsApp.\n[Distribution page]({site}/distributor.html#tiers)\n' + waAbout('Apply on WhatsApp', 'becoming a distributor'),
       c: ['Partner with us', 'Contact details', 'Main menu']
     },
     franchise: {
