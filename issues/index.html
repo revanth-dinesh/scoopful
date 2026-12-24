@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-no-nudge>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#4C2A72">
+<title>Scoopful Issues</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/forms/forms.css?v=2412">
+<style>
+.iss{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.iss .h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.iss .h small{color:var(--muted);font-weight:700}
+.iss p{margin:8px 0 0;font-weight:700;white-space:pre-line;overflow-wrap:anywhere}
+.iss .a{margin-top:10px;background:var(--lilac);border-radius:12px;padding:10px 12px;font-weight:600;white-space:pre-line;overflow-wrap:anywhere}
+.iss .a b{display:block;color:var(--purple);font-size:14.5px}
+.iss .acts{margin-top:10px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <div class="brand">My issues</div>
+    <div class="step-label" id="stepLabel"></div>
+  </div>
+</header>
+<main>
+  <section class="screen on" id="s-pin">
+    <div class="hero"><h1>My issues</h1><p>Tell us what makes your work hard. You get an answer by the next morning.</p></div>
+    <div class="pin-wrap">
+      <div class="field"><label for="pin">Type your PIN</label><input type="password" id="pin" inputmode="numeric" autocomplete="off" maxlength="8"></div>
+      <button class="btn main big" id="pinBtn">Open</button>
+      <div class="err" id="pinErr" role="alert"></div>
+    </div>
+  </section>
+  <section class="screen" id="s-home">
+    <div class="card">
+      <div class="field"><label for="text">What is the problem?</label><textarea id="text" maxlength="1000" placeholder="Example: the Sarjapur freezer lid does not close fully"></textarea></div>
+      <div class="field"><label>Where?</label><div class="chips" id="where"></div></div>
+      <div class="field"><label>What is it about?</label><div class="chips" id="about"></div></div>
+      <button class="photo-btn" id="ph-btn" type="button">📷 Add a photo (optional)</button><img class="thumb" id="ph-img" alt="">
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn main big" id="send" type="button">Send</button>
+      <div class="hint" style="margin-top:12px">Freezer warm, someone hurt or a customer unwell? Do not wait for an answer here. Call Revanth now.</div>
+    </div>
+    <div id="list"></div>
+  </section>
+</main>
+<script src="/forms/forms.js?v=2412"></script>
+<script src="/forms/attendance-nudge.js?v=2412"></script>
+<script>
+(function(){
+"use strict";
+var $=SF.$, esc=SF.esc, D=null, F={photo:""}, more="";
+var ABOUT=["Freezer or equipment","Stock","Staff","1966 or billing","This app","My work or pay","Other"];
+var TAG={New:["a","Waiting for an answer"],Answered:["n","Answered"],"With Revanth":["a","With Revanth"],Closed:["g","Fixed"]};
+function paintForm(){ SF.chips($("where"),D.outlets.concat(["Warehouse","Everywhere"]),F.place,function(v){F.place=v;paintForm();}); SF.chips($("about"),ABOUT,F.about,function(v){F.about=v;paintForm();}); }
+function paintList(){
+  $("list").innerHTML=D.issues.length?'<div class="grp-title">Sent</div>'+D.issues.map(function(x){ var t=TAG[x.status]||["n",x.status];
+    return '<article class="iss"><div class="h"><small>'+esc(x.date.slice(0,6).replace("-"," "))+' · '+esc(x.place)+'</small><span class="tag '+t[0]+'">'+esc(t[1])+'</span></div><p>'+esc(x.text)+'</p>'+(x.photo?'<a href="'+esc(x.photo)+'" target="_blank" rel="noopener" style="color:var(--purple);font-weight:800">Photo</a>':'')+
+      (x.answer?'<div class="a"><b>Answer, '+esc(x.answered.slice(0,6).replace("-"," "))+'</b>'+esc(x.answer)+'</div>':'')+(x.decision?'<div class="a"><b>Revanth</b>'+esc(x.decision)+'</div>':'')+(x.says&&x.status!=="Closed"?'<p style="color:var(--muted)">You: '+esc(x.says)+'</p>':'')+
+      (x.answer&&x.status!=="Closed"&&x.status!=="New"?(more===x.id?'<div class="field" style="margin:12px 0 0"><label for="moreText">What is still wrong?</label><textarea id="moreText" maxlength="500"></textarea></div><div class="acts"><button type="button" class="b p" data-more="'+esc(x.id)+'">Send</button></div>'
+        :'<div class="acts"><button type="button" class="b ok" data-fixed="'+esc(x.id)+'">It is fixed</button><button type="button" class="b" data-still="'+esc(x.id)+'">Still a problem</button></div>'):'')+'</article>'; }).join(""):'';
+}
+function take(j){ D=j; paintForm(); paintList(); }
+function load(){ return SF.att.get("issues").then(function(j){ take(j); SF.show("s-home"); }); }
+function bad(e){ var m=String(e.message); return m==="NO_TEXT"?"Write a few words about the problem.":/fetch|network|load|JSON/i.test(m)?"Not sent. No internet. Tap again when it is back.":"Not sent: "+m+". Send a screenshot to Revanth."; }
+$("ph-btn").onclick=function(){ SF.photo(function(d){ F.photo=d; SF.photoField($("ph-btn"),$("ph-img"),d); }); };
+$("send").onclick=function(){
+  var t=$("text").value.trim(), m=[], btn=this; if(t.length<5) m.push("what the problem is"); if(!F.place) m.push("where"); if(!F.about) m.push("what it is about");
+  if(m.length){ $("err").textContent="Please add "+m.join(", ")+"."; return; }
+  $("err").textContent=""; F.rid=F.rid||Date.now().toString(36); SF.busy(btn,"Sending");
+  SF.att.post({kind:"issue",act:"new",text:t,place:F.place,about:F.about,photo:F.photo,rid:F.rid}).then(function(j){ F={photo:""}; $("text").value=""; SF.photoField($("ph-btn"),$("ph-img"),""); $("ph-btn").textContent="📷 Add a photo (optional)"; take(j); $("list").scrollIntoView({behavior:"smooth"}); })
+   .catch(function(e){ $("err").textContent=bad(e); }).then(function(){ SF.idle(btn); });
+};
+$("list").addEventListener("click",function(e){
+  var f=e.target.closest("[data-fixed]"), s=e.target.closest("[data-still]"), m=e.target.closest("[data-more]");
+  if(s){ more=s.dataset.still; paintList(); $("moreText").focus(); return; }
+  if(!f&&!m) return; var b=f||m; if(m&&$("moreText").value.trim().length<3){ $("moreText").focus(); return; } b.disabled=true;
+  SF.att.post(f?{kind:"issue",act:"says",id:f.dataset.fixed,fixed:true}:{kind:"issue",act:"says",id:m.dataset.more,fixed:false,text:$("moreText").value.trim()}).then(function(j){ more=""; take(j); }).catch(function(x){ b.disabled=false; alert(bad(x)); });
+});
+SF.att.login(load);
+})();
+</script>
+</body>
+</html>

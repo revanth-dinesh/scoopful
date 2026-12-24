@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-no-nudge>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#4C2A72">
+<title>Scoopful Outlets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/forms/forms.css?v=2412">
+<style>
+.bar2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;color:var(--muted);font-weight:700;font-size:15px}
+.bar2 button{font:inherit;font-weight:800;color:var(--purple);background:var(--lilac);border:0;border-radius:11px;min-height:44px;padding:0 16px;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <div class="brand">Outlets</div>
+    <div class="step-label" id="stepLabel"></div>
+  </div>
+</header>
+<main>
+  <section class="screen on" id="s-pin">
+    <div class="hero"><h1>Outlets</h1><p>Checks, freezer, stock, audits and training for every place.</p></div>
+    <div class="pin-wrap">
+      <div class="field"><label for="pin">Type your PIN</label><input type="password" id="pin" inputmode="numeric" autocomplete="off" maxlength="8"></div>
+      <button class="btn main big" id="pinBtn">Open</button>
+      <div class="err" id="pinErr" role="alert"></div>
+    </div>
+  </section>
+  <section class="screen" id="s-home">
+    <div class="bar2"><span id="when" aria-live="polite"></span><button type="button" id="again">Update</button></div>
+    <div id="box"></div>
+    <div class="hint" style="margin-top:14px">Stock between two counts is worked out: last count + deliveries + moves − average use. A new count makes it exact.</div>
+  </section>
+</main>
+<script src="/forms/forms.js?v=2412"></script>
+<script src="/forms/attendance-nudge.js?v=2412"></script>
+<script>
+(function(){
+"use strict";
+var $=SF.$, esc=SF.esc, D=null, open={}, KEY="scoopful_outlets";
+function amt(n,u){ return u==="pcs"?SF.fmt(n)+" pcs":n>=1000?(Math.round(n/100)/10)+" kg":SF.fmt(n)+" g"; }
+function nb(s){ return String(s).replace(/(\w{3}) (\d{1,2}) (\w{3})\b/g,"$1\u00a0$2\u00a0$3"); }   // keeps a date on one line
+function lasts(x){ return x.lvl==="out"?(x.sure?"finished":"check"):x.days===null?"":x.days>60?"60+ days":x.days<1.5?"1 day":Math.round(x.days)+" days"; }
+function due(d,last,none){ var t=last?last:none; return d.late>0?['r',t+' · due '+d.on]:d.late>=-2?['a',t+' · due '+d.on]:['',t+' · next '+d.on]; }
+function fact(k,v,c){ return '<li><span>'+k+'</span><span class="'+(c||"")+'">'+nb(v)+'</span></li>'; }
+function check(name,c){ return c?'<div class="g">'+name+'<small>'+esc(c.time)+' '+esc(c.staff)+'</small></div>':'<div>'+name+'<small>not yet</small></div>'; }
+function stockTable(s){
+  var L=s.items.slice().sort(function(a,b){ function r(x){return x.lvl==="out"?0:x.lvl==="urgent"?1:x.lvl==="low"?2:3;} return r(a)-r(b)||(b.ice?1:0)-(a.ice?1:0)||(a.days===null?999:a.days)-(b.days===null?999:b.days); });
+  return '<table class="stk"><thead><tr><th scope="col">Item</th><th scope="col">Left</th><th scope="col">Lasts</th></tr></thead><tbody>'+L.map(function(x){ return '<tr class="'+(x.lvl==="out"||x.lvl==="urgent"?"r":x.lvl==="low"?"a":"")+'"><td>'+esc(x.n)+'</td><td>'+amt(x.now,x.u)+'</td><td>'+lasts(x)+'</td></tr>'; }).join("")+'</tbody></table>';
+}
+function lowText(s){
+  if(!s) return ['r','Never counted'];
+  var out=s.items.filter(function(x){return x.lvl==="out";}).map(function(x){return x.n+(x.sure?"":" (please check)");}), soon=s.items.filter(function(x){return x.lvl==="urgent"||x.lvl==="low";}).sort(function(a,b){return a.days-b.days;}).map(function(x){return x.n+" ("+lasts(x)+")";});
+  if(!out.length&&!soon.length) return ['g','Nothing is low'];
+  return [out.length?'r':'a',(out.length?"Finished: "+out.join(", "):"")+(out.length&&soon.length?". ":"")+(soon.length?"Low: "+soon.join(", "):"")];
+}
+function card(o){
+  var t=o.temp, tz=!t?'n':t.old?'a':t.zone==="OK"?'g':t.zone==="AMBER"?'a':'r', a=due(o.audit.due,o.audit.last?o.audit.last+' '+o.audit.result+(o.audit.score!==null?' '+o.audit.score+'%':''):'','No audit yet'), cl=due(o.clean.due,o.clean.last,'Never'), c=due(o.count.due,o.count.last,'Never'), low=lowText(o.stock), sc=o.score>=85?'g':o.score>=60?'a':'r';
+  return '<article class="outlet"><div class="top2"><h2>'+esc(o.name)+'</h2><span class="tag '+tz+'">'+(t?'❄ '+esc(t.v)+' °C':'No reading')+'</span></div>'+
+    (t?'<div class="hint" style="margin:2px 0 0">Freezer read '+nb(esc(t.when))+(o.visit?' · Naveen there '+nb(esc(o.visit)):'')+'</div>':'')+
+    '<div class="three">'+check("Opening",o.open)+'<div class="'+(o.dayChecks>=2?"g":"")+'">Day checks<small>'+o.dayChecks+' of 2</small></div>'+check("Closing",o.close)+'</div>'+
+    '<ul class="facts">'+fact("Stock",esc(low[1]),low[0])+(o.req.length?fact("Asked for",esc(o.req.join(", ")),"a"):"")+fact("Yesterday",'SOP score '+o.score+'%',sc)+fact("Audit",esc(a[1]),a[0])+fact("Stock count",esc(c[1]),c[0])+fact("Deep clean",esc(cl[1]),cl[0])+
+      fact("Training",o.train.done+' of '+o.train.team+' trained'+(o.train.next?'<br><small style="font-weight:600">'+esc(o.train.next)+'</small>':''),o.train.done<o.train.team?"a":"g")+(o.issues?fact("Open issues",'<a href="/issues/">'+o.issues+'</a>',"a"):"")+'</ul>'+
+    (o.stock?'<details data-k="'+esc(o.name)+'"'+(open[o.name]?" open":"")+'><summary>All stock (counted '+esc(o.stock.counted)+')</summary>'+stockTable(o.stock)+'</details>':'')+
+    '<div class="acts"><button type="button" class="b p" data-wa="'+esc(o.name)+'">'+(sent(o.name)?"✓ Sent":"Send message")+'</button><a class="b" href="/stock/#move='+encodeURIComponent(o.name)+'">Move stock</a></div></article>';
+}
+function store(s){
+  return '<article class="outlet"><div class="top2"><h2 style="font-size:20px">'+esc(s.name)+'</h2>'+(s.stock?'<span class="tag n">counted '+esc(s.stock.counted)+'</span>':'<span class="tag r">no count yet</span>')+'</div>'+
+    (s.stock?(function(){ var L=s.stock.items.filter(function(x){return x.now>0;}); return L.length?'<table class="stk" style="margin-top:8px"><tbody>'+L.map(function(x){return '<tr><td>'+esc(x.n)+'</td><td>'+amt(x.now,x.u)+(x.ice&&x.now>=2300?' · '+(Math.round(x.now/230)/10)+' tubs':'')+'</td></tr>';}).join("")+'</tbody></table>':'<p class="hint" style="margin-top:8px">Empty.</p>'; })()
+      :'<p class="hint" style="margin:8px 0 0">Count it once. After that, deliveries and moves keep it right.</p>')+
+    '<div class="acts"><a class="b'+(s.stock?"":" p")+'" href="/stock/#count='+encodeURIComponent(s.name)+'">'+(s.stock?"Count again":"Count now")+'</a></div></article>';
+}
+function sent(n){ var x=SF.store("scoopful_wa_sent")||{}; return x.on===D.date&&x.list&&x.list.indexOf(n)>=0; }
+function paint(){
+  $("when").textContent="Updated "+D.time; $("stepLabel").textContent=D.date.slice(0,6).replace("-"," ");
+  $("box").innerHTML=D.outlets.map(card).join("")+'<div class="grp-title">Warehouse and cold storage</div>'+D.stores.map(store).join("")+
+    (D.event.length?'<article class="outlet"><h2 style="font-size:20px">Out at events</h2><table class="stk"><tbody>'+D.event.map(function(x){return '<tr><td>'+esc(x.n)+'</td><td>'+amt(x.now,"g")+'</td></tr>';}).join("")+'</tbody></table><div class="acts"><a class="b" href="/stock/#move=">Bring stock back</a></div></article>':'');
+  document.querySelectorAll("details[data-k]").forEach(function(d){ d.ontoggle=function(){ open[d.dataset.k]=d.open; }; });
+}
+$("box").addEventListener("click",function(e){
+  var b=e.target.closest("[data-wa]"); if(!b) return; var o=D.outlets.filter(function(x){return x.name===b.dataset.wa;})[0];
+  window.open("https://wa.me/?text="+encodeURIComponent(o.wa),"_blank","noopener");
+  var x=SF.store("scoopful_wa_sent")||{}; if(x.on!==D.date) x={on:D.date,list:[]}; if(x.list.indexOf(o.name)<0) x.list.push(o.name); SF.store("scoopful_wa_sent",x); paint();
+  if(D.outlets.every(function(y){return x.list.indexOf(y.name)>=0;})) SF.att.post({kind:"job",act:"done",key:"share"}).catch(function(){});   // ticks the job on the Today list
+});
+function load(){ return SF.att.get("outlets").then(function(j){ D=j; SF.store(KEY,j); paint(); SF.show("s-home"); }).catch(function(e){ if(D&&String(e.message)!=="WRONG_PIN"){ $("when").textContent="No internet. Saved at "+D.time+"."; return; } throw e; }); }
+$("again").onclick=function(){ var b=this; b.disabled=true; $("when").textContent="Updating…"; load().catch(function(){}).then(function(){ b.disabled=false; }); };
+var old=SF.store(KEY); if(old&&old.outlets&&SF.store("scoopful_att_pin")){ D=old; paint(); SF.show("s-home"); $("when").textContent="Updating…"; }
+document.addEventListener("visibilitychange",function(){ if(!document.hidden&&D&&$("s-home").classList.contains("on")) load().catch(function(){}); });
+SF.att.login(load);
+})();
+</script>
+</body>
+</html>
