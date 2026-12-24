@@ -240,9 +240,14 @@
   @media (max-width:700px){.mini-grid{grid-template-columns:1fr;}}
   .mini-card{
     background:var(--paper);border:1px solid var(--line);border-radius:16px;
-    padding:22px;display:flex;align-items:center;gap:16px;
+    padding:14px;display:flex;align-items:center;gap:16px;
   }
-  .mini-dot{width:44px;height:44px;border-radius:50%;flex:none;}
+  .mini-img{width:88px;height:88px;border-radius:12px;flex:none;object-fit:cover;background:var(--cream);}
+  @media (min-width:701px){
+    .mini-card{flex-direction:column;align-items:stretch;gap:14px;padding:12px 12px 20px;}
+    .mini-img{width:100%;height:auto;aspect-ratio:1/1;}
+    .mini-card h3,.mini-card p{padding:0 8px;}
+  }
   .mini-card h3{font-family:'Work Sans',sans-serif;font-size:16px;font-weight:600;margin-bottom:2px;}
   .mini-card p{font-size:13px;color:var(--ink-soft);margin:0;}
 
@@ -1115,9 +1120,9 @@
       <h2 style="font-size:28px;">Your favourite flavour, in a jar.</h2>
     </div>
     <div class="mini-grid">
-      <div class="mini-card"><div class="mini-dot" aria-hidden="true" style="background:#e9dccf;"></div><div><h3>Cookies N Cream</h3><p>Individual jar · Oreo cookie crumble</p></div></div>
-      <div class="mini-card"><div class="mini-dot" aria-hidden="true" style="background:#ffe3d4;"></div><div><h3>Mango Alphonso</h3><p>Individual jar · Fresh Alphonso mangoes</p></div></div>
-      <div class="mini-card"><div class="mini-dot" aria-hidden="true" style="background:#e3ecd6;"></div><div><h3>Choco Roasted Almond</h3><p>Individual jar · Rich cocoa + almonds</p></div></div>
+      <div class="mini-card"><img class="mini-img" src="assets/img/home/jar-cookies-n-cream.webp" srcset="assets/img/home/jar-cookies-n-cream-sm.webp 240w, assets/img/home/jar-cookies-n-cream.webp 720w" sizes="(max-width:700px) 88px, 330px" width="720" height="720" alt="Cookies N Cream ice cream in a glass jar" loading="lazy" decoding="async"><div><h3>Cookies N Cream</h3><p>Individual jar · Oreo cookie crumble</p></div></div>
+      <div class="mini-card"><img class="mini-img" src="assets/img/home/jar-mango-alphonso.webp" srcset="assets/img/home/jar-mango-alphonso-sm.webp 240w, assets/img/home/jar-mango-alphonso.webp 720w" sizes="(max-width:700px) 88px, 330px" width="720" height="720" alt="Mango Alphonso ice cream in a glass jar, layered with raspberry and topped with cream" loading="lazy" decoding="async"><div><h3>Mango Alphonso</h3><p>Individual jar · Fresh Alphonso mangoes</p></div></div>
+      <div class="mini-card"><img class="mini-img" src="assets/img/home/jar-choco-roasted-almond.webp" srcset="assets/img/home/jar-choco-roasted-almond-sm.webp 240w, assets/img/home/jar-choco-roasted-almond.webp 720w" sizes="(max-width:700px) 88px, 330px" width="720" height="720" alt="Choco Roasted Almond ice cream in a glass jar with almond pieces" loading="lazy" decoding="async"><div><h3>Choco Roasted Almond</h3><p>Individual jar · Rich cocoa + almonds</p></div></div>
     </div>
   </div>
 </section>
