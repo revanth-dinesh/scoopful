@@ -1,0 +1,117 @@
+/* Event planner page. Extends partner.css; nothing here changes other pages. */
+
+/* the four questions */
+.ep-form{align-items:start;}
+.ep-form fieldset{border:0;margin:0;padding:0;min-width:0;}
+.ep-q{grid-column:1/-1;}
+.ep-q legend{font-size:14px;font-weight:600;padding:0;margin-bottom:10px;}
+.ep-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:18px 20px;align-items:start;}
+@media (max-width:760px){.ep-row{grid-template-columns:1fr;}}
+.ep-hint{margin:0;font-size:13px;line-height:1.45;color:var(--ink-soft);}
+.fld label.ep-check{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;margin-top:2px;cursor:pointer;}
+.fld .ep-check input{width:20px;height:20px;padding:0;flex:none;accent-color:var(--ink);}
+
+/* answer chips (real radio buttons, so the keyboard and screen readers work) */
+.chips{display:flex;flex-wrap:wrap;gap:10px;}
+.chip{position:relative;display:block;}
+.chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:15px;font-weight:500;line-height:1.25;}
+.chip:hover span{border-color:var(--ink);}
+.chip input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--cream);}
+.chip input:focus-visible + span{outline:3px solid var(--mango);outline-offset:2px;}
+@media (max-width:640px){.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;}.chip span{width:100%;justify-content:center;text-align:center;padding:8px 12px;border-radius:16px;font-size:14.5px;}}
+
+/* the "best fit" panel */
+.fit{grid-column:1/-1;min-width:0;border:1.5px dashed var(--line);border-radius:16px;padding:20px 22px;background:var(--cream);}
+.fit[data-state="ready"],.fit[data-state="custom"],.fit[data-state="below"]{border-style:solid;border-color:var(--mango-deep);background:#fff8f1;}
+.fit .kicker{margin-bottom:6px;}
+.fit h3{font-size:22px;line-height:1.25;margin:0;}
+.fit-sub{margin:6px 0 0;font-size:15px;color:var(--ink-soft);}
+.fit-list ul{margin:12px 0 0;padding-left:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:6px 32px;font-size:15px;color:var(--ink);}
+@media (max-width:640px){.fit-list ul{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row;}}
+.fit-tip{margin:14px 0 0;font-size:14px;color:var(--ink);}
+.fit-tip[hidden]{display:none;}
+
+/* three cards across need about 300px each; below that, stack them (this stylesheet loads on the planner page only) */
+@media (max-width:1000px){.tiers{grid-template-columns:1fr;}}
+
+/* package cards: the one that fits gets a badge */
+.tier{position:relative;}
+.tier .badge{display:none;position:absolute;top:-13px;left:22px;background:var(--mango-deep);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;}
+.tier.fit-hit{border-color:var(--mango-deep);box-shadow:0 0 0 3px rgba(255,107,53,.18);}
+.tier.fit-hit .badge{display:block;}
+.tier .min{margin-top:4px;}
+
+/* fee breakup on each package card: lines, then a total, pinned to the bottom so the three cards line up */
+.tier ul{margin-bottom:18px;}
+.tfee{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;}
+.tfee h4{font-size:15px;font-weight:600;margin:0;}
+.tfee-sub{margin:2px 0 8px;font-size:13px;color:var(--ink-soft);}
+.tfee dl{margin:0;font-size:14px;}
+.tfee dl div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:5px 0;}
+.tfee dt{color:var(--ink-soft);}
+.tfee dd{margin:0;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.tfee dl .sum{border-top:1px solid var(--line);margin-top:4px;padding-top:9px;}
+.tfee dl .sum dt{color:var(--ink);font-weight:600;}
+.tfee dl .gst{padding-top:2px;}
+.tfee dl .gst dt,.tfee dl .gst dd{font-size:13.5px;font-weight:500;}
+.tfee .tot{border-top:2px solid var(--ink);margin-top:4px;padding-top:9px;}
+.tfee .tot dt{color:var(--ink);font-weight:700;}
+.tfee .tot dd{font-size:19px;font-weight:700;}
+.tfee-alt{margin:8px 0 0;font-size:13px;color:var(--ink-soft);}
+.tfee-gst{margin:4px 0 0;font-size:12.5px;line-height:1.4;color:var(--ink-soft);}
+
+/* the live fee breakup inside the "best fit" panel */
+.fee{margin-top:18px;padding-top:16px;border-top:1px dashed var(--mango-deep);min-width:0;}
+.fee[hidden]{display:none;}
+.fee-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin-bottom:6px;}
+.fee-top h4{font-size:18px;font-weight:600;margin:0;}
+.fld.fee-serv{flex-direction:row;align-items:center;gap:10px;}
+.fld.fee-serv label{font-size:14px;font-weight:500;}
+.fld.fee-serv select{width:auto;min-width:68px;min-height:44px;padding:8px 12px;}
+.fee-scroll{overflow-x:auto;}
+.fee-table{width:100%;border-collapse:collapse;font-size:15px;}
+.fee-table th,.fee-table td{padding:10px 0 10px 12px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;font-variant-numeric:tabular-nums;}
+.fee-table thead th{font-size:14px;font-weight:600;line-height:1.3;}
+.fee-table tbody th,.fee-table tfoot th{text-align:left;padding-left:0;font-weight:500;}
+.fee-table tbody td{font-weight:600;white-space:nowrap;}
+.fee-table .sub{display:block;font-size:12.5px;font-weight:400;color:var(--ink-soft);line-height:1.35;margin-top:1px;}
+.fee-table tbody tr.sum th,.fee-table tbody tr.sum td{border-top:1px solid var(--ink);font-weight:600;color:var(--ink);}
+.fee-table tbody tr.gst th{color:var(--ink-soft);font-size:14px;}
+.fee-table tbody tr.gst td{color:var(--ink-soft);font-size:14.5px;font-weight:500;}
+.fee-table tfoot th,.fee-table tfoot td{font-size:18px;font-weight:700;border-bottom:0;border-top:2px solid var(--ink);padding-top:12px;white-space:nowrap;}
+.fee-note{margin:12px 0 0;font-size:13px;color:var(--ink-soft);}
+@media (max-width:640px){
+.fit{padding:18px 14px;}
+.fee-table th,.fee-table td{padding-top:9px;padding-bottom:9px;}
+.fee-table td,.fee-table thead th+th{padding-left:10px;}
+.fee-table tbody td{font-size:14.5px;}
+.fee-table tbody tr.gst td{font-size:14px;}
+.fee-table tfoot th,.fee-table tfoot td{font-size:15.5px;}
+.fee-table tfoot th{white-space:normal;}
+}
+
+@media (max-width:380px){
+.fee-table tbody td{font-size:13.5px;}
+.fee-table tbody tr.gst td{font-size:13px;}
+.fee-table td,.fee-table thead th+th{padding-left:6px;}
+.fee-table tfoot th,.fee-table tfoot td{font-size:14.5px;}
+}
+
+/* text for screen readers only */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+/* what every package includes */
+.ep-incl{margin-top:26px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;}
+.ep-incl h3{font-size:18px;margin-bottom:10px;}
+.ep-incl ul{margin:0;padding-left:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:6px 32px;font-size:15px;color:var(--ink-soft);}
+@media (max-width:640px){.ep-incl ul{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row;}}
+
+/* photo strip */
+.ep-photos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0;padding:0;}
+.ep-photos figure{margin:0;}
+.ep-photos img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;background:#e9dccf;}
+.ep-photos figcaption{font-size:13.5px;color:var(--ink-soft);margin-top:8px;line-height:1.4;}
+@media (max-width:520px){.ep-photos{gap:8px;}.ep-photos figcaption{font-size:12.5px;}}
+
+@media (prefers-reduced-motion:no-preference){.tier,.fit{transition:border-color .2s,box-shadow .2s,background .2s;}}
