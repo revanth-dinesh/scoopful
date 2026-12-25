@@ -1,7 +1,8 @@
 /**
  * Scoopful event planner (event-planner.html).
  *
- * - Shows which package fits the guest count (Starter, Standard or Premium; a wedding or large-event setup above 500 guests)
+ * - Shows which package fits the guest count (Starter, Standard or Premium; a wedding or large-event setup above 500 guests,
+ *   with a fixed team and one vehicle and no time limit on service)
  *   and marks that package card. Under the minimum guest count it shows no fee and asks the visitor to reach out.
  * - Adds up the fee line by line (ice cream, team, transport) for that guest count, with scoops or with sundaes,
  *   then GST as separate lines (one rate on ice cream, one on the team and transport), then the total payable.
@@ -45,6 +46,8 @@
   var R = {
     scoop: num(fee, 'data-scoop'), sundae: num(fee, 'data-sundae'), transport: num(fee, 'data-transport'), staff: num(fee, 'data-staff'),
     gstIce: num(fee, 'data-gst-ice'), gstSvc: num(fee, 'data-gst-svc'),
+    staffLarge: num(fee, 'data-staff-large'), transportLarge: num(fee, 'data-transport-large'),
+    largeTeam: num(fee, 'data-large-team') || 1, largeTrucks: num(fee, 'data-large-trucks') || 1,
     min: num(fee, 'data-min'), perTeam: num(fee, 'data-per-team') || 1, perTruck: num(fee, 'data-per-truck') || 1, top: num(fee, 'data-top')
   };
   // wedding cards, smallest first (each card is priced at its own guest count and applies from that count up)
@@ -83,17 +86,19 @@
   // GST in whole rupees, half a rupee rounds up
   function gstOn(amount, pct) { return Math.floor((amount * pct + 50) / 100); }
 
-  // The same sizing rule for every size: one team member for each perTeam servings (never fewer than the package
-  // includes) and one vehicle for each perTruck servings.
+  // Packages (500 guests and under): one team member for each perTeam servings (never fewer than the package includes) and
+  // one vehicle for each perTruck servings. Weddings and large events: a fixed team and one vehicle, at their own rates.
   function feeFor(p, n, s) {
     var count = n * s;
-    var team = Math.max(p.team, Math.ceil(count / R.perTeam));
-    var trucks = Math.max(1, Math.ceil(count / R.perTruck));
-    var teamFee = team * R.staff, trFee = trucks * R.transport, svc = teamFee + trFee;
+    var large = p.key === 'large';
+    var team = large ? R.largeTeam : Math.max(p.team, Math.ceil(count / R.perTeam));
+    var trucks = large ? R.largeTrucks : Math.max(1, Math.ceil(count / R.perTruck));
+    var staffRate = large ? R.staffLarge : R.staff, trRate = large ? R.transportLarge : R.transport;
+    var teamFee = team * staffRate, trFee = trucks * trRate, svc = teamFee + trFee;
     var iceS = count * R.scoop, iceD = count * R.sundae;
     var giS = gstOn(iceS, R.gstIce), giD = gstOn(iceD, R.gstIce), gs = gstOn(svc, R.gstSvc);
     return {
-      count: count, team: team, trucks: trucks, teamFee: teamFee, trFee: trFee,
+      count: count, team: team, trucks: trucks, staffRate: staffRate, trRate: trRate, teamFee: teamFee, trFee: trFee,
       iceS: iceS, iceD: iceD,
       subS: iceS + svc, subD: iceD + svc,
       giS: giS, giD: giD, gs: gs,
@@ -135,7 +140,7 @@
       var next = PK[i + 1];
       return 'That is close to the top of ' + PK[i].name + '. ' + (next
         ? 'If your list could grow, ' + next.name + ' gives you more room.'
-        : 'If your list could pass ' + group(PK[i].hi) + ', the wedding and large-event setup applies and the team grows with the count.');
+        : 'If your list could pass ' + group(PK[i].hi) + ', the wedding and large-event setup applies, with a team of ' + R.largeTeam + ' and no time limit on service.');
     }
     return '';
   }
@@ -145,10 +150,10 @@
     set('ep-fee-ice-sub', group(f.count) + (f.count === 1 ? ' serving' : ' servings') + (s > 1 ? ' (' + group(n) + ' \u00D7 ' + s + ')' : ''));
     set('ep-fee-ice-s', inr(f.iceS));
     set('ep-fee-ice-d', inr(f.iceD));
-    set('ep-fee-team-sub', f.team + ' \u00D7 ' + inr(R.staff) + ' each');
+    set('ep-fee-team-sub', f.team + ' \u00D7 ' + inr(f.staffRate) + ' each');
     set('ep-fee-team-s', inr(f.teamFee));
     set('ep-fee-team-d', inr(f.teamFee));
-    set('ep-fee-tr-sub', f.trucks + (f.trucks === 1 ? ' vehicle' : ' vehicles') + ' \u00D7 ' + inr(R.transport));
+    set('ep-fee-tr-sub', f.trucks + (f.trucks === 1 ? ' vehicle' : ' vehicles') + ' \u00D7 ' + inr(f.trRate));
     set('ep-fee-tr-s', inr(f.trFee));
     set('ep-fee-tr-d', inr(f.trFee));
     set('ep-fee-sub-s', inr(f.subS));
@@ -202,7 +207,7 @@
     fit.setAttribute('data-state', 'ready');
     if (pkg === 'large') {
       fitTitle.textContent = 'A wedding or large-event setup fits ' + group(n) + ' guests.';
-      fitSub.textContent = 'You said about ' + group(n) + ' guests. We add team members and vehicles as the count grows. This is what it includes:';
+      fitSub.textContent = 'You said about ' + group(n) + ' guests. The team is ' + R.largeTeam + ' people with no time limit on service, and the stall travels in ' + R.largeTrucks + (R.largeTrucks === 1 ? ' vehicle' : ' vehicles') + '. This is what it includes:';
       fitList.appendChild(largeList(renderFee(p, n, s)));
       return;
     }
