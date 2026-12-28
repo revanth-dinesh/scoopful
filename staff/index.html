@@ -175,6 +175,7 @@ function paintJobs(){
   paintNew(); paintAsk();
   var box=$("jobs"), J=DAY.jobs||[]; $("addBtn").style.display=onDuty()?"block":"none";
   if(DAY.off&&!has("Punch in")){ box.innerHTML=""; return; }
+  if($("askBox").innerHTML){ box.innerHTML='<div class="hint" style="margin:2px 2px 10px"><b>Answer the red question first.</b> Then your jobs come here.</div>'; $("addBtn").style.display="none"; return; }
   J=J.filter(function(j){return j.kind!=="ask";});
   var real=J.filter(function(j){return j.kind!=="travel"&&j.kind!=="break";}), done=real.filter(function(j){return j.status==="Done";}).length, doing=J.some(function(j){return j.status==="Doing";}), seen=false;
   box.innerHTML=(J.length?'<div class="hint" style="margin:2px 2px 10px"><b>'+done+' of '+real.length+' jobs done.</b> Follow the order. Each job shows its steps.</div>':'<div class="note purple">No jobs on the list yet. Add one below.</div>')+
@@ -192,7 +193,7 @@ function refresh(){ $("fresh").textContent="Updating…"; return SF.att.get("day
 
 /* ---------- job buttons ---------- */
 function msg(e){ var m=String(e&&e.message);
-  var t={START_FIRST:"Start the job first.",SAME_PHOTO:"This photo was used before. Take a new one.",NO_PHOTO_STEP:"Take the photo first.",NO_NUMBER:"Type the number first.",PICK_ONE:"Pick one answer.",NO_GPS:"Your location is off. Turn it on and try again, or take a photo of the place.",PAUSE_WHY:"Pick a reason.",NOT_IN:"Punch in first.",ALREADY_OUT:"You already punched out today.",SAVE_FORM_FIRST:"Save the form first. The job ticks itself after that.",NO_PHOTO:"Take the photo of the clean freezer first.",NOT_FOUND:"This job changed. The list is updating.",NO_JOB:"Pick the job."}[m];
+  var t={ANSWER_FIRST:"Answer the red question on top first.",START_FIRST:"Start the job first.",SAME_PHOTO:"This photo was used before. Take a new one.",NO_PHOTO_STEP:"Take the photo first.",NO_NUMBER:"Type the number first.",PICK_ONE:"Pick one answer.",NO_GPS:"Your location is off. Turn it on and try again, or take a photo of the place.",PAUSE_WHY:"Pick a reason.",NOT_IN:"Punch in first.",ALREADY_OUT:"You already punched out today.",SAVE_FORM_FIRST:"Save the form first. The job ticks itself after that.",NO_PHOTO:"Take the photo of the clean freezer first.",NOT_FOUND:"This job changed. The list is updating.",NO_JOB:"Pick the job."}[m];
   return t||(/fetch|network|load|JSON/i.test(m)?"Not saved. No internet. Try again.":"Not saved: "+m+". Send a screenshot to Revanth."); }
 function act(id,what,extra){
   busyId=id; paintJobs(); var b=Object.assign({kind:"job",act:what,id:id},extra||{});
