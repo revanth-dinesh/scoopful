@@ -1,126 +1,78 @@
-<!doctype html><html lang="en"><head><title>Scoopful — Master</title>
+<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#4C2A72">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--purple:#4C2A72;--purple2:#7B4BA8;--mango:#F7A531;--pista:#7BB661;--lilac:#F1EAF9;--lilac2:#E2D4F3;--ink:#2A1F33;--muted:#6E6278;--line:#E5DCEF;--red:#D64545;--bg:#FAF7FD}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:16px;line-height:1.45}
-.top{position:sticky;top:0;z-index:10;background:var(--purple);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
-.top .brand{font-family:"Baloo 2";font-weight:800;font-size:20px}.top .brand span{color:var(--mango)}
-.top .lo{color:#fff;background:rgba(255,255,255,.16);border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700}
-.wrap{max-width:760px;margin:0 auto;padding:16px}
-.hi{color:var(--muted);font-weight:700;margin:2px 0 12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px}
-.card.full{grid-column:1 / -1}
-.k{color:var(--muted);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.3px;margin:0 0 6px}
-.big{font-family:"Baloo 2";font-size:30px;color:var(--purple);line-height:1.05}
-.sub{color:var(--muted);font-size:13px;margin-top:3px}
-.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
-.row:last-child{border-bottom:0}.row b{font-weight:800}
-.neg{color:var(--red)}.pos{color:#2f7d32}
-.pill{display:inline-block;background:var(--lilac);color:var(--purple);border-radius:20px;padding:2px 10px;font-weight:800;font-size:12px}
-.sec{font-family:"Baloo 2";color:var(--purple);font-size:18px;margin:18px 2px 8px}
-.connect{background:var(--lilac);border:1.5px dashed var(--purple2);color:var(--muted)}
-h1{font-family:"Baloo 2";color:var(--purple)}
-.load{color:var(--muted);text-align:center;padding:40px 0}
-</style>
-</head><body>
-<div class="top"><div class="brand">Scoop<span>ful</span> · Master</div><button class="lo" onclick="logout()">Log out</button></div>
-<div class="wrap" id="app"><p class="load">Loading everything…</p></div>
+<title>Scoopful — Master</title><link rel="stylesheet" href="/app/app.css"></head><body>
+<div class="top"><div class="brand">Scoop<b>ful</b> · Master</div><button class="lo" onclick="logout()">Log out</button></div>
+<div class="wrap" id="app"></div>
+<script src="/app/app.js"></script>
 <script>
-var ATT="https://script.google.com/macros/s/AKfycbzejSk7XW_BAzAsoH2Ma1H8pGw83tXoLLE5tvbHUiIyeLwgl8qKB8rKsbJ3S20JmVQTJg/exec";
-function get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
-function clearSession(){["scoopful_pin","scoopful_role","scoopful_name","scoopful_att_pin"].forEach(function(k){try{localStorage.removeItem(k);}catch(e){}});}
-function logout(){ clearSession(); if(window.ScoopfulApp&&ScoopfulApp.loggedOut)try{ScoopfulApp.loggedOut();}catch(e){} location.replace("/go/"); }
-function rupee(n){ if(n==null||n==="")return "—"; var neg=n<0; n=Math.abs(Math.round(n)); return (neg?"-₹":"₹")+n.toLocaleString("en-IN"); }
-function cls(n){ return n<0?"neg":n>0?"pos":""; }
-function esc(s){return String(s==null?"":s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c];});}
-// simple SVG bar chart from [{label,v}]
-function bars(data,opt){ opt=opt||{}; if(!data.length)return "";
-  var W=320,H=120,pad=22,bw=(W-pad)/data.length*0.62,gap=(W-pad)/data.length;
-  var max=Math.max.apply(null,data.map(function(d){return Math.abs(d.v);}).concat([1]));
-  var s='<svg viewBox="0 0 '+W+' '+(H+22)+'" width="100%" role="img">';
-  data.forEach(function(d,i){ var h=Math.round(Math.abs(d.v)/max*H); var x=pad+i*gap+(gap-bw)/2; var y=H-h;
-    s+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="3" fill="'+(d.v<0?"#D64545":(opt.color||"#7B4BA8"))+'"/>';
-    s+='<text x="'+(x+bw/2)+'" y="'+(H+14)+'" font-size="9" fill="#6E6278" text-anchor="middle">'+esc(d.label)+'</text>'; });
-  return s+'</svg>'; }
-// simple SVG line chart from [{label,v}]
-function line(data,opt){ opt=opt||{}; if(!data.length)return "";
-  var W=320,H=110,pad=20; var max=Math.max.apply(null,data.map(function(d){return d.v;}).concat([1]));
-  var step=(W-pad)/(Math.max(1,data.length-1)); var pts=data.map(function(d,i){return [pad/2+i*step,H-Math.round(d.v/max*H)];});
-  var dd=pts.map(function(p,i){return (i?"L":"M")+p[0]+" "+p[1];}).join(" ");
-  var s='<svg viewBox="0 0 '+W+' '+(H+18)+'" width="100%" role="img">';
-  s+='<path d="'+dd+'" fill="none" stroke="'+(opt.color||"#7BB661")+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
-  pts.forEach(function(p){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="'+(opt.color||"#7BB661")+'"/>';});
-  var last=data[data.length-1]; s+='<text x="'+pts[pts.length-1][0]+'" y="'+Math.max(10,pts[pts.length-1][1]-6)+'" font-size="11" font-weight="800" fill="#4C2A72" text-anchor="end">'+last.v+'</text>';
-  return s+'</svg>'; }
-function loadDash(cb){ var pin=get("scoopful_pin");
-  fetch(ATT+"?action=dash&pin="+encodeURIComponent(pin)).then(function(r){return r.json();}).then(function(j){ if(!j.ok)throw 0; cb(j); })
-    .catch(function(){ document.getElementById("app").innerHTML='<p class="load">No internet. Pull to refresh or try again.</p>'; }); }
-(function(){ var role=get("scoopful_role"); if(role!=="master"){ location.replace("/go/"); return; }
+(function(){var role=get("scoopful_role");if(role!=="master"){location.replace("/go/");return;}
+document.getElementById("app").innerHTML=loadingHTML("Loading everything…");
 loadDash(function(d){
   var p=d.pnl,c=d.cash.month,L=d.leads,o=d.ops||{};
   var revSeries=(p.revSeries||[]).filter(function(x){return x.v;}).slice(-8).map(function(x){return{label:x.m.split(" ")[0],v:x.v};});
   var cashSeries=d.cash.series.filter(function(x){return x.in||x.net;}).slice(-8).map(function(x){return{label:x.m.split(" ")[0],v:x.net};});
   var leadSeries=L.series.slice(-10).map(function(x){return{label:"",v:x.v};});
-  function tile(k,big,sub,extra){ return '<div class="card'+(extra||"")+'"><p class="k">'+k+'</p><div class="big">'+big+'</div>'+(sub?'<div class="sub">'+sub+'</div>':'')+'</div>'; }
-  var h='<h1>Master control</h1><p class="hi">'+esc(d.date)+' · updated '+esc(d.time)+'</p>';
+  function C(cls,inner){return '<div class="card reveal '+cls+'">'+inner+'</div>';}
+  var h='<h1>Master control</h1><p class="hi">'+esc(d.date)+' · updated '+esc(d.time)+' · refreshes through the day</p>';
 
-  // OPERATIONS (live)
-  h+='<div class="sec">Operations — live</div><div class="grid">';
-  h+='<div class="card full">';
-  if(o.onDuty){ h+='<p class="k">Naveen · on duty</p><div class="big" style="font-size:22px">'+esc(o.place||"—")+'</div>';
-    h+='<div class="sub">In at '+esc(o.inAt||"—")+' · '+Math.floor((o.mins||0)/60)+'h '+((o.mins||0)%60)+'m worked</div>';
-    h+='<div class="row" style="margin-top:8px"><span>Doing now</span><b>'+esc(o.current||"between jobs")+'</b></div>';
-    h+='<div class="row"><span>Jobs done</span><b>'+(o.done||0)+' of '+(o.total||0)+'</b></div>';
-    if(o.left) h+='<div class="row"><span>Not done</span><b class="neg">'+o.left+'</b></div>';
-    if(o.askWaiting) h+='<div class="row"><span>Waiting</span><b class="neg">He must answer where he is</b></div>';
-  } else { h+='<p class="k">Naveen</p><div class="big" style="font-size:22px">Not punched in</div>'; }
-  h+='</div></div>';
+  // Operations
+  h+='<div class="sec">Operations — live</div>';
+  if(o.onDuty){
+    h+='<div class="card reveal full tap" id="opsCard"><p class="k">Naveen · on duty</p><div class="big sm">'+esc(o.place||"—")+'</div>'+
+      '<div class="sub">In '+esc(o.inAt||"—")+' · '+Math.floor((o.mins||0)/60)+'h '+((o.mins||0)%60)+'m worked</div>'+
+      '<div class="row" style="margin-top:8px"><span>Doing now</span><b>'+esc(o.current||"between jobs")+'</b></div>'+
+      '<div class="row"><span>Jobs done</span><b>'+(o.done||0)+' of '+(o.total||0)+'</b></div>'+
+      (o.left?'<div class="row"><span>Not done</span><b class="neg">'+o.left+'</b></div>':'')+
+      (o.askWaiting?'<div class="row"><span>Waiting</span><b class="neg">must answer where he is</b></div>':'')+'</div>';
+  } else h+='<div class="card reveal full"><p class="k">Naveen</p><div class="big sm">Not punched in</div></div>';
 
-  // SALES
+  // Sales
   h+='<div class="sec">Sales</div><div class="grid">';
-  h+=tile("This month ("+esc(p.monthLabel)+")",rupee(p.revenue),"year so far "+rupee(p.fy.revenue));
-  h+=tile("Gross margin",(p.grossMargin||"—"),"gross profit "+rupee(p.grossProfit));
-  h+='<div class="card full"><p class="k">Revenue by month</p>'+bars(revSeries,{color:"#7B4BA8"})+'</div>';
-  h+='<div class="card full"><p class="k">Where sales came from</p>';
-  (p.byStream||[]).forEach(function(s){ h+='<div class="row"><span>'+esc(s.name)+'</span><b>'+rupee(s.v)+'</b></div>'; }); h+='</div></div>';
+  h+='<div class="card reveal tap" id="salesCard"><p class="k">This month ('+esc(p.monthLabel)+')</p><div class="big">'+rupee(p.revenue)+'</div><div class="sub">year '+rupee(p.fy.revenue)+'</div></div>';
+  h+=C("","<p class=\"k\">Gross margin</p><div class=\"big\">"+(p.grossMargin||"—")+"</div><div class=\"sub\">gross "+rupee(p.grossProfit)+"</div>");
+  h+='<div class="card reveal full"><p class="k">Revenue by month</p>'+bars(revSeries,{color:"var(--purple2)"})+'</div></div>';
 
-  // MONEY (P&L)
-  h+='<div class="sec">Profit &amp; loss ('+esc(p.monthLabel)+')</div><div class="card full">';
-  [["Total revenue",p.revenue],["Direct costs",-p.directCosts],["Gross profit",p.grossProfit],["Operating expenses",-p.opex],["EBITDA",p.ebitda],["Net profit",p.netProfit]].forEach(function(r){
-    h+='<div class="row"><span>'+r[0]+'</span><b class="'+cls(r[1])+'">'+rupee(r[1])+'</b></div>'; });
-  h+='<div class="row"><span>Net margin</span><b class="'+(String(p.netMargin).indexOf("(")>=0?"neg":"")+'">'+(p.netMargin||"—")+'</b></div>';
-  h+='<div class="sub">Year net: <b class="'+cls(p.fy.netProfit)+'">'+rupee(p.fy.netProfit)+'</b></div></div>';
+  // P&L
+  h+='<div class="sec">Profit &amp; loss ('+esc(p.monthLabel)+')</div><div class="card reveal full tap" id="pnlCard">';
+  [["Total revenue",p.revenue],["Direct costs",p.directCosts==null?null:-p.directCosts],["Gross profit",p.grossProfit],["Operating expenses",p.opex==null?null:-p.opex],["Net profit",p.netProfit]].forEach(function(r){
+    h+='<div class="row"><span>'+r[0]+'</span><b class="'+cls(r[1])+'">'+rupee(r[1])+'</b></div>';});
+  h+='<div class="sub">Tap for the full breakdown and the year</div></div>';
 
-  // CASH
+  // Cash
   h+='<div class="sec">Cash</div><div class="grid">';
-  h+=tile("In ("+esc(c.m)+")",rupee(c.in));
-  h+=tile("Out",rupee(c.out),"net <b class=\""+cls(c.net)+"\">"+rupee(c.net)+"</b>");
-  h+='<div class="card full"><p class="k">Net each month</p>'+bars(cashSeries,{color:"#7B4BA8"})+'</div></div>';
+  h+=C("","<p class=\"k\">In ("+esc(c.m)+")</p><div class=\"big\">"+rupee(c.in)+"</div>");
+  h+=C("","<p class=\"k\">Out</p><div class=\"big\">"+rupee(c.out)+"</div><div class=\"sub\">net <b class=\""+cls(c.net)+"\">"+rupee(c.net)+"</b></div>");
+  h+='<div class="card reveal full"><p class="k">Net each month</p>'+bars(cashSeries,{color:"var(--purple2)"})+'</div></div>';
 
-  // LEADS
+  // Leads
   h+='<div class="sec">Leads</div><div class="grid">';
-  h+=tile("Avg per day",(L.perDay==null?"—":L.perDay),"4-week avg "+(L.perDay4w==null?"—":L.perDay4w)+"/day");
-  h+=tile("This week",(L.thisWeek==null?"—":L.thisWeek),"to call back: "+(L.toCall==null?"—":L.toCall));
-  h+='<div class="card full"><p class="k">Leads each week</p>'+line(leadSeries,{color:"#F7A531"})+'</div>';
-  h+='<div class="card full"><p class="k">This week by type</p>';
-  (L.byType||[]).forEach(function(t){ h+='<div class="row"><span>'+esc(t.name)+'</span><b>'+t.v+'</b></div>'; });
-  if(L.waiting!=null) h+='<div class="row"><span>Open chats waiting</span><b>'+L.waiting+'</b></div>'; h+='</div></div>';
+  h+='<div class="card reveal tap" id="leadCard"><p class="k">Avg per day</p><div class="big">'+(L.perDay==null?"—":L.perDay)+'</div><div class="sub">4-wk '+(L.perDay4w==null?"—":L.perDay4w)+"/day</div></div>";
+  h+=C("","<p class=\"k\">This week</p><div class=\"big\">"+(L.thisWeek==null?"—":L.thisWeek)+"</div><div class=\"sub\">to call: "+(L.toCall==null?"—":L.toCall)+"</div>");
+  h+='<div class="card reveal full"><p class="k">Leads each week</p>'+line(leadSeries,{color:"var(--mango)"})+'</div></div>';
 
-  // INVENTORY
-  h+='<div class="sec">Inventory</div><div class="card full"><p class="k">Used this month</p>';
-  (d.stock.usedThisMonth||[]).forEach(function(s){ h+='<div class="row"><span>'+esc(s.name)+'</span><b>'+s.v.toLocaleString("en-IN")+'</b></div>'; });
+  // Inventory
+  h+='<div class="sec">Inventory</div><div class="card reveal full"><p class="k">Used this month</p>';
+  (d.stock.usedThisMonth||[]).forEach(function(s){h+='<div class="row"><span>'+esc(s.name)+'</span><b>'+num(s.v)+'</b></div>';});
   h+='<div class="sub">Last stock count: '+(d.stock.lastCount||"—")+'</div></div>';
 
-  // MARKETING
+  // Marketing
   h+='<div class="sec">Marketing</div><div class="grid">';
-  h+=tile("Google rating",(d.reviews.rating||"—")+" ★",(d.reviews.count||"")+" reviews");
-  h+='<div class="card connect"><p class="k">Website traffic</p><div class="big" style="font-size:18px">Connect Analytics</div><div class="sub">to show visitors & sources</div></div>';
-  h+='<div class="card connect"><p class="k">Instagram</p><div class="big" style="font-size:18px">Connect Instagram</div><div class="sub">to show followers & reach</div></div></div>';
+  h+=C("","<p class=\"k\">Google rating</p><div class=\"big\">"+(d.reviews.rating||"—")+" ★</div><div class=\"sub\">"+(d.reviews.count||"")+" reviews</div>");
+  h+=C("connect","<p class=\"k\">Website traffic</p><div class=\"big sm\">Connecting…</div><div class=\"sub\">visitors & sources soon</div>");
+  h+=C("connect","<p class=\"k\">Instagram</p><div class=\"big sm\">Connecting…</div><div class=\"sub\">followers & reach soon</div>");
+  h+='</div>';
+  h+='<p class="hi" style="margin-top:22px">Coming next: live 15-min sales (per item, order value, timings), website &amp; Instagram, and inventory-vs-sales variance.</p>';
 
-  h+='<p class="hi" style="margin-top:20px">More coming here: website traffic, Instagram numbers, and inventory-vs-sales variance.</p>';
-  document.getElementById("app").innerHTML=h;
-}); })();
+  var app=document.getElementById("app");app.innerHTML=h;animate(app);
+  var byId=function(i){return document.getElementById(i);};
+  if(byId("opsCard"))byId("opsCard").onclick=function(){drawer("Naveen — today",
+    '<div class="card"><div class="row"><span>Place</span><b>'+esc(o.place||"—")+'</b></div><div class="row"><span>In at</span><b>'+esc(o.inAt||"—")+'</b></div><div class="row"><span>Worked</span><b>'+Math.floor((o.mins||0)/60)+'h '+((o.mins||0)%60)+'m</b></div><div class="row"><span>Doing now</span><b>'+esc(o.current||"between jobs")+'</b></div><div class="row"><span>Done</span><b>'+(o.done||0)+' of '+(o.total||0)+'</b></div></div><p class="hi">The full task-by-task list opens here in the next update.</p>');};
+  if(byId("salesCard"))byId("salesCard").onclick=function(){drawer("Sales — "+p.monthLabel,
+    '<div class="card">'+((p.byStream||[]).map(function(s){return '<div class="row"><span>'+esc(s.name)+'</span><b>'+rupee(s.v)+'</b></div>';}).join(""))+'</div><div class="sec">By month</div><div class="card">'+((p.revSeries||[]).filter(function(x){return x.v;}).map(function(x){return '<div class="row"><span>'+esc(x.m)+'</span><b>'+rupee(x.v)+'</b></div>';}).join(""))+'</div>');};
+  if(byId("pnlCard"))byId("pnlCard").onclick=function(){drawer("P&L — "+p.monthLabel,
+    '<div class="card">'+[["Total revenue",p.revenue],["Direct costs",p.directCosts==null?null:-p.directCosts],["Gross profit",p.grossProfit],["Gross margin",p.grossMargin],["Operating expenses",p.opex==null?null:-p.opex],["EBITDA",p.ebitda],["Net profit",p.netProfit],["Net margin",p.netMargin]].map(function(r){var v=typeof r[1]==="number"?rupee(r[1]):(r[1]||"—");return '<div class="row"><span>'+r[0]+'</span><b class="'+(typeof r[1]==="number"?cls(r[1]):"")+'">'+v+'</b></div>';}).join("")+'</div><div class="sec">Year so far</div><div class="card"><div class="row"><span>Revenue</span><b>'+rupee(p.fy.revenue)+'</b></div><div class="row"><span>Net profit</span><b class="'+cls(p.fy.netProfit)+'">'+rupee(p.fy.netProfit)+'</b></div></div>');};
+  if(byId("leadCard"))byId("leadCard").onclick=function(){drawer("Leads",
+    '<div class="card"><div class="row"><span>This week</span><b>'+(L.thisWeek||0)+'</b></div><div class="row"><span>Avg/day</span><b>'+(L.perDay||0)+'</b></div><div class="row"><span>To call back</span><b>'+(L.toCall||0)+'</b></div><div class="row"><span>Open chats waiting</span><b>'+(L.waiting||0)+'</b></div></div><div class="sec">This week by type</div><div class="card">'+((L.byType||[]).map(function(t){return '<div class="row"><span>'+esc(t.name)+'</span><b>'+t.v+'</b></div>';}).join(""))+'</div>');};
+});})();
 </script></body></html>

@@ -1,89 +1,41 @@
-<!doctype html><html lang="en"><head><title>Scoopful — Numbers</title>
+<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#4C2A72">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--purple:#4C2A72;--purple2:#7B4BA8;--mango:#F7A531;--pista:#7BB661;--lilac:#F1EAF9;--lilac2:#E2D4F3;--ink:#2A1F33;--muted:#6E6278;--line:#E5DCEF;--red:#D64545;--bg:#FAF7FD}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:16px;line-height:1.45}
-.top{position:sticky;top:0;z-index:10;background:var(--purple);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
-.top .brand{font-family:"Baloo 2";font-weight:800;font-size:20px}.top .brand span{color:var(--mango)}
-.top .lo{color:#fff;background:rgba(255,255,255,.16);border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700}
-.wrap{max-width:760px;margin:0 auto;padding:16px}
-.hi{color:var(--muted);font-weight:700;margin:2px 0 12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px}
-.card.full{grid-column:1 / -1}
-.k{color:var(--muted);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.3px;margin:0 0 6px}
-.big{font-family:"Baloo 2";font-size:30px;color:var(--purple);line-height:1.05}
-.sub{color:var(--muted);font-size:13px;margin-top:3px}
-.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
-.row:last-child{border-bottom:0}.row b{font-weight:800}
-.neg{color:var(--red)}.pos{color:#2f7d32}
-.pill{display:inline-block;background:var(--lilac);color:var(--purple);border-radius:20px;padding:2px 10px;font-weight:800;font-size:12px}
-.sec{font-family:"Baloo 2";color:var(--purple);font-size:18px;margin:18px 2px 8px}
-.connect{background:var(--lilac);border:1.5px dashed var(--purple2);color:var(--muted)}
-h1{font-family:"Baloo 2";color:var(--purple)}
-.load{color:var(--muted);text-align:center;padding:40px 0}
-</style>
-</head><body>
-<div class="top"><div class="brand">Scoop<span>ful</span></div><button class="lo" onclick="logout()">Log out</button></div>
-<div class="wrap" id="app"><p class="load">Loading the numbers…</p></div>
+<title>Scoopful — Numbers</title><link rel="stylesheet" href="/app/app.css"></head><body>
+<div class="top"><div class="brand">Scoop<b>ful</b></div><button class="lo" onclick="logout()">Log out</button></div>
+<div class="wrap" id="app"></div>
+<script src="/app/app.js"></script>
 <script>
-var ATT="https://script.google.com/macros/s/AKfycbzejSk7XW_BAzAsoH2Ma1H8pGw83tXoLLE5tvbHUiIyeLwgl8qKB8rKsbJ3S20JmVQTJg/exec";
-function get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
-function clearSession(){["scoopful_pin","scoopful_role","scoopful_name","scoopful_att_pin"].forEach(function(k){try{localStorage.removeItem(k);}catch(e){}});}
-function logout(){ clearSession(); if(window.ScoopfulApp&&ScoopfulApp.loggedOut)try{ScoopfulApp.loggedOut();}catch(e){} location.replace("/go/"); }
-function rupee(n){ if(n==null||n==="")return "—"; var neg=n<0; n=Math.abs(Math.round(n)); return (neg?"-₹":"₹")+n.toLocaleString("en-IN"); }
-function cls(n){ return n<0?"neg":n>0?"pos":""; }
-function esc(s){return String(s==null?"":s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c];});}
-// simple SVG bar chart from [{label,v}]
-function bars(data,opt){ opt=opt||{}; if(!data.length)return "";
-  var W=320,H=120,pad=22,bw=(W-pad)/data.length*0.62,gap=(W-pad)/data.length;
-  var max=Math.max.apply(null,data.map(function(d){return Math.abs(d.v);}).concat([1]));
-  var s='<svg viewBox="0 0 '+W+' '+(H+22)+'" width="100%" role="img">';
-  data.forEach(function(d,i){ var h=Math.round(Math.abs(d.v)/max*H); var x=pad+i*gap+(gap-bw)/2; var y=H-h;
-    s+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="3" fill="'+(d.v<0?"#D64545":(opt.color||"#7B4BA8"))+'"/>';
-    s+='<text x="'+(x+bw/2)+'" y="'+(H+14)+'" font-size="9" fill="#6E6278" text-anchor="middle">'+esc(d.label)+'</text>'; });
-  return s+'</svg>'; }
-// simple SVG line chart from [{label,v}]
-function line(data,opt){ opt=opt||{}; if(!data.length)return "";
-  var W=320,H=110,pad=20; var max=Math.max.apply(null,data.map(function(d){return d.v;}).concat([1]));
-  var step=(W-pad)/(Math.max(1,data.length-1)); var pts=data.map(function(d,i){return [pad/2+i*step,H-Math.round(d.v/max*H)];});
-  var dd=pts.map(function(p,i){return (i?"L":"M")+p[0]+" "+p[1];}).join(" ");
-  var s='<svg viewBox="0 0 '+W+' '+(H+18)+'" width="100%" role="img">';
-  s+='<path d="'+dd+'" fill="none" stroke="'+(opt.color||"#7BB661")+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
-  pts.forEach(function(p){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="'+(opt.color||"#7BB661")+'"/>';});
-  var last=data[data.length-1]; s+='<text x="'+pts[pts.length-1][0]+'" y="'+Math.max(10,pts[pts.length-1][1]-6)+'" font-size="11" font-weight="800" fill="#4C2A72" text-anchor="end">'+last.v+'</text>';
-  return s+'</svg>'; }
-function loadDash(cb){ var pin=get("scoopful_pin");
-  fetch(ATT+"?action=dash&pin="+encodeURIComponent(pin)).then(function(r){return r.json();}).then(function(j){ if(!j.ok)throw 0; cb(j); })
-    .catch(function(){ document.getElementById("app").innerHTML='<p class="load">No internet. Pull to refresh or try again.</p>'; }); }
-(function(){ var role=get("scoopful_role"); if(role!=="family"&&role!=="master"){ location.replace("/go/"); return; }
+(function(){var role=get("scoopful_role");if(role!=="family"&&role!=="master"){location.replace("/go/");return;}
+document.getElementById("app").innerHTML=loadingHTML("Loading the numbers…");
 loadDash(function(d){
-  var p=d.pnl, c=d.cash.month, L=d.leads;
+  var p=d.pnl,c=d.cash.month,L=d.leads,used=d.stock.usedThisMonth||[];
   var cashSeries=d.cash.series.filter(function(x){return x.in||x.net;}).slice(-8).map(function(x){return{label:x.m.split(" ")[0],v:x.net};});
+  var revRows=(p.revSeries||[]).filter(function(x){return x.v;}).map(function(x){return '<div class="row"><span>'+esc(x.m)+'</span><b>'+rupee(x.v)+'</b></div>';}).join("");
   var leadSeries=L.series.slice(-10).map(function(x){return{label:"",v:x.v};});
-  var used=d.stock.usedThisMonth||[];
-  var h='';
-  h+='<h1>Hello, '+esc(d.name)+'</h1><p class="hi">'+esc(d.date)+' · updated '+esc(d.time)+'</p>';
+  function card(cls,inner){return '<div class="card reveal '+cls+'">'+inner+'</div>';}
+  var h='<h1>Hello, '+esc(d.name)+' 👋</h1><p class="hi">'+esc(d.date)+' · updated '+esc(d.time)+'</p>';
   h+='<div class="sec">Sales</div><div class="grid">';
-  h+='<div class="card"><p class="k">This month ('+esc(p.monthLabel)+')</p><div class="big">'+rupee(p.revenue)+'</div><div class="sub">money coming in</div></div>';
-  h+='<div class="card"><p class="k">This year so far</p><div class="big">'+rupee(p.fy.revenue)+'</div><div class="sub">April to now</div></div>';
-  h+='<div class="card full"><p class="k">Where sales came from ('+esc(p.monthLabel)+')</p>';
-  (p.byStream||[]).forEach(function(s){ h+='<div class="row"><span>'+esc(s.name)+'</span><b>'+rupee(s.v)+'</b></div>'; }); h+='</div></div>';
+  h+=card("tap","<p class=\"k\">This month ("+esc(p.monthLabel)+")</p><div class=\"big\">"+rupee(p.revenue)+"</div><div class=\"sub\">money coming in</div>");
+  h+=card("","<p class=\"k\">This year so far</p><div class=\"big\">"+rupee(p.fy.revenue)+"</div><div class=\"sub\">April to now</div>");
+  h+='</div>';
   h+='<div class="sec">Cash</div><div class="grid">';
-  h+='<div class="card"><p class="k">Came in ('+esc(c.m)+')</p><div class="big">'+rupee(c.in)+'</div></div>';
-  h+='<div class="card"><p class="k">Went out</p><div class="big">'+rupee(c.out)+'</div></div>';
-  h+='<div class="card full"><p class="k">Left over each month (net)</p>'+bars(cashSeries,{color:"#7B4BA8"})+'<div class="sub">This month: <b class="'+cls(c.net)+'">'+rupee(c.net)+'</b></div></div></div>';
+  h+=card("","<p class=\"k\">Came in ("+esc(c.m)+")</p><div class=\"big\">"+rupee(c.in)+"</div>");
+  h+=card("","<p class=\"k\">Went out</p><div class=\"big\">"+rupee(c.out)+"</div>");
+  h+='<div class="card reveal full"><p class="k">Left over each month</p>'+bars(cashSeries,{color:"var(--purple2)"})+'<div class="sub">This month: <b class="'+cls(c.net)+'">'+rupee(c.net)+'</b></div></div>';
+  h+='</div>';
   h+='<div class="sec">New leads</div><div class="grid">';
-  h+='<div class="card"><p class="k">Average per day</p><div class="big">'+(L.perDay==null?"—":L.perDay)+'</div><div class="sub">4-week average: '+(L.perDay4w==null?"—":L.perDay4w)+'/day</div></div>';
-  h+='<div class="card"><p class="k">This week</p><div class="big">'+(L.thisWeek==null?"—":L.thisWeek)+'</div><div class="sub">new business chats</div></div>';
-  h+='<div class="card full"><p class="k">Leads each week</p>'+line(leadSeries,{color:"#F7A531"})+'</div></div>';
-  h+='<div class="sec">Stock</div><div class="grid">';
-  h+='<div class="card full"><p class="k">Used this month</p>';
-  if(used.length){ used.forEach(function(s){ h+='<div class="row"><span>'+esc(s.name)+'</span><b>'+s.v.toLocaleString("en-IN")+'</b></div>'; }); }
-  else h+='<div class="sub">No usage recorded yet this month.</div>';
-  h+='<div class="sub">Last stock count: '+(d.stock.lastCount||"—")+'</div></div></div>';
-  document.getElementById("app").innerHTML=h;
-}); })();
+  h+=card("","<p class=\"k\">Average per day</p><div class=\"big\">"+(L.perDay==null?"—":L.perDay)+"</div><div class=\"sub\">4-week avg: "+(L.perDay4w==null?"—":L.perDay4w)+"/day</div>");
+  h+=card("","<p class=\"k\">This week</p><div class=\"big\">"+(L.thisWeek==null?"—":L.thisWeek)+"</div><div class=\"sub\">new chats</div>");
+  h+='<div class="card reveal full"><p class="k">Leads each week</p>'+line(leadSeries,{color:"var(--mango)"})+'</div>';
+  h+='</div>';
+  h+='<div class="sec">Stock</div><div class="card reveal full"><p class="k">Used this month</p>';
+  if(used.length)used.forEach(function(s){h+='<div class="row"><span>'+esc(s.name)+'</span><b>'+num(s.v)+'</b></div>';});
+  else h+='<div class="sub">No usage recorded yet.</div>';
+  h+='<div class="sub">Last stock count: '+(d.stock.lastCount||"—")+'</div></div>';
+  var app=document.getElementById("app");app.innerHTML=h;animate(app);
+  app.querySelector(".tap").onclick=function(){drawer("Sales detail — "+p.monthLabel,
+    '<div class="card">'+( (p.byStream||[]).map(function(s){return '<div class="row"><span>'+esc(s.name)+'</span><b>'+rupee(s.v)+'</b></div>';}).join("") )+'</div>'+
+    '<div class="sec">Revenue by month</div><div class="card">'+revRows+'</div>');};
+});})();
 </script></body></html>
