@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><title>Scoopful</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#4C2A72">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#4C2A72;--purple2:#7B4BA8;--mango:#F7A531;--pista:#7BB661;--lilac:#F1EAF9;--lilac2:#E2D4F3;--ink:#2A1F33;--muted:#6E6278;--line:#E5DCEF;--red:#D64545;--bg:#FAF7FD}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:16px;line-height:1.45}
+.top{position:sticky;top:0;z-index:10;background:var(--purple);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+.top .brand{font-family:"Baloo 2";font-weight:800;font-size:20px}.top .brand span{color:var(--mango)}
+.top .lo{color:#fff;background:rgba(255,255,255,.16);border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.hi{color:var(--muted);font-weight:700;margin:2px 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px}
+.card.full{grid-column:1 / -1}
+.k{color:var(--muted);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.3px;margin:0 0 6px}
+.big{font-family:"Baloo 2";font-size:30px;color:var(--purple);line-height:1.05}
+.sub{color:var(--muted);font-size:13px;margin-top:3px}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}.row b{font-weight:800}
+.neg{color:var(--red)}.pos{color:#2f7d32}
+.pill{display:inline-block;background:var(--lilac);color:var(--purple);border-radius:20px;padding:2px 10px;font-weight:800;font-size:12px}
+.sec{font-family:"Baloo 2";color:var(--purple);font-size:18px;margin:18px 2px 8px}
+.connect{background:var(--lilac);border:1.5px dashed var(--purple2);color:var(--muted)}
+h1{font-family:"Baloo 2";color:var(--purple)}
+.load{color:var(--muted);text-align:center;padding:40px 0}
+</style>
+<style>
+.login{max-width:360px;margin:6vh auto 0;padding:0 22px;text-align:center}
+.login img{width:220px;max-width:76%;margin:0 auto 10px;display:block}
+.login .tag{color:var(--muted);margin:0 0 22px}
+.pin{width:100%;font-size:26px;text-align:center;letter-spacing:8px;padding:14px;border:2px solid var(--line);border-radius:14px;font-family:Nunito}
+.btn{display:block;width:100%;min-height:54px;margin-top:14px;border:0;border-radius:14px;background:var(--mango);color:#3b2300;font:inherit;font-weight:800;font-size:19px}
+.ghost{background:#fff;border:2px solid var(--line);color:var(--purple);margin-top:18px}
+.err{color:var(--red);font-weight:800;min-height:22px;margin-top:8px}
+</style></head><body>
+<div class="login">
+  <img src="/img/scoopful-logo.png" alt="Scoopful">
+  <p class="tag">Your work, in one place.</p>
+  <input id="pin" class="pin" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="PIN" autocomplete="off" aria-label="PIN">
+  <div class="err" id="err"></div>
+  <button class="btn" id="go">Log in</button>
+  <button class="btn ghost" id="outlet">I work at an outlet</button>
+</div>
+<script>
+var ATT="https://script.google.com/macros/s/AKfycbzejSk7XW_BAzAsoH2Ma1H8pGw83tXoLLE5tvbHUiIyeLwgl8qKB8rKsbJ3S20JmVQTJg/exec";
+function store(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
+var $=function(i){return document.getElementById(i);};
+// already logged in? go straight in
+var role=get("scoopful_role");
+if(role){ land(role); }
+function land(r){ location.replace(r==="master"?"/master/":r==="family"?"/family/":"/staff/"); }
+function login(){
+  var pin=$("pin").value.trim(); if(!pin){ $("err").textContent="Type your PIN."; return; }
+  $("err").textContent=""; $("go").disabled=true; $("go").textContent="Opening…";
+  fetch(ATT+"?action=who&pin="+encodeURIComponent(pin)).then(function(r){return r.json();}).then(function(j){
+    if(!j.ok) throw new Error(j.error||"NO");
+    store("scoopful_pin",pin); store("scoopful_role",j.role); store("scoopful_name",j.name);
+    if(j.role==="trainer") store("scoopful_att_pin",pin);
+    land(j.role);
+  }).catch(function(e){ $("go").disabled=false; $("go").textContent="Log in";
+    $("err").textContent=String(e.message)==="WRONG_PIN"?"Wrong PIN. Try again.":"No internet. Try again."; });
+}
+$("go").onclick=login;
+$("pin").addEventListener("keydown",function(e){ if(e.key==="Enter") login(); });
+$("outlet").onclick=function(){ location.href="/training/"; };
+</script></body></html>

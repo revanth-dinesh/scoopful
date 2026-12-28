@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><head><title>Scoopful — Master</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#4C2A72">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#4C2A72;--purple2:#7B4BA8;--mango:#F7A531;--pista:#7BB661;--lilac:#F1EAF9;--lilac2:#E2D4F3;--ink:#2A1F33;--muted:#6E6278;--line:#E5DCEF;--red:#D64545;--bg:#FAF7FD}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:16px;line-height:1.45}
+.top{position:sticky;top:0;z-index:10;background:var(--purple);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+.top .brand{font-family:"Baloo 2";font-weight:800;font-size:20px}.top .brand span{color:var(--mango)}
+.top .lo{color:#fff;background:rgba(255,255,255,.16);border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.hi{color:var(--muted);font-weight:700;margin:2px 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px}
+.card.full{grid-column:1 / -1}
+.k{color:var(--muted);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.3px;margin:0 0 6px}
+.big{font-family:"Baloo 2";font-size:30px;color:var(--purple);line-height:1.05}
+.sub{color:var(--muted);font-size:13px;margin-top:3px}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}.row b{font-weight:800}
+.neg{color:var(--red)}.pos{color:#2f7d32}
+.pill{display:inline-block;background:var(--lilac);color:var(--purple);border-radius:20px;padding:2px 10px;font-weight:800;font-size:12px}
+.sec{font-family:"Baloo 2";color:var(--purple);font-size:18px;margin:18px 2px 8px}
+.connect{background:var(--lilac);border:1.5px dashed var(--purple2);color:var(--muted)}
+h1{font-family:"Baloo 2";color:var(--purple)}
+.load{color:var(--muted);text-align:center;padding:40px 0}
+</style>
+</head><body>
+<div class="top"><div class="brand">Scoop<span>ful</span> · Master</div><button class="lo" onclick="logout()">Log out</button></div>
+<div class="wrap" id="app"><p class="load">Loading everything…</p></div>
+<script>
+var ATT="https://script.google.com/macros/s/AKfycbzejSk7XW_BAzAsoH2Ma1H8pGw83tXoLLE5tvbHUiIyeLwgl8qKB8rKsbJ3S20JmVQTJg/exec";
+function get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
+function clearSession(){["scoopful_pin","scoopful_role","scoopful_name","scoopful_att_pin"].forEach(function(k){try{localStorage.removeItem(k);}catch(e){}});}
+function logout(){ clearSession(); if(window.ScoopfulApp&&ScoopfulApp.loggedOut)try{ScoopfulApp.loggedOut();}catch(e){} location.replace("/go/"); }
+function rupee(n){ if(n==null||n==="")return "—"; var neg=n<0; n=Math.abs(Math.round(n)); return (neg?"-₹":"₹")+n.toLocaleString("en-IN"); }
+function cls(n){ return n<0?"neg":n>0?"pos":""; }
+function esc(s){return String(s==null?"":s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c];});}
+// simple SVG bar chart from [{label,v}]
+function bars(data,opt){ opt=opt||{}; if(!data.length)return "";
+  var W=320,H=120,pad=22,bw=(W-pad)/data.length*0.62,gap=(W-pad)/data.length;
+  var max=Math.max.apply(null,data.map(function(d){return Math.abs(d.v);}).concat([1]));
+  var s='<svg viewBox="0 0 '+W+' '+(H+22)+'" width="100%" role="img">';
+  data.forEach(function(d,i){ var h=Math.round(Math.abs(d.v)/max*H); var x=pad+i*gap+(gap-bw)/2; var y=H-h;
+    s+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="3" fill="'+(d.v<0?"#D64545":(opt.color||"#7B4BA8"))+'"/>';
+    s+='<text x="'+(x+bw/2)+'" y="'+(H+14)+'" font-size="9" fill="#6E6278" text-anchor="middle">'+esc(d.label)+'</text>'; });
+  return s+'</svg>'; }
+// simple SVG line chart from [{label,v}]
+function line(data,opt){ opt=opt||{}; if(!data.length)return "";
+  var W=320,H=110,pad=20; var max=Math.max.apply(null,data.map(function(d){return d.v;}).concat([1]));
+  var step=(W-pad)/(Math.max(1,data.length-1)); var pts=data.map(function(d,i){return [pad/2+i*step,H-Math.round(d.v/max*H)];});
+  var dd=pts.map(function(p,i){return (i?"L":"M")+p[0]+" "+p[1];}).join(" ");
+  var s='<svg viewBox="0 0 '+W+' '+(H+18)+'" width="100%" role="img">';
+  s+='<path d="'+dd+'" fill="none" stroke="'+(opt.color||"#7BB661")+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+  pts.forEach(function(p){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="'+(opt.color||"#7BB661")+'"/>';});
+  var last=data[data.length-1]; s+='<text x="'+pts[pts.length-1][0]+'" y="'+Math.max(10,pts[pts.length-1][1]-6)+'" font-size="11" font-weight="800" fill="#4C2A72" text-anchor="end">'+last.v+'</text>';
+  return s+'</svg>'; }
+function loadDash(cb){ var pin=get("scoopful_pin");
+  fetch(ATT+"?action=dash&pin="+encodeURIComponent(pin)).then(function(r){return r.json();}).then(function(j){ if(!j.ok)throw 0; cb(j); })
+    .catch(function(){ document.getElementById("app").innerHTML='<p class="load">No internet. Pull to refresh or try again.</p>'; }); }
+(function(){ var role=get("scoopful_role"); if(role!=="master"){ location.replace("/go/"); return; }
+loadDash(function(d){
+  var p=d.pnl,c=d.cash.month,L=d.leads,o=d.ops||{};
+  var revSeries=(p.revSeries||[]).filter(function(x){return x.v;}).slice(-8).map(function(x){return{label:x.m.split(" ")[0],v:x.v};});
+  var cashSeries=d.cash.series.filter(function(x){return x.in||x.net;}).slice(-8).map(function(x){return{label:x.m.split(" ")[0],v:x.net};});
+  var leadSeries=L.series.slice(-10).map(function(x){return{label:"",v:x.v};});
+  function tile(k,big,sub,extra){ return '<div class="card'+(extra||"")+'"><p class="k">'+k+'</p><div class="big">'+big+'</div>'+(sub?'<div class="sub">'+sub+'</div>':'')+'</div>'; }
+  var h='<h1>Master control</h1><p class="hi">'+esc(d.date)+' · updated '+esc(d.time)+'</p>';
+
+  // OPERATIONS (live)
+  h+='<div class="sec">Operations — live</div><div class="grid">';
+  h+='<div class="card full">';
+  if(o.onDuty){ h+='<p class="k">Naveen · on duty</p><div class="big" style="font-size:22px">'+esc(o.place||"—")+'</div>';
+    h+='<div class="sub">In at '+esc(o.inAt||"—")+' · '+Math.floor((o.mins||0)/60)+'h '+((o.mins||0)%60)+'m worked</div>';
+    h+='<div class="row" style="margin-top:8px"><span>Doing now</span><b>'+esc(o.current||"between jobs")+'</b></div>';
+    h+='<div class="row"><span>Jobs done</span><b>'+(o.done||0)+' of '+(o.total||0)+'</b></div>';
+    if(o.left) h+='<div class="row"><span>Not done</span><b class="neg">'+o.left+'</b></div>';
+    if(o.askWaiting) h+='<div class="row"><span>Waiting</span><b class="neg">He must answer where he is</b></div>';
+  } else { h+='<p class="k">Naveen</p><div class="big" style="font-size:22px">Not punched in</div>'; }
+  h+='</div></div>';
+
+  // SALES
+  h+='<div class="sec">Sales</div><div class="grid">';
+  h+=tile("This month ("+esc(p.monthLabel)+")",rupee(p.revenue),"year so far "+rupee(p.fy.revenue));
+  h+=tile("Gross margin",(p.grossMargin||"—"),"gross profit "+rupee(p.grossProfit));
+  h+='<div class="card full"><p class="k">Revenue by month</p>'+bars(revSeries,{color:"#7B4BA8"})+'</div>';
+  h+='<div class="card full"><p class="k">Where sales came from</p>';
+  (p.byStream||[]).forEach(function(s){ h+='<div class="row"><span>'+esc(s.name)+'</span><b>'+rupee(s.v)+'</b></div>'; }); h+='</div></div>';
+
+  // MONEY (P&L)
+  h+='<div class="sec">Profit &amp; loss ('+esc(p.monthLabel)+')</div><div class="card full">';
+  [["Total revenue",p.revenue],["Direct costs",-p.directCosts],["Gross profit",p.grossProfit],["Operating expenses",-p.opex],["EBITDA",p.ebitda],["Net profit",p.netProfit]].forEach(function(r){
+    h+='<div class="row"><span>'+r[0]+'</span><b class="'+cls(r[1])+'">'+rupee(r[1])+'</b></div>'; });
+  h+='<div class="row"><span>Net margin</span><b class="'+(String(p.netMargin).indexOf("(")>=0?"neg":"")+'">'+(p.netMargin||"—")+'</b></div>';
+  h+='<div class="sub">Year net: <b class="'+cls(p.fy.netProfit)+'">'+rupee(p.fy.netProfit)+'</b></div></div>';
+
+  // CASH
+  h+='<div class="sec">Cash</div><div class="grid">';
+  h+=tile("In ("+esc(c.m)+")",rupee(c.in));
+  h+=tile("Out",rupee(c.out),"net <b class=\""+cls(c.net)+"\">"+rupee(c.net)+"</b>");
+  h+='<div class="card full"><p class="k">Net each month</p>'+bars(cashSeries,{color:"#7B4BA8"})+'</div></div>';
+
+  // LEADS
+  h+='<div class="sec">Leads</div><div class="grid">';
+  h+=tile("Avg per day",(L.perDay==null?"—":L.perDay),"4-week avg "+(L.perDay4w==null?"—":L.perDay4w)+"/day");
+  h+=tile("This week",(L.thisWeek==null?"—":L.thisWeek),"to call back: "+(L.toCall==null?"—":L.toCall));
+  h+='<div class="card full"><p class="k">Leads each week</p>'+line(leadSeries,{color:"#F7A531"})+'</div>';
+  h+='<div class="card full"><p class="k">This week by type</p>';
+  (L.byType||[]).forEach(function(t){ h+='<div class="row"><span>'+esc(t.name)+'</span><b>'+t.v+'</b></div>'; });
+  if(L.waiting!=null) h+='<div class="row"><span>Open chats waiting</span><b>'+L.waiting+'</b></div>'; h+='</div></div>';
+
+  // INVENTORY
+  h+='<div class="sec">Inventory</div><div class="card full"><p class="k">Used this month</p>';
+  (d.stock.usedThisMonth||[]).forEach(function(s){ h+='<div class="row"><span>'+esc(s.name)+'</span><b>'+s.v.toLocaleString("en-IN")+'</b></div>'; });
+  h+='<div class="sub">Last stock count: '+(d.stock.lastCount||"—")+'</div></div>';
+
+  // MARKETING
+  h+='<div class="sec">Marketing</div><div class="grid">';
+  h+=tile("Google rating",(d.reviews.rating||"—")+" ★",(d.reviews.count||"")+" reviews");
+  h+='<div class="card connect"><p class="k">Website traffic</p><div class="big" style="font-size:18px">Connect Analytics</div><div class="sub">to show visitors & sources</div></div>';
+  h+='<div class="card connect"><p class="k">Instagram</p><div class="big" style="font-size:18px">Connect Instagram</div><div class="sub">to show followers & reach</div></div></div>';
+
+  h+='<p class="hi" style="margin-top:20px">More coming here: website traffic, Instagram numbers, and inventory-vs-sales variance.</p>';
+  document.getElementById("app").innerHTML=h;
+}); })();
+</script></body></html>
