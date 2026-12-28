@@ -52,3 +52,41 @@ function loadingHTML(msg){return '<div class="load"><img src="'+SCOOPY.run+'" al
 function loadDash(cb){var pin=get("scoopful_pin");
   fetch(ATT+"?action=dash&pin="+encodeURIComponent(pin)).then(function(r){return r.json();}).then(function(j){if(!j.ok)throw 0;cb(j);})
     .catch(function(){document.getElementById("app").innerHTML='<div class="load"><img src="'+SCOOPY.sit+'" alt=""><div>No internet. Pull down to try again.</div></div>';});}
+
+/* ---- in-app updates ---- */
+/* Web pages load live, so content changes appear instantly. appinfo.json lets the
+   app (a) flash "Updated" when the web build bumps, and (b) show an Update banner
+   when a newer APK is out (the native shell injects window.SCOOPFUL_APK). */
+function toast(msg){
+  var t=document.createElement("div");
+  t.textContent=msg;
+  t.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);z-index:90;"+
+    "background:linear-gradient(120deg,#2F8A43,#53a35f);color:#fff;font-weight:800;padding:12px 20px;border-radius:30px;"+
+    "box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transition:opacity .3s,transform .3s;font-family:Nunito,sans-serif;max-width:88%";
+  document.body.appendChild(t);
+  requestAnimationFrame(function(){t.style.opacity="1";t.style.transform="translateX(-50%) translateY(0)";});
+  setTimeout(function(){t.style.opacity="0";t.style.transform="translateX(-50%) translateY(20px)";setTimeout(function(){t.remove();},350);},2600);
+}
+function updateBanner(url,notes){
+  if(document.getElementById("sc-upd"))return;
+  var b=document.createElement("div"); b.id="sc-upd";
+  b.style.cssText="position:fixed;left:12px;right:12px;bottom:14px;z-index:95;background:linear-gradient(120deg,#4C2A72,#7B4BA8);"+
+    "color:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 12px 34px rgba(76,42,114,.4);display:flex;align-items:center;gap:12px;"+
+    "font-family:Nunito,sans-serif;animation:scup .4s cubic-bezier(.22,1,.36,1)";
+  b.innerHTML='<div style="font-size:26px">🚀</div><div style="flex:1"><div style="font-family:\'Baloo 2\',sans-serif;font-size:16px">Update available</div>'+
+    '<div style="font-size:12.5px;opacity:.85;font-weight:700">'+(notes?esc(notes):"A newer version of the app is ready")+'</div></div>'+
+    '<a href="'+url+'" style="background:#FFC266;color:#4a2f00;text-decoration:none;font-weight:800;border-radius:12px;padding:10px 16px;white-space:nowrap">Update</a>';
+  document.body.appendChild(b);
+  if(!document.getElementById("scup-kf")){var st=document.createElement("style");st.id="scup-kf";st.textContent="@keyframes scup{from{transform:translateY(120%)}to{transform:none}}";document.head.appendChild(st);}
+}
+function checkUpdates(){
+  fetch("/app/appinfo.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(a){
+    try{
+      var seen=get("sc_web");
+      if(typeof a.web==="number"){ if(seen!=null&&a.web>seen) toast("Updated to the latest ✓"); store("sc_web",a.web); }
+      var cur=window.SCOOPFUL_APK; // injected only by the native app shell
+      if(a.apk&&typeof cur==="number"&&a.apk.versionCode>cur) updateBanner(a.apk.url||"/app/",a.apk.notes);
+    }catch(e){}
+  }).catch(function(){});
+}
+if(document.readyState!=="loading")checkUpdates();else document.addEventListener("DOMContentLoaded",checkUpdates);

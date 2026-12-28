@@ -1,0 +1,185 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#4C2A72">
+<title>Scoopful — Recipe Book</title><link rel="stylesheet" href="/app/app.css">
+<style>
+.search{position:relative;margin:10px 0 4px}
+.search input{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:13px 16px 13px 42px;
+  font:inherit;font-weight:600;color:var(--ink);box-shadow:var(--sh-1);outline:none;transition:border .2s,box-shadow .2s}
+.search input:focus{border-color:var(--purple3);box-shadow:0 0 0 4px rgba(154,111,201,.14)}
+.search .mg{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:17px;opacity:.5}
+.seg{display:flex;gap:6px;background:var(--lilac);border-radius:16px;padding:5px;margin:12px 0 6px}
+.seg button{flex:1;border:0;background:transparent;font:inherit;font-weight:800;color:var(--purple);padding:10px 4px;border-radius:12px;
+  font-size:13px;cursor:pointer;transition:.2s var(--ease)}
+.seg button.on{background:#fff;color:var(--purple);box-shadow:var(--sh-1)}
+.list{display:flex;flex-direction:column;gap:11px;margin-top:10px}
+.item{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px;
+  box-shadow:var(--sh-1);cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s;position:relative}
+.item:active{transform:scale(.98);box-shadow:var(--sh-2)}
+.item .ph{width:66px;height:66px;border-radius:14px;object-fit:cover;flex:none;background:var(--lilac)}
+.item .nm{font-family:"Baloo 2";color:var(--purple);font-size:17px;line-height:1.1}
+.item .sp{color:var(--muted);font-weight:700;font-size:12px;margin-top:3px}
+.item::after{content:"›";position:absolute;right:16px;color:var(--purple3);font-size:22px;font-weight:800;opacity:.55}
+.item.veg .nm::after{}
+.none{text-align:center;color:var(--muted);font-weight:700;padding:40px 0}
+.count{color:var(--muted);font-weight:700;font-size:12px;margin:4px 4px 0}
+/* detail overlay */
+.ov{position:fixed;inset:0;z-index:60;background:rgba(42,31,51,.5);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s}
+.ov.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--bg);border-radius:26px 26px 0 0;
+  max-height:94vh;overflow-y:auto;transform:translateY(100%);transition:transform .32s var(--ease);box-shadow:var(--sh-3)}
+.sheet.show{transform:none}
+.sheet .hero{position:relative}
+.sheet .hero img{width:100%;height:270px;object-fit:cover;display:block}
+.sheet .hero .grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(42,31,51,.72),rgba(42,31,51,0) 55%)}
+.sheet .hero .x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);
+  border:0;font-size:20px;font-weight:800;color:var(--purple);cursor:pointer;box-shadow:var(--sh-2);line-height:1}
+.sheet .hero h2{position:absolute;left:18px;bottom:14px;right:18px;color:#fff;font-family:"Baloo 2";font-size:28px;margin:0;
+  text-shadow:0 2px 10px rgba(0,0,0,.4);line-height:1.05}
+.sheet .body{padding:16px 16px 40px}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin:2px 0 12px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 13px;box-shadow:var(--sh-1);flex:1;min-width:110px}
+.chip .ck{color:var(--muted);font-weight:800;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px}
+.chip .cv{font-family:"Baloo 2";color:var(--purple);font-size:19px;line-height:1.1;margin-top:1px}
+.tbls{display:flex;gap:11px}
+.tbl{flex:1;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--sh-1)}
+.tbl .h{font-family:"Baloo 2";font-size:16px;padding:10px 13px;color:#4a2f00;
+  background:linear-gradient(var(--mango2),var(--mango));display:flex;justify-content:space-between;align-items:baseline}
+.tbl .h small{font-weight:800;font-size:11px;color:#5a3a00;opacity:.85}
+.tbl .r{display:flex;justify-content:space-between;gap:8px;padding:9px 13px;border-top:1px solid var(--line);font-weight:600;font-size:14px}
+.tbl .r b{font-weight:800;white-space:nowrap;color:var(--purple)}
+.tbl.single{flex:1}
+.note{background:linear-gradient(135deg,var(--lilac),#fff);border:1px solid var(--line);border-radius:16px;padding:13px 15px;
+  margin-top:13px;color:var(--ink);font-weight:600;font-size:13.5px}
+.note b{color:var(--purple)}
+.sech{font-family:"Baloo 2";color:var(--purple);font-size:15px;margin:16px 2px 8px}
+</style></head><body>
+<div class="top"><div class="brand">Scoop<b>ful</b> · Recipes</div><a class="lo" href="/outlet/" style="text-decoration:none">‹ Back</a></div>
+<div class="wrap">
+  <div class="search reveal"><span class="mg">🔎</span><input id="q" placeholder="Search a scoop or sundae…" autocomplete="off"></div>
+  <div class="seg reveal">
+    <button data-c="scoop" class="on">Scoops</button>
+    <button data-c="sundae">Sundaes</button>
+    <button data-c="mega">Six Wonders</button>
+  </div>
+  <div class="count reveal" id="count"></div>
+  <div class="list" id="list"></div>
+  <div class="none" id="none" style="display:none">No match — try another name.</div>
+</div>
+
+<div class="ov" id="ov"></div>
+<div class="sheet" id="sheet"></div>
+
+<script src="/app/app.js"></script>
+<script>
+var IMG="/img/recipes/";
+var DATA={
+ scoop:[
+  ["vanilla","Vanilla"],["butterscotch","Butterscotch"],["cookies-n-cream","Cookies N Cream"],
+  ["belgian-chocolate","Belgian Chocolate"],["chocolate-roasted-almond","Chocolate Roasted Almond"],
+  ["mango-alphonso","Mango Alphonso"],["pistachio","Pistachio"],["jackfruit","Jackfruit"],
+  ["custard-apple","Custard Apple (Sitaphal)"],["rasmalai","Rasmalai"],["kundha","Kundha"],["red-velvet","Red Velvet"]
+ ].map(function(x){return {slug:x[0],name:x[1],scoop:"80 g × 1",cup:"250 ml"}}),
+ sundae:[
+  {slug:"classic-vanilla-bean",name:"Classic Vanilla Bean",
+   mini:[["Vanilla","60 g × 2"],["Chocolate sauce","15 g"],["Sprinkles","1 spoon"],["Wafer stick","1 pc"]],
+   reg:[["Vanilla","60 g × 3"],["Chocolate sauce","25 g"],["Sprinkles","2 spoon"],["Wafer stick","2 pc"]]},
+  {slug:"cookie-crumble",name:"Cookie Crumble",
+   mini:[["Cookies N Cream","60 g × 2"],["Chocolate sauce","15 g"],["Oreo crumbs","1 spoon"],["Wafer stick","1 pc"]],
+   reg:[["Cookies N Cream","60 g × 3"],["Chocolate sauce","25 g"],["Oreo crumbs","2 spoon"],["Wafer stick","2 pc"]]},
+  {slug:"jackfruit-delight",name:"Jackfruit Delight",
+   mini:[["Jackfruit","60 g × 2"],["Caramel drizzle","15 g"],["Almond","½ spoon"],["Cashew","½ spoon"],["Pistachio","½ spoon"]],
+   reg:[["Jackfruit","60 g × 3"],["Caramel drizzle","25 g"],["Almond","1 spoon"],["Cashew","1 spoon"],["Pistachio","1 spoon"]]},
+  {slug:"royal-dry-fruit",name:"Royal Dry Fruit",
+   mini:[["Vanilla","60 g × 2"],["Almond","½ spoon"],["Cashew","½ spoon"],["Pistachio","½ spoon"],["Caramel sauce","15 g"]],
+   reg:[["Vanilla","60 g × 3"],["Almond","1 spoon"],["Cashew","1 spoon"],["Pistachio","1 spoon"],["Caramel sauce","25 g"]]},
+  {slug:"oreo-kitkat",name:"Oreo KitKat",
+   mini:[["Vanilla","60 g × 1"],["Cookies N Cream","60 g × 1"],["Chocolate sauce","15 g"],["Oreo crumbs","1 spoon"],["KitKat pieces","1 spoon"]],
+   reg:[["Vanilla","60 g × 1"],["Cookies N Cream","60 g × 2"],["Chocolate sauce","25 g"],["Oreo crumbs","2 spoon"],["KitKat pieces","2 spoon"]]},
+  {slug:"mango-raspberry",name:"Mango Raspberry",
+   mini:[["Mango Alphonso","60 g × 2"],["Mango pulp","20 g"],["Raspberry sauce","10 g"]],
+   reg:[["Mango Alphonso","60 g × 3"],["Mango pulp","30 g"],["Raspberry sauce","15 g"]]},
+  {slug:"classic-duo",name:"Classic Duo",
+   mini:[["Vanilla","60 g × 1"],["Belgian Chocolate","60 g × 1"],["Chocolate sauce","10 g"],["Caramel sauce","10 g"],["Wafer stick","1 pc"]],
+   reg:[["Vanilla","60 g × 2"],["Belgian Chocolate","60 g × 1"],["Chocolate sauce","15 g"],["Caramel sauce","15 g"],["Wafer stick","2 pc"]]},
+  {slug:"oreo-choco-storm",name:"Oreo Choco Storm",
+   mini:[["Belgian Chocolate","60 g × 1"],["Cookies N Cream","60 g × 1"],["Chocolate sauce","15 g"],["Oreo crumbs","1 spoon"],["KitKat","½ spoon"],["Wafer stick","1 pc"]],
+   reg:[["Belgian Chocolate","60 g × 2"],["Cookies N Cream","60 g × 1"],["Chocolate sauce","25 g"],["Oreo crumbs","2 spoon"],["KitKat","1 spoon"],["Wafer stick","2 pc"]]},
+  {slug:"pistachio-royale",name:"Pistachio Royale",
+   mini:[["Pistachio","60 g × 2"],["Pistachio paste","15 g"],["Pistachios","1 spoon"]],
+   reg:[["Pistachio","60 g × 3"],["Pistachio paste","25 g"],["Pistachios","2 spoon"]]},
+  {slug:"almond-fudge-crunch",name:"Almond Fudge Crunch",
+   mini:[["Chocolate Roasted Almond","60 g × 2"],["Caramel sauce","15 g"],["Almond","1 spoon"]],
+   reg:[["Chocolate Roasted Almond","60 g × 3"],["Caramel sauce","25 g"],["Almond","2 spoon"]]},
+  {slug:"cookie-almond-delight",name:"Cookie Almond Delight",
+   mini:[["Cookies N Cream","60 g × 1"],["Chocolate Roasted Almond","60 g × 1"],["Caramel sauce","15 g"],["Oreo crumbs","1 spoon"],["Almonds","1 spoon"]],
+   reg:[["Cookies N Cream","60 g × 2"],["Chocolate Roasted Almond","60 g × 1"],["Caramel sauce","25 g"],["Oreo crumbs","2 spoon"],["Almonds","2 spoon"]]}
+ ],
+ mega:[
+  {slug:"six-wonders",name:"Six Wonders",cup:"750 ml",
+   scoops:[["Vanilla","80 g × 1"],["Belgian Chocolate","80 g × 1"],["Pistachio","80 g × 1"],["Mango Alphonso","80 g × 1"],["Rasmalai","80 g × 1"],["Chocolate Roasted Almond","80 g × 1"]],
+   toppings:[["Almond","2 spoon"],["Cashew","2 spoon"],["Pistachio (nuts)","2 spoon"],["Caramel sauce","15 g"],["Chocolate sauce","15 g"]]}
+ ]
+};
+var cat="scoop", q="";
+var list=document.getElementById("list"), none=document.getElementById("none"), countEl=document.getElementById("count");
+
+function specLine(it){
+  if(cat==="scoop") return it.scoop+"  ·  "+it.cup+" cup";
+  if(cat==="mega") return "750 ml cup  ·  6 scoops + toppings";
+  return "Mini & Regular  ·  450 ml cup";
+}
+function render(){
+  var items=DATA[cat].filter(function(it){return it.name.toLowerCase().indexOf(q)>-1});
+  list.innerHTML="";
+  none.style.display=items.length?"none":"block";
+  countEl.textContent=items.length?(items.length+(cat==="sundae"?" sundaes":cat==="scoop"?" single scoops":" mega sundae")):"";
+  items.forEach(function(it){
+    var d=document.createElement("div"); d.className="item reveal in";
+    d.innerHTML='<img class="ph" loading="lazy" src="'+IMG+it.slug+'.jpg" alt=""><div><div class="nm">'+it.name+'</div><div class="sp">'+specLine(it)+'</div></div>';
+    d.onclick=function(){openDetail(it)};
+    list.appendChild(d);
+  });
+}
+function tbl(title,size,rows){
+  var h='<div class="tbl"><div class="h">'+title+(size?' <small>'+size+'</small>':'')+'</div>';
+  rows.forEach(function(r){h+='<div class="r"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'});
+  return h+'</div>';
+}
+function openDetail(it){
+  var b="";
+  if(cat==="scoop"){
+    b='<div class="chips"><div class="chip"><div class="ck">Scoop</div><div class="cv">'+it.scoop+'</div></div>'+
+      '<div class="chip"><div class="ck">Cup</div><div class="cv">'+it.cup+'</div></div></div>'+
+      '<div class="note"><b>How to serve:</b> weigh one 80 g scoop into the 250 ml cup, keep the ball neat and round, wipe the rim, add a sticker and serve.</div>';
+  } else if(cat==="mega"){
+    b='<div class="chips"><div class="chip"><div class="ck">Cup</div><div class="cv">'+it.cup+'</div></div>'+
+      '<div class="chip"><div class="ck">Scoops</div><div class="cv">6 × 80 g</div></div></div>'+
+      '<div class="sech">Scoops</div>'+tbl("Six flavours","750 ml cup",it.scoops)+
+      '<div class="sech">Toppings <span style="color:var(--muted);font-weight:700;font-size:12px">· one size</span></div>'+tbl("Finish on top","",it.toppings);
+  } else {
+    b='<div class="tbls">'+tbl("Mini","450 ml",it.mini)+tbl("Regular","450 ml",it.reg)+'</div>'+
+      '<div class="note"><b>Build in the 450 ml sundae cup.</b> Scoop first, then layer the toppings in the order listed, and finish the garnish on top.</div>';
+  }
+  var sh=document.getElementById("sheet"), ov=document.getElementById("ov");
+  sh.innerHTML='<div class="hero"><img src="'+IMG+it.slug+'.jpg" alt=""><div class="grad"></div>'+
+    '<button class="x" aria-label="Close">✕</button><h2>'+it.name+'</h2></div><div class="body">'+b+'</div>';
+  sh.querySelector(".x").onclick=close; ov.onclick=close;
+  ov.classList.add("show"); requestAnimationFrame(function(){sh.classList.add("show")});
+  document.body.style.overflow="hidden";
+}
+function close(){
+  document.getElementById("sheet").classList.remove("show");
+  document.getElementById("ov").classList.remove("show");
+  document.body.style.overflow="";
+}
+document.querySelectorAll(".seg button").forEach(function(btn){
+  btn.onclick=function(){
+    document.querySelectorAll(".seg button").forEach(function(b){b.classList.remove("on")});
+    btn.classList.add("on"); cat=btn.dataset.c; render();
+  };
+});
+document.getElementById("q").oninput=function(e){q=e.target.value.toLowerCase().trim();render();};
+animate(document);
+render();
+</script></body></html>

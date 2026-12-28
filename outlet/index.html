@@ -27,6 +27,7 @@
     <div class="tile reveal" id="t-recipe"><div class="emo">📖</div><div class="t">Recipe book</div><div class="d">Scoops & sundaes</div></div>
     <div class="tile reveal" id="t-train"><div class="emo">🎬</div><div class="t">Self training</div><div class="d">Videos & cards</div></div>
     <div class="tile reveal" id="t-about"><div class="emo">💜</div><div class="t">About Scoopful</div><div class="d">What we stand for</div></div>
+    <div class="tile reveal" id="t-photo" style="grid-column:1 / -1"><div class="emo">📸</div><div class="t">Order photos</div><div class="d">Upload here, not WhatsApp</div></div>
   </div>
 </div>
 <script src="/app/app.js"></script>
@@ -43,8 +44,8 @@ document.getElementById("t-about").onclick=function(){drawer("About Scoopful",
   '<p><b>How we serve</b><br>Always in cups, never rushed. Right scoop weight, neat cup, a sticker and a smile. If we are unsure, we say "let me check" — we never guess.</p>'+
   '<p><b>Our promise to every guest</b><br>The same quality whether it is busy or quiet, whether someone is watching or not.</p>'+
   '<p><b>Reach us</b><br>Call 9019414130 · Instagram @Scoopfulicecream</p></div>');};
-document.getElementById("t-recipe").onclick=function(){drawer("Recipe book",
-  '<div class="load" style="padding:30px 0"><img src="/img/scoopy/sit.png" alt="" style="width:90px"><div>The recipe book with every scoop &amp; sundae and photos is being set up — ready in the next update.</div></div>');};
+document.getElementById("t-recipe").onclick=function(){location.href="/outlet/recipes.html";};
+document.getElementById("t-photo").onclick=function(){location.href="/outlet/order-photo.html";};
 document.getElementById("t-daily").onclick=function(){drawer("Daily check",
   '<div class="load" style="padding:30px 0"><img src="/img/scoopy/sit.png" alt="" style="width:90px"><div>Your daily open &amp; close checklist is being set up here — ready in the next update.</div></div>');};
 </script></body></html>
