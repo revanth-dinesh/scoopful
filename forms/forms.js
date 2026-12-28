@@ -130,14 +130,18 @@ var SF = (function () {
   /* PIN screen. needRole: 'admin' or 'any'. Remembers the PIN on this phone. */
   function login(needRole, onReady) {
     var saved = store("scoopful_pin_" + needRole) || store("scoopful_att_pin") || store("scoopful_pin");
+    var cached = store("scoopful_lists");
+    function clean(l) {
+      l.staff = (l.staff || []).filter(function (p) { return p.name && p.name !== "Sample Staff"; }); l.auditors = uniq(l.auditors || []); if (!l.auditors.length) l.auditors = ["Naveen"];
+      l.items = (l.items || []).filter(function (i) { return i.name && i.unit && i.category && i.name.length < 60; }); if (!l.items.length) l.items = FALLBACK_ITEMS; return l;
+    }
     function go(pin, silent) {
       var btn = $("pinBtn"); busy(btn, "Opening");
       S.pin = pin;
       get("lists").then(function (l) {
         if (!l.role) throw new Error("OLD_SCRIPT");
         if (needRole === "admin" && l.role !== "admin") throw new Error("WRONG_PIN");
-        l.staff = (l.staff || []).filter(function (p) { return p.name && p.name !== "Sample Staff"; }); l.auditors = uniq(l.auditors || []); if (!l.auditors.length) l.auditors = ["Naveen"];
-        l.items = (l.items || []).filter(function (i) { return i.name && i.unit && i.category && i.name.length < 60; }); if (!l.items.length) l.items = FALLBACK_ITEMS;
+        clean(l);
         S.lists = l; S.role = l.role; store("scoopful_pin_" + needRole, pin); store("scoopful_lists", l);
         onReady(l);
       }).catch(function (err) {
@@ -150,9 +154,19 @@ var SF = (function () {
         }
       }).then(function () { idle(btn); });
     }
+    function bg(pin) {
+      S.pin = pin;
+      get("lists").then(function (l) {
+        if (!l.role || (needRole === "admin" && l.role !== "admin")) return;
+        clean(l); S.lists = l; S.role = l.role; store("scoopful_pin_" + needRole, pin); store("scoopful_lists", l);
+      }).catch(function (e) {
+        if (String(e.message) === "WRONG_PIN") { store("scoopful_pin_" + needRole, null); store("scoopful_lists", null); S.pin = ""; $("pinErr").textContent = ""; show("s-pin"); }
+      });
+    }
     $("pinBtn").onclick = function () { var p = $("pin").value.trim(); if (!p) { $("pinErr").textContent = "Type the PIN."; return; } go(p); };
     $("pin").addEventListener("keydown", function (e) { if (e.key === "Enter") $("pinBtn").click(); });
-    if (saved) go(saved, true);
+    if (saved && cached && cached.role && !(needRole === "admin" && cached.role !== "admin")) { S.pin = saved; S.lists = cached; S.role = cached.role; onReady(cached); bg(saved); }
+    else if (saved) { go(saved, true); }
   }
   function logout(needRole) { store("scoopful_pin_" + needRole, null); location.reload(); }
 
