@@ -129,7 +129,7 @@ var SF = (function () {
 
   /* PIN screen. needRole: 'admin' or 'any'. Remembers the PIN on this phone. */
   function login(needRole, onReady) {
-    var saved = store("scoopful_pin_" + needRole);
+    var saved = store("scoopful_pin_" + needRole) || store("scoopful_att_pin") || store("scoopful_pin");
     function go(pin, silent) {
       var btn = $("pinBtn"); busy(btn, "Opening");
       S.pin = pin;
