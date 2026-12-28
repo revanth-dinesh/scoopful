@@ -4,7 +4,8 @@
 <title>Scoopful — Outlet</title><link rel="stylesheet" href="/app/app.css">
 <style>
 .hero{text-align:center;padding:14px 0 6px}
-.hero img.sc{width:104px;animation:bob 2s var(--ease) infinite}
+.hero video.sc{width:150px;height:186px;object-fit:cover;object-position:center 40%;border-radius:26px;display:block;margin:0 auto;
+  box-shadow:var(--sh-2);background:linear-gradient(135deg,var(--lilac),#FDEBD2)}
 .menu{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
 .tile{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px 16px;text-align:center;box-shadow:var(--sh-1);
   transition:transform .2s var(--ease),box-shadow .2s;cursor:pointer}
@@ -21,7 +22,7 @@
 </style></head><body>
 <div class="top"><div class="brand">Scoop<b>ful</b></div><a class="lo" href="/go/" style="text-decoration:none">Switch user</a></div>
 <div class="wrap">
-  <div class="hero reveal"><img class="sc" src="/img/scoopy/cheer.png" alt=""><h1>Hi team! 🍦</h1><p class="hi">Pick what you need</p></div>
+  <div class="hero reveal"><video class="sc" src="/vid/mascot.mp4" poster="/vid/mascot.jpg" autoplay muted loop playsinline></video><h1>Hi team! 🍦</h1><p class="hi">Pick what you need</p></div>
   <div class="menu">
     <div class="tile reveal" id="t-daily"><div class="emo">✅</div><div class="t">Daily check</div><div class="d">Open & close tasks</div></div>
     <div class="tile reveal" id="t-recipe"><div class="emo">📖</div><div class="t">Recipe book</div><div class="d">Scoops & sundaes</div></div>

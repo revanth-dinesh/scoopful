@@ -31,6 +31,7 @@
 .sheet.show{transform:none}
 .sheet .hero{position:relative}
 .sheet .hero img{width:100%;height:270px;object-fit:cover;display:block}
+.sheet .hero video{width:100%;height:340px;object-fit:contain;display:block;background:linear-gradient(135deg,var(--lilac),#FDEBD2)}
 .sheet .hero .grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(42,31,51,.72),rgba(42,31,51,0) 55%)}
 .sheet .hero .x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);
   border:0;font-size:20px;font-weight:800;color:var(--purple);cursor:pointer;box-shadow:var(--sh-2);line-height:1}
@@ -72,7 +73,13 @@
 
 <script src="/app/app.js"></script>
 <script>
-var IMG="/img/recipes/";
+var IMG="/img/recipes/", VURL="/vid/";
+// flavours with a Muse animated loop (slug -> loop file); others fall back to the photo
+var VID={"vanilla":"vanilla","belgian-chocolate":"belgian-chocolate","chocolate-roasted-almond":"choc-almond","mango-alphonso":"mango","pistachio":"pistachio","cookies-n-cream":"cookies","kundha":"kundha","rasmalai":"rasmalai","custard-apple":"sitaphal","classic-vanilla-bean":"vanilla","cookie-crumble":"cookies","mango-raspberry":"mango","pistachio-royale":"pistachio","almond-fudge-crunch":"choc-almond","cookie-almond-delight":"cookies"};
+function heroMedia(slug){
+  if(VID[slug]) return '<video class="hv" src="'+VURL+VID[slug]+'.mp4" poster="'+IMG+slug+'.jpg" autoplay muted loop playsinline></video>';
+  return '<img class="hv" src="'+IMG+slug+'.jpg" alt="">';
+}
 var DATA={
  scoop:[
   ["vanilla","Vanilla"],["butterscotch","Butterscotch"],["cookies-n-cream","Cookies N Cream"],
@@ -162,7 +169,7 @@ function openDetail(it){
       '<div class="note"><b>Build in the 450 ml sundae cup.</b> Scoop first, then layer the toppings in the order listed, and finish the garnish on top.</div>';
   }
   var sh=document.getElementById("sheet"), ov=document.getElementById("ov");
-  sh.innerHTML='<div class="hero"><img src="'+IMG+it.slug+'.jpg" alt=""><div class="grad"></div>'+
+  sh.innerHTML='<div class="hero">'+heroMedia(it.slug)+'<div class="grad"></div>'+
     '<button class="x" aria-label="Close">✕</button><h2>'+it.name+'</h2></div><div class="body">'+b+'</div>';
   sh.querySelector(".x").onclick=close; ov.onclick=close;
   ov.classList.add("show"); requestAnimationFrame(function(){sh.classList.add("show")});
