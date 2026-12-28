@@ -65,7 +65,7 @@ function paintList(){
       (x.answer&&x.status!=="Closed"&&x.status!=="New"?(more===x.id?'<div class="field" style="margin:12px 0 0"><label for="moreText">What is still wrong?</label><textarea id="moreText" maxlength="500"></textarea></div><div class="acts"><button type="button" class="b p" data-more="'+esc(x.id)+'">Send</button></div>'
         :'<div class="acts"><button type="button" class="b ok" data-fixed="'+esc(x.id)+'">It is fixed</button><button type="button" class="b" data-still="'+esc(x.id)+'">Still a problem</button></div>'):'')+'</article>'; }).join(""):'';
 }
-function take(j){ D=j; paintForm(); paintList(); }
+function take(j){ D=j; try{SF.store("scoopful_issues",j);}catch(e){} paintForm(); paintList(); }
 function load(){ return SF.att.get("issues").then(function(j){ take(j); SF.show("s-home"); }); }
 function bad(e){ var m=String(e.message); return m==="NO_TEXT"?"Write a few words about the problem.":/fetch|network|load|JSON/i.test(m)?"Not sent. No internet. Tap again when it is back.":"Not sent: "+m+". Send a screenshot to Revanth."; }
 $("ph-btn").onclick=function(){ SF.photo(function(d){ F.photo=d; SF.photoField($("ph-btn"),$("ph-img"),d); }); };
@@ -82,6 +82,7 @@ $("list").addEventListener("click",function(e){
   if(!f&&!m) return; var b=f||m; if(m&&$("moreText").value.trim().length<3){ $("moreText").focus(); return; } b.disabled=true;
   SF.att.post(f?{kind:"issue",act:"says",id:f.dataset.fixed,fixed:true}:{kind:"issue",act:"says",id:m.dataset.more,fixed:false,text:$("moreText").value.trim()}).then(function(j){ more=""; take(j); }).catch(function(x){ b.disabled=false; alert(bad(x)); });
 });
+var _oi=SF.store("scoopful_issues"); if(_oi&&_oi.outlets&&SF.store("scoopful_att_pin")){ take(_oi); SF.show("s-home"); }
 SF.att.login(load);
 })();
 </script>

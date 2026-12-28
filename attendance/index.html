@@ -427,7 +427,7 @@ $("eSave").onclick=function(){
 function open(pin,silent){
   var btn=$("pinBtn"); SF.busy(btn,"Opening"); PIN=pin;
   api({}).then(function(j){ SF.store("scoopful_att_pin",pin); DAY=j; home(); link(); })
-    .catch(function(e){ if(String(e.message)==="WRONG_PIN"){ SF.store("scoopful_att_pin",null); $("pinErr").textContent=silent?"":"Wrong PIN. Try again."; }
+    .catch(function(e){ if(String(e.message)==="WRONG_PIN"){ SF.store("scoopful_att_pin",null); var _pw=document.querySelector("#s-pin .pin-wrap"); if(_pw) _pw.style.display=""; $("pinErr").textContent=silent?"":"Wrong PIN. Try again."; }
       else $("pinErr").textContent="No internet. Attendance needs the internet (time comes from Google)."; SF.show("s-pin"); })
     .then(function(){ SF.idle(btn); });
 }
@@ -438,7 +438,7 @@ document.addEventListener("visibilitychange",function(){ if(!document.hidden&&DA
 function link(){ var h=location.hash, s=state(); if(h) history.replaceState(null,"",location.pathname);
   if(h==="#in"&&!s.pin) start("in"); else if(h==="#out"&&s.pin&&!s.pout) start("out"); else if(h==="#expense") openExp(""); else if(h==="#off") $("off").scrollIntoView(); }
 window.addEventListener("hashchange",function(){ if(DAY) link(); });
-var saved=SF.store("scoopful_att_pin"); if(saved) open(saved,true);
+var saved=SF.store("scoopful_att_pin"); if(saved){ var _pw=document.querySelector("#s-pin .pin-wrap"); if(_pw) _pw.style.display="none"; open(saved,true); }
 })();
 </script>
 </body>
