@@ -100,17 +100,18 @@ var SF = (function () {
   /* Opens a page with Naveen's PIN and remembers it on this phone. load(first) must return a promise. */
   ATT.login = function (load) {
     var saved = store("scoopful_att_pin");
+    function pw(v) { var e = document.querySelector("#s-pin .pin-wrap"); if (e) e.style.display = v ? "" : "none"; }
     function go(pin, silent) {
       var btn = $("pinBtn"); busy(btn, "Opening"); ATT.pin = pin;
       load().then(function () { store("scoopful_att_pin", pin); })
         .catch(function (e) {
           var wrong = String(e.message) === "WRONG_PIN"; if (wrong) store("scoopful_att_pin", null);
-          $("pinErr").textContent = wrong ? (silent ? "" : "Wrong PIN. Try again.") : "No internet right now. Try again."; show("s-pin");
+          pw(true); $("pinErr").textContent = wrong ? (silent ? "" : "Wrong PIN. Try again.") : "No internet right now. Try again."; show("s-pin");
         }).then(function () { idle(btn); });
     }
     $("pinBtn").onclick = function () { var p = $("pin").value.trim(); if (!p) { $("pinErr").textContent = "Type the PIN."; return; } go(p); };
     $("pin").addEventListener("keydown", function (e) { if (e.key === "Enter") $("pinBtn").click(); });
-    if (saved) go(saved, true);
+    if (saved) { pw(false); go(saved, true); }
   };
   /* Best location within about 10 seconds, or null when there is none. */
   function place() {
