@@ -9,51 +9,92 @@
 <script>
 (function(){if(!guardMaster())return;
 document.getElementById("app").innerHTML=loadingHTML("Loading sales…");
-loadDash(function(d){
-  var p=d.pnl||{};
-  var months=(p.revSeries||[]).filter(function(x){return x.v;});
-  var allTotal=months.reduce(function(a,x){return a+(x.v||0);},0);
-  var h=updatedLine(d);
-  h+=statHero("p","This month — "+esc(p.monthLabel||""),rupee(p.revenue),"",
-     [["Gross margin",(p.grossMargin||"—")],["Gross profit",rupee(p.grossProfit)],["Year so far",rupee(p.fy&&p.fy.revenue)]]);
-  h+=periodBar("month");
-  h+='<div id="pbody"></div>';
+function go(S,d){
+  if(!S||!S.mtd){document.getElementById("app").innerHTML='<div class="load"><img src="/img/scoopy/sit.png"><div>Sales detail is syncing — check back after the next pull.</div></div>';return;}
+  var M=S.mtd, items=M.items||[], ord=M.orders||[], hourly=M.hourly||[], daily=M.daily||[], monthly=S.monthly||[];
+  var sum=function(a,f){return a.reduce(function(s,x){return s+(f(x)||0);},0);};
+  var totNet=sum(ord,function(x){return x.net;}), totOrd=sum(ord,function(x){return x.orders;}), totItems=sum(ord,function(x){return x.items;});
+  var aov=totOrd?totNet/totOrd:0, ipo=totOrd?totItems/totOrd:0;
+  // monthly map
+  var mmap={}; monthly.forEach(function(r){mmap[r.month]=(mmap[r.month]||0)+(r.net||0);});
+  var mkeys=Object.keys(mmap).sort(); var cur=mkeys[mkeys.length-1];
+  var MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var mlabel=function(k){var p=k.split("-");return MN[+p[1]-1]+" "+p[0].slice(2);};
+  var h=updatedLine({date:(d&&d.date)||"",time:(S.updated||"")});
+  h+=statHero("p","This month net — "+esc(M.from)+" → "+esc(M.to),rupee(totNet),"Scoopful net (excl GST, after discount)",
+     [["Avg order",rupee(aov)],["Items / order",ipo.toFixed(2)],["Orders",num(totOrd)]]);
+  h+=periodBar("month");h+='<div id="pbody"></div>';
 
-  // By source (this month)
-  var streams=(p.byStream||[]);
-  var sMax=Math.max.apply(null,streams.map(function(s){return Math.abs(s.v)||0;}).concat([1]));
-  var total=streams.reduce(function(a,s){return a+(s.v||0);},0)||p.revenue||0;
-  h+='<div class="sec">Where the money came from</div><div class="card dl reveal full">';
-  if(streams.length){streams.slice().sort(function(a,b){return (b.v||0)-(a.v||0);}).forEach(function(s){
-      var pct=total?Math.round((s.v||0)/total*100):0;
-      h+=drow(s.name,rupee(s.v),pct+"%",(s.v||0)/sMax*100);});
-  } else h+='<div class="sub">No source split in this month\u2019s feed yet.</div>';
+  // ---- by flavour / SKU ----
+  var byName={}; items.forEach(function(r){var k=r.item_name;if(!byName[k])byName[k]={name:k,cat:r.cat,qty:0,net:0,cost:0};
+    byName[k].qty+=r.qty||0;byName[k].net+=r.net||0;byName[k].cost+=r.cost||0;});
+  var skus=Object.keys(byName).map(function(k){var o=byName[k];o.mpct=o.net?Math.round((o.net-o.cost)/o.net*100):null;return o;});
+  var catsum={}; skus.forEach(function(o){var c=o.cat||"Other";if(!catsum[c])catsum[c]={qty:0,net:0};catsum[c].qty+=o.qty;catsum[c].net+=o.net;});
+  h+='<div class="sec">By type</div><div class="card dl reveal full">';
+  Object.keys(catsum).forEach(function(c){h+=drow(c,rupee(catsum[c].net),null,null);});
+  h+='</div>';
+  h+='<div class="sec">Every flavour & sundae <span class="pill" id="skuTag" style="margin-left:6px">by revenue</span></div>';
+  h+='<div class="seg" id="skuseg"><button data-s="net" class="on">Top sellers</button><button data-s="mpct">Best margin</button><button data-s="worst">Thin margin</button></div>';
+  h+='<div class="card dl reveal full" id="skubox"></div>';
+  h+='<p class="note">Margin = net − exact recipe cost (ice cream + toppings + cup + spoon), from your locked prices.</p>';
+
+  // ---- per outlet ----
+  h+='<div class="sec">Per outlet</div><div class="grid">';
+  ord.slice().sort(function(a,b){return b.net-a.net;}).forEach(function(o){
+    var a=o.orders?o.net/o.orders:0, ip=o.orders?o.items/o.orders:0;
+    h+='<div class="card reveal"><p class="k">'+esc(o.outlet)+'</p><div class="big sm">'+rupee(o.net)+'</div>'+
+       '<div class="sub">'+num(o.orders)+' orders · AOV '+rupee(a)+' · '+ip.toFixed(2)+' items</div></div>';});
   h+='</div>';
 
-  // Revenue by month
-  h+='<div class="sec">Revenue by month</div><div class="card reveal full">'+
-     bars(months.slice(-8).map(function(x){return{label:x.m.split(" ")[0],v:x.v};}),{color:"var(--purple2)"})+'<div class="dl" style="margin-top:6px">';
-  months.slice().reverse().forEach(function(x){h+=drow(x.m,rupee(x.v));});
-  h+='</div></div>';
+  // ---- busiest hours ----
+  var hbry={}; hourly.forEach(function(r){hbry[r.hour]=(hbry[r.hour]||0)+(r.net||0);});
+  var hrs=[]; for(var H=9;H<=23;H++){var lab=(H%12||12)+(H<12?"a":"p");hrs.push({label:lab,v:Math.round(hbry[H]||0)});}
+  h+='<div class="sec">Busiest hours (net)</div><div class="card reveal full">'+bars(hrs,{color:"var(--mango)"})+'<p class="note" style="margin-top:4px">When Scoopful sells — across all outlets, this month.</p></div>';
 
-  h+=lock("Deeper sales — tap into every number",
-    ["Daily, weekly & quarterly sales (not just monthly)",
-     "Per-outlet split — Sahakarnagar / Sarjapur / Basavanagudi",
-     "Per-SKU revenue — every scoop, sundae & Six Wonders, overall and per outlet",
-     "Average order value, items per order & busiest order timings",
-     "Repeat-customer rate",
-     "Each source in full — Dine-in, Swiggy, Zomato, Ownly, Loop"],
-    "expand the Petpooja item export into the dashboard feed (the 4×/day pull already downloads it — it just needs to be read per-item per-outlet into the app).");
+  // ---- monthly history ----
+  h+='<div class="sec">Month by month</div><div class="card reveal full">'+
+     bars(mkeys.map(function(k){return{label:mlabel(k).split(" ")[0],v:Math.round(mmap[k])};}),{color:"var(--purple2)"})+'<div class="dl" style="margin-top:6px">';
+  mkeys.slice().reverse().forEach(function(k){var note=k==="2026-11"?" (16–30 only)":k==="2026-07"?" (pre-open)":"";
+    h+='<div class="row"><span>'+mlabel(k)+note+'</span><b>'+rupee(mmap[k])+'</b></div>';});
+  h+='</div></div>';
 
   var app=document.getElementById("app");app.innerHTML=h;animate(app);
 
-  function body(per){
-    if(per==="month") return '<div class="note">Showing this month ('+esc(p.monthLabel||"")+'). Scroll for the source and month breakdown.</div>';
-    if(per==="year"||per==="ytd") return '<div class="card reveal"><div class="row"><span>Revenue — year so far</span><b>'+rupee(p.fy&&p.fy.revenue)+'</b></div><div class="row"><span>Net profit — year so far</span><b class="'+cls(p.fy&&p.fy.netProfit)+'">'+rupee(p.fy&&p.fy.netProfit)+'</b></div></div>';
-    if(per==="all") return '<div class="card reveal"><div class="row"><span>Revenue — all months on record</span><b>'+rupee(allTotal)+'</b></div><div class="row"><span>Months counted</span><b>'+months.length+'</b></div></div>';
-    return '<div class="card reveal"><div class="sub">'+esc(periodNote(per))+'</div></div>';
+  // period body
+  function pdays(n){var ds=daily.slice().sort(function(a,b){return a.d<b.d?1:-1;});var seen=[],tot=0;
+    for(var i=0;i<ds.length;i++){if(seen.indexOf(ds[i].d)<0){if(seen.length>=n)break;seen.push(ds[i].d);}tot+=ds[i].net;}
+    // recompute: sum only rows whose date in the last n distinct dates
+    var keep={};daily.map(function(r){return r.d;}).filter(function(v,i,a){return a.indexOf(v)===i;}).sort().slice(-n).forEach(function(x){keep[x]=1;});
+    return sum(daily.filter(function(r){return keep[r.d];}),function(r){return r.net;});}
+  function pbody(per){
+    if(per==="month")return '<div class="card reveal"><div class="row"><span>This month ('+mlabel(cur)+')</span><b>'+rupee(mmap[cur])+'</b></div><div class="sub">Full detail below.</div></div>';
+    if(per==="day")return '<div class="card reveal"><div class="row"><span>Yesterday</span><b>'+rupee(pdays(1))+'</b></div></div>';
+    if(per==="week")return '<div class="card reveal"><div class="row"><span>Last 7 days</span><b>'+rupee(pdays(7))+'</b></div></div>';
+    if(per==="qtr"){var q=mkeys.slice(-3).reduce(function(s,k){return s+mmap[k];},0);return '<div class="card reveal"><div class="row"><span>Last 3 months</span><b>'+rupee(q)+'</b></div><div class="sub">'+mkeys.slice(-3).map(mlabel).join(" · ")+'</div></div>';}
+    var all=mkeys.reduce(function(s,k){return s+mmap[k];},0);
+    return '<div class="card reveal"><div class="row"><span>'+(per==="all"?"All-time":"Year 2026")+'</span><b>'+rupee(all)+'</b></div><div class="sub">'+mkeys.length+' months · Aug–Dec active</div></div>';
   }
-  var pb=document.getElementById("pbody");pb.innerHTML=body("month");
-  onPeriod(function(per){pb.innerHTML=body(per);animate(pb);});
-});})();
+  var pb=document.getElementById("pbody");pb.innerHTML=pbody("month");onPeriod(function(p){pb.innerHTML=pbody(p);animate(pb);});
+
+  // sku box
+  function rendSku(mode){
+    var arr=skus.slice();
+    if(mode==="mpct")arr.sort(function(a,b){return (b.mpct||0)-(a.mpct||0);});
+    else if(mode==="worst")arr.sort(function(a,b){return (a.mpct||999)-(b.mpct||999);});
+    else arr.sort(function(a,b){return b.net-a.net;});
+    var mx=Math.max.apply(null,arr.map(function(o){return o.net;}).concat([1]));
+    return arr.map(function(o){var mc=o.mpct==null?"":o.mpct<35?"neg":o.mpct>=55?"pos":"";
+      return '<div class="row"><span>'+esc(o.name)+' <span class="pct" style="color:var(--muted)">×'+num(o.qty)+'</span></span>'+
+        '<span class="pct '+mc+'">'+(o.mpct==null?"—":o.mpct+"%")+'</span><b>'+rupee(o.net)+'</b></div>'+
+        '<div class="meter"><i style="width:'+Math.max(2,o.net/mx*100)+'%"></i></div>';}).join("");
+  }
+  var box=document.getElementById("skubox"),tag=document.getElementById("skuTag");box.innerHTML=rendSku("net");
+  document.querySelectorAll("#skuseg button").forEach(function(b){b.onclick=function(){
+    document.querySelectorAll("#skuseg button").forEach(function(x){x.classList.remove("on");});b.classList.add("on");
+    var s=b.getAttribute("data-s");tag.textContent=b.textContent.toLowerCase();box.innerHTML=rendSku(s);animate(box);};});
+}
+loadDash(function(d,cached){
+  go(d&&d.salesDetail?d.salesDetail:null,d);
+});
+})();
 </script></body></html>
