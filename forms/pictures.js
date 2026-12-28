@@ -1,0 +1,72 @@
+/* Scoopful pictures for the job steps, the training sessions and the memory cards. Drawn as SVG, no text except numbers. SP.pic("scale") */
+var SP = (function () {
+  "use strict";
+  var P = "#4C2A72", P2 = "#7B4BA8", L = "#EFE6F8", L2 = "#D9C6EC", M = "#F5A623", G = "#6BAA4F", R = "#D64545", W = "#fff", I = "#2B1B3D", S = "#F2C49B", B = "#BFE3F7", B2 = "#5AA9D6", C = "#FFF3DC", CH = "#6B3E26", PK = "#F48FB1", V = "#FFF1C9", GR = "#C9C2D3";
+  function r(x, y, w, h, f, q, s, sw) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (q || 0) + '" fill="' + f + '"' + (s ? ' stroke="' + s + '" stroke-width="' + (sw || 3) + '"' : "") + "/>"; }
+  function c(x, y, a, f, s, sw) { return '<circle cx="' + x + '" cy="' + y + '" r="' + a + '" fill="' + f + '"' + (s ? ' stroke="' + s + '" stroke-width="' + (sw || 3) + '"' : "") + "/>"; }
+  function p(d, f, s, sw) { return '<path d="' + d + '" fill="' + (f || "none") + '"' + (s ? ' stroke="' + s + '" stroke-width="' + (sw || 4) + '" stroke-linecap="round" stroke-linejoin="round"' : "") + "/>"; }
+  function t(x, y, s, z, f, a) { return '<text x="' + x + '" y="' + y + '" font-family="Baloo 2,Nunito,Arial,sans-serif" font-weight="800" font-size="' + (z || 24) + '" fill="' + (f || P) + '" text-anchor="' + (a || "middle") + '">' + s + "</text>"; }
+  function g(x, y, k, s) { return '<g transform="translate(' + x + " " + y + ") scale(" + k + ')">' + s + "</g>"; }
+  /* small things, each around 0,0 */
+  function tick(x, y, k) { return g(x, y, k || 1, c(0, 0, 15, G) + p("M-7 0l5 6 9-11", "", W, 4.5)); }
+  function cross(x, y, k) { return g(x, y, k || 1, c(0, 0, 15, R) + p("M-6-6l12 12M6-6l-12 12", "", W, 4.5)); }
+  function ball(x, y, a, f) { return '<path d="M' + (x - a) + " " + (y + a * 0.35) + "a" + a + " " + a + " 0 1 1 " + 2 * a + " 0q" + -a * 0.25 + " " + a * 0.35 + " " + -a * 0.5 + " 0t" + -a * 0.5 + " 0t" + -a * 0.5 + " 0t" + -a * 0.5 + ' 0z" fill="' + f + '"/>' + p("M" + (x - a * 0.5) + " " + (y - a * 0.35) + "q" + a * 0.2 + " " + -a * 0.35 + " " + a * 0.5 + " " + -a * 0.38, "", "rgba(255,255,255,.65)", Math.max(2, a * 0.13)); }
+  function cup(x, y, w, h, f) { var a = w / 2, b = a * 0.72; return p("M" + (x - a) + " " + y + "L" + (x - b) + " " + (y + h) + "H" + (x + b) + "L" + (x + a) + " " + y + "z", f || W, P, 3) + r(x - a - 3, y - 5, w + 6, 9, P2, 4) + c(x, y + h * 0.52, Math.min(w, h) * 0.2, M); }
+  function scoop(x, y, k, f) { return g(x, y, k, r(18, -5, 62, 10, P2, 5) + p("M-24-4a24 24 0 0 0 48 0z", GR, P, 3) + (f ? ball(0, -8, 22, f) : "")); }
+  function man(x, y, k, o) { o = o || {}; return g(x, y, k, p("M-34 70q0-46 34-46t34 46z", o.shirt || P2) + p("M-15 30v40h30v-40q-15 10-30 0z", o.apron || M) + c(0, 0, 21, o.skin || S) + p("M-22-6q0-20 22-20t22 20z", o.cap || P) + r(-24, -9, 48, 6, o.cap || P, 3) + c(-7, 3, 2.4, I) + c(7, 3, 2.4, I) + p(o.sad ? "M-7 13q7-6 14 0" : "M-7 9q7 7 14 0", "", I, 2.6)); }
+  function guest(x, y, k, sad) { return g(x, y, k, p("M-32 70q0-44 32-44t32 44z", B2) + c(0, 0, 21, "#D9A273") + p("M-22 0q-3-26 22-26t22 26q-6-14-22-14t-22 14z", I) + c(-7, 3, 2.4, I) + c(7, 3, 2.4, I) + p(sad ? "M-7 14q7-7 14 0" : "M-7 9q7 7 14 0", "", I, 2.6)); }
+  function say(x, y, w, h, f, tail) { return r(x, y, w, h, f || W, 12, P, 3) + p("M" + (x + (tail || 22)) + " " + (y + h - 1.5) + "l-4 15 17-15", f || W, P, 3) + r(x + (tail || 22) - 1, y + h - 6, 17, 6, f || W); }
+  function glove(x, y, k, f) { return g(x, y, k, p("M-16 30v-22q-14-8-16-20q3-6 9-1l9 9v-26q4-6 9 0l1 20 1-26q5-6 10 0v26l3-22q5-5 9 1l-1 24 4-13q5-4 8 1l-4 28q-2 12-12 21z", f || B, B2, 3) + r(-20, 28, 38, 9, B2, 4)); }
+  function phone(x, y, k) { return g(x, y, k, r(-14, -25, 28, 50, I, 6) + r(-10.5, -19, 21, 35, B, 2) + c(0, 20.5, 2.2, W)); }
+  function coin(x, y, k) { return g(x, y, k, r(-26, -15, 52, 30, G, 4) + c(0, 0, 9, "#DDF0D4") + t(0, 5.5, "₹", 15, "#2f6b1c")); }
+  function bin(x, y, k) { return g(x, y, k, p("M-17-14h34l-4 38h-26z", GR, I, 3) + r(-21, -21, 42, 7, I, 3) + r(-7, -27, 14, 6, I, 3) + p("M-7-6v22M7-6v22M0-6v22", "", I, 2.5)); }
+  function face(x, y, k) { return g(x, y, k, c(0, 0, 21, S) + c(-7, -3, 2.6, I) + c(7, -3, 2.6, I) + p("M-6 8q6 6 12 0", "", I, 3)); }
+  function therm(x, y, k, f) { return g(x, y, k, r(-10, -52, 20, 78, W, 10, P, 3.5) + c(0, 32, 17, W, P, 3.5) + c(0, 32, 11, f || B2) + r(-4, f === R ? -34 : 4, 8, f === R ? 62 : 26, f || B2, 4) + p("M14-36h9M14-20h9M14-4h9", "", P, 3)); }
+  function flake(x, y, k) { return g(x, y, k, p("M0-16v32M-14-8l28 16M14-8l-28 16M-5-13l5 5 5-5M-5 13l5-5 5 5", "", B2, 3.6)); }
+  function freezer(x, y, k, full) { return g(x, y, k, r(-72, -18, 144, 66, W, 10, P, 4) + r(-78, -28, 156, 13, P2, 6) + (full ? [M, CH, G, PK, V].map(function (f, i) { return ball(-52 + i * 26, -30, 12, f); }).join("") + r(-78, -28, 156, 13, P2, 6) : "") + r(-62, 38, 124, 5, L2, 2) + flake(0, 13, 0.85) + r(-60, 48, 14, 7, P, 2) + r(46, 48, 14, 7, P, 2)); }
+  function tub(x, y, k, f) { return g(x, y, k, p("M-26-10h52l-5 38h-42z", W, P, 3.5) + r(-30, -19, 60, 11, f || M, 5) + r(-15, 1, 30, 14, f || M, 3)); }
+  function scale(x, y, k, n, on) { return g(x, y, k, (on || "") + r(-52, 0, 104, 9, GR, 4, P, 3) + p("M-42 9h84l9 40h-102z", P2) + r(-29, 17, 58, 23, "#DDF0D4", 5) + t(0, 35, n, 19, "#2f6b1c")); }
+  function spoon(x, y, k, a) { return '<g transform="translate(' + x + " " + y + ") rotate(" + (a || 0) + ") scale(" + k + ')">' + '<ellipse cx="0" cy="-22" rx="8" ry="12" fill="' + M + '"/>' + r(-2.5, -12, 5, 42, M, 2.5) + "</g>"; }
+  function nut(x, y, k) { return g(x, y, k, p("M-17 4q-5-14 7-19q8-2 11 3q12 0 16 10q1 13-12 13q-7 0-11-5q-8 4-11-2z", "#D9A05B", CH, 3)); }
+  function star(x, y, k, f) { return g(x, y, k, p("M0-15l4.4 9.6 10.4 1.2-7.7 7.2 2.1 10.4-9.2-5.2-9.2 5.2 2.1-10.4-7.7-7.2 10.4-1.2z", f || M)); }
+  function board(x, y, k, m) { return g(x, y, k, r(-33, -44, 66, 88, W, 7, P, 4) + r(-14, -51, 28, 13, P2, 5) + [-22, -2, 18].map(function (v, i) { return p("M-22 " + (v + 3) + "l4 5 8-10", "", m && i === 2 ? R : G, 4) + r(-4, v, 28, 6, L2, 3); }).join("")); }
+  function water(x, y, k, dirty) { return g(x, y, k, p("M-26-16h52l-6 42h-40z", W, P, 3.5) + p("M-23 0h46l-4 24h-38z", dirty ? "#C9A27E" : B) + p("M-14 7q7-5 14 0t14 0", "", dirty ? CH : B2, 3)); }
+  function arrow(x, y, k) { return g(x, y, k || 1, p("M-13 0h24M3-9l9 9-9 9", "", M, 6)); }
+  var A = {
+    hands: function () { return coin(52, 58, 0.92) + phone(122, 58, 0.92) + face(52, 140, 0.95) + bin(122, 142, 0.92) + arrow(178, 100, 1.4) + glove(246, 104, 1.5) + tick(290, 48, 1.2); },
+    cold: function () { return therm(64, 96, 1.4) + t(160, 78, "-18", 56, P) + flake(118, 132, 1.1) + flake(160, 146, 0.8) + flake(196, 130, 1) + freezer(262, 116, 0.56) + tick(294, 66, 1); },
+    soft: function () { return cup(84, 92, 74, 66) + p("M44 92q4-34 40-34t40 34q3 26-9 30q-6 0-7-12q-7 8-13 0q-5 32-13 18q-5-20-12-8q-7 12-14-5q-10 4-12-23z", PK) + cross(130, 46, 1.25) + arrow(168, 104, 1) + phone(232, 92, 1.7) + tick(272, 48, 1.1); },
+    rinse: function () { return scoop(66, 58, 1.1, M) + arrow(136, 100, 1.1) + water(196, 112, 1.5) + scoop(186, 62, 0.95) + arrow(264, 100, 0.8) + ball(296, 100, 17, G) + p("M44 128q-7 12 0 17q8-4 0-17zM68 134q-7 12 0 17q8-4 0-17z", B2); },
+    scale: function () { return scale(84, 112, 1.15, "80 g", ball(0, -14, 24, M) + p("M-22-10h44l-5 10h-34z", W, P, 3)) + scale(236, 112, 1.15, "60 g", ball(-1, -12, 19, CH) + p("M-24-8h48l-6 8h-36z", W, P, 3)) + tick(140, 50, 1) + tick(290, 50, 1); },
+    cups: function () { return cup(60, 112, 50, 50) + ball(60, 100, 20, M) + t(60, 186, "250", 22) + cup(154, 92, 66, 70) + ball(140, 80, 19, V) + ball(168, 80, 19, CH) + ball(154, 60, 19, PK) + t(154, 186, "450", 22) + cup(262, 74, 84, 88) + [[238, 64, M], [286, 64, G], [262, 62, CH], [248, 40, PK], [277, 40, V], [262, 24, P2]].map(function (b) { return ball(b[0], b[1], 17, b[2]); }).join("") + t(262, 186, "700", 22); },
+    sundae: function () { return cup(82, 106, 72, 64) + ball(66, 92, 22, V) + ball(98, 92, 22, CH) + p("M52 82q14-22 46-13q16 5 16 18q-7 5-9-5q-6 15-12 0q-7 18-13 2q-8 13-13-1q-6 9-15-1z", CH) + t(82, 192, "2", 26) + cup(232, 100, 84, 70) + ball(212, 86, 23, M) + ball(252, 86, 23, PK) + ball(232, 56, 23, V) + p("M212 46q8-18 30-13q13 5 12 18q-6 5-8-4q-6 14-11 1q-6 14-11 1q-6 9-12-3z", M) + t(232, 192, "3", 26); },
+    finish: function () { return cup(112, 78, 104, 92) + ball(90, 62, 27, M) + ball(134, 62, 27, PK) + p("M76 78q36 9 72 0", "", G, 5) + spoon(172, 62, 1.45, 28) + tick(112, 128, 1.35) + star(238, 58, 1.2) + star(276, 96, 0.9) + star(232, 134, 0.8); },
+    hello: function () { return man(82, 96, 1.2) + guest(244, 96, 1.2) + say(122, 26, 74, 44, C, 14) + c(142, 48, 5, P) + c(159, 48, 5, P) + c(176, 48, 5, P); },
+    check: function () { return man(74, 100, 1.2) + say(116, 28, 72, 50, W, 14) + t(152, 65, "?", 38, M) + arrow(212, 100, 1) + board(268, 106, 1.2); },
+    nuts: function () { return nut(72, 78, 1.9) + nut(112, 128, 1.4) + r(26, 34, 122, 128, "none", 16, R, 6) + arrow(178, 98, 1) + r(206, 38, 92, 122, C, 10, P, 4) + r(222, 52, 60, 10, R, 4) + nut(238, 88, 0.72) + r(256, 82, 30, 8, L2, 4) + nut(238, 114, 0.72) + r(256, 108, 30, 8, L2, 4) + r(222, 134, 60, 8, L2, 4) + tick(296, 40, 1); },
+    complaint: function () { var n = 0; function b(x, s) { n++; return c(x, 100, 33, L, P, 3) + s + c(x - 25, 72, 12, M) + t(x - 25, 78, n, 17, I); } return b(46, face(46, 100, 0.8)) + b(122, cup(122, 98, 28, 28) + ball(122, 90, 12, PK)) + b(198, board(198, 101, 0.5)) + b(274, phone(274, 100, 0.95)); },
+    openclose: function () { return c(66, 58, 23, M) + p("M66 24v-9M66 101v-9M32 58h-9M109 58h-9M42 34l-6-6M90 34l6-6M42 82l-6 6M90 82l6 6", "", M, 5) + therm(50, 146, 0.62) + water(98, 146, 0.8) + r(158, 22, 4, 156, L2, 2) + p("M262 32a30 30 0 1 0 14 48a26 26 0 0 1-14-48z", P2) + star(284, 44, 0.45) + therm(192, 146, 0.62) + freezer(240, 146, 0.42) + cup(290, 138, 30, 30) + ball(290, 128, 13, M); },
+    flavours: function () { return [[M, 0], [CH, 1], [G, 2], [PK, 3], [V, 4], [P2, 5], ["#F7D9A0", 6], ["#FFB74D", 7], ["#8D6E63", 8], ["#C5E1A5", 9], ["#D9A05B", 10], ["#B33A4B", 11]].map(function (b) { var x = 44 + (b[1] % 6) * 46, y = 66 + Math.floor(b[1] / 6) * 74; return p("M" + (x - 17) + " " + (y + 6) + "h34l-4 24h-26z", W, P, 2.6) + ball(x, y, 17, b[0]); }).join(""); },
+    quality: function () { return scale(80, 108, 1.05, "80 g", ball(0, -13, 23, M)) + therm(176, 96, 1.15) + tub(260, 88, 1.35, G) + tick(80, 42, 1) + tick(208, 42, 1) + tick(300, 42, 1); },
+    customer: function () { return guest(86, 100, 1.3) + cup(142, 122, 34, 36) + ball(142, 112, 15, PK) + [0, 1, 2, 3, 4].map(function (i) { return star(184 + i * 27, 76, 0.86); }).join("") + phone(238, 134, 0.9); },
+    brand: function () { return man(74, 98, 1.25) + p("M238 150c-52-34-46-78-16-78q12 0 16 14q4-14 16-14c30 0 36 44-16 78z", PK) + ball(238, 104, 20, M) + c(140, 58, 9, M) + c(166, 40, 6, G) + c(302, 52, 7, B2); },
+    bike: function () { return c(92, 138, 27, W, I, 7) + c(230, 138, 27, W, I, 7) + p("M92 138l30-46h62l46 46M122 92l22 46h-52M184 92l-10-28h20", "", P, 7) + r(66, 48, 56, 44, M, 8, P, 3) + flake(94, 70, 0.8) + man(160, 44, 0.72) + p("M14 112h34M6 132h38M20 152h28", "", L2, 6); },
+    pin: function () { return p("M160 24c-34 0-54 24-54 52 0 38 54 88 54 88s54-50 54-88c0-28-20-52-54-52z", M, P, 4) + c(160, 76, 21, W, P, 4) + r(96, 170, 128, 7, L2, 4) + tick(214, 38, 1.2); },
+    "break": function () { return p("M96 72h92v44q0 36-46 36t-46-36z", W, P, 5) + p("M188 84h14q18 0 18 17t-18 17h-16", "", P, 5) + p("M118 54q-9-12 0-22M142 54q-9-12 0-22M166 54q-9-12 0-22", "", L2, 6) + r(78, 160, 128, 8, P2, 4) + c(258, 66, 28, W, P, 4) + p("M258 66v-17M258 66l13 8", "", P, 5); },
+    chat: function () { return say(38, 34, 136, 74, "#DDF0D4", 26) + r(58, 54, 94, 9, G, 4) + r(58, 74, 62, 9, G, 4) + r(186, 82, 98, 62, W, 12, P, 3) + r(202, 100, 64, 8, L2, 4) + r(202, 118, 42, 8, L2, 4) + tick(174, 108, 1.1); },
+    phone: function () { return phone(120, 98, 2.5) + p("M178 62q17 34 0 68M202 46q30 50 0 100M226 32q42 66 0 128", "", M, 7); },
+    quiz: function () { return r(56, 32, 208, 132, W, 16, P, 4) + t(100, 92, "?", 60, M) + [58, 92, 126].map(function (y, i) { return r(144, y - 10, 100, 22, i === 1 ? "#DDF0D4" : L, 8, i === 1 ? G : L2, 3); }).join("") + tick(244, 93, 0.8); },
+    eye: function () { return p("M54 98q56-60 112 0q-56 60-112 0z", W, P, 5) + c(110, 98, 24, P2) + c(110, 98, 11, I) + c(118, 90, 5, W) + cup(238, 104, 54, 54) + ball(224, 92, 18, M) + ball(252, 92, 18, PK) + p("M184 98h12", "", M, 6); },
+    list: function () { return board(116, 104, 1.5) + p("M214 150l46-76 16 10-46 76-20 9z", M, P, 4) + p("M260 74l8-12q8-4 14 2t2 12l-8 8z", PK, P, 4); },
+    team: function () { return man(78, 100, 1.15) + man(242, 104, 1.02, { shirt: G, apron: C }) + man(166, 90, 1.15, { shirt: B2 }) + p("M96 176h132", "", L2, 6); },
+    freezer: function () { return freezer(160, 104, 1.5, true); },
+    bag: function () { return p("M84 76h152l12 88h-176z", M, P, 5) + p("M122 76q0-38 38-38t38 38", "", P, 6) + [104, 142, 180, 218].map(function (x, i) { return tub(x, 78, 0.62, [CH, G, PK, V][i]); }).join("") + p("M80 96h160l9 68h-178z", M, P, 5) + flake(160, 130, 1.4); },
+    wipe: function () { return freezer(150, 116, 1.25) + p("M196 66q30-22 58 0l-6 30q-22-14-46 0z", B, B2, 4) + p("M66 50l5 11 11 5-11 5-5 11-5-11-11-5 11-5zM268 118l4 8 8 4-8 4-4 8-4-8-8-4 8-4z", M) + p("M110 44l3 7 7 3-7 3-3 7-3-7-7-3 7-3z", M); },
+    tub: function () { return tub(116, 98, 2.2, G) + p("M178 40l-30 30M178 40q18-10 24 6q-8 14-24-6", "", P, 6) + tick(240, 82, 1.4) + flake(238, 136, 1.2); },
+    bill: function () { return p("M96 24h100v146l-12-9-13 9-13-9-13 9-12-9-13 9-12-9-12 9z", W, P, 4) + r(114, 44, 64, 11, P2, 4) + [70, 88, 106].map(function (y) { return r(114, y, 38, 7, L2, 3) + r(162, y, 16, 7, L2, 3); }).join("") + t(146, 146, "₹", 24) + tick(222, 66, 1.3); },
+    camera: function () { return r(66, 58, 150, 100, P, 16) + r(108, 42, 58, 22, P, 8) + c(141, 108, 34, W) + c(141, 108, 25, B2) + c(133, 100, 8, W) + c(196, 76, 6, M) + cup(258, 112, 44, 46) + ball(258, 100, 19, PK); }
+  };
+  function pic(id, alt) { var f = A[id]; return '<svg viewBox="0 0 320 200" role="img" aria-label="' + (alt || id) + '" xmlns="http://www.w3.org/2000/svg">' + r(0, 0, 320, 200, L, 18) + (f ? f() : "") + "</svg>"; }
+  return { pic: pic, ids: Object.keys(A) };
+})();
+if (typeof module !== "undefined") module.exports = SP;

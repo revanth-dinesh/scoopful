@@ -20,6 +20,30 @@
 .qopt.wrong{background:var(--red-soft);border-color:var(--red);color:#9b1c1c}
 .learn-step{border-top:1px solid var(--line);padding:8px 0}
 .learn-step small{display:block;color:var(--muted)}
+.tl{position:relative;padding-left:54px}
+.tl .tm{position:absolute;left:0;top:17px;width:46px;text-align:right;font-weight:800;font-size:14px;color:var(--muted)}
+.tl.now .tm{color:var(--purple)}
+.job.slim{padding:9px 14px;background:transparent;border-style:dashed}
+.job .stp{height:6px;border-radius:6px;background:var(--lilac2);overflow:hidden;margin-top:9px}
+.job .stp i{display:block;height:100%;background:var(--pista)}
+.tl:not(.now) .job .line .b{background:#fff;color:var(--purple)}
+.gpic{border-radius:18px;overflow:hidden;margin:0 0 12px;line-height:0;background:var(--lilac);text-align:center}
+.gpic svg{width:100%;max-height:230px}
+.gdots{display:flex;gap:5px;margin:2px 0 12px}
+.gdots i{flex:1;height:7px;border-radius:7px;background:var(--lilac2)}
+.gdots i.ok{background:var(--pista)}.gdots i.on{background:var(--mango)}
+.gt{font-size:27px;line-height:1.12;color:var(--purple);margin:0 0 6px}
+.gh{font-size:17.5px;margin:0 0 14px}
+.rem{background:var(--purple);color:#fff;border-radius:14px;padding:11px 14px;font-weight:800;margin-bottom:14px}
+.rem small{display:block;font-weight:700;opacity:.8;font-size:12.5px;letter-spacing:.3px}
+.gclock{display:flex;justify-content:space-between;font-weight:800;color:var(--muted);font-size:14.5px;margin-bottom:10px}
+.gclock b{color:var(--purple)}
+.gclock.late b{color:var(--red)}
+.gnum{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;margin-bottom:12px;font-weight:800}
+.gnum input{text-align:center;font-weight:800;font-size:24px}
+.gpick{display:grid;gap:8px;margin-bottom:12px}
+.gpick .chip{text-align:left;padding:12px 14px}
+.gopen{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:14px;background:var(--mango);color:#3b2300;font-weight:800;font-size:18px;text-decoration:none;border:0;width:100%;font-family:inherit;margin-bottom:12px;cursor:pointer}
 #fresh{min-height:20px;color:var(--muted);font-weight:700;font-size:14px;margin:-6px 2px 8px}
 </style>
 </head>
@@ -43,10 +67,24 @@
   <section class="screen" id="s-home">
     <div id="shift"></div>
     <div id="fresh" aria-live="polite"></div>
+    <div id="newWay"></div>
     <div id="jobs"></div>
     <button class="btn ghost big" id="addBtn" type="button">+ Add a job</button>
     <nav class="grid" id="tiles" aria-label="Pages"></nav>
-    <div class="links"><a href="/daily/">Outlet daily check</a><a href="#learn">Learn</a><a href="#quiz">Quick quiz</a></div>
+    <div class="links"><a href="/daily/">Outlet daily check</a><a href="/training/cards.html">Memory cards</a><a href="#quiz">Quick quiz</a></div>
+  </section>
+
+  <section class="screen" id="s-guide">
+    <div id="gBox"></div>
+    <div class="err" id="gErr" role="alert"></div>
+    <button class="btn main big" id="gNext" type="button">Done, next step</button>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost big" id="gPause" type="button">Pause</button><button class="btn back big" id="gBack" type="button">Back to the list</button></div>
+  </section>
+
+  <section class="screen" id="s-pause">
+    <div class="sec-head"><div class="sec-letter">⏸</div><div><h2>Why do you stop?</h2><small>The clock of this job stops. The reason is saved.</small></div></div>
+    <div class="gpick" id="pBox"></div>
+    <button class="btn back big" id="pBack" type="button">Go on with the job</button>
   </section>
 
   <section class="screen" id="s-add">
@@ -70,23 +108,20 @@
   </section>
 
   <section class="screen" id="s-learn">
-    <div class="sec-head"><div class="sec-letter">📘</div><div><h2>Learn</h2><small>Scoop Start and Scoopful Insider</small></div></div>
+    <div class="sec-head"><div class="sec-letter">📘</div><div><h2>Learn</h2><small>Films, picture cards and the final test</small></div></div>
     <div id="learnBox"></div>
     <button class="btn back big" id="lBack">Back</button>
   </section>
 </main>
 <script src="/forms/forms.js?v=2412"></script>
-<script src="/forms/training-plan.js"></script>
+<script src="/forms/training-plan.js?v=2812"></script>
+<script src="/forms/pictures.js?v=2812"></script>
 <script src="/forms/attendance-nudge.js?v=2412"></script>
 <script>
 (function(){
 "use strict";
 var $=SF.$, esc=SF.esc, hm=SF.hm, DAY=null, TP=window.SCOOPFUL_TRAINING, Q=null, A={}, tick=null, busyId="";
 var TILES=[["⏱","Attendance","/attendance/"],["📦","Stock","/stock/"],["🔍","Audit","/audit/"],["🎓","Training","/training/"],["🏪","Outlets","/outlets/"],["🙋","My issues","/issues/"]];
-/* the form behind each kind of job */
-function formOf(j){ var p=encodeURIComponent(j.place);
-  return {audit:["Open the audit","/audit/"],count:["Open the count","/stock/#count="+p],move:["Open Move stock","/stock/#move="+p],train:["Open training","/training/"],share:["Open Outlets","/outlets/"],quiz:["Start the quiz","#quiz"]}[j.kind]; }
-var SELF={audit:"It ticks itself when you save the audit.",count:"It ticks itself when you save the count.",train:"It ticks itself when you save the training day."};
 function has(x){ return DAY.today.some(function(r){return r.type===x;}); }
 function onDuty(){ return has("Punch in")&&!has("Punch out"); }
 function now(){ return DAY.server+(Date.now()-DAY.got); }
@@ -107,34 +142,27 @@ function paintShift(){
     '<small>In since '+esc(first.time.slice(0,5))+(open?' · at '+esc(open.place):'')+' · '+(full?'9 hours done':'9 hours at '+SF.pad(Math.floor(end/60)%24)+':'+SF.pad(end%60))+'</small>'+
     '<div class="acts"><a class="b light" href="/attendance/#out">Punch out</a></div></div>';
 }
-function jobHtml(j){
-  var f=formOf(j), wait=busyId===j.id, dis=busyId?' disabled':'';
-  if(j.status==="Done"||j.status==="Left") return '<div class="job '+(j.status==="Done"?"done":"")+'"><div class="h"><b>'+esc(j.job)+'</b><span>'+(j.status==="Done"?(j.mins?hm(j.mins):""):"not done")+'</span></div></div>';
-  var b=[], doing=j.status==="Doing";
-  if(doing){
-    if(f) b.push('<a class="b p" href="'+f[1]+'">'+f[0]+'</a>');
-    if(!SELF[j.kind]) b.push('<button class="b ok" data-act="done" data-id="'+esc(j.id)+'"'+dis+'>'+(j.kind==="clean"?"📷 Photo and done":"Done")+'</button>');
-    b.push('<button class="b" data-act="pause" data-id="'+esc(j.id)+'"'+dis+'>Pause</button>');
-  } else if(j.kind==="quiz") b.push('<a class="b p" href="#quiz">Start</a>');
-  else if(j.kind==="share") b.push('<a class="b p" href="/outlets/">Open</a>');
-  else if(j.kind==="calls") b.push('<button class="b p" data-act="done" data-id="'+esc(j.id)+'"'+dis+'>'+(wait?"Saving…":"Done")+'</button>');
-  else b.push('<button class="b p" data-act="start" data-id="'+esc(j.id)+'"'+dis+'>'+(wait?"Starting…":(j.mins?"Start again":"Start"))+'</button>');
-  return '<div class="job'+(doing?" doing":"")+'"><div class="h"><b>'+esc(j.job)+'</b><span>'+(doing?'⏱ '+hm(runMin(j)):(j.mins?hm(j.mins)+" so far":(j.plan?hm(j.plan):"")))+'</span></div>'+
-    (doing?(j.what?'<p>'+esc(j.what)+'</p>':'')+(SELF[j.kind]?'<p><b>'+SELF[j.kind]+'</b></p>':'')+'<div class="acts">'+b.join("")+'</div>'
-      :'<div class="line"><p>'+esc(j.what)+(j.moved>1?' <b>Moved '+j.moved+' times.</b>':'')+'</p>'+b.join("")+'</div>')+'</div>';
+function jobHtml(j,first){
+  var wait=busyId===j.id, dis=busyId?' disabled':'', done=j.status==="Done", left=j.status==="Left", doing=j.status==="Doing", N=(j.steps||[]).length, ride=j.kind==="travel"||j.kind==="break";
+  var h='<div class="tl'+(doing||first?" now":"")+'"><span class="tm">'+esc(j.at||"")+'</span>';
+  if(done||left) return h+'<div class="job '+(done?"done":"")+(ride?" slim":"")+'"><div class="h"><b>'+esc(j.job)+'</b><span>'+(done?(j.mins?hm(j.mins):""):"not done")+'</span></div></div></div>';
+  var btn='<button class="b" data-act="start" data-id="'+esc(j.id)+'"'+dis+'>'+(wait?"Opening…":doing||j.n?"Go on":"Start")+'</button>';
+  return h+'<div class="job'+(doing?" doing":"")+(ride?" slim":"")+'"><div class="h"><b>'+esc(j.job)+'</b><span>'+(doing?'⏱ '+hm(runMin(j)):(j.plan?hm(j.plan):""))+'</span></div>'+
+    '<div class="line"><p>'+(j.place!=="Anywhere"&&!ride?'<b>'+esc(j.place)+'.</b> ':'')+esc(j.what)+(j.moved>1?' <b>Moved '+j.moved+' times.</b>':'')+(j.pause?' <b>Paused: '+esc(j.pause.toLowerCase())+'.</b>':'')+'</p>'+btn+'</div>'+
+    (j.n||doing?'<div class="stp" role="img" aria-label="'+j.n+' of '+N+' steps done"><i style="width:'+Math.round(j.n/N*100)+'%"></i></div>':'')+'</div></div>';
+}
+function paintNew(){   /* fair notice, once per phone: steps and time are saved */
+  var b=$("newWay"), seen=false; try{ seen=localStorage.getItem("sp_steps_ok")==="1"; }catch(e){}
+  b.innerHTML=seen?"":'<div class="note"><b>New from today: every job opens step by step.</b><br>Tap Start, do the step, take the photo, tap Done. Each step, its photo, your place and the time are saved, and Revanth sees them in the daily report. If you must stop, tap Pause and pick the reason. Your 60 minute break is yours.<br><button type="button" class="btn ghost" id="newOk" style="margin-top:10px">OK, I understand</button></div>';
+  if(!seen) $("newOk").onclick=function(){ try{ localStorage.setItem("sp_steps_ok","1"); }catch(e){} b.innerHTML=""; };
 }
 function paintJobs(){
-  var box=$("jobs"), J=DAY.jobs||[], groups=[], by={};
-  $("addBtn").style.display=onDuty()?"block":"none";
+  paintNew();
+  var box=$("jobs"), J=DAY.jobs||[]; $("addBtn").style.display=onDuty()?"block":"none";
   if(DAY.off&&!has("Punch in")){ box.innerHTML=""; return; }
-  J.forEach(function(j){ if(!by[j.place]){ by[j.place]=[]; groups.push(j.place); } by[j.place].push(j); });
-  groups.sort(function(a,b){ function r(p){ return by[p].some(function(j){return j.status==="Doing";})?0:p==="Anywhere"?1:by[p].every(function(j){return j.status==="Done"||j.status==="Left";})?3:2; } return r(a)-r(b); });
-  var done=J.filter(function(j){return j.status==="Done";}).length;
-  box.innerHTML=(J.length?'':'<div class="note purple">No jobs on the list yet. Add one below.</div>')+groups.map(function(p){
-    var open=by[p].filter(function(j){return j.status!=="Done"&&j.status!=="Left";}), t=open.reduce(function(s,j){return s+Math.max(0,j.plan-j.mins);},0);
-    return '<div class="place"><b>'+esc(p==="Anywhere"?"First":p)+'</b><span>'+(open.length?(t?"about "+hm(t):""):by[p].some(function(j){return j.status==="Left";})?by[p].filter(function(j){return j.status==="Done";}).length+" of "+by[p].length+" done":"all done")+'</span></div>'+
-      by[p].slice().sort(function(a,b){ function s(j){return j.status==="Doing"?0:j.status==="Open"?1:2;} return s(a)-s(b); }).map(jobHtml).join(""); }).join("")+
-    (J.length?'<div class="hint" style="margin:10px 2px 12px">'+done+' of '+J.length+' jobs done today.</div>':'');
+  var real=J.filter(function(j){return j.kind!=="travel"&&j.kind!=="break";}), done=real.filter(function(j){return j.status==="Done";}).length, doing=J.some(function(j){return j.status==="Doing";}), seen=false;
+  box.innerHTML=(J.length?'<div class="hint" style="margin:2px 2px 10px"><b>'+done+' of '+real.length+' jobs done.</b> Follow the order. Each job shows its steps.</div>':'<div class="note purple">No jobs on the list yet. Add one below.</div>')+
+    J.map(function(j){ var f=!doing&&!seen&&j.status==="Open"; if(f) seen=true; return jobHtml(j,f); }).join("");
 }
 function paintTiles(){
   var n=DAY.issues?DAY.issues.answered:0;
@@ -148,27 +176,70 @@ function refresh(){ $("fresh").textContent="Updating…"; return SF.att.get("day
 
 /* ---------- job buttons ---------- */
 function msg(e){ var m=String(e&&e.message);
-  var t={NOT_IN:"Punch in first.",ALREADY_OUT:"You already punched out today.",SAVE_FORM_FIRST:"Save the form first. The job ticks itself after that.",NO_PHOTO:"Take the photo of the clean freezer first.",NOT_FOUND:"This job changed. The list is updating.",NO_JOB:"Pick the job."}[m];
+  var t={START_FIRST:"Start the job first.",SAME_PHOTO:"This photo was used before. Take a new one.",NO_PHOTO_STEP:"Take the photo first.",NO_NUMBER:"Type the number first.",PICK_ONE:"Pick one answer.",NO_GPS:"Your location is off. Turn it on and try again, or take a photo of the place.",PAUSE_WHY:"Pick a reason.",NOT_IN:"Punch in first.",ALREADY_OUT:"You already punched out today.",SAVE_FORM_FIRST:"Save the form first. The job ticks itself after that.",NO_PHOTO:"Take the photo of the clean freezer first.",NOT_FOUND:"This job changed. The list is updating.",NO_JOB:"Pick the job."}[m];
   return t||(/fetch|network|load|JSON/i.test(m)?"Not saved. No internet. Try again.":"Not saved: "+m+". Send a screenshot to Revanth."); }
 function act(id,what,extra){
   busyId=id; paintJobs(); var b=Object.assign({kind:"job",act:what,id:id},extra||{});
   return SF.att.post(b).then(function(j){ busyId=""; take(j); home(); return j; })
     .catch(function(e){ busyId=""; home(); alert(msg(e)); if(String(e.message)==="NOT_FOUND") refresh(); throw e; });
 }
-function needsGps(place,kind){ return kind!=="move"&&(DAY.outlets||[]).indexOf(place)>=0; }
+function needsGps(place,kind){ return kind!=="travel"&&(DAY.outlets||[]).indexOf(place)>=0; }
 $("jobs").addEventListener("click",function(e){
-  var t=e.target.closest("[data-act]"); if(!t||busyId) return; var id=t.dataset.id, j=DAY.jobs.filter(function(x){return x.id===id;})[0]; if(!j) return;
+  var t=e.target.closest("[data-act]"); if(!t||busyId) return; var id=t.dataset.id, j=job(id); if(!j) return;
   if(!onDuty()){ alert(has("Punch out")?"You already punched out today.":"Punch in first."); return; }
-  if(t.dataset.act==="start"){
-    busyId=id; paintJobs(); var gps=needsGps(j.place,j.kind); $("fresh").textContent=gps?"Finding your location. Stand still for a few seconds.":"";
-    (gps?SF.place():Promise.resolve(null)).then(function(g){ return act(id,"start",g||{}); }).then(function(r){
-      var f=formOf(j);
-      if(r.note) alert(r.note==="NO_GPS"?"The clock is running, but your location is off, so you are not checked in at "+j.place+". Turn on location, then tap Pause and Start again.":r.note+". The clock is running, but you are not checked in there. When you reach it, tap Pause and Start again.");
-      else if(f) location.href=f[1];
-    }).catch(function(){});
-  } else if(t.dataset.act==="done"&&j.kind==="clean") SF.photo(function(d){ act(id,"done",{photo:d}).catch(function(){}); });
-  else act(id,t.dataset.act).catch(function(){});
+  if(j.status==="Doing"){ guide(id); return; }
+  busyId=id; paintJobs(); var gps=needsGps(j.place,j.kind); $("fresh").textContent=gps?"Finding your location. Stand still for a few seconds.":"";
+  (gps?SF.place():Promise.resolve(null)).then(function(g){ return SF.att.post(Object.assign({kind:"job",act:"start",id:id},g||{})); }).then(function(r){
+    busyId=""; take(r); guide(id);
+    if(r.note) $("gErr").textContent=r.note==="NO_GPS"?"Your location is off. Turn it on, so you are checked in at "+j.place+".":r.note+". You are not checked in there yet.";
+  }).catch(function(x){ busyId=""; home(); alert(msg(x)); });
 });
+
+/* ---------- one job, step by step ---------- */
+var GID="", F={}, WA=null, gt=null;
+function job(id){ return (DAY.jobs||[]).filter(function(x){return x.id===id;})[0]; }
+function guide(id){ var j=job(id); if(!j||j.status!=="Doing"){ home(); return; } if(GID!==id||F.n!==j.n) F={n:j.n}; GID=id; clearInterval(tick); clearInterval(gt); paintGuide(); SF.show("s-guide"); gt=setInterval(paintClock,15000); autoForm(); }
+function stepNow(){ var j=job(GID); return j&&j.steps[j.n]; }
+function paintClock(){ var j=job(GID), s=stepNow(), el=$("gClock"); if(!s||!el) return;
+  var m=Math.max(0,minsOf(clock(now()))-minsOf(j.since||clock(now()))); el.className="gclock"+(m>s.m*1.5&&m>s.m+5?" late":"");
+  el.innerHTML='<span>This step: <b>'+hm(m)+'</b> of about '+hm(s.m)+'</span><span>Step '+(j.n+1)+' of '+j.steps.length+'</span>'; }
+function paintGuide(){
+  var j=job(GID), s=stepNow(), last=j.n===j.steps.length-1; $("stepLabel").textContent=j.place==="Anywhere"?"":j.place;
+  var h='<div class="gdots">'+j.steps.map(function(x,i){return '<i class="'+(i<j.n?"ok":i===j.n?"on":"")+'"></i>';}).join("")+'</div><div class="hint" style="font-weight:800;margin:0 0 8px">'+esc(j.job)+'</div>';
+  if(s.pic) h+='<div class="gpic">'+SP.pic(s.pic,s.t)+'</div>';
+  h+='<h2 class="gt">'+esc(s.t)+'</h2><p class="gh">'+esc(s.h||"")+'</p>'; if(s.r) h+='<div class="rem"><small>REMEMBER</small>'+esc(s.r)+'</div>';
+  h+='<div id="gClock" class="gclock"></div>';
+  if(s.wa) h+='<button type="button" class="gopen" style="background:#25D366;color:#073b1c" data-wa="'+esc(s.wa)+'">Open WhatsApp</button>';
+  if(s.form) h+='<a class="gopen" href="'+esc(s.form[1])+'">'+esc(s.form[0])+'</a>'+(s.free?'':'<div class="hint" style="margin-bottom:12px">Save it there and come back. This step closes by itself.</div>');
+  if(s.num) h+='<div class="gnum"><input type="'+(s.num.min<0?"text":"number")+'" inputmode="'+(s.num.min<0?"text":"decimal")+'" id="gNum" value="'+esc(F.num||"")+'" aria-label="'+esc(s.num.unit)+'"><span>'+esc(s.num.unit)+'</span></div>';
+  if(s.photo) h+='<button type="button" class="photo-btn'+(F.photo?" done":"")+'" id="gPhoto" style="margin-bottom:10px">'+(F.photo?"✓ Photo added. Tap to take again":"📷 "+esc(s.photo))+'</button><img class="thumb'+(F.photo?" on":"")+'" alt=""'+(F.photo?' src="'+F.photo+'"':"")+' style="margin-bottom:12px">';
+  if(s.pick) h+='<div class="gpick">'+s.pick.map(function(x){return '<button type="button" class="chip'+(F.pick===x?" sel":"")+'" data-pick="'+esc(x)+'">'+esc(x)+'</button>';}).join("")+'</div>';
+  if(F.away&&!s.photo) h+='<button type="button" class="photo-btn'+(F.photo?" done":"")+'" id="gPhoto" style="margin-bottom:10px">'+(F.photo?"✓ Photo added":"📷 Location wrong? Take a photo of the place")+'</button>';
+  $("gBox").innerHTML=h; paintClock(); $("gErr").textContent="";
+  var b=$("gNext"); b.dataset.label=j.kind==="break"?"I am back at work":s.gps==="any"?"I am leaving now":s.gps==="at"?"I am here":last?"Finish the job":"Done, next step"; SF.idle(b); b.style.display=s.form&&!s.free?"none":"block"; $("gPause").style.display=j.kind==="break"||j.kind==="travel"?"none":"block";
+}
+$("gBox").addEventListener("click",function(e){
+  var p=e.target.closest("[data-pick]"), w=e.target.closest("[data-wa]"), n=$("gNum"); if(n) F.num=n.value;
+  if(p){ F.pick=p.dataset.pick; document.querySelectorAll("#gBox [data-pick]").forEach(function(x){ x.classList.toggle("sel",x===p); }); $("gErr").textContent=""; return; }
+  if(e.target.closest("#gPhoto")){ SF.photo(function(d){ F.photo=d; paintGuide(); }); return; }
+  if(w){ var o=w.dataset.wa, j=job(GID);
+    if(o==="notice"){ window.open("https://wa.me/?text="+encodeURIComponent("Hello team "+j.what.split(" ")[0]+",\nwe will do a planned audit at your outlet in the next days. Please keep the daily checks, the allergy card and the recipe cards ready.\nThank you, Naveen"),"_blank","noopener"); return; }
+    var win=window.open("about:blank","_blank"); (WA?Promise.resolve(WA):SF.att.get("outlets").then(function(r){ return WA=r; })).then(function(r){ var x=r.outlets.filter(function(q){return q.name===o;})[0], u="https://wa.me/?text="+encodeURIComponent(x?x.wa:""); if(win) win.location=u; else location.href=u; }).catch(function(){ if(win) win.close(); $("gErr").textContent="No internet. Try again."; }); }
+});
+function sendStep(auto){
+  var j=job(GID), s=stepNow(), n=$("gNum"), b=$("gNext"); if(!s||busyId) return; if(n) F.num=n.value; var id=GID;
+  if(!auto){ var m=[]; if(s.num&&SF.num(F.num)===null) m.push("the number"); if(s.photo&&!F.photo) m.push("the photo"); if(s.pick&&!F.pick) m.push("one answer"); if(m.length){ $("gErr").textContent="Please add "+m.join(" and ")+"."; return; } }
+  busyId=id; $("gErr").textContent=""; if(!auto) SF.busy(b,s.gps?"Finding your location":"Saving");
+  (s.gps?SF.place():Promise.resolve(null)).then(function(g){ return SF.att.post(Object.assign({kind:"job",act:"step",id:id,n:j.n+1,num:F.num,pick:F.pick,photo:F.photo},g||{})); }).then(function(r){
+    busyId=""; take(r); F={}; var k=job(id); if(k&&k.status==="Doing") guide(id); else { clearInterval(gt); home(); $("fresh").textContent="✓ "+j.job+" finished"+(k&&k.mins?": "+hm(k.mins):"")+"."; }
+  }).catch(function(e){ busyId=""; if(!auto) SF.idle(b); var c=String(e.message); if(auto&&c==="SAVE_FORM_FIRST") return; if(c==="NOT_THERE"||c==="NO_GPS"){ F.away=1; paintGuide(); } $("gErr").textContent=(e.data&&e.data.text)||msg(e); });
+}
+function autoForm(){ var s=stepNow(); if(s&&s.form&&!s.free&&!busyId) sendStep(true); }
+$("gNext").onclick=function(){ sendStep(false); };
+$("gBack").onclick=function(){ clearInterval(gt); home(); };
+$("gPause").onclick=function(){ $("pBox").innerHTML=(DAY.pauseWhy||[]).map(function(x){return '<button type="button" class="chip" data-why="'+esc(x)+'">'+esc(x)+'</button>';}).join(""); SF.show("s-pause"); };
+$("pBack").onclick=function(){ guide(GID); };
+$("pBox").addEventListener("click",function(e){ var b=e.target.closest("[data-why]"); if(!b||busyId) return; clearInterval(gt); act(GID,"pause",{why:b.dataset.why}).catch(function(){}); });
 
 /* ---------- add a job ---------- */
 function paintAdd(){
@@ -181,7 +252,7 @@ function add(start,btn){
   if(m.length){ $("aErr").textContent="Please add "+m.join(", ")+"."; return; }
   SF.busy(btn,start?"Starting":"Adding"); A.rid=A.rid||Date.now().toString(36);
   (start&&needsGps(A.place)?SF.place():Promise.resolve(null)).then(function(g){ return SF.att.post(Object.assign({kind:"job",act:"add",job:A.job,place:A.place,what:$("aWhat").value.trim(),start:start,rid:A.rid},g||{})); })
-    .then(function(j){ take(j); home(); }).catch(function(e){ $("aErr").textContent=msg(e); }).then(function(){ SF.idle(btn); });
+    .then(function(j){ take(j); var d=j.jobs.filter(function(x){return x.status==="Doing";})[0]; if(start&&d) guide(d.id); else home(); }).catch(function(e){ $("aErr").textContent=msg(e); }).then(function(){ SF.idle(btn); });
 }
 $("aStart").onclick=function(){ add(true,this); }; $("aLater").onclick=function(){ add(false,this); }; $("aBack").onclick=home;
 
@@ -218,13 +289,13 @@ function learn(){
     '<div class="note purple">Finish all of these and pass the tests to become a '+esc(TP.champion)+'.</div>';
   SF.show("s-learn");
 }
-$("qBack").onclick=$("lBack").onclick=function(){ if(location.hash) location.hash=""; else home(); refresh(); };
-function route(){ if(!DAY) return; if(location.hash==="#quiz") startQuiz(); else if(location.hash==="#learn") learn(); else home(); }
+$("qBack").onclick=$("lBack").onclick=function(){ if(location.hash) history.replaceState(null,"",location.pathname); var d=(DAY.jobs||[]).filter(function(x){return x.status==="Doing";})[0]; if(d) guide(d.id); else { home(); refresh(); } };
+function route(){ if(!DAY) return; if(location.hash==="#quiz") startQuiz(); else if(location.hash==="#learn") learn(); else { var inside=$("s-guide").classList.contains("on"), d=(DAY.jobs||[]).filter(function(x){return x.status==="Doing"&&x.steps[x.n]&&(inside||x.steps[x.n].form);})[0]; if(d) guide(d.id); else home(); } }
 window.addEventListener("hashchange",route);
-document.addEventListener("visibilitychange",function(){ if(!document.hidden&&DAY&&!busyId&&$("s-home").classList.contains("on")) refresh(); });
-window.addEventListener("pageshow",function(e){ if(e.persisted&&DAY) refresh(); });
+document.addEventListener("visibilitychange",function(){ if(document.hidden||!DAY||busyId) return; if($("s-home").classList.contains("on")) refresh(); else if($("s-guide").classList.contains("on")) autoForm(); });
+window.addEventListener("pageshow",function(e){ if(!e.persisted||!DAY) return; if($("s-guide").classList.contains("on")) autoForm(); else refresh(); });
 /* show the last saved list at once, then the fresh one */
-var old=SF.store("scoopful_day"), d=new Date(); if(SF.store("scoopful_att_pin")&&old&&old.jobs&&old.got&&new Date(old.got).toDateString()===d.toDateString()){ DAY=old; route(); $("fresh").textContent="Updating…"; }
+var old=SF.store("scoopful_day"), d=new Date(); if(SF.store("scoopful_att_pin")&&old&&old.jobs&&old.jobs.every(function(j){return j.steps;})&&old.got&&new Date(old.got).toDateString()===d.toDateString()){ DAY=old; route(); $("fresh").textContent="Updating…"; }
 SF.att.login(load);
 })();
 </script>

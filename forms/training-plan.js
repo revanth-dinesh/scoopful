@@ -1,81 +1,55 @@
-/* Scoopful training plan and quiz questions. Used by /training and /staff.
-   Day numbers 1 to 7 match the rows of the "Training Plan" tab (the sheet counts the steps from there). */
+/* Scoopful training: 2 short basics sessions, a final test, 4 quick lessons. Used by /training, /training/cards.html and /staff.
+   One step = [what to show, what the trainee does before you go on, picture, line to remember in English, Hindi and Kannada].
+   Session numbers match the rows of the "Training Plan" tab (1, 2 = basics, 4 to 7 = quick lessons). Number 3 was the old third day. */
 window.SCOOPFUL_TRAINING = {
   parts: [
-    { name: "Scoop Start", days: [1, 2, 3], about: "Basic skills in 3 days: cleaning, weighing, scooping, serving. Several trainees can learn together." },
-    { name: "Scoopful Insider", days: [4, 5, 6, 7], about: "Brand knowledge in 4 short sessions during the first month: our flavours, our quality, our customers, our brand." }
+    { name: "Basics", days: [1, 2], about: "Two sessions of 40 minutes, on one day or on two days. After that the final test." },
+    { name: "Quick lessons", days: [4, 5, 6, 7], about: "15 minutes each, 3 things to remember. Any calm hour in the first month." }
   ],
   champion: "Scoopful Champion",
+  videos: { "1": "/training/video/scoopful-basics-1", "2": "/training/video/scoopful-basics-2" },   /* + -en / -hi / -kn .mp4 and .jpg */
+  langs: { en: "English", hi: "हिन्दी", kn: "ಕನ್ನಡ" },
   days: {
-    "1": { part: "Scoop Start", code: "S1", name: "Clean & Weigh", when: "Between orders. Finish all steps the same day.", weights: true,
-      proof: "Photo of 3 single scoops on the scale, weight seen",
+    "1": { part: "Basics", code: "B1", name: "Clean, cold, weigh", when: "40 minutes at the counter.", weights: true, proof: "Photo of 3 single scoops on the scale, weight seen",
       steps: [
-        ["Hygiene. Wash hands, gloves on, cap on for the whole shift. No ring, watch or bangle. Change gloves after touching money, phone, face or the bin.", "Trainee says when gloves must be changed."],
-        ["Open the shift. Wash hands, gloves, cap, check the freezer temperature, send it to the group.", "Trainee does the opening steps in order."],
-        ["Freezer. -18 or colder. Checks at 9, 12, 3, 6, 9 and at closing. Lid on every tub, nothing on top. Power cut or soft ice cream: keep the freezer closed, do not serve, do not freeze again, tell Naveen.", "Trainee says what to do in a power cut."],
-        ["Cleaning. Rinse the scoop before every new flavour. Change the water when it is not clear. Wipe the counter and the cup edges. Deep clean the freezer every 15 days with a photo.", "Trainee rinses the scoop and changes the water without help."],
-        ["Weighing. Put the empty cup on the scale and set it to 0. One scoop is 80 g, a sundae scoop is 60 g. 5 g more or less is OK. Every scoop goes on the scale.", "Trainee weighs 5 single scoops, all between 75 and 85 g. Write the 5 weights below."],
-        ["Why weighing matters. One 4 litre tub is about 2300 g, so about 28 single scoops or 38 sundae scoops. Big scoops mean lost money.", "Trainee says how many single scoops one tub gives."],
-        ["Flavours and cups. Show all 12 flavours in the freezer. Cups: 250 ml for one scoop, 450 ml for a sundae, 700 ml for Six Wonders.", "Trainee names all 12 flavours and picks the right cup for 4 items."],
-        ["Close the shift. Tubs closed, scoop washed, counter clean, closing temperature and freezer photo sent to the group.", "Trainee does the closing steps in order."]
+        ["Wash hands. Gloves and cap on, no ring or watch. New gloves after money, phone, face or the bin.", "Names the 4 things that need new gloves.", "hands", { en: "Money, phone, face, bin: new gloves.", hi: "पैसा, फ़ोन, चेहरा, कूड़ेदान: नए दस्ताने।", kn: "ಹಣ, ಫೋನ್, ಮುಖ, ಕಸದ ಬುಟ್ಟಿ: ಹೊಸ ಗ್ಲೌಸ್." }],
+        ["The freezer is always -18 or colder. Read it at opening, during the day and at closing. Lid on every tub.", "Reads the thermometer and says if it is good.", "cold", { en: "Minus 18 or colder. Lid on.", hi: "माइनस 18 या उससे ठंडा। ढक्कन बंद।", kn: "ಮೈನಸ್ 18 ಅಥವಾ ಇನ್ನೂ ತಣ್ಣಗೆ. ಮುಚ್ಚಳ ಹಾಕಿ." }],
+        ["Soft ice cream is not served and never frozen again. Keep it aside, keep the freezer closed, call Naveen.", "Says what to do after a power cut.", "soft", { en: "Soft? Do not serve. Call Naveen.", hi: "नरम है? मत परोसो। नवीन को कॉल करो।", kn: "ಮೆತ್ತಗಾಗಿದೆಯಾ? ಕೊಡಬೇಡಿ. ನವೀನ್‌ಗೆ ಕರೆ ಮಾಡಿ." }],
+        ["Rinse the scoop before every new flavour. Change the water when it is not clear.", "Scoops two flavours and rinses in between.", "rinse", { en: "New flavour, rinse first.", hi: "नया फ्लेवर, पहले स्कूप धोओ।", kn: "ಹೊಸ ಫ್ಲೇವರ್, ಮೊದಲು ಸ್ಕೂಪ್ ತೊಳೆಯಿರಿ." }],
+        ["Empty cup on the scale, set it to 0, then scoop. Single scoop 80 g, sundae scoop 60 g. 5 g more or less is fine.", "Weighs 5 single scoops, all between 75 and 85 g. Write them below.", "scale", { en: "80 single. 60 sundae.", hi: "सिंगल 80। संडे 60।", kn: "ಸಿಂಗಲ್ 80. ಸಂಡೇ 60." }]
       ] },
-    "2": { part: "Scoop Start", code: "S2", name: "Scoop & Serve", when: "Between orders. Finish all steps the same day.",
-      proof: "Photo of the Mini Classic Vanilla Bean and Mini Oreo KitKat made by the trainee",
+    "2": { part: "Basics", code: "B2", name: "Make, serve, close", when: "40 minutes at the counter.", proof: "Photo of the Mini Classic Vanilla Bean and the Mini Oreo KitKat made by the trainee",
       steps: [
-        ["Prices. Scoops 69, 79, 89. Sundaes Mini / Regular: 119 / 159, 139 / 169, 159 / 199. Six Wonders 499.", "Trainee says the price of any 5 items you ask."],
-        ["Sundaes. Mini = 2 scoops of 60 g. Regular = 3 scoops of 60 g. Practice only these two Minis: Classic Vanilla Bean (Vanilla x2) and Oreo KitKat (Vanilla + Cookies N Cream). Read the recipe card. Do not make a Regular or any other sundae for practice.", "Right flavours, 2 scoops each, 450 ml cup."],
-        ["Sauce and toppings. Sauce weighed (15 g Mini, 25 g Regular). Classic Vanilla Bean: chocolate sauce, 1 spoon sprinkles, 1 wafer. Oreo KitKat: chocolate sauce, 1 spoon Oreo, 1 spoon KitKat. Sticker on, cup edge clean.", "Both Minis pass the check."],
-        ["Six Wonders. Do not make one in training, it uses 6 scoops, nuts and 2 sauces. Read the card together: 6 flavours, 80 g each. Almond, cashew, pistachio 2 spoons each. Caramel 15 g, chocolate sauce 15 g. No wafer. 700 ml cup.", "Trainee says what goes in a Six Wonders without looking at the card."],
-        ["Customers. Greet. Offer a bigger size once, politely. Not sure: say 'let me check'. Nut allergy: show the allergy card, never guess. Belgian Chocolate is the name of the flavour, it is not from Belgium.", "Trainee plays the staff for a flavour question, a bigger size offer and a nut allergy question."],
-        ["Complaints. Do not argue. Make a new one. Write it down. Tell Naveen.", "Trainee says the 4 steps."],
-        ["Billing. Bill Scoopful items under Scoopful. No discount without permission.", "Trainee makes 2 test bills, both under Scoopful."],
-        ["Daily updates to the group: opening temperature, closing temperature, closing freezer photo, order photos.", "Trainee says the 4 things to send every day."]
+        ["Three cups: 250 ml for one scoop, 450 ml for a sundae, 700 ml for Six Wonders.", "Picks the right cup for 4 items you name.", "cups", { en: "Small one scoop, middle sundae, big Six Wonders.", hi: "छोटा कप एक स्कूप, बीच वाला संडे, बड़ा सिक्स वंडर्स।", kn: "ಚಿಕ್ಕದು ಒಂದು ಸ್ಕೂಪ್, ಮಧ್ಯದ್ದು ಸಂಡೇ, ದೊಡ್ಡದು ಸಿಕ್ಸ್ ವಂಡರ್ಸ್." }],
+        ["Mini = 2 scoops and 15 g sauce. Regular = 3 scoops and 25 g sauce. The recipe card is at the counter: look, do not guess. Practice only two Minis: Classic Vanilla Bean and Oreo KitKat.", "Makes both Minis with the card.", "sundae", { en: "Mini 2 scoops, 15 g sauce. Regular 3 scoops, 25 g sauce.", hi: "मिनी 2 स्कूप, 15 ग्राम सॉस। रेगुलर 3 स्कूप, 25 ग्राम सॉस।", kn: "ಮಿನಿ 2 ಸ್ಕೂಪ್, 15 ಗ್ರಾಂ ಸಾಸ್. ರೆಗ್ಯುಲರ್ 3 ಸ್ಕೂಪ್, 25 ಗ್ರಾಂ ಸಾಸ್." }],
+        ["Before it goes out: sticker straight, cup edge clean, spoon in. Bill it under Scoopful. No discount without permission.", "Finishes one cup and makes a test bill.", "finish", { en: "Sticker, clean edge, spoon.", hi: "स्टिकर, साफ़ किनारा, चम्मच।", kn: "ಸ್ಟಿಕ್ಕರ್, ಸ್ವಚ್ಛ ಅಂಚು, ಚಮಚ." }],
+        ["Say hello. Offer a bigger size once, politely. If you do not know something, say: let me check. Nut allergy: show the allergy card, never guess.", "Plays the staff: one flavour question, one nut allergy question.", "nuts", { en: "Not sure? Let me check. Nuts? Show the card.", hi: "पक्का नहीं? बोलो, मैं पूछकर बताता हूँ। नट्स से एलर्जी? कार्ड दिखाओ।", kn: "ಗೊತ್ತಿಲ್ಲವಾ? ಕೇಳಿ ಹೇಳುತ್ತೇನೆ ಎನ್ನಿ. ನಟ್ಸ್ ಅಲರ್ಜಿಯಾ? ಕಾರ್ಡ್ ತೋರಿಸಿ." }],
+        ["Complaint: listen, do not argue. Make a new one. Write it down. Tell Naveen.", "Shows the 4 steps with 4 fingers.", "complaint", { en: "Listen. New one. Write. Tell.", hi: "सुनो। नया दो। लिखो। बताओ।", kn: "ಕೇಳಿ. ಹೊಸದು ಕೊಡಿ. ಬರೆಯಿರಿ. ತಿಳಿಸಿ." }],
+        ["Opening check: temperature and a photo of scoop and water. Closing check: temperature, freezer photo and order photos. Both on scoopful.in/daily.", "Opens the daily check page on the phone and shows both.", "openclose", { en: "Morning: temperature, scoop photo. Night: temperature, freezer photo, order photos.", hi: "सुबह: तापमान और स्कूप की फ़ोटो। रात: तापमान, फ्रीज़र की फ़ोटो, ऑर्डर की फ़ोटो।", kn: "ಬೆಳಿಗ್ಗೆ: ತಾಪಮಾನ, ಸ್ಕೂಪ್ ಫೋಟೋ. ರಾತ್ರಿ: ತಾಪಮಾನ, ಫ್ರೀಜರ್ ಫೋಟೋ, ಆರ್ಡರ್ ಫೋಟೋ." }]
       ] },
-    "3": { part: "Scoop Start", code: "S3", name: "Solo Shift", when: "During real orders. Finish all steps the same day.",
-      proof: "Video of the trainee serving one real customer",
+    "4": { part: "Quick lessons", code: "Q1", name: "Our flavours", when: "15 minutes between orders.", proof: "Photo of the trainee tasting a flavour",
       steps: [
-        ["Trainee opens the shift alone. Trainer only watches.", "All opening steps done in order."],
-        ["Trainee serves at least 5 real orders. Trainer does not help, notes every mistake.", "5 orders done."],
-        ["Without warning, weigh 3 scoops made by the trainee.", "All 3 in range."],
-        ["Trainer goes away for 10 minutes. Comes back and checks gloves, cap, water, stickers.", "Same work when the trainer is not there."],
-        ["Final test on this page (Final test button). Mark every item.", "Test saved. Result CLEARED, or a re-training date is fixed."],
-        ["Trainee closes the shift alone. Trainer tells every mistake and shows the right way once.", "All closing steps done in order."]
+        ["Taste 3 flavours. Say how each one tastes, in simple words.", "Tells you like a customer.", "flavours", { en: "Taste it, then you can sell it.", hi: "पहले चखो, फिर बेचो।", kn: "ಮೊದಲು ರುಚಿ ನೋಡಿ, ಆಮೇಲೆ ಮಾರಿ." }],
+        ["Mango is made with real Alphonso mango. Belgian Chocolate is only the name, it is not from Belgium.", "Answers: is this from Belgium?", "check", { en: "Real Alphonso. Belgian is only a name.", hi: "असली अल्फांसो। बेल्जियन सिर्फ़ नाम है।", kn: "ನಿಜವಾದ ಅಲ್ಫಾನ್ಸೋ. ಬೆಲ್ಜಿಯನ್ ಬರೀ ಹೆಸರು." }],
+        ["Suggest one: for a child, for a chocolate lover, for a fruit lover.", "Suggests all three.", "hello", { en: "Child, chocolate, fruit: have one ready.", hi: "बच्चा, चॉकलेट, फल: एक सुझाव तैयार रखो।", kn: "ಮಗು, ಚಾಕೊಲೇಟ್, ಹಣ್ಣು: ಒಂದೊಂದು ಸಲಹೆ ಸಿದ್ಧವಿರಲಿ." }]
       ] },
-    "4": { part: "Scoopful Insider", code: "I1", name: "Our Flavours", when: "Any day in the first month. 20 to 30 minutes between orders.",
-      proof: "Photo of the trainee with the flavour menu",
+    "5": { part: "Quick lessons", code: "Q2", name: "Our quality", when: "15 minutes between orders.", proof: "Photo of a clean counter and freezer",
       steps: [
-        ["Taste 3 flavours. Say how each one tastes, in simple words a customer understands.", "Trainee describes 3 flavours like talking to a customer."],
-        ["Real ingredients. Mango is made with real Alphonso mango. Cocoa is Van Houten. Cookies N Cream uses Oreo. Pistachio has no artificial colours or flavours.", "Trainee says 3 of these facts."],
-        ["Belgian Chocolate is the name of the flavour. It is not from Belgium. Never say it is.", "Trainee answers: 'Is this from Belgium?'"],
-        ["Suggest a sundae for a child, a chocolate lover and a fruit lover.", "Trainee gives a sensible suggestion for each."],
-        ["Never make up a fact. If not sure, say 'let me check'.", "Trainee says what to do when not sure."]
+        ["We weigh every scoop, so every customer gets the same. Big scoops cost us money, small scoops cost us customers.", "Says it in one line.", "scale", { en: "Same scoop for everybody.", hi: "सबको बराबर स्कूप।", kn: "ಎಲ್ಲರಿಗೂ ಒಂದೇ ಅಳತೆ." }],
+        ["The customer looks at the counter, the glass, your gloves and your cap before the ice cream.", "Finds 2 things to clean right now.", "wipe", { en: "Clean first. Then sell.", hi: "पहले सफ़ाई, फिर बिक्री।", kn: "ಮೊದಲು ಸ್ವಚ್ಛತೆ, ನಂತರ ಮಾರಾಟ." }],
+        ["Something is wrong: a bad tub, a broken freezer, a mistake? Stop, tell Naveen, never hide it.", "Says what to do with a bad tub.", "phone", { en: "Stop. Tell. Do not hide.", hi: "रुको। बताओ। छुपाओ मत।", kn: "ನಿಲ್ಲಿಸಿ. ತಿಳಿಸಿ. ಮುಚ್ಚಿಡಬೇಡಿ." }]
       ] },
-    "5": { part: "Scoopful Insider", code: "I2", name: "Our Quality", when: "Any day in the first month. 20 to 30 minutes between orders.",
-      proof: "Photo of a clean counter and freezer after the session",
+    "6": { part: "Quick lessons", code: "Q3", name: "Our customers", when: "15 minutes between orders.", proof: "Photo of a finished order at the counter",
       steps: [
-        ["Why every scoop is weighed: every customer gets the same, and we do not lose money.", "Trainee explains it in one line."],
-        ["The cold chain: -18 or colder, lids on, never freeze melted ice cream again.", "Trainee says why melted ice cream is never refrozen."],
-        ["What the customer sees: clean counter, clean cup edges, gloves, cap. This is our brand.", "Trainee finds 2 things to fix at the counter right now."],
-        ["Photos to the group are our proof of quality: temperatures, freezer, orders.", "Trainee says which photos go to the group every day."],
-        ["When something is wrong (a bad tub, a broken freezer, a mistake): stop, tell Naveen, never hide it.", "Trainee says what to do with a bad tub."]
+        ["Smile, say hello, help to choose. Thank them and invite them back.", "Does it with one real customer.", "hello", { en: "Hello, help, thank you.", hi: "नमस्ते, मदद, धन्यवाद।", kn: "ನಮಸ್ಕಾರ, ಸಹಾಯ, ಧನ್ಯವಾದ." }],
+        ["After a happy order, show the Google review card and ask politely. Never offer anything for a good review.", "Asks one happy customer.", "customer", { en: "Happy customer? Ask for a review.", hi: "ग्राहक खुश? रिव्यू माँगो।", kn: "ಗ್ರಾಹಕರು ಖುಷಿಯಾ? ರಿವ್ಯೂ ಕೇಳಿ." }],
+        ["Complaint, the 4 fingers again: listen, new one, write, tell.", "Plays it with you.", "complaint", { en: "Listen. New one. Write. Tell.", hi: "सुनो। नया दो। लिखो। बताओ।", kn: "ಕೇಳಿ. ಹೊಸದು ಕೊಡಿ. ಬರೆಯಿರಿ. ತಿಳಿಸಿ." }]
       ] },
-    "6": { part: "Scoopful Insider", code: "I3", name: "Our Customers", when: "Any day in the first month. 20 to 30 minutes between orders.",
-      proof: "Photo of a finished order at the counter",
+    "7": { part: "Quick lessons", code: "Q4", name: "Our brand", when: "15 minutes between orders.", proof: "Photo of the trainee in uniform at the counter",
       steps: [
-        ["Greeting: smile, greet, help the customer choose. Offer a bigger size once only.", "Trainee greets and helps one real customer."],
-        ["Scoopful has a 4.8 star Google rating with 200+ reviews. After a happy order, politely ask the customer to leave a review.", "Trainee asks one happy customer politely."],
-        ["Complaint: listen, do not argue, make a new one, write it down, tell Naveen.", "Trainee says the steps."],
-        ["Allergy questions: show the allergy card, never guess.", "Trainee shows where the card is."],
-        ["Thank the customer and invite them back.", "Trainee does it with one real customer."]
-      ] },
-    "7": { part: "Scoopful Insider", code: "I4", name: "Our Brand", when: "Any day in the first month. 20 to 30 minutes between orders.",
-      proof: "Photo of the trainee in uniform at the counter",
-      steps: [
-        ["Our story: Scoopful started on 2 March 2025 (Scoops N Swirls Ice Cream). Our line is 'Pure Magic in Every Scoop'.", "Trainee says when Scoopful started and the tagline."],
-        ["Where we are: our counters are inside 1966 - The Mumbai Cafe at Sahakarnagar, Sarjapur and Basavanagudi.", "Trainee names the 3 outlets."],
-        ["ScoopfulCares: free scoops for people in need with the Robin Hood Army, more than 10,000 so far.", "Trainee explains ScoopfulCares in one line."],
-        ["Instagram @Scoopfulicecream. Good, clean order photos help us. Send them to the group.", "Trainee takes one good order photo."],
-        ["How to talk about Scoopful: friendly, honest, only true facts. Wear the uniform and cap.", "Trainee says one thing they will never say to a customer."]
+        ["Scoopful started on 2 March 2025. Our line: Pure Magic in Every Scoop.", "Says the line.", "brand", { en: "Pure Magic in Every Scoop.", hi: "हमारी लाइन: Pure Magic in Every Scoop.", kn: "ನಮ್ಮ ಸಾಲು: Pure Magic in Every Scoop." }],
+        ["Our counters are inside 1966 - The Mumbai Cafe at Sahakarnagar, Sarjapur and Basavanagudi.", "Names the 3 outlets.", "pin", { en: "Three outlets: Sahakarnagar, Sarjapur, Basavanagudi.", hi: "तीन आउटलेट: सहकारनगर, सर्जापुर, बसवनगुडी।", kn: "ಮೂರು ಔಟ್‌ಲೆಟ್: ಸಹಕಾರನಗರ, ಸರ್ಜಾಪುರ, ಬಸವನಗುಡಿ." }],
+        ["Every cup is a photo for somebody. A good order photo: near light, clean edge, sticker to the front.", "Takes one good order photo.", "camera", { en: "Light, clean edge, sticker in front.", hi: "रोशनी, साफ़ किनारा, स्टिकर सामने।", kn: "ಬೆಳಕು, ಸ್ವಚ್ಛ ಅಂಚು, ಸ್ಟಿಕ್ಕರ್ ಮುಂದೆ." }]
       ] }
   },
   /* Quiz: question, right answer, two wrong answers */

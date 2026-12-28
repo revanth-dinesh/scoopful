@@ -86,7 +86,6 @@ $("box").addEventListener("click",function(e){
   var b=e.target.closest("[data-wa]"); if(!b) return; var o=D.outlets.filter(function(x){return x.name===b.dataset.wa;})[0];
   window.open("https://wa.me/?text="+encodeURIComponent(o.wa),"_blank","noopener");
   var x=SF.store("scoopful_wa_sent")||{}; if(x.on!==D.date) x={on:D.date,list:[]}; if(x.list.indexOf(o.name)<0) x.list.push(o.name); SF.store("scoopful_wa_sent",x); paint();
-  if(D.outlets.every(function(y){return x.list.indexOf(y.name)>=0;})) SF.att.post({kind:"job",act:"done",key:"share"}).catch(function(){});   // ticks the job on the Today list
 });
 function load(){ return SF.att.get("outlets").then(function(j){ D=j; SF.store(KEY,j); paint(); SF.show("s-home"); }).catch(function(e){ if(D&&String(e.message)!=="WRONG_PIN"){ $("when").textContent="No internet. Saved at "+D.time+"."; return; } throw e; }); }
 $("again").onclick=function(){ var b=this; b.disabled=true; $("when").textContent="Updating…"; load().catch(function(){}).then(function(){ b.disabled=false; }); };

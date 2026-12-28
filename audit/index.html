@@ -181,7 +181,7 @@ textarea{min-height:96px;resize:vertical}
   <section class="screen on" id="s-pin">
     <div class="hero">
       <h1>Outlet Audit</h1>
-      <p>62 checks with a full stock count. Takes 90 to 120 minutes. Do every check yourself.</p>
+      <p>Planned audit, surprise audit or a recheck of the failed points. Look at everything yourself.</p>
     </div>
     <div class="pin-wrap">
       <div class="field">
@@ -196,7 +196,7 @@ textarea{min-height:96px;resize:vertical}
   <!-- HOME -->
   <section class="screen" id="s-home">
     <div class="hero"><h1>What are you doing today?</h1></div>
-    <button class="home-btn" id="goAudit"><b>Start an audit</b><span>62 checks and a full stock count at one outlet</span></button>
+    <button class="home-btn" id="goAudit"><b>Start an audit</b><span>Planned or surprise. A recheck opens from your Today list.</span></button>
     <button class="home-btn" id="goDeliv"><b>Log a stock delivery</b><span>Every time stock reaches an outlet. Needed for the stock check.</span></button>
   </section>
 
@@ -213,13 +213,13 @@ textarea{min-height:96px;resize:vertical}
   <!-- DETAILS -->
   <section class="screen" id="s-details">
     <div class="sec-head"><div class="sec-letter">✓</div><div><h2>Audit details</h2><small>Fill these first</small></div></div>
-    <div class="field"><label for="date">Date of audit</label><input type="date" id="date"></div>
+    <input type="hidden" id="date">
     <div class="field"><label>Outlet</label><div class="chips" id="outletChips"></div></div>
     <div class="field">
       <label>Type of audit</label>
       <div class="chips" id="typeChips">
-        <button class="chip" data-v="Announced">Announced<small>Outlet knew you were coming</small></button>
-        <button class="chip" data-v="Unannounced">Unannounced<small>Surprise visit</small></button>
+        <button class="chip" data-v="planned">Planned<small>All 61 checks and the stock count. 90 to 120 minutes</small></button>
+        <button class="chip" data-v="surprise">Surprise<small>22 checks, no notice. 30 to 40 minutes</small></button>
       </div>
     </div>
     <div class="field"><label for="auditor">Auditor</label><select id="auditor"></select></div>
@@ -229,11 +229,7 @@ textarea{min-height:96px;resize:vertical}
       <select id="staff"></select>
       <input type="text" id="staffOther" placeholder="Type the staff name" style="margin-top:8px;display:none">
     </div>
-    <div class="field">
-      <label for="start">Start time</label>
-      <div class="hint">Filled by itself. Change it only if it is wrong.</div>
-      <input type="time" id="start">
-    </div>
+    <input type="hidden" id="start">
     <div class="err" id="detailsErr"></div>
   </section>
 
@@ -281,9 +277,8 @@ textarea{min-height:96px;resize:vertical}
   <section class="screen" id="s-finish">
     <div class="sec-head"><div class="sec-letter">★</div><div><h2>Finish and send</h2><small>Check everything before you send</small></div></div>
     <div id="summary"></div>
-    <div class="field"><label for="problems">Main problems found</label><div class="hint">Write in short. Example: no date labels, scoop was 95 grams.</div><textarea id="problems"></textarea></div>
-    <div class="field"><label for="told">What you told the staff to fix</label><div class="hint">Write in short.</div><textarea id="told"></textarea></div>
-    <div class="field"><label for="end">End time</label><div class="hint">Filled by itself. Change it only if it is wrong.</div><input type="time" id="end"></div>
+    <div id="fixBox"></div>
+    <input type="hidden" id="end">
     <div id="timeWarn"></div>
     <div class="err" id="finishErr"></div>
   </section>
@@ -407,6 +402,11 @@ var SECTIONS = [
   [61,"Counter, sink and the floor near the freezer are clean. The bin has a bag and is not full.","Look."]]}
 ];
 var TOTAL_CHECKS = 62;
+/* Surprise audit: first what you see while watching 2 orders, then the freezer, the weights and the allergy questions. The 5 must-pass checks are in it. */
+var SURPRISE = [7,46,1,2,4,21,23,24,34,35,37,9,14,15,16,19,22,38,39,40,58,61];
+function asked(n){ n=+n; return !S||S.kind==="planned"||!S.kind ? n!==62 : (S.kind==="surprise"?SURPRISE:S.points||[]).indexOf(n)>=0; }
+function askedOf(sec){ return sec.q.filter(function(q){return !q[4]&&asked(q[0]);}); }
+var KIND={planned:"Planned audit",surprise:"Surprise audit",recheck:"Recheck of the failed points"};
 var PHOTOS = {9:"Photo of the thermometer in the freezer", 14:"Photo of the inside of the freezer", 19:"Photo of one scoop on the scale"};
 
 /* ---------------- Stock items (same names as the Setup tab) ---------------- */
@@ -478,7 +478,7 @@ function buildPOS(){
 }
 
 function blank(){
-  return {id:"a"+Date.now()+Math.random().toString(36).slice(2,7), date:today(), outlet:"", type:"", auditor:"", staff:"", staffOther:"",
+  return {id:"a"+Date.now()+Math.random().toString(36).slice(2,7), date:today(), outlet:"", kind:"", points:null, fix:{}, auditor:"", staff:"", staffOther:"",
           start:nowHM(), end:"", answers:{}, temp:"", photos:{}, problems:"", told:"", screen:"details",
           tubs:{}, none:{}, qty:{}, pos:{}, waste:[], wasteMode:"", countTime:"", baseline:null};
 }
@@ -488,6 +488,7 @@ function clearDraft(){ try{ localStorage.removeItem(DRAFT_KEY); }catch(e){} }
 
 /* ---------------- Screen order ---------------- */
 function order(){
+  if(S&&(S.kind==="surprise"||S.kind==="recheck")) return ["details"].concat(SECTIONS.filter(function(x){return askedOf(x).length;}).map(function(x){return x.k;}),["finish"]);
   var o=["details","A","B","C","D","E","F","G","ice","other"];
   var b=S&&S.baseline;
   if(!b || b.found) o.push("waste");
@@ -525,9 +526,10 @@ function fillDetails(){
   $("date").value=S.date; $("start").value=S.start;
   chips($("outletChips"),lists.outlets,S.outlet,function(o){ if(S.outlet!==o){S.outlet=o; S.staff=""; S.baseline=null;} fillDetails(); save(); });
   Array.prototype.forEach.call($("typeChips").children,function(b){
-    b.classList.toggle("sel",S.type===b.dataset.v);
-    b.onclick=function(){S.type=b.dataset.v; fillDetails(); save();};
+    b.classList.toggle("sel",S.kind===b.dataset.v);
+    b.onclick=function(){S.kind=b.dataset.v; fillDetails(); paintAnswers(); save();};
   });
+  $("typeChips").parentNode.style.display=S.kind==="recheck"?"none":"block";
   var a=$("auditor"); a.innerHTML='<option value="">Pick the auditor</option>';
   lists.auditors.forEach(function(n){a.innerHTML+='<option'+(S.auditor===n?' selected':'')+'>'+esc(n)+'</option>';});
   if(!S.auditor && lists.auditors.length===1){a.value=lists.auditors[0]; S.auditor=lists.auditors[0];}
@@ -546,7 +548,7 @@ function chips(box,list,val,onPick){
 }
 function checkDetails(){
   var miss=[];
-  if(!S.date) miss.push("date"); if(!S.outlet) miss.push("outlet"); if(!S.type) miss.push("type of audit");
+  if(!S.date) miss.push("date"); if(!S.outlet) miss.push("outlet"); if(!S.kind) miss.push("type of audit");
   if(!S.auditor) miss.push("auditor");
   if(!S.staff || (S.staff==="__other" && !S.staffOther.trim())) miss.push("staff on duty");
   if(!S.start) miss.push("start time");
@@ -559,12 +561,13 @@ function paintAnswers(){
   document.querySelectorAll("#sections .ans").forEach(function(box){
     var n=box.dataset.n, v=S.answers[n];
     Array.prototype.forEach.call(box.children,function(b){b.classList.toggle("sel",b.dataset.v===v);});
-    $("q"+n).classList.toggle("fail",v==="No");
+    $("q"+n).classList.toggle("fail",v==="No"); $("q"+n).style.display=asked(n)?"":"none";
   });
+  var gn=document.getElementById("s-G"); if(gn){ gn=gn.querySelector(".note"); if(gn) gn.style.display=S.kind==="planned"?"":"none"; }
   Object.keys(PHOTOS).forEach(function(n){ paintPhoto(n, S.photos["p"+n]); });
   if($("temp")) $("temp").value=S.temp||"";
   SECTIONS.forEach(function(sec){
-    var shown=sec.q.filter(function(q){return !q[4];});
+    var shown=askedOf(sec);
     var done=shown.filter(function(q){return S.answers[q[0]];}).length;
     $("cnt-"+sec.k).textContent=done+" of "+shown.length+" answered";
   });
@@ -578,7 +581,7 @@ function paintPhoto(n,data){
 function checkSection(k){
   var sec=SECTIONS.filter(function(s){return s.k===k;})[0], first=null;
   sec.q.forEach(function(q){
-    if(q[4]) return;
+    if(q[4]||!asked(q[0])) return;
     var n=q[0], ok=!!S.answers[n];
     if(ok && PHOTOS[n] && S.answers[n]!=="NA" && !S.photos["p"+n]) ok=false;
     if(ok && n===9 && S.answers[n]!=="NA" && !String(S.temp).trim()) ok=false;
@@ -826,7 +829,7 @@ function score(){
   SECTIONS.forEach(function(sec){
     var y=0,n=0;
     sec.q.forEach(function(q){
-      var v=S.answers[q[0]];
+      var v=asked(q[0])||q[4]?S.answers[q[0]]:"";
       if(v==="Yes"){y++;yes++;} else if(v==="No"){n++;no++; if(q[3]) mustFail.push(q);}
     });
     per.push({k:sec.k,t:sec.t,p:(y+n)?y/(y+n):null});
@@ -844,26 +847,34 @@ function pctTxt(p){return p===null?"–":Math.round(p*100)+"%";}
 function renderSummary(){
   var r=score(), h="";
   h+='<div class="result '+(r.pass?"pass":"fail")+'"><div class="big">'+pctTxt(r.pct)+'</div><div class="sub">'+(r.pass?"PASS":"FAIL")+' · pass mark '+Math.round(lists.passMark*100)+'%</div>'+
-     '<div style="margin-top:6px;font-weight:700">'+r.yes+' Yes · '+r.no+' No · '+(TOTAL_CHECKS-r.yes-r.no)+' NA</div></div>';
+     '<div style="margin-top:6px;font-weight:700">'+KIND[S.kind]+' · '+r.yes+' Yes · '+r.no+' No</div></div>';
   if(r.mustFail.length){
     h+='<div class="note red">MUST PASS check failed. The audit fails even if the score is high:</div><ul class="list-fail">';
     r.mustFail.forEach(function(q){h+='<li><b>'+q[0]+'.</b> '+esc(q[1])+'</li>';});
     h+='</ul>';
   }
   h+='<div class="scores">';
-  r.per.forEach(function(p){ var low=p.p!==null&&p.p<lists.passMark; h+='<div>'+p.k+'. '+esc(p.t)+'</div><div class="v'+(low?" low":"")+'">'+pctTxt(p.p)+'</div>'; });
+  r.per.forEach(function(p){ if(p.p===null) return; var low=p.p!==null&&p.p<lists.passMark; h+='<div>'+p.k+'. '+esc(p.t)+'</div><div class="v'+(low?" low":"")+'">'+pctTxt(p.p)+'</div>'; });
   h+='</div>';
   if(r.weakest) h+='<div class="note">Weakest part: <b>'+r.weakest.k+'. '+esc(r.weakest.t)+'</b>. Fix this first.</div>';
-  if(!r.pass) h+='<div class="note red">Result is FAIL. Do a new audit at this outlet within 7 days.</div>';
+  if(!r.pass) h+='<div class="note red">Result is FAIL. Only these points are checked again within 7 days.</div>';
   $("summary").innerHTML=h;
   paintTimeWarn();
 }
 function paintTimeWarn(){
   var m=minutes(), w=$("timeWarn");
   if(m===null){w.innerHTML="";return;}
-  w.innerHTML=m<60?'<div class="note red">Audit took only '+m+' minutes. A full audit with the stock count takes 90 to 120 minutes. Less than 60 means something was skipped.</div>'
-                  :'<div class="note green">Audit took '+m+' minutes.</div>';
+  var min={planned:60,surprise:15,recheck:5}[S.kind]||60, soll={planned:"90 to 120",surprise:"30 to 40",recheck:"20 to 30"}[S.kind];
+  w.innerHTML=m<min?'<div class="note red">Only '+m+' minutes. This takes '+soll+' minutes. Revanth sees the time.</div>':'<div class="note green">'+m+' minutes.</div>';
 }
+
+/* What was done about each failed check: one tap, no typing */
+var FIXES=["Put right now","Staff will do it today","Revanth must help"];
+function failed(){ var L=[]; SECTIONS.forEach(function(sec){ sec.q.forEach(function(q){ if(asked(q[0])&&S.answers[q[0]]==="No") L.push(q); }); }); return L; }
+function renderFix(){
+  var L=failed(); $("fixBox").innerHTML=L.length?'<div class="grp-title">What did you do about it?</div>'+L.map(function(q){ return '<div class="card" id="fx'+q[0]+'"><div class="q-top"><div class="q-no">'+q[0]+'</div><div class="q-text" style="font-size:16.5px">'+esc(q[1])+'</div></div><div class="chips" style="grid-template-columns:1fr;margin-top:10px">'+FIXES.map(function(f){return '<button type="button" class="chip'+(S.fix[q[0]]===f?" sel":"")+'" data-fix="'+q[0]+'">'+f+'</button>';}).join("")+'</div></div>'; }).join(""):'<div class="note green">Nothing was wrong. Tell the staff.</div>';
+}
+document.addEventListener("click",function(e){ var b=e.target.closest("[data-fix]"); if(!b) return; S.fix=S.fix||{}; S.fix[b.dataset.fix]=b.textContent; save(); renderFix(); });
 
 /* ---------------- Navigation ---------------- */
 function show(name){
@@ -887,7 +898,7 @@ function show(name){
   if(name==="pos") renderPOS();
   if(name==="waste") renderWaste();
   if(name==="result") renderResult();
-  if(name==="finish"){ if(!S.end) S.end=nowHM(); $("end").value=S.end; $("problems").value=S.problems; $("told").value=S.told; renderSummary(); }
+  if(name==="finish"){ if(!S.end) S.end=nowHM(); $("end").value=S.end; S.end=nowHM(); renderSummary(); renderFix(); }
   window.scrollTo(0,0);
 }
 $("nextBtn").onclick=function(){
@@ -957,7 +968,7 @@ $("pinBtn").onclick=function(){
     lists.staff=(lists.staff||[]).filter(function(p){return p.name&&p.name!=="Sample Staff";});
     if(!lists.items.length) lists.items=FALLBACK_ITEMS;
     try{localStorage.setItem("scoopful_lists",JSON.stringify(l));}catch(e){}
-    PIN=pin; buildPOS(); show("home");
+    PIN=pin; buildPOS(); try{localStorage.setItem("scoopful_pin_admin",JSON.stringify(pin));}catch(e){} show("home"); openLink();
   }).catch(function(err){
     if(String(err.message)==="WRONG_PIN"){ $("pinErr").textContent="Wrong PIN. Try again."; }
     else {
@@ -972,8 +983,14 @@ $("pin").addEventListener("keydown",function(e){if(e.key==="Enter")$("pinBtn").c
 $("goAudit").onclick=function(){ mode="audit"; startAudit(); };
 $("goDeliv").onclick=function(){ mode="deliv"; startDelivery(); };
 
+function openLink(){
+  var h={}; location.hash.slice(1).split("&").forEach(function(x){ var k=x.split("="); h[k[0]]=decodeURIComponent(k[1]||""); }); if(!KIND[h.type]) return;
+  history.replaceState(null,"",location.pathname); mode="audit"; var d=loadDraft(), pts=(h.points||"").split(",").map(Number).filter(Boolean);
+  if(d&&d.date===today()&&d.kind===h.type&&d.outlet===h.outlet){ S=d; fillDetails(); paintAnswers(); var o=order(); show(o.indexOf(S.screen)>=0?S.screen:"details"); return; }
+  S=blank(); S.kind=h.type; S.points=pts; S.outlet=lists.outlets.indexOf(h.outlet)>=0?h.outlet:""; fillDetails(); paintAnswers(); show("details");
+}
 function startAudit(){
-  var d=loadDraft();
+  var d=loadDraft(); if(d&&!d.kind){ clearDraft(); d=null; }
   if(d && (Object.keys(d.answers||{}).length || d.outlet)){
     $("resumeInfo").textContent=(d.outlet||"No outlet yet")+" · "+prettyDate(d.date||"")+" · "+Object.keys(d.answers).length+" of "+TOTAL_CHECKS+" checks done";
     $("resumeYes").onclick=function(){S=d; fillDetails(); paintAnswers(); var o=order(); show(o.indexOf(S.screen)>=0?S.screen:"details");};
@@ -986,14 +1003,15 @@ function fresh(){ S=blank(); fillDetails(); paintAnswers(); show("details"); }
 
 /* ---------------- Send audit ---------------- */
 function submit(){
-  if(!S.end){ $("finishErr").textContent="Fill the end time."; return; }
-  if(!S.problems.trim()){ $("finishErr").textContent="Write the main problems. If there were none, write: None."; $("problems").focus(); return; }
-  if(!S.told.trim()){ $("finishErr").textContent="Write what you told the staff. If nothing, write: Nothing."; $("told").focus(); return; }
-  for(var i=0;i<SECTIONS.length;i++){ if(!SECTIONS[i].q.every(function(q){return q[4]||S.answers[q[0]];})){ show(SECTIONS[i].k); checkSection(SECTIONS[i].k); return; } }
+  var L=failed(), open=L.filter(function(q){return !(S.fix||{})[q[0]];})[0]; if(open){ $("finishErr").textContent="Tap what you did for each point."; jump($("fx"+open[0])); return; }
+  var na=0, all=0; SECTIONS.forEach(function(x){ askedOf(x).forEach(function(q){ all++; if(S.answers[q[0]]==="NA") na++; }); }); if(S.kind!=="planned"&&na>Math.max(1,Math.floor(all/5))){ $("finishErr").textContent="Too many NA ("+na+" of "+all+"). Go back and check them."; return; }
+  S.end=nowHM(); S.problems=(S.kind==="recheck"?"Recheck of the failed points. ":"")+(L.length?L.map(function(q){return q[0]+". "+q[1];}).join(" "):"None"); S.told=L.length?L.map(function(q){return q[0]+": "+S.fix[q[0]];}).join(", "):"Nothing to fix";
+  for(var i=0;i<SECTIONS.length;i++){ if(!askedOf(SECTIONS[i]).every(function(q){return S.answers[q[0]];})){ show(SECTIONS[i].k); checkSection(SECTIONS[i].k); return; } }
   $("finishErr").textContent="";
-  var r=score(), sc=stockCalc(); S.answers["62"]=sc.answer;
+  var r=score(), full=S.kind==="planned", sc=full?stockCalc():{answer:"NA",rows:[]}; S.answers["62"]=sc.answer;
+  if(!full) SECTIONS.forEach(function(x){ x.q.forEach(function(q){ if(!asked(q[0])) S.answers[q[0]]="NA"; }); });
   var b=S.baseline||{};
-  var stock={
+  var stock=!full?null:{
     items:items().map(function(i){ var ice=/ice/i.test(i.category); return {item:i.name,category:i.category,unit:i.unit,qty:Math.round(countNow(i.name)),tubs:ice&&!S.none[i.name]?(S.tubs[i.name]||[]).map(Number):[]}; }),
     pos: null,
     waste: S.wasteMode==="some" ? S.waste.map(function(w){return {item:w.item,unit:unitOf(w.item),qty:num(w.qty),reason:w.reason};}) : [],
@@ -1001,9 +1019,9 @@ function submit(){
                    .concat([{item:"TOTAL ICE CREAM",unit:"g",last:sc.tot.last,deliv:sc.tot.deliv,waste:sc.tot.waste,now:Math.round(sc.tot.now),used:Math.round(sc.tot.used),pos:'',gap:'',pct:sc.pct===null?null:Math.round(sc.pct*1000)/1000,status:"Check 62 = "+sc.answer}]) : [],
     from: b.found ? b.label : "", to: prettyDate(S.date)+" "+(S.countTime||S.start)
   };
-  var payload={kind:"audit",id:S.id,pin:PIN,date:S.date,outlet:S.outlet,type:S.type,auditor:S.auditor,
-    staff:S.staff==="__other"?S.staffOther.trim():S.staff,start:S.start,end:S.end,countTime:S.countTime||S.start,
-    answers:S.answers,temp:S.temp,problems:S.problems.trim(),told:S.told.trim(),photos:S.photos,stock:stock};
+  var payload={kind:"audit",id:S.id,pin:PIN,date:S.date,outlet:S.outlet,auditor:S.auditor,
+    type:S.kind==="planned"?"Announced":"Unannounced",staff:S.staff==="__other"?S.staffOther.trim():S.staff,start:S.start,end:S.end,countTime:S.countTime||S.start,
+    answers:S.answers,temp:S.temp,problems:S.problems.trim(),told:S.told.trim(),photos:S.photos,stock:full?stock:null};
   var btn=$("nextBtn"); btn.disabled=true; btn.innerHTML='<span class="spinner"></span>Sending';
   post(payload).then(function(j){
     if(!j.ok) throw new Error(j.error||"ERR");
@@ -1025,9 +1043,10 @@ function done(j,r,sc){
   var h='<div class="result '+(pass?"pass":"fail")+'"><div class="big">'+(pass?"PASS":"FAIL")+'</div>'+
         '<div class="sub">'+pctTxt(typeof j.score==="number"?j.score:r.pct)+' · '+esc(S.outlet)+'</div></div>';
   h+= j.test ? '<div class="note">Test mode: this audit was NOT saved. Add the web address to the page first.</div>'
-             : '<div class="note green">Saved to the sheet as '+esc(j.audit)+'. Stock count saved. Photos are in the Drive folder "Scoopful Audit Photos".</div>';
+             : '<div class="note green">Saved to the sheet as '+esc(j.audit)+'. '+(S.kind==="planned"?"The stock count is saved too. ":"")+'</div>';
   if(sc.answer==="No") h+='<div class="note red">Stock gap '+pctS(sc.pct)+'. Tell Revanth today.</div>';
-  if(!pass) h+='<div class="note red">Send the staff for re-training. Do a new audit at '+esc(S.outlet)+' within 7 days.</div>';
+  if(!pass) h+='<div class="note red">Only the failed points are checked again at '+esc(S.outlet)+' within 7 days.</div>';
+  h+='<a class="btn main big" href="/staff/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Back to Today</a>';
   $("doneBox").innerHTML=h; show("done");
 }
 $("newAudit").onclick=function(){ show("home"); };
@@ -1081,6 +1100,7 @@ document.querySelectorAll(".tare").forEach(function(e){e.textContent=TUB_TARE_G;
 document.querySelectorAll(".sealed").forEach(function(e){e.textContent=fmt(SEALED_TUB_G);});
 buildSections();
 window.addEventListener("beforeunload",save);
+(function(){ var p=null; try{ p=JSON.parse(localStorage.getItem("scoopful_pin_admin"))||JSON.parse(localStorage.getItem("scoopful_att_pin")); }catch(e){} if(p&&!TEST){ $("pin").value=p; $("pinBtn").click(); } })();
 })();
 </script>
 <script src="/forms/attendance-nudge.js?v=2412"></script>
