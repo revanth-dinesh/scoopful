@@ -10,7 +10,7 @@
 (function(){if(!guardMaster())return;
 document.getElementById("app").innerHTML=loadingHTML("Loading sales…");
 function go(S,d){
-  if(!S||!S.mtd){document.getElementById("app").innerHTML='<div class="load"><img src="/img/scoopy/sit.png"><div>Sales detail is syncing — check back after the next pull.</div></div>';return;}
+  if(!S||!S.mtd){document.getElementById("app").innerHTML='<div class="load">'+scoopyVid("scoop")+'<div>Sales detail is syncing — check back after the next pull.</div></div>';return;}
   var M=S.mtd, items=M.items||[], ord=M.orders||[], hourly=M.hourly||[], daily=M.daily||[], monthly=S.monthly||[];
   var sum=function(a,f){return a.reduce(function(s,x){return s+(f(x)||0);},0);};
   var totNet=sum(ord,function(x){return x.net;}), totOrd=sum(ord,function(x){return x.orders;}), totItems=sum(ord,function(x){return x.items;});
