@@ -49,12 +49,13 @@ function drawer(title,html){
 }
 function closeDrawer(){var ov=document.getElementById("ov"),sh=document.getElementById("sheet");if(sh)sh.classList.remove("on");if(ov)ov.classList.remove("on");}
 
-function loadingHTML(msg){return '<div class="load"><img src="'+SCOOPY.run+'" alt=""><div>'+(msg||"Loading…")+'</div></div>';}
+function scoopyVid(name){name=name||"scoop";return '<video class="loadvid" src="/vid/scoopy-'+name+'.mp4" poster="/vid/scoopy-'+name+'.jpg" autoplay muted loop playsinline></video>';}
+function loadingHTML(msg){return '<div class="load">'+scoopyVid("scoop")+'<div>'+(msg||"Loading…")+'</div></div>';}
 function loadDash(cb){var pin=get("scoopful_pin");
   // show the last data instantly from cache, then refresh in the background
   var c=get("sc_dash"); if(c&&c.pin===pin&&c.data){try{cb(c.data,true);}catch(e){}}
   fetch(ATT+"?action=dash&pin="+encodeURIComponent(pin),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j.ok)throw 0;store("sc_dash",{pin:pin,data:j,t:Date.now()});cb(j,false);})
-    .catch(function(){if(!(c&&c.pin===pin))document.getElementById("app").innerHTML='<div class="load"><img src="'+SCOOPY.sit+'" alt=""><div>No internet. Pull down to try again.</div></div>';});}
+    .catch(function(){if(!(c&&c.pin===pin))document.getElementById("app").innerHTML='<div class="load">'+scoopyVid("wave")+'<div>No internet. Pull down to try again.</div></div>';});}
 
 /* ---- order photos (staff uploads, master/family only) ---- */
 function driveThumb(u){var m=String(u||"").match(/[-\w]{25,}/);return m?("https://drive.google.com/thumbnail?id="+m[0]+"&sz=w600"):u;}
