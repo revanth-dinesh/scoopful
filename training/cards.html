@@ -35,7 +35,7 @@ var TP=window.SCOOPFUL_TRAINING, K="scoopful_lang", h=location.hash.slice(1), L=
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
 function paint(){
   document.getElementById("lang").innerHTML=Object.keys(TP.langs).map(function(k){return '<button type="button" data-k="'+k+'" class="'+(k===L?"sel":"")+'">'+TP.langs[k]+'</button>';}).join("");
-  document.getElementById("vids").innerHTML=Object.keys(TP.videos||{}).map(function(d){var b=TP.videos[d]+"-"+L; return '<video class="vid" controls playsinline preload="none" poster="'+b+'.jpg" src="'+b+'.mp4" aria-label="Training film '+d+'"></video>';}).join("");
+  document.getElementById("vids").innerHTML=Object.keys(TP.videos||{}).map(function(d){var b=TP.videos[d]+"-"+L; return '<video class="vid" controls playsinline preload="none" poster="'+b+'.jpg?v=2" src="'+b+'.mp4?v=2" aria-label="Training film '+d+'"></video>';}).join("");
   document.getElementById("cards").innerHTML=["1","2"].map(function(d){return TP.days[d].steps.map(function(s){return '<div class="mc">'+SP.pic(s[2],s[3].en)+'<p lang="'+L+'">'+esc(s[3][L])+'</p></div>';}).join("");}).join("");
 }
 document.getElementById("lang").addEventListener("click",function(e){ var b=e.target.closest("[data-k]"); if(!b) return; L=b.dataset.k; try{localStorage.setItem(K,JSON.stringify(L));}catch(x){} paint(); });
