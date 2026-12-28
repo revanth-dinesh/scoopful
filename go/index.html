@@ -28,7 +28,7 @@
 @keyframes spin{to{transform:rotate(360deg)}}
 </style></head><body>
 <div class="login">
-  <video class="scoopy" id="sc" src="/vid/mascot.mp4" poster="/vid/mascot.jpg" autoplay muted loop playsinline></video>
+  <video class="scoopy" id="sc" src="/vid/scoopy-wave.mp4" poster="/vid/scoopy-wave.jpg" autoplay muted loop playsinline></video>
   <img class="logo" src="/img/scoopful-logo-clear.png" alt="Scoopful">
   <p class="tag">Pure magic in every scoop.</p>
   <div class="fld"><label for="id">Phone or email</label><input id="id" type="text" inputmode="email" autocomplete="username" placeholder="Your phone or email"></div>
@@ -51,7 +51,7 @@ function login(){
     if(!j.ok)throw new Error(j.error||"NO");
     store("scoopful_id",id);store("scoopful_pin",pin);store("scoopful_role",j.role);store("scoopful_name",j.name);
     if(j.role==="trainer")store("scoopful_att_pin",pin);
-    $("sc").classList.add("pop"); setTimeout(function(){land(j.role);},450);
+    try{var _s=$("sc");_s.loop=false;_s.src="/vid/scoopy-jump.mp4";_s.load();_s.play&&_s.play();}catch(e){} $("sc").classList.add("pop"); setTimeout(function(){land(j.role);},700);
   }).catch(function(e){b.disabled=false;b.textContent="Log in";
     var m=String(e.message); $("err").textContent=(m==="NO_MATCH")?"That PIN does not match this phone/email.":(m==="WRONG_PIN")?"Wrong PIN.":"No internet. Try again.";});
 }
