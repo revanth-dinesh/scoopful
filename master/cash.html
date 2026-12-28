@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#4C2A72">
+<title>Cash — Scoopful Master</title>
+<link rel="stylesheet" href="/app/app.css"><link rel="stylesheet" href="/master/master.css"></head><body>
+<div class="sub-top"><a class="bk" href="/master/">‹ Master</a><div class="tt">🏦 Cash</div></div>
+<div class="wrap" id="app"></div>
+<script src="/app/app.js"></script><script src="/master/master.js"></script>
+<script>
+(function(){if(!guardMaster())return;
+document.getElementById("app").innerHTML=loadingHTML("Loading cash…");
+loadDash(function(d){
+  var cash=d.cash||{},c=cash.month||{};
+  var series=(cash.series||[]).filter(function(x){return x.in||x.net;});
+  var h=updatedLine(d);
+  h+=statHero("b","Net cash — "+esc(c.m||""),rupee(c.net),"",
+     [["Money in",rupee(c.in)],["Money out",rupee(c.out)]]);
+  h+='<div class="sec">Net each month</div><div class="card reveal full">'+
+     bars(series.slice(-8).map(function(x){return{label:x.m.split(" ")[0],v:x.net};}),{color:"var(--purple2)"})+'<div class="dl" style="margin-top:6px">';
+  series.slice().reverse().forEach(function(x){h+='<div class="row"><span>'+esc(x.m)+'</span><b class="'+cls(x.net)+'">'+rupee(x.net)+'</b></div>';});
+  h+='</div></div>';
+  h+=lock("Deeper cash — tap into every flow",
+    ["Daily & weekly cash position",
+     "Money in by source (counter, aggregators, white-label, events)",
+     "Money out by category (rent, salaries, raw material, delivery, marketing)",
+     "Live bank balance across accounts",
+     "Upcoming payments due this week"],
+    "connect the bank / Zoho Books feed and tag cash entries by category.");
+  var app=document.getElementById("app");app.innerHTML=h;animate(app);
+});})();
+</script></body></html>

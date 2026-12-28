@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#4C2A72">
+<title>Leads — Scoopful Master</title>
+<link rel="stylesheet" href="/app/app.css"><link rel="stylesheet" href="/master/master.css"></head><body>
+<div class="sub-top"><a class="bk" href="/master/">‹ Master</a><div class="tt">🧲 Leads</div></div>
+<div class="wrap" id="app"></div>
+<script src="/app/app.js"></script><script src="/master/master.js"></script>
+<script>
+(function(){if(!guardMaster())return;
+document.getElementById("app").innerHTML=loadingHTML("Loading leads…");
+loadDash(function(d){
+  var L=d.leads||{};
+  var series=(L.series||[]).slice(-10).map(function(x){return{label:"",v:x.v};});
+  var h=updatedLine(d);
+  h+=statHero("p","Leads this week",(L.thisWeek==null?"—":L.thisWeek),"",
+     [["Avg / day",(L.perDay==null?"—":L.perDay)],["4-wk / day",(L.perDay4w==null?"—":L.perDay4w)],["To call back",(L.toCall==null?"—":L.toCall)]]);
+  var types=(L.byType||[]);
+  var tMax=Math.max.apply(null,types.map(function(t){return t.v||0;}).concat([1]));
+  var tTot=types.reduce(function(a,t){return a+(t.v||0);},0);
+  h+='<div class="sec">This week by type</div><div class="card dl reveal full">';
+  if(types.length){types.slice().sort(function(a,b){return (b.v||0)-(a.v||0);}).forEach(function(t){
+     h+=drow(t.name,t.v,(tTot?Math.round((t.v||0)/tTot*100):0)+"%",(t.v||0)/tMax*100);});
+  } else h+='<div class="sub">No type split in this week\u2019s feed yet.</div>';
+  h+='</div>';
+  h+='<div class="sec">Leads each week</div><div class="card reveal full">'+line(series,{color:"var(--mango)"})+'</div>';
+  h+='<div class="sec">Still open</div><div class="card dl reveal full">'+
+     drow("Chats waiting on us",(L.waiting==null?"—":L.waiting))+
+     drow("To call back",(L.toCall==null?"—":L.toCall))+
+     '<div class="sub">Chats with no reply for 7+ days are closed automatically.</div></div>';
+  h+=lock("Deeper leads — tap into every person",
+    ["Each lead by name, with exactly what they asked for",
+     "Grouped by category — franchise, white-label, cafe, events, bulk, distributor",
+     "Why each lead qualified or didn\u2019t",
+     "Conversion rate — enquiry → qualified → won",
+     "Where leads come from (city / area map)",
+     "Which source and opening message converts best"],
+    "read the Leads tracker sheet (names, stage, city, hand-off reason) into the dashboard feed.");
+  var app=document.getElementById("app");app.innerHTML=h;animate(app);
+});})();
+</script></body></html>

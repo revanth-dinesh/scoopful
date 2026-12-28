@@ -1,78 +1,41 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#4C2A72">
-<title>Scoopful — Master</title><link rel="stylesheet" href="/app/app.css"></head><body>
+<title>Scoopful — Master</title>
+<link rel="stylesheet" href="/app/app.css"><link rel="stylesheet" href="/master/master.css"></head><body>
 <div class="top"><div class="brand">Scoop<b>ful</b> · Master</div><button class="lo" onclick="logout()">Log out</button></div>
 <div class="wrap" id="app"></div>
-<script src="/app/app.js"></script>
+<script src="/app/app.js"></script><script src="/master/master.js"></script>
 <script>
-(function(){var role=get("scoopful_role");if(role!=="master"){location.replace("/go/");return;}
-document.getElementById("app").innerHTML=loadingHTML("Loading everything…");
+(function(){if(!guardMaster())return;
+document.getElementById("app").innerHTML=loadingHTML("Loading your business…");
 loadDash(function(d){
-  var p=d.pnl,c=d.cash.month,L=d.leads,o=d.ops||{};
-  var revSeries=(p.revSeries||[]).filter(function(x){return x.v;}).slice(-8).map(function(x){return{label:x.m.split(" ")[0],v:x.v};});
-  var cashSeries=d.cash.series.filter(function(x){return x.in||x.net;}).slice(-8).map(function(x){return{label:x.m.split(" ")[0],v:x.net};});
-  var leadSeries=L.series.slice(-10).map(function(x){return{label:"",v:x.v};});
-  function C(cls,inner){return '<div class="card reveal '+cls+'">'+inner+'</div>';}
-  var h='<h1>Master control</h1><p class="hi">'+esc(d.date)+' · updated '+esc(d.time)+' · refreshes through the day</p>';
+  var p=d.pnl||{},c=(d.cash&&d.cash.month)||{},L=d.leads||{},o=d.ops||{},st=d.stock||{},rv=d.reviews||{};
+  var opsLine = o.onDuty ? (esc(o.place||"on duty")) : "Not punched in";
+  var opsSub  = o.onDuty ? ((o.done||0)+" of "+(o.total||0)+" jobs · "+Math.floor((o.mins||0)/60)+"h "+((o.mins||0)%60)+"m") : "Naveen hasn't started";
+  function tile(href,ic,icCls,title,val,sub,cls){
+    return '<a class="tile reveal '+(cls||"")+'" href="'+href+'"><span class="go">›</span>'+
+      '<div class="ic '+icCls+'">'+ic+'</div><p class="tl">'+title+'</p>'+
+      '<div class="tv">'+val+'</div><div class="ts">'+sub+'</div></a>';
+  }
+  var h='';
+  h+='<div class="mhero reveal">'+
+      '<video src="/vid/scoopy-scoop.mp4" poster="/vid/scoopy-scoop.jpg" autoplay muted loop playsinline></video>'+
+      '<div class="eyebrow">Master control</div><h1>Hi Revanth 👋</h1>'+
+      '<div class="msub">Your whole business, tap into any part.</div>'+
+      '<div class="live"><span class="dot"></span>'+esc(d.date)+' · '+esc(d.time)+'</div></div>';
 
-  // Operations
-  h+='<div class="sec">Operations — live</div>';
-  if(o.onDuty){
-    h+='<div class="card reveal full tap" id="opsCard"><p class="k">Naveen · on duty</p><div class="big sm">'+esc(o.place||"—")+'</div>'+
-      '<div class="sub">In '+esc(o.inAt||"—")+' · '+Math.floor((o.mins||0)/60)+'h '+((o.mins||0)%60)+'m worked</div>'+
-      '<div class="row" style="margin-top:8px"><span>Doing now</span><b>'+esc(o.current||"between jobs")+'</b></div>'+
-      '<div class="row"><span>Jobs done</span><b>'+(o.done||0)+' of '+(o.total||0)+'</b></div>'+
-      (o.left?'<div class="row"><span>Not done</span><b class="neg">'+o.left+'</b></div>':'')+
-      (o.askWaiting?'<div class="row"><span>Waiting</span><b class="neg">must answer where he is</b></div>':'')+'</div>';
-  } else h+='<div class="card reveal full"><p class="k">Naveen</p><div class="big sm">Not punched in</div></div>';
-
-  // Sales
-  h+='<div class="sec">Sales</div><div class="grid">';
-  h+='<div class="card reveal tap" id="salesCard"><p class="k">This month ('+esc(p.monthLabel)+')</p><div class="big">'+rupee(p.revenue)+'</div><div class="sub">year '+rupee(p.fy.revenue)+'</div></div>';
-  h+=C("","<p class=\"k\">Gross margin</p><div class=\"big\">"+(p.grossMargin||"—")+"</div><div class=\"sub\">gross "+rupee(p.grossProfit)+"</div>");
-  h+='<div class="card reveal full"><p class="k">Revenue by month</p>'+bars(revSeries,{color:"var(--purple2)"})+'</div></div>';
-
-  // P&L
-  h+='<div class="sec">Profit &amp; loss ('+esc(p.monthLabel)+')</div><div class="card reveal full tap" id="pnlCard">';
-  [["Total revenue",p.revenue],["Direct costs",p.directCosts==null?null:-p.directCosts],["Gross profit",p.grossProfit],["Operating expenses",p.opex==null?null:-p.opex],["Net profit",p.netProfit]].forEach(function(r){
-    h+='<div class="row"><span>'+r[0]+'</span><b class="'+cls(r[1])+'">'+rupee(r[1])+'</b></div>';});
-  h+='<div class="sub">Tap for the full breakdown and the year</div></div>';
-
-  // Cash
-  h+='<div class="sec">Cash</div><div class="grid">';
-  h+=C("","<p class=\"k\">In ("+esc(c.m)+")</p><div class=\"big\">"+rupee(c.in)+"</div>");
-  h+=C("","<p class=\"k\">Out</p><div class=\"big\">"+rupee(c.out)+"</div><div class=\"sub\">net <b class=\""+cls(c.net)+"\">"+rupee(c.net)+"</b></div>");
-  h+='<div class="card reveal full"><p class="k">Net each month</p>'+bars(cashSeries,{color:"var(--purple2)"})+'</div></div>';
-
-  // Leads
-  h+='<div class="sec">Leads</div><div class="grid">';
-  h+='<div class="card reveal tap" id="leadCard"><p class="k">Avg per day</p><div class="big">'+(L.perDay==null?"—":L.perDay)+'</div><div class="sub">4-wk '+(L.perDay4w==null?"—":L.perDay4w)+"/day</div></div>";
-  h+=C("","<p class=\"k\">This week</p><div class=\"big\">"+(L.thisWeek==null?"—":L.thisWeek)+"</div><div class=\"sub\">to call: "+(L.toCall==null?"—":L.toCall)+"</div>");
-  h+='<div class="card reveal full"><p class="k">Leads each week</p>'+line(leadSeries,{color:"var(--mango)"})+'</div></div>';
-
-  // Inventory
-  h+='<div class="sec">Inventory</div><div class="card reveal full"><p class="k">Used this month</p>';
-  (d.stock.usedThisMonth||[]).forEach(function(s){h+='<div class="row"><span>'+esc(s.name)+'</span><b>'+num(s.v)+'</b></div>';});
-  h+='<div class="sub">Last stock count: '+(d.stock.lastCount||"—")+'</div></div>';
-
-  // Marketing
-  h+='<div class="sec">Marketing</div><div class="grid">';
-  h+=C("","<p class=\"k\">Google rating</p><div class=\"big\">"+(d.reviews.rating||"—")+" ★</div><div class=\"sub\">"+(d.reviews.count||"")+" reviews</div>");
-  h+=C("connect","<p class=\"k\">Website traffic</p><div class=\"big sm\">Connecting…</div><div class=\"sub\">visitors & sources soon</div>");
-  h+=C("connect","<p class=\"k\">Instagram</p><div class=\"big sm\">Connecting…</div><div class=\"sub\">followers & reach soon</div>");
+  h+='<div class="tiles">';
+  h+=tile("/master/operations.html","🟢","ops","Operations — live",opsLine,opsSub,"wide hot");
+  h+=tile("/master/sales.html","💸","sales","Sales",rupee(p.revenue),"this month · "+esc(p.monthLabel||""));
+  h+=tile("/master/pnl.html","📊","pnl","Profit &amp; Loss",rupee(p.netProfit),"net · margin "+(p.netMargin||"—"));
+  h+=tile("/master/cash.html","🏦","cash","Cash",rupee(c.net),"net this month");
+  h+=tile("/master/leads.html","🧲","leads","Leads",(L.thisWeek==null?"—":L.thisWeek),"this week · "+(L.toCall==null?0:L.toCall)+" to call");
+  h+=tile("/master/inventory.html","📦","inv","Inventory",(st.lastCount?"Counted":"—"),"last count "+esc(st.lastCount||"—"));
+  h+=tile("/master/marketing.html","⭐","mkt","Marketing",(rv.rating||"—")+" ★",(rv.count||0)+" Google reviews","wide");
   h+='</div>';
-  h+='<p class="hi" style="margin-top:22px">Coming next: live 15-min sales (per item, order value, timings), website &amp; Instagram, and inventory-vs-sales variance.</p>';
+  h+='<p class="note" style="margin-top:16px">Every tile opens its own page with the full detail. Sales &amp; P&amp;L refresh 4× a day from Petpooja.</p>';
 
   var app=document.getElementById("app");app.innerHTML=h;animate(app);
-  var byId=function(i){return document.getElementById(i);};
-  if(byId("opsCard"))byId("opsCard").onclick=function(){drawer("Naveen — today",
-    '<div class="card"><div class="row"><span>Place</span><b>'+esc(o.place||"—")+'</b></div><div class="row"><span>In at</span><b>'+esc(o.inAt||"—")+'</b></div><div class="row"><span>Worked</span><b>'+Math.floor((o.mins||0)/60)+'h '+((o.mins||0)%60)+'m</b></div><div class="row"><span>Doing now</span><b>'+esc(o.current||"between jobs")+'</b></div><div class="row"><span>Done</span><b>'+(o.done||0)+' of '+(o.total||0)+'</b></div></div><p class="hi">The full task-by-task list opens here in the next update.</p>');};
-  if(byId("salesCard"))byId("salesCard").onclick=function(){drawer("Sales — "+p.monthLabel,
-    '<div class="card">'+((p.byStream||[]).map(function(s){return '<div class="row"><span>'+esc(s.name)+'</span><b>'+rupee(s.v)+'</b></div>';}).join(""))+'</div><div class="sec">By month</div><div class="card">'+((p.revSeries||[]).filter(function(x){return x.v;}).map(function(x){return '<div class="row"><span>'+esc(x.m)+'</span><b>'+rupee(x.v)+'</b></div>';}).join(""))+'</div>');};
-  if(byId("pnlCard"))byId("pnlCard").onclick=function(){drawer("P&L — "+p.monthLabel,
-    '<div class="card">'+[["Total revenue",p.revenue],["Direct costs",p.directCosts==null?null:-p.directCosts],["Gross profit",p.grossProfit],["Gross margin",p.grossMargin],["Operating expenses",p.opex==null?null:-p.opex],["EBITDA",p.ebitda],["Net profit",p.netProfit],["Net margin",p.netMargin]].map(function(r){var v=typeof r[1]==="number"?rupee(r[1]):(r[1]||"—");return '<div class="row"><span>'+r[0]+'</span><b class="'+(typeof r[1]==="number"?cls(r[1]):"")+'">'+v+'</b></div>';}).join("")+'</div><div class="sec">Year so far</div><div class="card"><div class="row"><span>Revenue</span><b>'+rupee(p.fy.revenue)+'</b></div><div class="row"><span>Net profit</span><b class="'+cls(p.fy.netProfit)+'">'+rupee(p.fy.netProfit)+'</b></div></div>');};
-  if(byId("leadCard"))byId("leadCard").onclick=function(){drawer("Leads",
-    '<div class="card"><div class="row"><span>This week</span><b>'+(L.thisWeek||0)+'</b></div><div class="row"><span>Avg/day</span><b>'+(L.perDay||0)+'</b></div><div class="row"><span>To call back</span><b>'+(L.toCall||0)+'</b></div><div class="row"><span>Open chats waiting</span><b>'+(L.waiting||0)+'</b></div></div><div class="sec">This week by type</div><div class="card">'+((L.byType||[]).map(function(t){return '<div class="row"><span>'+esc(t.name)+'</span><b>'+t.v+'</b></div>';}).join(""))+'</div>');};
 });})();
 </script></body></html>
