@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#4C2A72">
+<title>Scoopful — Outlet</title><link rel="stylesheet" href="/app/app.css">
+<style>
+.hero{text-align:center;padding:14px 0 6px}
+.hero img.sc{width:104px;animation:bob 2s var(--ease) infinite}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px 16px;text-align:center;box-shadow:var(--sh-1);
+  transition:transform .2s var(--ease),box-shadow .2s;cursor:pointer}
+.tile:active{transform:scale(.96);box-shadow:var(--sh-2)}
+.tile .emo{font-size:38px;line-height:1;margin-bottom:8px}
+.tile .t{font-family:"Baloo 2";color:var(--purple);font-size:17px}
+.tile .d{color:var(--muted);font-size:12px;font-weight:600;margin-top:3px}
+.vid{width:100%;border-radius:14px;margin:6px 0;background:#000}
+.vgrp{font-family:"Baloo 2";color:var(--purple);margin:14px 0 4px}
+.lang{display:flex;gap:8px;flex-wrap:wrap}
+.lang a{flex:1;min-width:90px;text-align:center;text-decoration:none;background:var(--lilac);color:var(--purple);font-weight:800;border-radius:12px;padding:12px 8px}
+.about p{margin:10px 0}
+.about b{color:var(--purple)}
+</style></head><body>
+<div class="top"><div class="brand">Scoop<b>ful</b></div><a class="lo" href="/go/" style="text-decoration:none">Switch user</a></div>
+<div class="wrap">
+  <div class="hero reveal"><img class="sc" src="/img/scoopy/cheer.png" alt=""><h1>Hi team! 🍦</h1><p class="hi">Pick what you need</p></div>
+  <div class="menu">
+    <div class="tile reveal" id="t-daily"><div class="emo">✅</div><div class="t">Daily check</div><div class="d">Open & close tasks</div></div>
+    <div class="tile reveal" id="t-recipe"><div class="emo">📖</div><div class="t">Recipe book</div><div class="d">Scoops & sundaes</div></div>
+    <div class="tile reveal" id="t-train"><div class="emo">🎬</div><div class="t">Self training</div><div class="d">Videos & cards</div></div>
+    <div class="tile reveal" id="t-about"><div class="emo">💜</div><div class="t">About Scoopful</div><div class="d">What we stand for</div></div>
+  </div>
+</div>
+<script src="/app/app.js"></script>
+<script>
+animate(document);
+var V="/training/video/";
+document.getElementById("t-train").onclick=function(){drawer("Self training",
+  '<div class="vgrp">Basics 1 — clean, cold, weigh</div><div class="lang"><a href="'+V+'scoopful-basics-1-en.mp4">English</a><a href="'+V+'scoopful-basics-1-hi.mp4">हिंदी</a><a href="'+V+'scoopful-basics-1-kn.mp4">ಕನ್ನಡ</a></div>'+
+  '<div class="vgrp">Basics 2 — make, serve, close</div><div class="lang"><a href="'+V+'scoopful-basics-2-en.mp4">English</a><a href="'+V+'scoopful-basics-2-hi.mp4">हिंदी</a><a href="'+V+'scoopful-basics-2-kn.mp4">ಕನ್ನಡ</a></div>'+
+  '<div class="vgrp">Picture cards</div><div class="lang"><a href="/training/cards.html">Open the cards</a></div>');};
+document.getElementById("t-about").onclick=function(){drawer("About Scoopful",
+  '<div class="about"><p><b>Pure magic in every scoop.</b> Scoopful is a small-batch ice cream brand from Bengaluru, started in March 2025.</p>'+
+  '<p><b>What we stand for</b><br>Real ingredients, no shortcuts. Van Houten cocoa, real Alphonso mango, no fake flavour or colour where we say so. Clean counters, cold freezers, every single day.</p>'+
+  '<p><b>How we serve</b><br>Always in cups, never rushed. Right scoop weight, neat cup, a sticker and a smile. If we are unsure, we say "let me check" — we never guess.</p>'+
+  '<p><b>Our promise to every guest</b><br>The same quality whether it is busy or quiet, whether someone is watching or not.</p>'+
+  '<p><b>Reach us</b><br>Call 9019414130 · Instagram @Scoopfulicecream</p></div>');};
+document.getElementById("t-recipe").onclick=function(){drawer("Recipe book",
+  '<div class="load" style="padding:30px 0"><img src="/img/scoopy/sit.png" alt="" style="width:90px"><div>The recipe book with every scoop &amp; sundae and photos is being set up — ready in the next update.</div></div>');};
+document.getElementById("t-daily").onclick=function(){drawer("Daily check",
+  '<div class="load" style="padding:30px 0"><img src="/img/scoopy/sit.png" alt="" style="width:90px"><div>Your daily open &amp; close checklist is being set up here — ready in the next update.</div></div>');};
+</script></body></html>
