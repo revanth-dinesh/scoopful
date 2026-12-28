@@ -28,7 +28,7 @@ function go(S,d){
   // ---- by flavour / SKU ----
   var byName={}; items.forEach(function(r){var k=r.item_name;if(!byName[k])byName[k]={name:k,cat:r.cat,qty:0,net:0,cost:0};
     byName[k].qty+=r.qty||0;byName[k].net+=r.net||0;byName[k].cost+=r.cost||0;});
-  var skus=Object.keys(byName).map(function(k){var o=byName[k];o.mpct=o.net?Math.round((o.net-o.cost)/o.net*100):null;return o;});
+  var skus=Object.keys(byName).map(function(k){var o=byName[k];o.mpct=o.cost>0&&o.net?Math.round((o.net-o.cost)/o.net*100):null;return o;});
   var catsum={}; skus.forEach(function(o){var c=o.cat||"Other";if(!catsum[c])catsum[c]={qty:0,net:0};catsum[c].qty+=o.qty;catsum[c].net+=o.net;});
   h+='<div class="sec">By type</div><div class="card dl reveal full">';
   Object.keys(catsum).forEach(function(c){h+=drow(c,rupee(catsum[c].net),null,null);});
