@@ -33,7 +33,9 @@ loadDash(function(d){
   if(used.length)used.forEach(function(s){h+='<div class="row"><span>'+esc(s.name)+'</span><b>'+num(s.v)+'</b></div>';});
   else h+='<div class="sub">No usage recorded yet.</div>';
   h+='<div class="sub">Last stock count: '+(d.stock.lastCount||"—")+'</div></div>';
+  h+='<div class="sec">📷 Order photos today</div><div class="card reveal full" id="photos"><div class="sub">Loading photos…</div></div>';
   var app=document.getElementById("app");app.innerHTML=h;animate(app);
+  loadPhotos(function(ph){var el=document.getElementById("photos");if(el){el.innerHTML=photoGrid(ph);animate(el);}});
   app.querySelector(".tap").onclick=function(){drawer("Sales detail — "+p.monthLabel,
     '<div class="card">'+( (p.byStream||[]).map(function(s){return '<div class="row"><span>'+esc(s.name)+'</span><b>'+rupee(s.v)+'</b></div>';}).join("") )+'</div>'+
     '<div class="sec">Revenue by month</div><div class="card">'+revRows+'</div>');};

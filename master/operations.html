@@ -23,6 +23,7 @@ loadDash(function(d){
   } else {
     h+=statHero("p","Naveen","Not punched in","he hasn\u2019t started today",[]);
   }
+  h+='<div class="sec">📷 Order photos today</div><div class="card reveal full" id="photos"><div class="sub">Loading photos…</div></div>';
   h+=lock("Deeper operations — tap into everything live",
     ["Every task today — completed and pending, one by one, with times",
      "Each outlet\u2019s daily check — opening, closing, freezer temp, order photos",
@@ -32,5 +33,6 @@ loadDash(function(d){
      "Alerts the moment a check is missed or a freezer runs warm"],
     "feed the Daily Report task list and attendance check-ins into the dashboard (the data is already collected in the ops sheet — it needs reading into the app).");
   var app=document.getElementById("app");app.innerHTML=h;animate(app);
+  loadPhotos(function(ph){var el=document.getElementById("photos");if(el){el.innerHTML=photoGrid(ph);animate(el);}});
 });})();
 </script></body></html>

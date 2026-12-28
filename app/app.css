@@ -77,3 +77,10 @@ svg .bar{transform-origin:bottom;animation:grow .7s var(--ease) both}
 .seg{display:flex;gap:6px;background:var(--lilac);padding:5px;border-radius:14px;margin:4px 0 14px;overflow-x:auto}
 .seg button{flex:1;white-space:nowrap;border:0;background:transparent;color:var(--purple);font:inherit;font-weight:800;font-size:13px;padding:9px 12px;border-radius:10px;transition:all .2s}
 .seg button.on{background:#fff;color:var(--purple);box-shadow:var(--sh-1)}
+/* order-photo gallery */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.pcell{display:block;border-radius:14px;overflow:hidden;background:var(--lilac);box-shadow:var(--sh-1);text-decoration:none;color:inherit}
+.pcell img{width:100%;height:118px;object-fit:cover;display:block;background:var(--lilac)}
+.pcell .pmeta{padding:6px 9px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px}
+.pcell .pmeta b{color:var(--purple);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcell .pmeta span{color:var(--muted);font-weight:700;white-space:nowrap}

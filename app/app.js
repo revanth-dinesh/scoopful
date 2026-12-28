@@ -55,6 +55,23 @@ function loadDash(cb){var pin=get("scoopful_pin");
   fetch(ATT+"?action=dash&pin="+encodeURIComponent(pin),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j.ok)throw 0;store("sc_dash",{pin:pin,data:j,t:Date.now()});cb(j,false);})
     .catch(function(){if(!(c&&c.pin===pin))document.getElementById("app").innerHTML='<div class="load"><img src="'+SCOOPY.sit+'" alt=""><div>No internet. Pull down to try again.</div></div>';});}
 
+/* ---- order photos (staff uploads, master/family only) ---- */
+function driveThumb(u){var m=String(u||"").match(/[-\w]{25,}/);return m?("https://drive.google.com/thumbnail?id="+m[0]+"&sz=w600"):u;}
+function loadPhotos(cb){var pin=get("scoopful_pin");
+  fetch(ATT+"?action=photos&pin="+encodeURIComponent(pin),{cache:"no-store"}).then(function(r){return r.json();})
+    .then(function(j){cb(j&&j.ok?(j.photos||[]):[]);}).catch(function(){cb([]);});}
+function photoGrid(photos){
+  if(!photos||!photos.length)return '<div class="sub">No order photos yet today — staff add them from the app.</div>';
+  var td=new Date().toLocaleDateString("en-GB",{timeZone:"Asia/Kolkata"});
+  var today=photos.filter(function(p){try{return new Date(p.when).toLocaleDateString("en-GB",{timeZone:"Asia/Kolkata"})===td;}catch(e){return false;}});
+  var list=today.length?today:photos.slice(0,12),h="";
+  if(!today.length)h+='<div class="sub" style="margin-bottom:8px">No uploads yet today — showing the latest.</div>';
+  h+='<div class="pgrid">';
+  list.forEach(function(p){h+='<a class="pcell" href="'+esc(p.url)+'" target="_blank" rel="noopener">'+
+    '<img loading="lazy" src="'+esc(driveThumb(p.url))+'" alt=""><div class="pmeta"><b>'+esc(p.place||"")+'</b><span>'+esc(p.time||p.date||"")+'</span></div></a>';});
+  return h+'</div>';
+}
+
 /* ---- in-app updates ---- */
 /* Web pages load live, so content changes appear instantly. appinfo.json lets the
    app (a) flash "Updated" when the web build bumps, and (b) show an Update banner
