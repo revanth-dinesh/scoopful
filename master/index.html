@@ -2,40 +2,182 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#4C2A72">
 <title>Scoopful — Master</title>
-<link rel="stylesheet" href="/app/app.css"><link rel="stylesheet" href="/master/master.css"></head><body>
-<div class="top"><div class="brand">Scoop<b>ful</b> · Master</div><button class="lo" onclick="logout()">Log out</button></div>
-<div class="wrap" id="app"></div>
+<link rel="stylesheet" href="/app/app.css"><link rel="stylesheet" href="/master/master.css">
+<style>
+/* ===== clean · bold · fast SPA shell (brand colours) ===== */
+:root{ --bar-h:64px; }
+body{ background:#F7F5FB; }
+.appbar{ position:sticky;top:0;z-index:30;background:linear-gradient(120deg,#4C2A72,#7B4BA8 70%,#8E54B8);color:#fff;
+  padding:14px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 6px 20px rgba(76,42,114,.22);
+  -webkit-backdrop-filter:saturate(160%) blur(12px);backdrop-filter:saturate(160%) blur(12px); }
+.appbar .b1{ font-family:"Baloo 2";font-weight:800;font-size:19px;letter-spacing:-.2px;display:flex;align-items:center;gap:8px }
+.appbar .b1 b{ color:var(--mango2) }
+.appbar .lo{ font-size:12px;padding:8px 13px }
+.view{ max-width:820px;margin:0 auto;padding:16px 16px calc(var(--bar-h) + 30px); }
+.view.swap{ animation:vin .26s cubic-bezier(.22,1,.36,1) both }
+@keyframes vin{ from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+
+/* big bold hero number card */
+.kpi{ background:#fff;border:1px solid #efe8f8;border-radius:24px;padding:20px;box-shadow:0 1px 2px rgba(76,42,114,.05),0 14px 30px -14px rgba(76,42,114,.2);margin-bottom:14px }
+.kpi .lbl{ color:var(--muted);font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.6px }
+.kpi .val{ font-family:"Baloo 2";font-size:42px;line-height:1.02;letter-spacing:-1.4px;color:var(--ink);margin-top:6px;font-variant-numeric:tabular-nums }
+.kpi .val.p{ color:var(--purple) }
+.kpi .dlt{ display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:13px;margin-top:8px;padding:4px 10px;border-radius:20px }
+.kpi .dlt.up{ background:#E9F7EC;color:#2F8A43 } .kpi .dlt.dn{ background:#FBE7E7;color:#E04848 }
+
+/* stat grid — spacious */
+.sg{ display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px }
+.sg .s{ background:#fff;border:1px solid #efe8f8;border-radius:20px;padding:15px 16px;box-shadow:0 1px 2px rgba(76,42,114,.04),0 10px 24px -14px rgba(76,42,114,.18) }
+.sg .s .k{ color:var(--muted);font-weight:800;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px }
+.sg .s .v{ font-family:"Baloo 2";font-size:26px;letter-spacing:-.6px;color:var(--ink);margin-top:4px;font-variant-numeric:tabular-nums }
+.sg .s .v.p{ color:var(--purple) } .sg .s .v.neg{ color:var(--red) } .sg .s .v.pos{ color:var(--green) }
+.sg .s .sub{ color:var(--muted);font-weight:700;font-size:12px;margin-top:3px }
+.sg .s.full{ grid-column:1/-1 }
+.sg .s.tap{ cursor:pointer;transition:transform .2s var(--ease) } .sg .s.tap:active{ transform:scale(.98) }
+
+.title{ font-family:"Baloo 2";font-size:22px;color:var(--purple);letter-spacing:-.4px;margin:8px 2px 4px }
+.sub2{ color:var(--muted);font-weight:700;font-size:13px;margin:0 2px 14px }
+.h2{ font-family:"Baloo 2";font-size:16px;color:var(--ink);letter-spacing:-.2px;margin:22px 4px 10px;display:flex;align-items:center;justify-content:space-between }
+.h2 .more{ color:var(--purple);font-weight:800;font-size:12.5px;background:var(--lilac);padding:4px 10px;border-radius:20px;text-decoration:none }
+.listcard{ background:#fff;border:1px solid #efe8f8;border-radius:20px;padding:6px 16px;box-shadow:0 1px 2px rgba(76,42,114,.04),0 10px 24px -16px rgba(76,42,114,.16) }
+
+/* skeleton shimmer */
+.sk{ background:linear-gradient(100deg,#eee7f6 30%,#f6f1fc 50%,#eee7f6 70%);background-size:200% 100%;animation:shim 1.25s infinite;border-radius:16px }
+@keyframes shim{ to{background-position:-200% 0} }
+.sk-kpi{ height:120px;border-radius:24px;margin-bottom:14px }
+.sk-s{ height:92px;border-radius:20px }
+
+/* bottom tab bar */
+.tabbar{ position:fixed;left:0;right:0;bottom:0;z-index:40;height:var(--bar-h);
+  background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);
+  border-top:1px solid #ece3f6;display:flex;padding-bottom:env(safe-area-inset-bottom) }
+.tabbar a{ flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  text-decoration:none;color:var(--muted);font-weight:800;font-size:10.5px;letter-spacing:.2px;position:relative;transition:color .2s }
+.tabbar a .ti{ font-size:21px;line-height:1;transition:transform .2s var(--ease);filter:grayscale(1) opacity(.6) }
+.tabbar a.on{ color:var(--purple) } .tabbar a.on .ti{ filter:none;transform:translateY(-1px) scale(1.08) }
+.tabbar a.on::before{ content:"";position:absolute;top:0;width:26px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--purple),var(--mango)) }
+
+/* pills / chips row */
+.chips2{ display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;-ms-overflow-style:none;scrollbar-width:none }
+.chips2::-webkit-scrollbar{ display:none }
+.chips2 .c{ white-space:nowrap;background:#fff;border:1px solid #ece3f6;color:var(--purple);font-weight:800;font-size:13px;padding:8px 14px;border-radius:20px;box-shadow:var(--sh-1) }
+</style></head><body>
+<div class="appbar"><div class="b1">Scoop<b>ful</b></div><button class="lo lo2" onclick="logout()">Log out</button></div>
+<div class="view" id="app"></div>
+<nav class="tabbar" id="tabs"></nav>
+
 <script src="/app/app.js"></script><script src="/master/master.js"></script>
 <script>
-(function(){if(!guardMaster())return;
-document.getElementById("app").innerHTML=loadingHTML("Loading your business…");
-loadDash(function(d){
-  var p=d.pnl||{},c=(d.cash&&d.cash.month)||{},L=d.leads||{},o=d.ops||{},st=d.stock||{},rv=d.reviews||{};
-  var opsLine = o.onDuty ? (esc(o.place||"on duty")) : "Not punched in";
-  var opsSub  = o.onDuty ? ((o.done||0)+" of "+(o.total||0)+" jobs · "+Math.floor((o.mins||0)/60)+"h "+((o.mins||0)%60)+"m") : "Naveen hasn't started";
-  function tile(href,ic,icCls,title,val,sub,cls){
-    return '<a class="tile reveal '+(cls||"")+'" href="'+href+'"><span class="go">›</span>'+
-      '<div class="ic '+icCls+'">'+ic+'</div><p class="tl">'+title+'</p>'+
-      '<div class="tv">'+val+'</div><div class="ts">'+sub+'</div></a>';
-  }
-  var h='';
-  h+='<div class="mhero reveal">'+
-      '<video src="/vid/scoopy-scoop.mp4" poster="/vid/scoopy-scoop.jpg" autoplay muted loop playsinline></video>'+
-      '<div class="eyebrow">Master control</div><h1>Hi Revanth 👋</h1>'+
-      '<div class="msub">Your whole business, tap into any part.</div>'+
-      '<div class="live"><span class="dot"></span>'+esc(d.date)+' · '+esc(d.time)+'</div></div>';
+(function(){ if(!guardMaster()) return;
+var D=null, PH=null, VIEW="home";
+var TABS=[["home","🏠","Home"],["sales","🍨","Sales"],["ops","🟢","Ops"],["money","💰","Money"],["more","⋯","More"]];
+function drawTabs(){ document.getElementById("tabs").innerHTML=TABS.map(function(t){
+  return '<a href="#'+t[0]+'" class="'+(t[0]===VIEW?"on":"")+'"><span class="ti">'+t[1]+'</span>'+t[2]+'</a>';}).join(""); }
+function skeleton(){ return '<div class="sk sk-kpi"></div><div class="sg">'+
+  '<div class="sk sk-s"></div><div class="sk sk-s"></div><div class="sk sk-s"></div><div class="sk sk-s"></div></div>'+
+  '<div class="sk sk-kpi" style="height:200px;margin-top:14px"></div>'; }
+var money=function(n){return rupee(n);};
 
-  h+='<div class="tiles">';
-  h+=tile("/master/operations.html","🟢","ops","Operations — live",opsLine,opsSub,"wide hot");
-  h+=tile("/master/sales.html","💸","sales","Sales",rupee(p.revenue),"this month · "+esc(p.monthLabel||""));
-  h+=tile("/master/pnl.html","📊","pnl","Profit &amp; Loss",rupee(p.netProfit),"net · margin "+(p.netMargin||"—"));
-  h+=tile("/master/cash.html","🏦","cash","Cash",rupee(c.net),"net this month");
-  h+=tile("/master/leads.html","🧲","leads","Leads",(L.thisWeek==null?"—":L.thisWeek),"this week · "+(L.toCall==null?0:L.toCall)+" to call");
-  h+=tile("/master/inventory.html","📦","inv","Inventory",(st.lastCount?"Counted":"—"),"last count "+esc(st.lastCount||"—"));
-  h+=tile("/master/marketing.html","⭐","mkt","Marketing",(rv.rating||"—")+" ★",(rv.count||0)+" Google reviews","wide");
+/* ---------- renderers ---------- */
+function rHome(){
+  var p=D.pnl||{}, c=(D.cash&&D.cash.month)||{}, L=D.leads||{}, o=D.ops||{};
+  var sd=D.salesDetail, net=sd&&sd.mtd?(sd.mtd.orders||[]).reduce(function(s,x){return s+(x.net||0);},0):null;
+  var h='<div class="title">Hi Revanth 👋</div><div class="sub2">'+esc(D.date)+' · '+esc(D.time)+' · live</div>';
+  // operations live strip
+  h+='<div class="kpi" style="background:linear-gradient(135deg,#F0FAF4,#fff);border-color:#d7eede">'+
+     '<div class="lbl" style="color:#2F8A43">Operations — live</div>'+
+     '<div class="val" style="font-size:30px;color:#1E8C73">'+(o.onDuty?esc(o.place||"On duty"):"Not punched in")+'</div>'+
+     '<div class="sub2" style="margin:8px 0 0">'+(o.onDuty?((o.done||0)+" of "+(o.total||0)+" jobs · "+Math.floor((o.mins||0)/60)+"h "+((o.mins||0)%60)+"m"):"Naveen hasn\u2019t started today")+'</div></div>';
+  h+='<div class="sg">';
+  h+='<div class="s tap" onclick="location.hash=\'sales\'"><div class="k">Sales this month</div><div class="v p">'+money(p.revenue)+'</div><div class="sub">tap for every flavour</div></div>';
+  h+='<div class="s tap" onclick="location.hash=\'money\'"><div class="k">Net profit</div><div class="v '+cls(p.netProfit)+'">'+money(p.netProfit)+'</div><div class="sub">margin '+(p.netMargin||"—")+'</div></div>';
+  h+='<div class="s"><div class="k">Cash this month</div><div class="v '+cls(c.net)+'">'+money(c.net)+'</div><div class="sub">in '+money(c.in)+'</div></div>';
+  h+='<div class="s tap" onclick="location.hash=\'more\'"><div class="k">Leads this week</div><div class="v p">'+(L.thisWeek==null?"—":L.thisWeek)+'</div><div class="sub">'+(L.toCall==null?0:L.toCall)+' to call</div></div>';
   h+='</div>';
-  h+='<p class="note" style="margin-top:16px">Every tile opens its own page with the full detail. Sales &amp; P&amp;L refresh 4× a day from Petpooja.</p>';
+  if(sd&&sd.mtd){ var cats=sd.mtd.cats||[]; h+='<div class="h2">Scoopful net this month</div><div class="listcard">';
+    cats.forEach(function(x){h+='<div class="row"><span>'+esc(x.cat)+'</span><b>'+money(x.net)+'</b></div>';});
+    h+='<div class="row"><span><b>Total</b></span><b>'+money(net)+'</b></div></div>'; }
+  return h;
+}
+function rSales(){
+  var sd=D.salesDetail;
+  if(!sd||!sd.mtd) return '<div class="title">Sales</div><div class="listcard" style="padding:18px"><div class="sub2" style="margin:0">Sales detail is syncing from the next Petpooja pull.</div></div>';
+  var M=sd.mtd, items=M.items||[], ord=M.orders||[], hourly=M.hourly||[], monthly=sd.monthly||[];
+  var sum=function(a,f){return a.reduce(function(s,x){return s+(f(x)||0);},0);};
+  var totNet=sum(ord,function(x){return x.net;}),totOrd=sum(ord,function(x){return x.orders;}),totItems=sum(ord,function(x){return x.items;});
+  var h='<div class="title">Sales</div><div class="sub2">This month · '+esc(M.from)+' → '+esc(M.to)+'</div>';
+  h+='<div class="kpi"><div class="lbl">Scoopful net this month</div><div class="val p">'+money(totNet)+'</div>'+
+     '<div class="sub2" style="margin:10px 0 0">Avg order '+money(totOrd?totNet/totOrd:0)+' · '+(totOrd?(totItems/totOrd).toFixed(2):"0")+' items/order · '+num(totOrd)+' orders</div></div>';
+  // per outlet
+  h+='<div class="h2">By outlet</div><div class="sg">';
+  ord.slice().sort(function(a,b){return b.net-a.net;}).forEach(function(o){var a=o.orders?o.net/o.orders:0;
+    h+='<div class="s"><div class="k">'+esc(o.outlet)+'</div><div class="v p">'+money(o.net)+'</div><div class="sub">'+num(o.orders)+' orders · AOV '+money(a)+'</div></div>';});
+  h+='</div>';
+  // SKU
+  var byN={}; items.forEach(function(r){var k=r.item_name;if(!byN[k])byN[k]={name:k,qty:0,net:0,mw:0,has:false};byN[k].qty+=r.qty||0;byN[k].net+=r.net||0;if(r.margin_pct!=null){byN[k].mw+=(r.margin_pct*(r.net||0));byN[k].has=true;}});
+  var skus=Object.keys(byN).map(function(k){var o=byN[k];o.mpct=o.has&&o.net?Math.round(o.mw/o.net):null;return o;}).sort(function(a,b){return b.net-a.net;});
+  var mx=Math.max.apply(null,skus.map(function(o){return o.net;}).concat([1]));
+  h+='<div class="h2">Every flavour &amp; sundae <span style="font-weight:700;color:var(--muted);font-size:12px">margin %</span></div><div class="listcard dl">';
+  skus.forEach(function(o){var mc=o.mpct==null?"":o.mpct<35?"neg":o.mpct>=55?"pos":"";
+    h+='<div class="row"><span>'+esc(o.name)+' <span class="pct" style="color:var(--muted)">×'+num(o.qty)+'</span></span><span class="pct '+mc+'">'+(o.mpct==null?"—":o.mpct+"%")+'</span><b>'+money(o.net)+'</b></div>'+
+       '<div class="meter"><i style="width:'+Math.max(2,o.net/mx*100)+'%"></i></div>';});
+  h+='</div>';
+  // busiest hours
+  var hb={}; hourly.forEach(function(r){hb[r.hour]=(hb[r.hour]||0)+(r.net||0);});
+  var hrs=[]; for(var H=9;H<=23;H++){hrs.push({label:(H%12||12)+(H<12?"a":"p"),v:Math.round(hb[H]||0)});}
+  h+='<div class="h2">Busiest hours</div><div class="listcard" style="padding:14px 16px">'+bars(hrs,{color:"var(--mango)"})+'</div>';
+  // months
+  var mm={}; monthly.forEach(function(r){mm[r.month]=(mm[r.month]||0)+(r.net||0);}); var mk=Object.keys(mm).sort();
+  var MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  h+='<div class="h2">Month by month</div><div class="listcard" style="padding:14px 16px">'+bars(mk.map(function(k){return{label:MN[+k.split("-")[1]-1],v:Math.round(mm[k])};}),{color:"var(--purple2)"})+'</div>';
+  return h;
+}
+function rOps(){
+  var o=D.ops||{};
+  var h='<div class="title">Operations</div><div class="sub2">Live · '+esc(D.time)+'</div>';
+  if(o.onDuty){
+    h+='<div class="kpi" style="background:linear-gradient(135deg,#F0FAF4,#fff);border-color:#d7eede"><div class="lbl" style="color:#2F8A43">Naveen — on duty</div><div class="val" style="font-size:30px;color:#1E8C73">'+esc(o.place||"—")+'</div><div class="sub2" style="margin:10px 0 0">In '+esc(o.inAt||"—")+' · '+Math.floor((o.mins||0)/60)+'h '+((o.mins||0)%60)+'m worked</div></div>';
+    h+='<div class="sg"><div class="s"><div class="k">Doing now</div><div class="v" style="font-size:19px">'+esc(o.current||"between jobs")+'</div></div><div class="s"><div class="k">Jobs done</div><div class="v p">'+(o.done||0)+'/'+(o.total||0)+'</div></div></div>';
+  } else h+='<div class="kpi"><div class="lbl">Naveen</div><div class="val" style="font-size:28px">Not punched in</div></div>';
+  h+='<div class="h2">📷 Order photos today</div><div class="listcard" id="phHost" style="padding:16px"><div class="sub2" style="margin:0">Loading photos…</div></div>';
+  return h;
+}
+function rMoney(){
+  var p=D.pnl||{}, c=(D.cash&&D.cash.month)||{};
+  var h='<div class="title">Money</div><div class="sub2">'+esc(p.monthLabel||"")+'</div>';
+  h+='<div class="kpi"><div class="lbl">Net profit this month</div><div class="val '+cls(p.netProfit)+'">'+money(p.netProfit)+'</div><div class="sub2" style="margin:10px 0 0">Revenue '+money(p.revenue)+' · margin '+(p.netMargin||"—")+'</div></div>';
+  h+='<div class="h2">Profit &amp; loss</div><div class="listcard dl">';
+  [["Total revenue",p.revenue,0],["Direct costs",p.directCosts==null?null:-p.directCosts,0],["Gross profit",p.grossProfit,1],["Operating expenses",p.opex==null?null:-p.opex,0],["EBITDA",p.ebitda,0],["Net profit",p.netProfit,1]].forEach(function(r){
+    h+='<div class="row"'+(r[2]?' style="background:var(--lilac)"':'')+'><span>'+r[0]+'</span><b class="'+cls(r[1])+'">'+money(r[1])+'</b></div>';});
+  h+='</div>';
+  h+='<div class="h2">Cash</div><div class="sg"><div class="s"><div class="k">In ('+esc(c.m||"")+')</div><div class="v pos">'+money(c.in)+'</div></div><div class="s"><div class="k">Out</div><div class="v neg">'+money(c.out)+'</div></div><div class="s full"><div class="k">Net this month</div><div class="v '+cls(c.net)+'">'+money(c.net)+'</div></div></div>';
+  h+='<div class="h2">Year so far</div><div class="listcard dl"><div class="row"><span>Revenue</span><b>'+money(p.fy&&p.fy.revenue)+'</b></div><div class="row"><span>Net profit</span><b class="'+cls(p.fy&&p.fy.netProfit)+'">'+money(p.fy&&p.fy.netProfit)+'</b></div></div>';
+  return h;
+}
+function rMore(){
+  var L=D.leads||{}, st=D.stock||{}, rv=D.reviews||{};
+  var h='<div class="title">More</div><div class="sub2">Leads · Inventory · Marketing</div>';
+  h+='<div class="h2">🧲 Leads</div><div class="sg"><div class="s"><div class="k">This week</div><div class="v p">'+(L.thisWeek==null?"—":L.thisWeek)+'</div></div><div class="s"><div class="k">Avg/day</div><div class="v">'+(L.perDay==null?"—":L.perDay)+'</div></div><div class="s"><div class="k">To call back</div><div class="v">'+(L.toCall==null?"—":L.toCall)+'</div></div><div class="s"><div class="k">Open chats</div><div class="v">'+(L.waiting==null?"—":L.waiting)+'</div></div></div>';
+  h+='<div class="h2">📦 Inventory</div><div class="listcard dl">';
+  (st.usedThisMonth||[]).forEach(function(s){h+='<div class="row"><span>'+esc(s.name)+'</span><b>'+num(s.v)+'</b></div>';});
+  h+='<div class="row"><span>Last stock count</span><b>'+esc(st.lastCount||"—")+'</b></div></div>';
+  h+='<div class="h2">⭐ Marketing</div><div class="sg"><div class="s full"><div class="k">Google rating</div><div class="v p">'+(rv.rating||"—")+' ★</div><div class="sub">'+(rv.count||0)+' reviews · per-outlet & Instagram coming</div></div></div>';
+  return h;
+}
+var R={home:rHome,sales:rSales,ops:rOps,money:rMoney,more:rMore};
 
-  var app=document.getElementById("app");app.innerHTML=h;animate(app);
-});})();
+function render(){
+  var app=document.getElementById("app");
+  if(!D){ app.innerHTML=skeleton(); return; }
+  app.innerHTML=(R[VIEW]||rHome)();
+  app.classList.remove("swap"); void app.offsetWidth; app.classList.add("swap");
+  animate(app);
+  if(VIEW==="ops"){ loadPhotos(function(ph){PH=ph;var el=document.getElementById("phHost");if(el){el.innerHTML=photoGrid(ph);animate(el);}}); }
+}
+function route(){ var v=(location.hash||"#home").slice(1); if(!R[v])v="home"; VIEW=v; drawTabs(); render(); window.scrollTo(0,0); }
+window.addEventListener("hashchange",route);
+
+document.getElementById("app").innerHTML=skeleton(); drawTabs();
+loadDash(function(d){ D=d; route(); });
+})();
 </script></body></html>
