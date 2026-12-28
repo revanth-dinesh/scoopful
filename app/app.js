@@ -2,7 +2,7 @@
 var ATT="https://script.google.com/macros/s/AKfycbzejSk7XW_BAzAsoH2Ma1H8pGw83tXoLLE5tvbHUiIyeLwgl8qKB8rKsbJ3S20JmVQTJg/exec";
 function get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
 function store(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
-function clearSession(){["scoopful_pin","scoopful_role","scoopful_name","scoopful_att_pin","scoopful_id","sc_dash"].forEach(function(k){try{localStorage.removeItem(k);}catch(e){}});}
+function clearSession(){["scoopful_pin","scoopful_role","scoopful_name","scoopful_att_pin","scoopful_id","sc_dash","scoopful_pin_admin","scoopful_pin_any","scoopful_lists","scoopful_day","scoopful_next"].forEach(function(k){try{localStorage.removeItem(k);}catch(e){}});}
 function logout(){clearSession();try{if(window.ScoopfulApp&&ScoopfulApp.loggedOut)ScoopfulApp.loggedOut();}catch(e){}location.replace("/go/");}
 function rupee(n){if(n==null||n==="")return "—";var neg=n<0;n=Math.abs(Math.round(n));return (neg?"-₹":"₹")+n.toLocaleString("en-IN");}
 function num(n){return n==null?"—":Number(n).toLocaleString("en-IN");}

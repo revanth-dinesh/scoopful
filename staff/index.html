@@ -119,7 +119,7 @@
     <button class="btn back big" id="lBack">Back</button>
   </section>
 </main>
-<script src="/forms/forms.js?v=2412"></script>
+<script src="/forms/forms.js?v=2900"></script>
 <script src="/forms/training-plan.js?v=2813"></script>
 <script src="/forms/pictures.js?v=2812"></script>
 <script src="/forms/attendance-nudge.js?v=2412"></script>
@@ -309,7 +309,7 @@ function learn(){
 $("qBack").onclick=$("lBack").onclick=function(){ if(location.hash) history.replaceState(null,"",location.pathname); var d=(DAY.jobs||[]).filter(function(x){return x.status==="Doing";})[0]; if(d) guide(d.id); else { home(); refresh(); } };
 function route(){ if(!DAY) return; if(location.hash==="#quiz") startQuiz(); else if(location.hash==="#learn") learn(); else { var inside=$("s-guide").classList.contains("on"), d=(DAY.jobs||[]).filter(function(x){return x.status==="Doing"&&x.steps[x.n]&&(inside||x.steps[x.n].form);})[0]; if(d) guide(d.id); else home(); } }
 window.addEventListener("hashchange",route);
-var _lo=$("logout"); if(_lo) _lo.onclick=function(e){ e.preventDefault(); if(!confirm("Log out of Scoopful?")) return; ["scoopful_id","scoopful_pin","scoopful_role","scoopful_name","scoopful_att_pin","scoopful_day","scoopful_next","sc_dash"].forEach(function(k){ try{ localStorage.removeItem(k); }catch(err){} }); location.replace("/go/"); };
+var _lo=$("logout"); if(_lo) _lo.onclick=function(e){ e.preventDefault(); if(!confirm("Log out of Scoopful?")) return; ["scoopful_id","scoopful_pin","scoopful_role","scoopful_name","scoopful_att_pin","scoopful_day","scoopful_next","sc_dash","scoopful_pin_admin","scoopful_pin_any","scoopful_lists"].forEach(function(k){ try{ localStorage.removeItem(k); }catch(err){} }); location.replace("/go/"); };
 document.addEventListener("visibilitychange",function(){ if(document.hidden||!DAY||busyId) return; if($("s-home").classList.contains("on")) refresh(); else if($("s-guide").classList.contains("on")) autoForm(); });
 window.addEventListener("pageshow",function(e){ if(!e.persisted||!DAY) return; if($("s-guide").classList.contains("on")) autoForm(); else refresh(); });
 /* show the last saved list at once, then the fresh one */
