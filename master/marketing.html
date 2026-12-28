@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#4C2A72">
+<title>Marketing — Scoopful Master</title>
+<link rel="stylesheet" href="/app/app.css"><link rel="stylesheet" href="/master/master.css"></head><body>
+<div class="sub-top"><a class="bk" href="/master/">‹ Master</a><div class="tt">⭐ Marketing</div></div>
+<div class="wrap" id="app"></div>
+<script src="/app/app.js"></script><script src="/master/master.js"></script>
+<script>
+(function(){if(!guardMaster())return;
+document.getElementById("app").innerHTML=loadingHTML("Loading marketing…");
+loadDash(function(d){
+  var rv=d.reviews||{};
+  var h=updatedLine(d);
+  h+=statHero("o","Google rating",(rv.rating||"—")+" ★","across all outlets",
+     [["Reviews",(rv.count||0)]]);
+  h+=lock("Google reviews — in full",
+    ["Rating & review count per outlet (Sahakarnagar / Sarjapur / Basavanagudi)",
+     "Growth — new reviews this week vs last",
+     "Newest reviews, with the text",
+     "Complaints flagged, with the outlet",
+     "Reviews as a % of customer footfall"],
+    "read each outlet\u2019s Google listing into the feed (the daily report already checks these weekly).");
+  h+=lock("Website traffic",
+    ["Visitors, sources and top pages",
+     "Enquiries generated and the conversion %",
+     "Where to improve — the pages losing visitors"],
+    "connect Google Analytics / Search Console for scoopful.in.");
+  h+=lock("Instagram",
+    ["Followers and growth toward the 10k goal",
+     "Reach, views, shares per reel",
+     "Best-performing formats and posting times",
+     "A full Instagram dashboard inside the app"],
+    "connect the Instagram account so the app can pull its insights.");
+  var app=document.getElementById("app");app.innerHTML=h;animate(app);
+});})();
+</script></body></html>

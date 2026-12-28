@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#4C2A72">
+<title>Sales — Scoopful Master</title>
+<link rel="stylesheet" href="/app/app.css"><link rel="stylesheet" href="/master/master.css"></head><body>
+<div class="sub-top"><a class="bk" href="/master/">‹ Master</a><div class="tt">💸 Sales</div></div>
+<div class="wrap" id="app"></div>
+<script src="/app/app.js"></script><script src="/master/master.js"></script>
+<script>
+(function(){if(!guardMaster())return;
+document.getElementById("app").innerHTML=loadingHTML("Loading sales…");
+loadDash(function(d){
+  var p=d.pnl||{};
+  var months=(p.revSeries||[]).filter(function(x){return x.v;});
+  var allTotal=months.reduce(function(a,x){return a+(x.v||0);},0);
+  var h=updatedLine(d);
+  h+=statHero("p","This month — "+esc(p.monthLabel||""),rupee(p.revenue),"",
+     [["Gross margin",(p.grossMargin||"—")],["Gross profit",rupee(p.grossProfit)],["Year so far",rupee(p.fy&&p.fy.revenue)]]);
+  h+=periodBar("month");
+  h+='<div id="pbody"></div>';
+
+  // By source (this month)
+  var streams=(p.byStream||[]);
+  var sMax=Math.max.apply(null,streams.map(function(s){return Math.abs(s.v)||0;}).concat([1]));
+  var total=streams.reduce(function(a,s){return a+(s.v||0);},0)||p.revenue||0;
+  h+='<div class="sec">Where the money came from</div><div class="card dl reveal full">';
+  if(streams.length){streams.slice().sort(function(a,b){return (b.v||0)-(a.v||0);}).forEach(function(s){
+      var pct=total?Math.round((s.v||0)/total*100):0;
+      h+=drow(s.name,rupee(s.v),pct+"%",(s.v||0)/sMax*100);});
+  } else h+='<div class="sub">No source split in this month\u2019s feed yet.</div>';
+  h+='</div>';
+
+  // Revenue by month
+  h+='<div class="sec">Revenue by month</div><div class="card reveal full">'+
+     bars(months.slice(-8).map(function(x){return{label:x.m.split(" ")[0],v:x.v};}),{color:"var(--purple2)"})+'<div class="dl" style="margin-top:6px">';
+  months.slice().reverse().forEach(function(x){h+=drow(x.m,rupee(x.v));});
+  h+='</div></div>';
+
+  h+=lock("Deeper sales — tap into every number",
+    ["Daily, weekly & quarterly sales (not just monthly)",
+     "Per-outlet split — Sahakarnagar / Sarjapur / Basavanagudi",
+     "Per-SKU revenue — every scoop, sundae & Six Wonders, overall and per outlet",
+     "Average order value, items per order & busiest order timings",
+     "Repeat-customer rate",
+     "Each source in full — Dine-in, Swiggy, Zomato, Ownly, Loop"],
+    "expand the Petpooja item export into the dashboard feed (the 4×/day pull already downloads it — it just needs to be read per-item per-outlet into the app).");
+
+  var app=document.getElementById("app");app.innerHTML=h;animate(app);
+
+  function body(per){
+    if(per==="month") return '<div class="note">Showing this month ('+esc(p.monthLabel||"")+'). Scroll for the source and month breakdown.</div>';
+    if(per==="year"||per==="ytd") return '<div class="card reveal"><div class="row"><span>Revenue — year so far</span><b>'+rupee(p.fy&&p.fy.revenue)+'</b></div><div class="row"><span>Net profit — year so far</span><b class="'+cls(p.fy&&p.fy.netProfit)+'">'+rupee(p.fy&&p.fy.netProfit)+'</b></div></div>';
+    if(per==="all") return '<div class="card reveal"><div class="row"><span>Revenue — all months on record</span><b>'+rupee(allTotal)+'</b></div><div class="row"><span>Months counted</span><b>'+months.length+'</b></div></div>';
+    return '<div class="card reveal"><div class="sub">'+esc(periodNote(per))+'</div></div>';
+  }
+  var pb=document.getElementById("pbody");pb.innerHTML=body("month");
+  onPeriod(function(per){pb.innerHTML=body(per);animate(pb);});
+});})();
+</script></body></html>

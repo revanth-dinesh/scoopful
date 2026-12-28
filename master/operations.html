@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#4C2A72">
+<title>Operations — Scoopful Master</title>
+<link rel="stylesheet" href="/app/app.css"><link rel="stylesheet" href="/master/master.css"></head><body>
+<div class="sub-top"><a class="bk" href="/master/">‹ Master</a><div class="tt">🟢 Operations — live</div></div>
+<div class="wrap" id="app"></div>
+<script src="/app/app.js"></script><script src="/master/master.js"></script>
+<script>
+(function(){if(!guardMaster())return;
+document.getElementById("app").innerHTML=loadingHTML("Loading live operations…");
+loadDash(function(d){
+  var o=d.ops||{};
+  var h=updatedLine(d);
+  if(o.onDuty){
+    h+=statHero("g","Naveen — on duty",esc(o.place||"—"),"in at "+esc(o.inAt||"—"),
+       [["Worked",Math.floor((o.mins||0)/60)+"h "+((o.mins||0)%60)+"m"],["Jobs done",(o.done||0)+" / "+(o.total||0)]]);
+    h+='<div class="sec">Right now</div><div class="card dl reveal full">'+
+       drow("Doing now",esc(o.current||"between jobs"))+
+       drow("Jobs done",(o.done||0)+" of "+(o.total||0))+
+       (o.left?'<div class="row"><span>Not done</span><b class="neg">'+o.left+'</b></div>':'')+
+       (o.askWaiting?'<div class="row"><span>Waiting</span><b class="neg">must answer where he is</b></div>':'')+'</div>';
+  } else {
+    h+=statHero("p","Naveen","Not punched in","he hasn\u2019t started today",[]);
+  }
+  h+=lock("Deeper operations — tap into everything live",
+    ["Every task today — completed and pending, one by one, with times",
+     "Each outlet\u2019s daily check — opening, closing, freezer temp, order photos",
+     "Pending vs done across all three outlets at a glance",
+     "Naveen\u2019s route with geo-location and time at each stop",
+     "Call duration logged during working hours",
+     "Alerts the moment a check is missed or a freezer runs warm"],
+    "feed the Daily Report task list and attendance check-ins into the dashboard (the data is already collected in the ops sheet — it needs reading into the app).");
+  var app=document.getElementById("app");app.innerHTML=h;animate(app);
+});})();
+</script></body></html>

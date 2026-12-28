@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#4C2A72">
+<title>Profit &amp; Loss — Scoopful Master</title>
+<link rel="stylesheet" href="/app/app.css"><link rel="stylesheet" href="/master/master.css"></head><body>
+<div class="sub-top"><a class="bk" href="/master/">‹ Master</a><div class="tt">📊 Profit &amp; Loss</div></div>
+<div class="wrap" id="app"></div>
+<script src="/app/app.js"></script><script src="/master/master.js"></script>
+<script>
+(function(){if(!guardMaster())return;
+document.getElementById("app").innerHTML=loadingHTML("Loading P&L…");
+loadDash(function(d){
+  var p=d.pnl||{};
+  var h=updatedLine(d);
+  h+=statHero("o","Net profit — "+esc(p.monthLabel||""),rupee(p.netProfit),"",
+     [["Revenue",rupee(p.revenue)],["Gross margin",(p.grossMargin||"—")],["Net margin",(p.netMargin||"—")]]);
+  h+=periodBar("month");
+  h+='<div id="pbody"></div>';
+
+  h+='<div class="sec">Full statement — '+esc(p.monthLabel||"")+'</div><div class="card dl reveal full">';
+  [["Total revenue",p.revenue,false],
+   ["Direct costs",p.directCosts==null?null:-p.directCosts,false],
+   ["Gross profit",p.grossProfit,true],
+   ["Gross margin",p.grossMargin,"txt"],
+   ["Operating expenses",p.opex==null?null:-p.opex,false],
+   ["EBITDA",p.ebitda,false],
+   ["Net profit",p.netProfit,true],
+   ["Net margin",p.netMargin,"txt"]
+  ].forEach(function(r){
+    var v = r[2]==="txt" ? (r[1]||"—") : rupee(r[1]);
+    var cl = r[2]==="txt" ? "" : cls(r[1]);
+    var strong = r[2]===true ? ' style="background:var(--lilac)"' : '';
+    h+='<div class="row"'+strong+'><span>'+r[0]+'</span><b class="'+cl+'">'+v+'</b></div>';
+  });
+  h+='</div>';
+
+  h+='<div class="sec">Year so far</div><div class="card dl reveal full">'+
+     drow("Revenue",rupee(p.fy&&p.fy.revenue))+
+     '<div class="row"><span>Net profit</span><b class="'+cls(p.fy&&p.fy.netProfit)+'">'+rupee(p.fy&&p.fy.netProfit)+'</b></div></div>';
+
+  h+=lock("Deeper P&L — tap into every line",
+    ["Daily, weekly, quarterly & year-to-date P&L",
+     "Per-outlet P&L — each of the three outlets on its own",
+     "Direct-cost breakdown — ice cream, toppings, cups, packaging, delivery",
+     "Operating-expense breakdown line by line",
+     "Other revenue (white-label, events, bulk, cafe) each in detail"],
+    "fill the per-outlet cost split in the P&L sheet and confirm raw-material prices (see the question below).");
+
+  h+='<div class="lock reveal" style="border-color:var(--mango);background:linear-gradient(135deg,#FFF9EF,#FFF1DC)"><div class="lh"><span class="b" style="background:var(--purple);color:#fff">NEED</span>Raw-material prices to make margins exact</div>'+
+     '<div class="need" style="background:#fff">Right now ice-cream cost uses one blended rate (Settings!B4). For an exact gross margin I need the current price of: milk/base per litre, sugar, cream, each major topping (nuts, Oreo, sauces), cups &amp; spoons, and packaging. Send these and I\u2019ll wire them in per flavour.</div></div>';
+
+  var app=document.getElementById("app");app.innerHTML=h;animate(app);
+
+  function body(per){
+    if(per==="month") return '<div class="note">Showing this month ('+esc(p.monthLabel||"")+').</div>';
+    if(per==="year"||per==="ytd") return '<div class="card reveal"><div class="row"><span>Revenue (year)</span><b>'+rupee(p.fy&&p.fy.revenue)+'</b></div><div class="row"><span>Net profit (year)</span><b class="'+cls(p.fy&&p.fy.netProfit)+'">'+rupee(p.fy&&p.fy.netProfit)+'</b></div></div>';
+    return '<div class="card reveal"><div class="sub">'+esc(periodNote(per)||"This period opens once the per-outlet cost split is filled.")+'</div></div>';
+  }
+  var pb=document.getElementById("pbody");pb.innerHTML=body("month");
+  onPeriod(function(per){pb.innerHTML=body(per);animate(pb);});
+});})();
+</script></body></html>

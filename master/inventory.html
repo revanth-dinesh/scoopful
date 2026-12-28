@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#4C2A72">
+<title>Inventory — Scoopful Master</title>
+<link rel="stylesheet" href="/app/app.css"><link rel="stylesheet" href="/master/master.css"></head><body>
+<div class="sub-top"><a class="bk" href="/master/">‹ Master</a><div class="tt">📦 Inventory</div></div>
+<div class="wrap" id="app"></div>
+<script src="/app/app.js"></script><script src="/master/master.js"></script>
+<script>
+(function(){if(!guardMaster())return;
+document.getElementById("app").innerHTML=loadingHTML("Loading inventory…");
+loadDash(function(d){
+  var st=d.stock||{};
+  var used=(st.usedThisMonth||[]);
+  // find an "all items" total row if present, else sum
+  var totalRow=used.filter(function(s){return /all/i.test(s.name);})[0];
+  var totalV=totalRow?totalRow.v:used.reduce(function(a,s){return a+(s.v||0);},0);
+  var h=updatedLine(d);
+  h+=statHero("g","Used this month — all items",num(totalV),"quantity consumed across the three outlets",
+     [["Last stock count",esc(st.lastCount||"—")]]);
+  h+='<div class="card reveal full" style="background:linear-gradient(135deg,#F0FAF6,#fff)"><p class="k">What \u201CAll items '+num(totalV)+'\u201D means</p>'+
+     '<div class="sub" style="font-size:13.5px;line-height:1.5">This is the <b>total quantity used this month</b>, added up across every ingredient — mostly ice cream in grams ('+ (totalV?((totalV/1000).toFixed(1)+' kg'):'—') +'), plus toppings, cups and spoons. It\u2019s what left your freezers and shelves, worked out from what Petpooja sold \u00D7 the recipe. It is <b>not</b> what\u2019s left in stock — stock-on-hand and its value are below, and switch on once counts resume.</div></div>';
+  h+='<div class="sec">Used this month, item by item</div><div class="card dl reveal full">';
+  if(used.length){used.filter(function(s){return !/all/i.test(s.name);}).forEach(function(s){h+=drow(s.name,num(s.v));});
+     if(totalRow)h+='<div class="row" style="background:var(--lilac)"><span>All items</span><b>'+num(totalRow.v)+'</b></div>';
+  } else h+='<div class="sub">No usage rows in this month\u2019s feed yet.</div>';
+  h+='</div>';
+  h+=lock("Deeper inventory — tap into every item & outlet",
+    ["Stock on hand right now — per outlet and overall",
+     "Stock value — at cost and at selling price",
+     "Days of cover left per item, with reorder alerts",
+     "Usage vs expected (variance) — spot over-scooping or unlogged waste",
+     "Wastage by item and reason",
+     "Per-outlet split — Sahakarnagar / Sarjapur / Basavanagudi"],
+    "resume stock counts (inventory is paused right now) so the app has live on-hand numbers; cost & selling values then come from the costing sheet.");
+  var app=document.getElementById("app");app.innerHTML=h;animate(app);
+});})();
+</script></body></html>
