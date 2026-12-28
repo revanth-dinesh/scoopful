@@ -11,20 +11,32 @@
 document.getElementById("app").innerHTML=loadingHTML("Loading inventory…");
 loadDash(function(d){
   var st=d.stock||{};
-  var used=(st.usedThisMonth||[]);
-  // find an "all items" total row if present, else sum
-  var totalRow=used.filter(function(s){return /all/i.test(s.name);})[0];
-  var totalV=totalRow?totalRow.v:used.reduce(function(a,s){return a+(s.v||0);},0);
+  var TUB=2200; // 1 tub = 4 L bulk ≈ 2.2 kg
+  var used=(st.usedThisMonth||[]).filter(function(s){return !/all/i.test(s.name);});
+  var ICE={"vanilla":1,"butterscotch":1,"cookies n cream":1,"cookies & cream":1,"cookies and cream":1,"cnc":1,"belgian chocolate":1,"chocolate roasted almond":1,"choc roasted almond":1,"cra":1,"mango alphonso":1,"mango":1,"pistachio":1,"jackfruit":1,"custard apple":1,"custard apple (sitaphal)":1,"sitaphal":1,"rasmalai":1,"kundha":1,"kunda":1,"red velvet":1};
+  function norm(n){return (n||"").toString().toLowerCase().replace(/\s+/g," ").trim();}
+  function isIce(n){return !!ICE[norm(n)];}
+  function tubs(g){return (g||0)/TUB;}
+  var ice=used.filter(function(s){return isIce(s.name);});
+  var other=used.filter(function(s){return !isIce(s.name);});
+  var iceG=ice.reduce(function(a,s){return a+(s.v||0);},0);
   var h=updatedLine(d);
-  h+=statHero("g","Used this month — all items",num(totalV),"quantity consumed across the three outlets",
-     [["Last stock count",esc(st.lastCount||"—")]]);
-  h+='<div class="card reveal full" style="background:linear-gradient(135deg,#F0FAF6,#fff)"><p class="k">What \u201CAll items '+num(totalV)+'\u201D means</p>'+
-     '<div class="sub" style="font-size:13.5px;line-height:1.5">This is the <b>total quantity used this month</b>, added up across every ingredient — mostly ice cream in grams ('+ (totalV?((totalV/1000).toFixed(1)+' kg'):'—') +'), plus toppings, cups and spoons. It\u2019s what left your freezers and shelves, worked out from what Petpooja sold \u00D7 the recipe. It is <b>not</b> what\u2019s left in stock — stock-on-hand and its value are below, and switch on once counts resume.</div></div>';
-  h+='<div class="sec">Used this month, item by item</div><div class="card dl reveal full">';
-  if(used.length){used.filter(function(s){return !/all/i.test(s.name);}).forEach(function(s){h+=drow(s.name,num(s.v));});
-     if(totalRow)h+='<div class="row" style="background:var(--lilac)"><span>All items</span><b>'+num(totalRow.v)+'</b></div>';
-  } else h+='<div class="sub">No usage rows in this month\u2019s feed yet.</div>';
+  h+=statHero("g","Ice cream used this month",(iceG?tubs(iceG).toFixed(1)+' <small style="font-size:15px;font-weight:700">tubs</small>':"\u2014"),
+     "worked out from Petpooja sales \u00D7 the recipe",
+     [["\u2248 weight",iceG?((iceG/1000).toFixed(1)+" kg"):"\u2014"],["Last stock count",esc(st.lastCount||"\u2014")]]);
+  h+='<div class="card reveal full" style="background:linear-gradient(135deg,#F0FAF6,#fff)"><p class="k">How tubs are counted</p>'+
+     '<div class="sub" style="font-size:13.5px;line-height:1.5"><b>1 tub = 4 L bulk \u2248 2.2 kg.</b> Ice cream used is shown in tubs (grams \u00F7 2,200) \u2014 what left your freezers this month, worked out from Petpooja sales \u00D7 the recipe. It is <b>not</b> what\u2019s left in stock; stock-on-hand switches on once counts resume (below).</div></div>';
+  h+='<div class="sec">Ice cream used \u2014 by flavour</div><div class="card dl reveal full">';
+  if(ice.length){ice.sort(function(a,b){return (b.v||0)-(a.v||0);}).forEach(function(s){h+=drow(s.name,tubs(s.v).toFixed(1)+" tubs");});
+     h+='<div class="row" style="background:var(--lilac)"><span>All flavours</span><b>'+tubs(iceG).toFixed(1)+' tubs</b></div>';
+  } else h+='<div class="sub">No ice-cream usage in this month\u2019s feed yet.</div>';
   h+='</div>';
+  if(other.length){
+    h+='<div class="sec">Toppings &amp; other items used</div><div class="card dl reveal full">';
+    other.forEach(function(s){h+=drow(s.name,num(s.v));});
+    h+='<div class="sub" style="margin-top:6px;padding:0 2px">Sauces &amp; toppings in grams; cups, spoons &amp; wafers in pieces \u2014 as recorded in the recipe.</div>';
+    h+='</div>';
+  }
   h+=lock("Deeper inventory — tap into every item & outlet",
     ["Stock on hand right now — per outlet and overall",
      "Stock value — at cost and at selling price",
