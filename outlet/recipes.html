@@ -54,6 +54,13 @@
   margin-top:13px;color:var(--ink);font-weight:600;font-size:13.5px}
 .note b{color:var(--purple)}
 .sech{font-family:"Baloo 2";color:var(--purple);font-size:15px;margin:16px 2px 8px}
+.pdfbtn{display:flex;align-items:center;gap:11px;width:100%;margin:10px 0 2px;padding:13px 15px;border:0;border-radius:16px;
+  background:linear-gradient(135deg,var(--mango2),var(--mango));color:#4a2f00;font:inherit;font-weight:800;font-size:14px;
+  text-decoration:none;box-shadow:var(--sh-1);box-sizing:border-box}
+.pdfbtn:active{transform:scale(.99)}
+.pdfbtn .ic{font-size:19px;line-height:1}
+.pdfbtn .sub{display:block;font-weight:700;font-size:11px;color:#5a3a00;opacity:.85;margin-top:1px}
+.pdfbtn .go{margin-left:auto;font-size:17px;opacity:.7}
 </style></head><body>
 <div class="top"><div class="brand">Scoop<b>ful</b> · Recipes</div><a class="lo" href="/outlet/" style="text-decoration:none">‹ Back</a></div>
 <div class="wrap">
@@ -63,6 +70,11 @@
     <button data-c="sundae">Sundaes</button>
     <button data-c="mega">Six Wonders</button>
   </div>
+  <a class="pdfbtn reveal" href="/assets/Scoopful-Recipe-Book.pdf" target="_blank" rel="noopener">
+    <span class="ic">📖</span>
+    <span>Full recipe book (PDF)<span class="sub">Plated photos + exact quantities · every item</span></span>
+    <span class="go">↓</span>
+  </a>
   <div class="count reveal" id="count"></div>
   <div class="list" id="list"></div>
   <div class="none" id="none" style="display:none">No match — try another name.</div>
