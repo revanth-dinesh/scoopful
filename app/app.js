@@ -15,6 +15,7 @@ function animate(root){
   root=root||document;
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);var c=e.target.querySelector?e.target.querySelector("[data-count]"):null;}});},{threshold:.12});
   root.querySelectorAll(".reveal").forEach(function(el,i){el.style.transitionDelay=(Math.min(i,6)*40)+"ms";io.observe(el);});
+  setTimeout(function(){root.querySelectorAll(".reveal:not(.in)").forEach(function(el){el.classList.add("in");});},1300);
 }
 
 /* charts: animated, gradient, rounded */
