@@ -65,6 +65,7 @@
   </section>
 
   <section class="screen" id="s-home">
+    <div id="askBox" aria-live="assertive"></div>
     <div id="shift"></div>
     <div id="fresh" aria-live="polite"></div>
     <div id="newWay"></div>
@@ -161,10 +162,20 @@ function paintNew(){   /* fair notice, once per phone: steps and time are saved 
   b.innerHTML=seen?"":'<div class="note"><b>New from today: every job opens step by step.</b><br>Tap Start, do the step, take the photo, tap Done. Each step, its photo, your place and the time are saved, and Revanth sees them in the daily report. If you must stop, tap Pause and pick the reason. Your 60 minute break is yours.<br><button type="button" class="btn ghost" id="newOk" style="margin-top:10px">OK, I understand</button></div>';
   if(!seen) $("newOk").onclick=function(){ try{ localStorage.setItem("sp_steps_ok","1"); }catch(e){} b.innerHTML=""; };
 }
+/* a question from Revanth: one tap answers it, the script changes the list */
+function paintAsk(){
+  var b=$("askBox"), j=(DAY.jobs||[]).filter(function(x){return x.kind==="ask"&&x.status!=="Done"&&x.status!=="Left";})[0]; if(!j||!onDuty()){ b.innerHTML=""; return; }
+  b.innerHTML='<div style="background:#C62828;color:#fff;border-radius:18px;padding:16px;margin-bottom:14px"><b style="display:block;font-size:22px;line-height:1.25">'+esc(j.job)+'</b><span style="display:block;margin:6px 0 12px">'+esc(j.what)+'</span>'+
+    j.steps[0].pick.map(function(o){ return '<button type="button" data-ask="'+esc(o)+'"'+(busyId?' disabled':'')+' style="display:block;width:100%;min-height:54px;margin-top:8px;border:0;border-radius:14px;background:#fff;color:#8E1B1B;font:inherit;font-weight:800;font-size:18px;cursor:pointer">'+(busyId===j.id?'Saving…':esc(o))+'</button>'; }).join("")+'<div id="askErr" role="alert" style="margin-top:8px;font-weight:700"></div></div>';
+  b.querySelectorAll("[data-ask]").forEach(function(x){ x.onclick=function(){ if(busyId) return; busyId=j.id; var o=x.dataset.ask; paintAsk();
+    SF.att.post({kind:"job",act:"start",id:j.id}).then(function(){ return SF.att.post({kind:"job",act:"step",id:j.id,n:1,pick:o}); }).then(function(r){ busyId=""; take(r); home(); window.scrollTo(0,0); })
+    .catch(function(){ busyId=""; paintAsk(); var e=$("askErr"); if(e) e.textContent="Not saved. Check the internet and tap again."; }); }; });
+}
 function paintJobs(){
-  paintNew();
+  paintNew(); paintAsk();
   var box=$("jobs"), J=DAY.jobs||[]; $("addBtn").style.display=onDuty()?"block":"none";
   if(DAY.off&&!has("Punch in")){ box.innerHTML=""; return; }
+  J=J.filter(function(j){return j.kind!=="ask";});
   var real=J.filter(function(j){return j.kind!=="travel"&&j.kind!=="break";}), done=real.filter(function(j){return j.status==="Done";}).length, doing=J.some(function(j){return j.status==="Doing";}), seen=false;
   box.innerHTML=(J.length?'<div class="hint" style="margin:2px 2px 10px"><b>'+done+' of '+real.length+' jobs done.</b> Follow the order. Each job shows its steps.</div>':'<div class="note purple">No jobs on the list yet. Add one below.</div>')+
     J.map(function(j){ var f=!doing&&!seen&&j.status==="Open"; if(f) seen=true; return jobHtml(j,f); }).join("");
