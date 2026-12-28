@@ -71,9 +71,9 @@
       <div class="field"><label>What is running low?</label>
         <div class="hint">Tap everything that may run out in the next 2 days. Tap "Nothing is low" if all is fine.</div>
         <div class="chips" id="low"></div></div>
-      <div class="field"><label>Did any customer complain today?</label><div class="chips" id="cmp"></div>
+      <div class="field"><label>Any complaint or refund today?</label><div class="chips" id="cmp"></div>
         <div id="cmpBox" style="display:none;margin-top:10px">
-          <label for="cmpWhat" style="font-weight:800;color:var(--purple);display:block;margin-bottom:6px">What was the complaint?</label>
+          <label for="cmpWhat" style="font-weight:800;color:var(--purple);display:block;margin-bottom:6px" id="cmpAsk">What was the complaint?</label>
           <textarea id="cmpWhat" placeholder="Example: sundae was melted, customer said scoop was small"></textarea>
           <label for="cmpDid" style="font-weight:800;color:var(--purple);display:block;margin:10px 0 6px">What did you do?</label>
           <textarea id="cmpDid" placeholder="Example: made a new one, told Naveen"></textarea>
@@ -122,8 +122,8 @@ function fill(){
     else { delete F.low.none; F.low[v]=!F.low[v]; }
     fill(); });
   Array.prototype.forEach.call($("low").children,function(b){ var v=b.textContent; b.classList.toggle("sel", v==="Nothing is low"?!!F.low.none:!!F.low[v]); });
-  SF.chips($("cmp"),["Yes","No"],F.cmp,function(v){F.cmp=v;fill();});
-  $("cmpBox").style.display=F.cmp==="Yes"?"block":"none";
+  SF.chips($("cmp"),["No","Complaint","Refund"],F.cmp,function(v){F.cmp=v;fill();});
+  $("cmpBox").style.display=F.cmp&&F.cmp!=="No"?"block":"none"; $("cmpAsk").textContent=F.cmp==="Refund"?"How much, and why?":"What was the complaint?"; $("cmpWhat").placeholder=F.cmp==="Refund"?"Example: Rs 89, wrong flavour":"Example: sundae was melted, customer said scoop was small";
   SF.chips($("deep"),["Yes","No"],F.deep,function(v){F.deep=v;fill();});
   $("deepPhoto").style.display=F.deep==="Yes"?"block":"none";
   $("sign").textContent=F.neg?"−":"+";
@@ -157,8 +157,8 @@ $("send").onclick=function(){
   if(t===null) miss.push("temperature"); if(!F.pt) miss.push("thermometer photo");
   var lowList=Object.keys(F.low).filter(function(k){return k!=="none"&&F.low[k];});
   if(F.check==="Opening"&&!F.ps) miss.push("scoop and water photo");
-  if(F.check==="Closing"){ if(!F.low.none&&!lowList.length) miss.push("what is running low"); if(!F.cmp) miss.push("complaint Yes or No");
-    if(F.cmp==="Yes"&&(!$("cmpWhat").value.trim()||!$("cmpDid").value.trim())) miss.push("what the complaint was and what you did"); }
+  if(F.check==="Closing"){ if(!F.low.none&&!lowList.length) miss.push("what is running low"); if(!F.cmp) miss.push("complaint or refund");
+    if(F.cmp&&F.cmp!=="No"&&(!$("cmpWhat").value.trim()||!$("cmpDid").value.trim())) miss.push("what happened and what you did"); }
   if(F.check==="Closing"){ if(!F.pf) miss.push("freezer photo"); if($("done").value==="") miss.push("orders completed"); if($("orders").value==="") miss.push("order photos"); if(!F.deep) miss.push("deep clean Yes or No"); if(F.deep==="Yes"&&!F.pd) miss.push("deep clean photo"); }
   if(miss.length){ $("err").textContent="Please fill: "+miss.join(", ")+"."; return; }
   if(t>0 && !confirm("The temperature is "+t+" °C (above zero). Is that right?")) return;
@@ -168,7 +168,7 @@ $("send").onclick=function(){
   SF.post({kind:"daily",date:SF.today(),time:SF.nowHM(),outlet:F.outlet,staff:name,check:F.check,temp:t,
            orderPhotos:F.check==="Closing"?Number($("orders").value):"",orders:F.check==="Closing"?Number($("done").value):"",deepClean:F.check==="Closing"&&F.deep==="Yes",
            low:F.check==="Closing"?(lowList.length?lowList.join(", "):"Nothing low"):"",
-           complaint:F.check==="Closing"?(F.cmp==="Yes"?$("cmpWhat").value.trim():"No"):"", action:F.check==="Closing"&&F.cmp==="Yes"?$("cmpDid").value.trim():"",notes:$("notes").value.trim(),photos:photos})
+           complaint:F.check==="Closing"?(F.cmp!=="No"?(F.cmp==="Refund"?"Refund: ":"")+$("cmpWhat").value.trim():"No"):"", action:F.check==="Closing"&&F.cmp!=="No"?$("cmpDid").value.trim():"",notes:$("notes").value.trim(),photos:photos})
   .then(function(j){
     saved={outlet:F.outlet,staff:F.staff,other:$("staffOther").value.trim()}; SF.store("scoopful_daily_me",saved);
     var z=j.zone||zoneOf(t);

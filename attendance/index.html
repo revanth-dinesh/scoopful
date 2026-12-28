@@ -217,7 +217,7 @@ function start(k){
 }
 /* punch out: one tap for every job that is left. The day note writes itself. */
 var WHY=["No time","Staff not there","No stock","Outlet was busy","Shop or supplier closed","Not needed"];
-function leftJobs(){ return (DAY.jobs||[]).filter(function(j){return j.status==="Open"||j.status==="Doing";}); }
+function leftJobs(){ return (DAY.jobs||[]).filter(function(j){return (j.status==="Open"||j.status==="Doing")&&j.kind!=="travel"&&j.kind!=="break";}); }
 function paintLeft(){
   var J=DAY.jobs||[], done=J.filter(function(j){return j.status==="Done";}), left=leftJobs(), m=DAY.mins||0, need=DAY.need||540;
   $("dayLog").innerHTML=(m<need?'<div class="note">Only '+SF.hm(m)+' today. A full day is 9 hours. If you finish now, it is saved as a short day.</div>':'<div class="note green">'+SF.hm(m)+' today. Full day done.</div>')+
