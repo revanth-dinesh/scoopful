@@ -2,7 +2,7 @@
 var ATT="https://script.google.com/macros/s/AKfycbzejSk7XW_BAzAsoH2Ma1H8pGw83tXoLLE5tvbHUiIyeLwgl8qKB8rKsbJ3S20JmVQTJg/exec";
 function get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
 function store(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
-function clearSession(){["scoopful_pin","scoopful_role","scoopful_name","scoopful_att_pin","scoopful_id"].forEach(function(k){try{localStorage.removeItem(k);}catch(e){}});}
+function clearSession(){["scoopful_pin","scoopful_role","scoopful_name","scoopful_att_pin","scoopful_id","sc_dash"].forEach(function(k){try{localStorage.removeItem(k);}catch(e){}});}
 function logout(){clearSession();try{if(window.ScoopfulApp&&ScoopfulApp.loggedOut)ScoopfulApp.loggedOut();}catch(e){}location.replace("/go/");}
 function rupee(n){if(n==null||n==="")return "—";var neg=n<0;n=Math.abs(Math.round(n));return (neg?"-₹":"₹")+n.toLocaleString("en-IN");}
 function num(n){return n==null?"—":Number(n).toLocaleString("en-IN");}
@@ -50,8 +50,10 @@ function closeDrawer(){var ov=document.getElementById("ov"),sh=document.getEleme
 
 function loadingHTML(msg){return '<div class="load"><img src="'+SCOOPY.run+'" alt=""><div>'+(msg||"Loading…")+'</div></div>';}
 function loadDash(cb){var pin=get("scoopful_pin");
-  fetch(ATT+"?action=dash&pin="+encodeURIComponent(pin)).then(function(r){return r.json();}).then(function(j){if(!j.ok)throw 0;cb(j);})
-    .catch(function(){document.getElementById("app").innerHTML='<div class="load"><img src="'+SCOOPY.sit+'" alt=""><div>No internet. Pull down to try again.</div></div>';});}
+  // show the last data instantly from cache, then refresh in the background
+  var c=get("sc_dash"); if(c&&c.pin===pin&&c.data){try{cb(c.data,true);}catch(e){}}
+  fetch(ATT+"?action=dash&pin="+encodeURIComponent(pin),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){if(!j.ok)throw 0;store("sc_dash",{pin:pin,data:j,t:Date.now()});cb(j,false);})
+    .catch(function(){if(!(c&&c.pin===pin))document.getElementById("app").innerHTML='<div class="load"><img src="'+SCOOPY.sit+'" alt=""><div>No internet. Pull down to try again.</div></div>';});}
 
 /* ---- in-app updates ---- */
 /* Web pages load live, so content changes appear instantly. appinfo.json lets the
