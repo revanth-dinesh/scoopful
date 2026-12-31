@@ -11,22 +11,26 @@
 document.getElementById("app").innerHTML=loadingHTML("Loading sales…");
 function go(S,d){
   if(!S||!S.mtd){document.getElementById("app").innerHTML='<div class="load">'+scoopyVid("scoop")+'<div>Sales detail is syncing — check back after the next pull.</div></div>';return;}
-  var M=S.mtd, items=M.items||[], ord=M.orders||[], hourly=M.hourly||[], daily=M.daily||[], monthly=S.monthly||[];
+  var OUT=decodeURIComponent((location.hash||"").replace(/^#o=/,"")); if(OUTLETS.indexOf(OUT)<0)OUT="";
+  var keep=function(r){return !OUT||r.outlet===OUT;};
+  var MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var M=S.mtd, items=(M.items||[]).filter(keep), ord=(M.orders||[]).filter(keep), hourly=(M.hourly||[]).filter(keep), daily=(M.daily||[]).filter(keep), monthly=(S.monthly||[]).filter(keep), chrows=(M.rows||[]).filter(keep);
   var sum=function(a,f){return a.reduce(function(s,x){return s+(f(x)||0);},0);};
   var totNet=sum(ord,function(x){return x.net;}), totOrd=sum(ord,function(x){return x.orders;}), totItems=sum(ord,function(x){return x.items;});
   var aov=totOrd?totNet/totOrd:0, ipo=totOrd?totItems/totOrd:0;
   // monthly map
   var mmap={}; monthly.forEach(function(r){mmap[r.month]=(mmap[r.month]||0)+(r.net||0);});
+  var curKey=String(M.from||"").slice(0,7); if(curKey)mmap[curKey]=totNet;   // this month = the same Petpooja pull as the total above
   var mkeys=Object.keys(mmap).sort(); var cur=mkeys[mkeys.length-1];
-  var MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var mlabel=function(k){var p=k.split("-");return MN[+p[1]-1]+" "+p[0].slice(2);};
   var h=updatedLine({date:(d&&d.date)||"",time:(S.updated||"")});
-  h+=statHero("p","This month net — "+esc(M.from)+" → "+esc(M.to),rupee(totNet),"Scoopful net (excl GST, after discount)",
+  h+='<div class="ochips">'+[""].concat(OUTLETS).map(function(o){return '<a href="#'+(o?"o="+encodeURIComponent(o):"")+'" class="'+(o===OUT?"on":"")+'">'+(o||"All outlets")+'</a>';}).join("")+'</div>';
+  h+=statHero("p",(OUT?OUT+" · ":"")+"This month net — "+esc(M.from)+" → "+esc(M.to),rupee(totNet),"Scoopful net (excl GST, after discount)",
      [["Avg order",rupee(aov)],["Items / order",ipo.toFixed(2)],["Orders",num(totOrd)]]);
   h+=periodBar("month");h+='<div id="pbody"></div>';
 
   // ---- by flavour / SKU ----
-  var byName={}; items.forEach(function(r){var k=r.item_name;if(!byName[k])byName[k]={name:k,cat:r.cat,qty:0,net:0,cost:0};
+  var byName={}; items.forEach(function(r){var k=itemKey(r.item_name);if(!byName[k])byName[k]={name:k,cat:r.cat,qty:0,net:0,cost:0};
     byName[k].qty+=r.qty||0;byName[k].net+=r.net||0;byName[k].cost+=r.cost||0;});
   var skus=Object.keys(byName).map(function(k){var o=byName[k];o.mpct=o.cost>0&&o.net?Math.round((o.net-o.cost)/o.net*100):null;return o;});
   var catsum={}; skus.forEach(function(o){var c=o.cat||"Other";if(!catsum[c])catsum[c]={qty:0,net:0};catsum[c].qty+=o.qty;catsum[c].net+=o.net;});
@@ -42,14 +46,25 @@ function go(S,d){
   h+='<div class="sec">Per outlet</div><div class="grid">';
   ord.slice().sort(function(a,b){return b.net-a.net;}).forEach(function(o){
     var a=o.orders?o.net/o.orders:0, ip=o.orders?o.items/o.orders:0;
-    h+='<div class="card reveal"><p class="k">'+esc(o.outlet)+'</p><div class="big sm">'+rupee(o.net)+'</div>'+
-       '<div class="sub">'+num(o.orders)+' orders · AOV '+rupee(a)+' · '+ip.toFixed(2)+' items</div></div>';});
+    h+='<a class="card reveal tapcard" href="#o='+encodeURIComponent(o.outlet)+'"><span class="go">›</span><p class="k">'+esc(o.outlet)+'</p><div class="big sm">'+rupee(o.net)+'</div>'+
+       '<div class="sub">'+num(o.orders)+' orders · AOV '+rupee(a)+' · '+ip.toFixed(2)+' items</div></a>';});
+  h+='</div>';
+  // ---- channels ----
+  var chs={}; chrows.forEach(function(r){var k=String(r.channel).replace(/^(Online|Offline)\s*–\s*/,"").replace("Dine In","Walk-in");chs[k]=chs[k]||{qty:0,net:0};chs[k].qty+=r.qty||0;chs[k].net+=r.net||0;});
+  h+='<div class="sec">Where orders came from</div><div class="card dl reveal full">';
+  Object.keys(chs).sort(function(a,b){return chs[b].net-chs[a].net;}).forEach(function(k){h+=drow(k,rupee(chs[k].net),num(chs[k].qty)+" items",null);});
+  h+='</div>';
+  // ---- day by day ----
+  var dd={}; daily.forEach(function(r){dd[r.d]=dd[r.d]||{net:0,qty:0};dd[r.d].net+=r.net||0;dd[r.d].qty+=r.qty||0;});
+  var dk=Object.keys(dd).sort().reverse();
+  h+='<div class="sec">Day by day</div><div class="card dl reveal full">';
+  dk.slice(0,14).forEach(function(k){var p=k.split("-");h+=drow(+p[2]+" "+MN[+p[1]-1],rupee(dd[k].net),num(dd[k].qty)+" items",null);});
   h+='</div>';
 
   // ---- busiest hours ----
   var hbry={}; hourly.forEach(function(r){hbry[r.hour]=(hbry[r.hour]||0)+(r.net||0);});
   var hrs=[]; for(var H=9;H<=23;H++){var lab=(H%12||12)+(H<12?"a":"p");hrs.push({label:lab,v:Math.round(hbry[H]||0)});}
-  h+='<div class="sec">Busiest hours (net)</div><div class="card reveal full">'+bars(hrs,{color:"var(--mango)"})+'<p class="note" style="margin-top:4px">When Scoopful sells — across all outlets, this month.</p></div>';
+  h+='<div class="sec">Busiest hours (net)</div><div class="card reveal full">'+bars(hrs,{color:"var(--mango)"})+'<p class="note" style="margin-top:4px">When Scoopful sells — '+(OUT?esc(OUT):"across all outlets")+', this month.</p></div>';
 
   // ---- monthly history ----
   h+='<div class="sec">Month by month</div><div class="card reveal full">'+
@@ -93,8 +108,10 @@ function go(S,d){
     document.querySelectorAll("#skuseg button").forEach(function(x){x.classList.remove("on");});b.classList.add("on");
     var s=b.getAttribute("data-s");tag.textContent=b.textContent.toLowerCase();box.innerHTML=rendSku(s);animate(box);};});
 }
-loadDash(function(d,cached){
+var LAST=null;
+loadDash(function(d,cached){LAST=d;
   go(d&&d.salesDetail?d.salesDetail:null,d);
 });
+window.addEventListener("hashchange",function(){if(LAST){go(LAST.salesDetail||null,LAST);window.scrollTo(0,0);}});
 })();
 </script></body></html>

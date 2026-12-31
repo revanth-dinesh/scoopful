@@ -3,35 +3,53 @@
 <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#4C2A72">
 <title>Marketing — Scoopful Master</title>
 <link rel="stylesheet" href="/app/app.css"><link rel="stylesheet" href="/master/master.css"></head><body>
-<div class="sub-top"><a class="bk" href="/master/">‹ Master</a><div class="tt">⭐ Marketing</div></div>
+<div class="sub-top"><a class="bk" id="bk" href="/master/#more">‹ Master</a><div class="tt" id="tt">⭐ Marketing</div></div>
 <div class="wrap" id="app"></div>
 <script src="/app/app.js"></script><script src="/master/master.js"></script>
 <script>
 (function(){if(!guardMaster())return;
+var D=null;
 document.getElementById("app").innerHTML=loadingHTML("Loading marketing…");
-loadDash(function(d){
-  var rv=d.reviews||{};
-  var h=updatedLine(d);
-  h+=statHero("o","Google rating",(rv.rating||"—")+" ★","across all outlets",
-     [["Reviews",(rv.count||0)]]);
-  h+=lock("Google reviews — in full",
-    ["Rating & review count per outlet (Sahakarnagar / Sarjapur / Basavanagudi)",
-     "Growth — new reviews this week vs last",
-     "Newest reviews, with the text",
-     "Complaints flagged, with the outlet",
-     "Reviews as a % of customer footfall"],
-    "read each outlet\u2019s Google listing into the feed (the daily report already checks these weekly).");
-  h+=lock("Website traffic",
-    ["Visitors, sources and top pages",
-     "Enquiries generated and the conversion %",
-     "Where to improve — the pages losing visitors"],
-    "connect Google Analytics / Search Console for scoopful.in.");
-  h+=lock("Instagram",
-    ["Followers and growth toward the 10k goal",
-     "Reach, views, shares per reel",
-     "Best-performing formats and posting times",
-     "A full Instagram dashboard inside the app"],
-    "connect the Instagram account so the app can pull its insights.");
-  var app=document.getElementById("app");app.innerHTML=h;animate(app);
-});})();
+var CH=[["Offline – Dine In","Walk-in"],["Offline – Pick Up","Pick up"],["Online – Swiggy","Swiggy"],["Online – Zomato","Zomato"],["Online – Ownly","Ownly"]];
+function chName(c){var m=CH.filter(function(x){return x[0]===c;})[0];return m?m[1]:String(c).replace(/^(Online|Offline)\s*–\s*/,"");}
+function listingFor(L,o){return (L||[]).filter(function(x){return x.name.toLowerCase().indexOf(o.toLowerCase())>=0;})[0];}
+function stars(x){return x&&x.rating!=null?(x.rating.toFixed(1)+" ★"):"—";}
+function data(){
+  var sd=D.salesDetail||{}, mtd=sd.mtd||{}, rows=mtd.rows||[], ord=mtd.orders||[], L=(M(D).mkt||{}).listings||[];
+  var by={}; OUTLETS.forEach(function(o){by[o]={o:o,ch:{},qty:0,net:0,online:0,onlineNet:0,orders:0,listing:listingFor(L,o)};});
+  rows.forEach(function(r){var b=by[r.outlet];if(!b)return;var n=chName(r.channel);b.ch[n]=b.ch[n]||{qty:0,net:0};b.ch[n].qty+=r.qty||0;b.ch[n].net+=r.net||0;b.qty+=r.qty||0;b.net+=r.net||0;if(/online/i.test(r.channel)){b.online+=r.qty||0;b.onlineNet+=r.net||0;}});
+  ord.forEach(function(r){if(by[r.outlet])by[r.outlet].orders=r.orders||0;});
+  return {by:by,from:mtd.from,to:mtd.to,L:L};
+}
+function vMain(){
+  var x=data(), h=updatedLine(D), main=(x.L.filter(function(l){return /main/i.test(l.name);})[0])||null;
+  h+=statHero("o","Main Google listing",stars(main),main?(num(main.count)+" reviews · checked "+main.date):"no check saved yet",[]);
+  h+='<div class="sec">By outlet · '+esc(x.from||"")+' → '+esc(x.to||"")+'</div>';
+  OUTLETS.forEach(function(o){var b=x.by[o];
+    h+='<a class="card reveal tapcard full" href="#o='+encodeURIComponent(o)+'" style="margin-bottom:12px"><span class="go">›</span><p class="k">'+esc(o)+'</p>'+
+      '<div class="row"><span>Google</span><b>'+stars(b.listing)+(b.listing&&b.listing.count!=null?' <span class="pct" style="color:var(--muted)">'+num(b.listing.count)+' reviews</span>':'')+'</b></div>'+
+      '<div class="row"><span>Online orders (Swiggy, Zomato, Ownly)</span><b>'+num(b.online)+' of '+num(b.qty)+' items · '+pct(b.online,b.qty)+'%</b></div>'+
+      '<div class="bar2"><i style="width:'+pct(b.online,b.qty)+'%"></i></div></a>';});
+  h+='<div class="sec">Instagram</div><div class="card reveal full"><div class="sub">Not connected to the app yet, so followers and reach don\u2019t show here.</div></div>';
+  return h;
+}
+function vOutlet(o){
+  var x=data(), b=x.by[o]; if(!b)return '<div class="card">No data for '+esc(o)+'.</div>';
+  var h=statHero("o",esc(o),stars(b.listing),b.listing?(num(b.listing.count)+" Google reviews · checked "+b.listing.date):"Google listing not checked yet",[["Items sold",num(b.qty)],["Online share",pct(b.online,b.qty)+"%"]]);
+  h+='<div class="sec">Where orders came from · '+esc(x.from||"")+' → '+esc(x.to||"")+'</div><div class="card reveal full"><div class="gridwrap"><table class="g"><tr><th>Channel</th><th>Items</th><th>Share</th><th>Net</th></tr>';
+  CH.forEach(function(c){var v=b.ch[c[1]];if(!v)return;h+='<tr><td>'+esc(c[1])+'</td><td>'+num(v.qty)+'</td><td>'+pct(v.qty,b.qty)+'%</td><td>'+rupee(v.net)+'</td></tr>';});
+  h+='<tr><td>All</td><td><b>'+num(b.qty)+'</b></td><td>100%</td><td><b>'+rupee(b.net)+'</b></td></tr></table></div><p class="note">From Petpooja (net, excluding GST, after discount). Items, not bills.</p></div>';
+  if(b.listing){h+='<div class="sec">Google reviews over time</div><div class="card dl reveal full">';
+    b.listing.history.slice().reverse().forEach(function(r){h+=drow(r.date,(r.rating!=null?r.rating.toFixed(1)+" ★ · ":"")+num(r.count)+" reviews");});
+    if(b.listing.link)h+='<div class="row"><span>Listing</span><b><a href="'+esc(b.listing.link)+'" target="_blank" rel="noopener">Open on Google ›</a></b></div>';
+    h+='</div>';}
+  return h;
+}
+function render(){if(!D)return;var app=document.getElementById("app"),hs=decodeURIComponent((location.hash||"").slice(1)),bk=document.getElementById("bk"),tt=document.getElementById("tt");
+  if(hs.indexOf("o=")===0){app.innerHTML=vOutlet(hs.slice(2));tt.textContent="⭐ "+hs.slice(2);bk.href="#";bk.textContent="‹ Marketing";}
+  else{app.innerHTML=vMain();tt.textContent="⭐ Marketing";bk.href="/master/#more";bk.textContent="‹ Master";}
+  animate(app);}
+window.addEventListener("hashchange",function(){render();window.scrollTo(0,0);});
+loadDash(function(d){D=d;render();});
+})();
 </script></body></html>

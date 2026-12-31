@@ -44,3 +44,19 @@ function periodNote(p){
   if(p==="qtr")return "Quarterly split needs per-month history to be filled for the whole quarter.";
   return "";
 }
+
+/* ===== detail pages helpers (31 Dec 2026) ===== */
+var OUTLETS=["Sahakarnagar","Sarjapur","Basavanagudi"];
+function M(d){return (d&&d.more)||{};}
+/* stock: grams -> tubs (1 tub = 2.2 kg), open tubs as 0.3, 0.5, 0.7 */
+function tubsOf(g,tubG){if(g==null)return null;return Math.round(g/(tubG||2200)*10)/10;}
+function tubTxt(g,tubG){var t=tubsOf(g,tubG);return t==null?"\u2013":(t===0?"0":t.toFixed(1));}
+function stockLvl(g,inv,outlet){if(g==null)return "";var t=tubsOf(g,inv&&inv.tubG);if(t<=0)return "out";if(outlet&&t<(inv&&inv.lowTubs||2))return "low";return "ok";}
+function qtyTxt(q,u){if(q==null)return "\u2013";return /pcs/i.test(u||"")?num(Math.round(q))+" pcs":(q>=1000?(q/1000).toFixed(1)+" kg":Math.round(q)+" g");}
+/* Petpooja item names: "Cookie Crumble(mini)", "Cookie Crumble (Mini)", "Cookie Crumble( Mini)" -> one name */
+function itemKey(n){var s=String(n||"").replace(/\s*\(\s*/g," (").replace(/\s*\)/g,")").replace(/\s+/g," ").trim();
+  s=s.replace(/\((mini)\)/i,"(Mini)").replace(/\((reg|regular)\)/i,"(Regular)").replace(/^butter scotch/i,"Butterscotch");
+  return s.replace(/\b([a-z])/g,function(c){return c.toUpperCase();}).replace(/\bN\b/g,"N");}
+function shortPlace(p){return {"ReeferOn cold storage":"ReeferOn","Revanth home":"Home","Manufacturer":"Factory"}[p]||p;}
+function hm(mins){if(mins==null)return "\u2014";return Math.floor(mins/60)+"h "+(mins%60)+"m";}
+function pct(a,b){return b?Math.round(a/b*100):0;}

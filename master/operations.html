@@ -3,36 +3,59 @@
 <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#4C2A72">
 <title>Operations — Scoopful Master</title>
 <link rel="stylesheet" href="/app/app.css"><link rel="stylesheet" href="/master/master.css"></head><body>
-<div class="sub-top"><a class="bk" href="/master/">‹ Master</a><div class="tt">🟢 Operations — live</div></div>
+<div class="sub-top"><a class="bk" href="/master/#ops">‹ Master</a><div class="tt">🟢 Naveen — live</div></div>
 <div class="wrap" id="app"></div>
 <script src="/app/app.js"></script><script src="/master/master.js"></script>
 <script>
 (function(){if(!guardMaster())return;
+var D=null;
 document.getElementById("app").innerHTML=loadingHTML("Loading live operations…");
-loadDash(function(d){
-  var o=d.ops||{};
-  var h=updatedLine(d);
-  if(o.onDuty){
-    h+=statHero("g","Naveen — on duty",esc(o.place||"—"),"in at "+esc(o.inAt||"—"),
-       [["Worked",Math.floor((o.mins||0)/60)+"h "+((o.mins||0)%60)+"m"],["Jobs done",(o.done||0)+" / "+(o.total||0)]]);
-    h+='<div class="sec">Right now</div><div class="card dl reveal full">'+
-       drow("Doing now",esc(o.current||"between jobs"))+
-       drow("Jobs done",(o.done||0)+" of "+(o.total||0))+
-       (o.left?'<div class="row"><span>Not done</span><b class="neg">'+o.left+'</b></div>':'')+
-       (o.askWaiting?'<div class="row"><span>Waiting</span><b class="neg">must answer where he is</b></div>':'')+'</div>';
-  } else {
-    h+=statHero("p","Naveen","Not punched in","he hasn\u2019t started today",[]);
+function tag(st){var c={Done:"done",Doing:"doing",Open:"open",Left:"left"}[st]||"open";return '<span class="tag '+c+'">'+esc(st==="Open"?"Not started":st==="Doing"?"Doing now":st)+'</span>';}
+function jobRows(js){
+  if(!js.length)return '<div class="sub">No jobs on the list.</div>';
+  return js.map(function(j){var t=j.start&&j.end?(j.start+" \u2192 "+j.end):j.start?("since "+j.start):"";
+    var bits=[j.place&&j.place!=="Anywhere"?j.place:"",t,j.mins?j.mins+" min":"",j.why?j.why:""].filter(String).join(" · ");
+    return '<div class="row"><span>'+esc(j.job)+tag(j.status)+(bits?'<small>'+esc(bits)+'</small>':'')+'</span></div>';}).join("");
+}
+function dayCard(d,open){
+  var p=d.total?pct(d.done,d.total):0;
+  var h='<div class="card reveal full jl" style="margin-bottom:12px"><p class="k">'+esc(d.today?"Today · "+d.day:d.day)+'</p>';
+  h+='<div class="row"><span>Punch in</span><b>'+(d.punchIn?esc(d.punchIn)+' <span class="pct" style="color:var(--muted)">'+esc(d.punchInAt)+'</span>':'<span class="neg">not punched in</span>')+'</b></div>';
+  h+='<div class="row"><span>Punch out</span><b>'+(d.punchOut?esc(d.punchOut)+' <span class="pct" style="color:var(--muted)">'+esc(d.punchOutAt)+'</span>':(d.open?'still working':'\u2014'))+'</b></div>';
+  h+='<div class="row"><span>Hours</span><b>'+hm(d.mins)+'</b></div>';
+  h+='<div class="row"><span>Jobs done</span><b>'+d.done+' of '+d.total+' · '+p+'%</b></div><div class="bar2"><i style="width:'+p+'%"></i></div>';
+  if(d.flags)h+='<div class="sub" style="margin-top:8px">Flags: '+esc(d.flags)+'</div>';
+  if(open){
+    if(d.events.length){h+='<div class="sec" style="margin-top:14px">Punches and check ins</div>';
+      d.events.forEach(function(e){h+='<div class="row"><span>'+esc(e.type)+' <small>'+esc(e.place)+(e.flags?' · '+esc(e.flags):'')+'</small></span><b>'+esc(e.time)+'</b></div>';});}
+    h+='<div class="sec" style="margin-top:14px">Jobs</div>'+jobRows(d.jobs);
+  } else h+='<a class="sub" style="display:block;margin-top:10px;color:var(--purple);font-weight:800;text-decoration:none" href="#d='+d.key+'">See every punch and job ›</a>';
+  return h+'</div>';
+}
+function render(){
+  if(!D)return; var app=document.getElementById("app"), n=M(D).naveen, o=D.ops||{}, hs=(location.hash||"").slice(1);
+  if(!n||n.error||!n.days){app.innerHTML='<div class="load">'+scoopyVid("wave")+'<div>Naveen\u2019s detail is on its way. Pull down to try again.</div></div>';return;}
+  var h=updatedLine(D);
+  if(hs.indexOf("d=")===0){var d=n.days.filter(function(x){return x.key===hs.slice(2);})[0];
+    h+=d?dayCard(d,true):'<div class="card">No record for that day.</div>';
+    app.innerHTML=h;animate(app);return;}
+  var t=n.days[0];
+  if(t&&t.today){
+    var live=o.onDuty?(o.place||t.punchInAt):(t.open?t.punchInAt:(t.punchOut?"Punched out":"Not punched in"));
+    h+=statHero(t.open?"g":"p","Naveen \u2014 today",esc(live||"\u2014"),t.punchIn?("in at "+t.punchIn+(t.punchOut?" · out at "+t.punchOut:"")):"he hasn\u2019t started today",
+       [["Worked",hm(t.mins)],["Jobs done",t.done+" / "+t.total]]);
+    if(o.current)h+='<div class="card reveal full" style="margin-bottom:12px">'+drow("Doing now",esc(o.current))+'</div>';
+    h+='<div class="sec">Today\u2019s jobs · '+pct(t.done,t.total)+'% done</div><div class="card reveal full jl">'+jobRows(t.jobs)+'</div>';
+    if(t.events.length){h+='<div class="sec">Today\u2019s punches and check ins</div><div class="card reveal full jl">';
+      t.events.forEach(function(e){h+='<div class="row"><span>'+esc(e.type)+' <small>'+esc(e.place)+(e.flags?' · '+esc(e.flags):'')+'</small></span><b>'+esc(e.time)+'</b></div>';});h+='</div>';}
   }
+  h+='<div class="sec">Last days</div>';
+  n.days.filter(function(x){return !x.today;}).forEach(function(d){h+=dayCard(d,false);});
   h+='<div class="sec">📷 Order photos today</div><div class="card reveal full" id="photos"><div class="sub">Loading photos…</div></div>';
-  h+=lock("Deeper operations — tap into everything live",
-    ["Every task today — completed and pending, one by one, with times",
-     "Each outlet\u2019s daily check — opening, closing, freezer temp, order photos",
-     "Pending vs done across all three outlets at a glance",
-     "Naveen\u2019s route with geo-location and time at each stop",
-     "Call duration logged during working hours",
-     "Alerts the moment a check is missed or a freezer runs warm"],
-    "feed the Daily Report task list and attendance check-ins into the dashboard (the data is already collected in the ops sheet — it needs reading into the app).");
-  var app=document.getElementById("app");app.innerHTML=h;animate(app);
-  loadPhotos(function(ph){var el=document.getElementById("photos");if(el){el.innerHTML=photoGrid(ph);animate(el);}});
-});})();
+  app.innerHTML=h;animate(app);
+  if(document.getElementById("photos"))loadPhotos(function(ph){var el=document.getElementById("photos");if(el){el.innerHTML=photoGrid(ph);animate(el);}});
+}
+window.addEventListener("hashchange",function(){render();window.scrollTo(0,0);});
+loadDash(function(d){D=d;render();});
+})();
 </script></body></html>

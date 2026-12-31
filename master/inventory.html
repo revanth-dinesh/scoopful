@@ -3,48 +3,93 @@
 <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#4C2A72">
 <title>Inventory — Scoopful Master</title>
 <link rel="stylesheet" href="/app/app.css"><link rel="stylesheet" href="/master/master.css"></head><body>
-<div class="sub-top"><a class="bk" href="/master/">‹ Master</a><div class="tt">📦 Inventory</div></div>
+<div class="sub-top"><a class="bk" id="bk" href="/master/#more">‹ Master</a><div class="tt" id="tt">📦 Inventory</div></div>
 <div class="wrap" id="app"></div>
 <script src="/app/app.js"></script><script src="/master/master.js"></script>
 <script>
 (function(){if(!guardMaster())return;
+var D=null;
 document.getElementById("app").innerHTML=loadingHTML("Loading inventory…");
-loadDash(function(d){
-  var st=d.stock||{};
-  var TUB=2200; // 1 tub = 4 L bulk ≈ 2.2 kg
-  var used=(st.usedThisMonth||[]).filter(function(s){return !/all/i.test(s.name);});
-  var ICE={"vanilla":1,"butterscotch":1,"cookies n cream":1,"cookies & cream":1,"cookies and cream":1,"cnc":1,"belgian chocolate":1,"chocolate roasted almond":1,"choc roasted almond":1,"cra":1,"mango alphonso":1,"mango":1,"pistachio":1,"jackfruit":1,"custard apple":1,"custard apple (sitaphal)":1,"sitaphal":1,"rasmalai":1,"kundha":1,"kunda":1,"red velvet":1};
-  function norm(n){return (n||"").toString().toLowerCase().replace(/\s+/g," ").trim();}
-  function isIce(n){return !!ICE[norm(n)];}
-  function tubs(g){return (g||0)/TUB;}
-  var ice=used.filter(function(s){return isIce(s.name);});
-  var other=used.filter(function(s){return !isIce(s.name);});
-  var iceG=ice.reduce(function(a,s){return a+(s.v||0);},0);
-  var h=updatedLine(d);
-  h+=statHero("g","Ice cream used this month",(iceG?tubs(iceG).toFixed(1)+' <small style="font-size:15px;font-weight:700">tubs</small>':"\u2014"),
-     "worked out from Petpooja sales \u00D7 the recipe",
-     [["\u2248 weight",iceG?((iceG/1000).toFixed(1)+" kg"):"\u2014"],["Last stock count",esc(st.lastCount||"\u2014")]]);
-  h+='<div class="card reveal full" style="background:linear-gradient(135deg,#F0FAF6,#fff)"><p class="k">How tubs are counted</p>'+
-     '<div class="sub" style="font-size:13.5px;line-height:1.5"><b>1 tub = 4 L bulk \u2248 2.2 kg.</b> Ice cream used is shown in tubs (grams \u00F7 2,200) \u2014 what left your freezers this month, worked out from Petpooja sales \u00D7 the recipe. It is <b>not</b> what\u2019s left in stock; stock-on-hand switches on once counts resume (below).</div></div>';
-  h+='<div class="sec">Ice cream used \u2014 by flavour</div><div class="card dl reveal full">';
-  if(ice.length){ice.sort(function(a,b){return (b.v||0)-(a.v||0);}).forEach(function(s){h+=drow(s.name,tubs(s.v).toFixed(1)+" tubs");});
-     h+='<div class="row" style="background:var(--lilac)"><span>All flavours</span><b>'+tubs(iceG).toFixed(1)+' tubs</b></div>';
-  } else h+='<div class="sub">No ice-cream usage in this month\u2019s feed yet.</div>';
+function lv(g,inv,outlet){var l=stockLvl(g,inv,outlet);return '<span class="lv '+l+'">'+tubTxt(g,inv.tubG)+'</span>';}
+function colOf(inv,name){return inv.cols.filter(function(c){return c.name===name;})[0];}
+function key(inv){return '<div class="key"><span><span class="lv ok">2.0</span> tubs</span><span><span class="lv low">1.5</span> under '+inv.lowTubs+' tubs</span><span><span class="lv out">0</span> finished</span><span>1 tub = '+(inv.tubG/1000).toFixed(1)+' kg</span></div>';}
+
+/* main: outlets and storage across, flavours down */
+function vMain(inv){
+  var h=updatedLine(D);
+  var outs=inv.cols.filter(function(c){return c.kind==="outlet";});
+  h+='<div class="grid">';
+  outs.forEach(function(c){var low=0,out=0;inv.flavours.forEach(function(f){var x=c.items[f];var l=stockLvl(x&&x.q,inv,true);if(l==="out")out++;else if(l==="low")low++;});
+    var tot=inv.flavours.reduce(function(s,f){return s+((c.items[f]&&c.items[f].q)||0);},0);
+    h+='<a class="card reveal tapcard" href="#o='+encodeURIComponent(c.name)+'"><span class="go">›</span><p class="k">'+esc(c.name)+'</p><div class="big sm">'+tubTxt(tot,inv.tubG)+' <small style="font-size:14px">tubs</small></div>'+
+       '<div class="sub">'+(out?'<b style="color:var(--red)">'+out+' finished</b> · ':'')+(low?'<b style="color:#B86E00">'+low+' low</b> · ':'')+'counted '+esc(c.date)+'</div></a>';});
   h+='</div>';
-  if(other.length){
-    h+='<div class="sec">Toppings &amp; other items used</div><div class="card dl reveal full">';
-    other.forEach(function(s){h+=drow(s.name,num(s.v));});
-    h+='<div class="sub" style="margin-top:6px;padding:0 2px">Sauces &amp; toppings in grams; cups, spoons &amp; wafers in pieces \u2014 as recorded in the recipe.</div>';
-    h+='</div>';
-  }
-  h+=lock("Deeper inventory — tap into every item & outlet",
-    ["Stock on hand right now — per outlet and overall",
-     "Stock value — at cost and at selling price",
-     "Days of cover left per item, with reorder alerts",
-     "Usage vs expected (variance) — spot over-scooping or unlogged waste",
-     "Wastage by item and reason",
-     "Per-outlet split — Sahakarnagar / Sarjapur / Basavanagudi"],
-    "resume stock counts (inventory is paused right now) so the app has live on-hand numbers; cost & selling values then come from the costing sheet.");
-  var app=document.getElementById("app");app.innerHTML=h;animate(app);
-});})();
+  h+='<div class="sec">Every flavour, in tubs</div><div class="card reveal full"><div class="gridwrap"><table class="g"><tr><th>Flavour</th>';
+  inv.cols.forEach(function(c){h+='<th class="'+(c.kind==="store"?"st":"")+'"><a href="#o='+encodeURIComponent(c.name)+'">'+esc(shortPlace(c.name))+'</a><small>'+esc(String(c.date).slice(0,6))+'</small></th>';});
+  h+='</tr>';
+  inv.flavours.forEach(function(f){h+='<tr><td><a href="#f='+encodeURIComponent(f)+'">'+esc(f)+' ›</a></td>';
+    inv.cols.forEach(function(c){var x=c.items[f];h+='<td class="'+(c.kind==="store"?"st":"")+'">'+(x&&x.q!=null?lv(x.q,inv,c.kind==="outlet"):'<span style="color:#c9bfd6">\u2013</span>')+'</td>';});
+    h+='</tr>';});
+  h+='</table></div>'+key(inv)+'<p class="note">Last weekly count at each place. Tap a place or a flavour for the detail. Home, ReeferOn and Factory show only what is kept there.</p></div>';
+  h+='<a class="card reveal tapcard full" href="#other" style="margin-top:12px"><span class="go">›</span><p class="k">Toppings, sauces &amp; cups</p><div class="sub">Every outlet, in grams and pieces</div></a>';
+  return h;
+}
+
+/* one place: every flavour with what changed since the count */
+function vPlace(inv,name){
+  var c=colOf(inv,name); if(!c)return '<div class="card">No count for '+esc(name)+'.</div>';
+  var outlet=c.kind==="outlet", h='';
+  h+=statHero(outlet?"p":"b",esc(name),tubTxt(inv.flavours.reduce(function(s,f){return s+((c.items[f]&&c.items[f].q)||0);},0),inv.tubG)+' <small style="font-size:15px;font-weight:700">tubs</small>',
+     "counted "+c.date+(c.time?" at "+c.time:"")+(c.by?" by "+c.by:""),[["Count before",esc(c.prevDate||"\u2014")],["Sales use known to",esc(inv.usageTo||"\u2014")]]);
+  h+='<div class="sec">Ice cream</div><div class="card reveal full"><div class="gridwrap"><table class="g"><tr><th>Flavour</th><th>Count<small>tubs</small></th>'+(c.prevDate?'<th>Before<small>'+esc(String(c.prevDate).slice(0,6))+'</small></th>':'')+(outlet?'<th>In / out<small>since count</small></th><th>Sold<small>since count</small></th><th>Now<small>estimate</small></th>':'')+'</tr>';
+  inv.flavours.forEach(function(f){var x=c.items[f]; if(!x)return;
+    var io=((x.in?'+'+tubTxt(x.in,inv.tubG):'')+(x.out?' \u2212'+tubTxt(x.out,inv.tubG):''))||'\u2013';
+    h+='<tr><td><a href="#f='+encodeURIComponent(f)+'">'+esc(f)+'</a></td><td>'+lv(x.q,inv,outlet)+'</td>'+(c.prevDate?'<td>'+tubTxt(x.prev,inv.tubG)+'</td>':'')+
+      (outlet?'<td>'+io+'</td><td>'+(x.used?tubTxt(x.used,inv.tubG):'\u2013')+'</td><td>'+(x.est!=null?lv(x.est,inv,true):tubTxt(x.q,inv.tubG))+'</td>':'')+'</tr>';});
+  h+='</table></div>'+key(inv)+(outlet?'<p class="note">Now = count + deliveries and moves in − moves out − what Petpooja sales used (sales × recipe, known to '+esc(inv.usageTo||"—")+'). The next weekly count replaces the estimate.</p>':'')+'</div>';
+  var oth=inv.other.filter(function(i){return c.items[i]&&c.items[i].q!=null;});
+  if(oth.length){h+='<div class="sec">Toppings, sauces &amp; cups</div><div class="card dl reveal full">';
+    oth.forEach(function(i){var x=c.items[i];h+=drow(i,qtyTxt(x.q,inv.unit[i])+(x.prev!=null&&outlet?' <span class="pct" style="color:var(--muted)">was '+qtyTxt(x.prev,inv.unit[i])+'</span>':''));});
+    h+='</div>';}
+  return h;
+}
+
+/* one flavour: every place */
+function vFlavour(inv,f){
+  var h='', tot=0, used=0;
+  inv.cols.forEach(function(c){var x=c.items[f]; if(x&&x.q)tot+=x.q; if(x&&x.month)used+=x.month;});
+  h+=statHero("g",esc(f),tubTxt(tot,inv.tubG)+' <small style="font-size:15px;font-weight:700">tubs in all</small>',"outlets + storage, at each last count",[["Sold this month",tubTxt(used,inv.tubG)+" tubs"]]);
+  h+='<div class="sec">Where it is</div><div class="card reveal full"><div class="gridwrap"><table class="g"><tr><th>Place</th><th>Count<small>tubs</small></th><th>Before</th><th>Sold<small>this month</small></th><th>Now<small>estimate</small></th></tr>';
+  inv.cols.forEach(function(c){var x=c.items[f]; if(!x)return; var outlet=c.kind==="outlet";
+    h+='<tr><td><a href="#o='+encodeURIComponent(c.name)+'">'+esc(c.name)+'</a><br><small style="color:var(--muted);font-weight:700">'+esc(c.date)+'</small></td><td>'+(x.q!=null?lv(x.q,inv,outlet):'\u2013')+'</td><td>'+tubTxt(x.prev,inv.tubG)+'</td><td>'+(x.month?tubTxt(x.month,inv.tubG):'\u2013')+'</td><td>'+(x.est!=null?lv(x.est,inv,outlet):'\u2013')+'</td></tr>';});
+  h+='</table></div>'+key(inv)+'</div>';
+  return h;
+}
+
+/* toppings, sauces and cups at the outlets */
+function vOther(inv){
+  var outs=inv.cols.filter(function(c){return c.kind==="outlet";});
+  var h='<div class="sec">Toppings, sauces &amp; cups</div><div class="card reveal full"><div class="gridwrap"><table class="g"><tr><th>Item</th>';
+  outs.forEach(function(c){h+='<th><a href="#o='+encodeURIComponent(c.name)+'">'+esc(c.name)+'</a><small>'+esc(String(c.date).slice(0,6))+'</small></th>';});
+  h+='</tr>';
+  inv.other.forEach(function(i){ if(!outs.some(function(c){return c.items[i]&&c.items[i].q!=null;}))return;
+    h+='<tr><td>'+esc(i)+'</td>';outs.forEach(function(c){var x=c.items[i];h+='<td>'+(x?qtyTxt(x.q,inv.unit[i]):'\u2013')+'</td>';});h+='</tr>';});
+  h+='</table></div><p class="note">Last weekly count. Sauces and nuts in grams, cups, lids, spoons and wafers in pieces.</p></div>';
+  return h;
+}
+
+function render(){
+  if(!D)return; var inv=M(D).inv, app=document.getElementById("app"), hs=decodeURIComponent((location.hash||"").slice(1));
+  var bk=document.getElementById("bk"), tt=document.getElementById("tt");
+  if(!inv||inv.error||!inv.cols){app.innerHTML='<div class="load">'+scoopyVid("wave")+'<div>Stock detail is on its way. Pull down to try again.</div></div>';return;}
+  var h;
+  if(hs.indexOf("o=")===0){h=vPlace(inv,hs.slice(2));tt.textContent="📦 "+hs.slice(2);bk.href="#";bk.textContent="‹ Inventory";}
+  else if(hs.indexOf("f=")===0){h=vFlavour(inv,hs.slice(2));tt.textContent="📦 "+hs.slice(2);bk.href="#";bk.textContent="‹ Inventory";}
+  else if(hs==="other"){h=vOther(inv);tt.textContent="📦 Toppings & cups";bk.href="#";bk.textContent="‹ Inventory";}
+  else {h=vMain(inv);tt.textContent="📦 Inventory";bk.href="/master/#more";bk.textContent="‹ Master";}
+  app.innerHTML=h;animate(app);
+}
+window.addEventListener("hashchange",function(){render();window.scrollTo(0,0);});
+loadDash(function(d){D=d;render();});
+})();
 </script></body></html>

@@ -172,3 +172,26 @@ svg .bar{ filter:drop-shadow(0 4px 6px rgba(76,42,114,.14)); }
 /* updated line */
 .updated{ letter-spacing:.2px; }
 .updated .dot{ box-shadow:0 0 0 3px rgba(123,182,97,.22); }
+
+/* ===== detail pages (31 Dec 2026) ===== */
+.gridwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -2px}
+table.g{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+table.g th,table.g td{padding:9px 8px;text-align:center;border-bottom:1px solid #f1ebf8;white-space:nowrap}
+table.g th{font-size:11.5px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.3px;vertical-align:bottom}
+table.g th small{display:block;text-transform:none;font-weight:700;letter-spacing:0;color:#a79bb8}
+table.g td:first-child,table.g th:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:1;font-weight:800;color:var(--ink);white-space:normal;min-width:110px}
+table.g th.st,table.g td.st{background:#faf7fd}
+table.g a{color:inherit;text-decoration:none}
+table.g th a{color:var(--purple)}
+.lv{display:inline-block;min-width:38px;padding:3px 7px;border-radius:10px;font-weight:800}
+.lv.out{background:#FBE7E7;color:#D93B3B}.lv.low{background:#FFF2DC;color:#B86E00}.lv.ok{background:#EAF7EF;color:#23824A}
+.key{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--muted);margin:8px 2px 2px}
+.ochips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}.ochips::-webkit-scrollbar{display:none}
+.ochips a{white-space:nowrap;background:#fff;border:1px solid #ece3f6;color:var(--purple);font-weight:800;font-size:13px;padding:8px 14px;border-radius:20px;text-decoration:none}
+.ochips a.on{background:var(--purple);color:#fff;border-color:var(--purple)}
+.tapcard{display:block;text-decoration:none;color:inherit;cursor:pointer}
+.tapcard .go{float:right;color:var(--purple);font-weight:800;font-size:13px}
+.jl .row span small{display:block;color:var(--muted);font-weight:700;font-size:12px}
+.tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:10px;margin-left:6px;vertical-align:middle}
+.tag.done{background:#EAF7EF;color:#23824A}.tag.doing{background:#E8F0FE;color:#2F5FD0}.tag.open{background:#F2EEF7;color:#7A6E8C}.tag.left{background:#FBE7E7;color:#D93B3B}
+.bar2{height:8px;border-radius:6px;background:#f1ebf8;overflow:hidden;margin-top:8px}.bar2 i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--mango))}
