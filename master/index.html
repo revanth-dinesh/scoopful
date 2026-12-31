@@ -171,6 +171,8 @@ function rMore(){
   OUTLETS.forEach(function(o){var l=mk.filter(function(x){return x.name.toLowerCase().indexOf(o.toLowerCase())>=0;})[0];
     var q=0,on=0;rows.forEach(function(r){if(r.outlet===o){q+=r.qty||0;if(/online/i.test(r.channel))on+=r.qty||0;}});
     h+='<div class="row tapcard" onclick="location.href=\'/master/marketing.html#o='+encodeURIComponent(o)+'\'"><span>'+esc(o)+'<br><small style="color:var(--muted);font-weight:700">'+pct(on,q)+'% of items ordered online</small></span><b>'+(l&&l.rating!=null?l.rating.toFixed(1)+' ★ · '+num(l.count):'—')+' ›</b></div>';});
+  var ig=(M(D).mkt||{}).ig;
+  if(ig&&ig.followers!=null)h+='<div class="row tapcard" onclick="location.href=\'/master/marketing.html#ig\'"><span>Instagram<br><small style="color:var(--muted);font-weight:700">'+num((ig.w7||{}).views)+' views in the last 7 days</small></span><b>'+num(ig.followers)+' followers ›</b></div>';
   h+='</div>';
   return h;
 }

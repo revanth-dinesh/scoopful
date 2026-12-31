@@ -30,7 +30,38 @@ function vMain(){
       '<div class="row"><span>Google</span><b>'+stars(b.listing)+(b.listing&&b.listing.count!=null?' <span class="pct" style="color:var(--muted)">'+num(b.listing.count)+' reviews</span>':'')+'</b></div>'+
       '<div class="row"><span>Online orders (Swiggy, Zomato, Ownly)</span><b>'+num(b.online)+' of '+num(b.qty)+' items · '+pct(b.online,b.qty)+'%</b></div>'+
       '<div class="bar2"><i style="width:'+pct(b.online,b.qty)+'%"></i></div></a>';});
-  h+='<div class="sec">Instagram</div><div class="card reveal full"><div class="sub">Not connected to the app yet, so followers and reach don\u2019t show here.</div></div>';
+  h+='<div class="sec">Instagram</div>'+igCard();
+  return h;
+}
+var IG_TARGET=10000;
+function IG(){return (M(D).mkt||{}).ig||null;}
+function chg(a,b){if(!b)return a?"new":"";var c=Math.round((a-b)/b*100);return (c>0?"+":"")+c+"% vs week before";}
+function igCard(){var g=IG();
+  if(!g||g.followers==null)return '<div class="card reveal full"><div class="sub">No Instagram figures saved yet.</div></div>';
+  var w=g.w7||{},p=g.p7||{};
+  return '<a class="card reveal tapcard full" href="#ig" style="margin-bottom:12px"><span class="go">›</span><p class="k">@'+esc(g.handle)+'</p>'+
+    '<div class="row"><span>Followers</span><b>'+num(g.followers)+' <span class="pct" style="color:var(--muted)">of '+num(IG_TARGET)+' target</span></b></div>'+
+    '<div class="bar2"><i style="width:'+Math.max(1,pct(g.followers,IG_TARGET))+'%"></i></div>'+
+    '<div class="row"><span>Views, last 7 days</span><b>'+num(w.views)+' <span class="pct" style="color:var(--muted)">'+esc(chg(w.views,p.views))+'</span></b></div>'+
+    '<div class="row"><span>New followers, last 7 days</span><b>'+num(w.nf)+'</b></div>'+
+    '<div class="row"><span>Likes, comments, shares, saves</span><b>'+num(w.int)+'</b></div></a>';}
+function vIG(){var g=IG(); if(!g||g.followers==null)return '<div class="card">No Instagram figures saved yet.</div>';
+  var w=g.w7||{},p=g.p7||{},m=g.w30||{};
+  var h=statHero("o","@"+esc(g.handle),num(g.followers)+" followers",pct(g.followers,IG_TARGET)+"% of the "+num(IG_TARGET)+" target · read "+g.asOf,[["Posts",num(g.postsOnProfile)],["New in 30 days",num(m.nf)]]);
+  h+='<div class="sec">Last 7 days against the 7 before · to '+esc(g.lastDay)+'</div><div class="card reveal full"><div class="gridwrap"><table class="g"><tr><th></th><th>Last 7</th><th>Before</th></tr>';
+  [["Views","views"],["New followers","nf"],["Likes","likes"],["Comments","comments"],["Shares","shares"],["Saves","saves"]].forEach(function(r){h+='<tr><td>'+r[0]+'</td><td><b>'+num(w[r[1]])+'</b></td><td>'+num(p[r[1]])+'</td></tr>';});
+  h+='<tr><td>Best day reach</td><td><b>'+num(w.bestReach)+'</b><br><small>'+esc(w.bestDay)+'</small></td><td>'+num(p.bestReach)+'<br><small>'+esc(p.bestDay)+'</small></td></tr></table></div>'+
+    '<p class="note">Reach is people who saw any post that day. It isn\u2019t added up across days, because the same person can come back.</p></div>';
+  var top=(g.posts||[]).slice().sort(function(a,b){return (b.reach||0)-(a.reach||0);}).slice(0,5);
+  if(top.length){h+='<div class="sec">Top posts by reach</div><div class="card dl reveal full">';
+    top.forEach(function(x){h+='<div class="row"><span><a href="'+esc(x.link)+'" target="_blank" rel="noopener">'+esc(x.text)+' ›</a><br><small style="color:var(--muted);font-weight:700">'+esc(x.type)+' · '+esc(x.date)+'</small></span><b>'+num(x.reach)+' reach<br><small>'+num(x.likes)+' likes · '+num(x.shares)+' shares</small></b></div>';});
+    h+='</div>';}
+  h+='<div class="sec">Every post · newest first</div><div class="card reveal full"><div class="gridwrap"><table class="g"><tr><th>Date</th><th>Post</th><th>Reach</th><th>Views</th><th>Likes</th><th>Com.</th><th>Shares</th><th>Saves</th></tr>';
+  (g.posts||[]).forEach(function(x){h+='<tr><td>'+esc(String(x.date).slice(0,6))+'</td><td class="key"><a href="'+esc(x.link)+'" target="_blank" rel="noopener">'+esc(x.text)+'</a> <span class="tag">'+esc(x.type)+'</span></td><td>'+num(x.reach)+'</td><td>'+num(x.views)+'</td><td>'+num(x.likes)+'</td><td>'+num(x.comments)+'</td><td>'+num(x.shares)+'</td><td>'+num(x.saves)+'</td></tr>';});
+  h+='</table></div></div>';
+  h+='<div class="sec">Day by day</div><div class="card reveal full"><div class="gridwrap"><table class="g"><tr><th>Date</th><th>Reach</th><th>Views</th><th>New</th><th>Likes</th><th>Shares</th></tr>';
+  (g.days||[]).slice().reverse().forEach(function(x){h+='<tr><td>'+esc(String(x.date).slice(0,6))+'</td><td>'+num(x.reach)+'</td><td>'+num(x.views)+'</td><td>'+num(x.nf)+'</td><td>'+num(x.likes)+'</td><td>'+num(x.shares)+'</td></tr>';});
+  h+='</table></div><p class="note">Instagram\u2019s own figures. Today\u2019s numbers come in once the day ends.</p></div>';
   return h;
 }
 function vOutlet(o){
@@ -46,7 +77,8 @@ function vOutlet(o){
   return h;
 }
 function render(){if(!D)return;var app=document.getElementById("app"),hs=decodeURIComponent((location.hash||"").slice(1)),bk=document.getElementById("bk"),tt=document.getElementById("tt");
-  if(hs.indexOf("o=")===0){app.innerHTML=vOutlet(hs.slice(2));tt.textContent="⭐ "+hs.slice(2);bk.href="#";bk.textContent="‹ Marketing";}
+  if(hs==="ig"){app.innerHTML=vIG();tt.textContent="⭐ Instagram";bk.href="#";bk.textContent="‹ Marketing";}
+  else if(hs.indexOf("o=")===0){app.innerHTML=vOutlet(hs.slice(2));tt.textContent="⭐ "+hs.slice(2);bk.href="#";bk.textContent="‹ Marketing";}
   else{app.innerHTML=vMain();tt.textContent="⭐ Marketing";bk.href="/master/#more";bk.textContent="‹ Master";}
   animate(app);}
 window.addEventListener("hashchange",function(){render();window.scrollTo(0,0);});
